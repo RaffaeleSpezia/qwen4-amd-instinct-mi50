@@ -6,3 +6,6 @@ _materiale-155/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Stato di lavoro locale, non fa parte del progetto pubblico
+stato.md
