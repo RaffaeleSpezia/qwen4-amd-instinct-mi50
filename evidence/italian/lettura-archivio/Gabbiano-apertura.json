@@ -1,0 +1,13 @@
+{
+  "codice": "Gabbiano",
+  "domanda": "Per aprire la scheda di consultazione, leggi l'intestazione e restituisci un oggetto JSON con il nome del reparto nel campo reparto.",
+  "risposta": "```json\n{\n  \"reparto\": \"legatoria\"\n}\n```",
+  "atteso": {
+    "reparto": "legatoria"
+  },
+  "fatti": [
+    "Registro sintetico del reparto legatoria. I movimenti di una pratica si cumulano.\nVerbale iniziale. La pratica Ginestra si apre con 46 timbri di ottone.\n",
+    "Verbale di trasferimento della medesima pratica. Il deposito competente diventa quello di Isernia. Dal lotto dei timbri ne vengono spediti 19.\n",
+    "Verbale di chiusura. Il deposito ne riacquista 8 e li riceve in giornata. La chiusura riguarda gli stessi timbri di ottone.\n"
+  ]
+}

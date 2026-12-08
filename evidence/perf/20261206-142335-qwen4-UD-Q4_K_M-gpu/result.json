@@ -1,0 +1,138 @@
+{
+  "name": "qwen4-UD-Q4_K_M-gpu",
+  "status": "completed_pending_quality_review",
+  "tests": [
+    {
+      "task": "coding",
+      "elapsed_s": 184.94661457599796,
+      "first_token_s": 1.2275753379981325,
+      "first_content_s": 107.41143605199977,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 77,
+        "prompt_ms": 1219.454,
+        "prompt_per_token_ms": 15.837064935064934,
+        "prompt_per_second": 63.143013184589165,
+        "predicted_n": 6124,
+        "predicted_ms": 183714.818,
+        "predicted_per_token_ms": 30.0040532418749,
+        "predicted_per_second": 33.32883033964087
+      },
+      "usage": {
+        "completion_tokens": 6124,
+        "prompt_tokens": 77,
+        "total_tokens": 6201,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish_reasons": [
+        "stop"
+      ]
+    },
+    {
+      "task": "long-context",
+      "elapsed_s": 118.44192856999871,
+      "first_token_s": 88.05820139899879,
+      "first_content_s": 110.4068367209984,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 15940,
+        "prompt_ms": 87407.213,
+        "prompt_per_token_ms": 5.483513989962359,
+        "prompt_per_second": 182.3648123868221,
+        "predicted_n": 971,
+        "predicted_ms": 30375.525,
+        "predicted_per_token_ms": 31.314974226804125,
+        "predicted_per_second": 31.93360443975865
+      },
+      "usage": {
+        "completion_tokens": 971,
+        "prompt_tokens": 15940,
+        "total_tokens": 16911,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish_reasons": [
+        "stop"
+      ],
+      "needle_found": true
+    }
+  ],
+  "generation_cap": null,
+  "inference_timeout": null,
+  "command": [
+    "/home/lele/ai-provider/experiments/qwen4-20261206/build-74e7f44/vulkan-mapped-kv/bin/llama-server",
+    "--model",
+    "/mnt/raid0/llm/models/qwen4-35b-a3b-abliterated-sc117/UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf",
+    "--mmproj",
+    "/mnt/raid0/llm/models/qwen4-35b-a3b-abliterated-sc117/mmproj-BF16.gguf",
+    "--alias",
+    "qwen4-UD-Q4_K_M-gpu",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18084",
+    "--n-gpu-layers",
+    "all",
+    "--ctx-size",
+    "0",
+    "--fit",
+    "off",
+    "--parallel",
+    "-1",
+    "--kv-unified",
+    "--cont-batching",
+    "--cache-prompt",
+    "--cache-ram",
+    "-1",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--flash-attn",
+    "on",
+    "--jinja",
+    "--predict",
+    "-1",
+    "--timeout",
+    "-1",
+    "--no-context-shift",
+    "--reasoning",
+    "auto",
+    "--reasoning-effort",
+    "high",
+    "--reasoning-budget",
+    "-1",
+    "--reasoning-preserve",
+    "--metrics",
+    "--slots",
+    "--log-verbosity",
+    "4",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--min-p",
+    "0.0",
+    "--load-mode",
+    "none",
+    "--lazy-mode",
+    "off",
+    "-ot",
+    "per_layer_token_embd=CPU",
+    "--no-mmproj-offload",
+    "--ubatch-size",
+    "32",
+    "--device",
+    "Vulkan0"
+  ],
+  "expected_context": 1048576,
+  "startup_s": 53.7580196279996,
+  "vram_after_load": 25830907904,
+  "effective_context": 1048576,
+  "total_s": 359.58501336100016
+}

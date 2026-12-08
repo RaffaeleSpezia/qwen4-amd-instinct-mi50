@@ -1,0 +1,8 @@
+# Full raw archive copied from the server: compiled .so binaries, complete SSE
+# streams, multi-hundred-megabyte logit dumps. Kept locally as the source of
+# truth; the curated subset that backs every published number lives in evidence/.
+_materiale-155/
+
+__pycache__/
+*.pyc
+.DS_Store

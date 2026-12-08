@@ -1,0 +1,40 @@
+# Applicare DOPO vulkan-mxfp4-vega-shared32.patch (2026-11-23).
+# Correzione efficace: tabella kvalues_iq4nl a 32 bit (int / float). L'inizializzazione da una sola
+# invocazione, da sola, non correggeva nulla (test v2); è stata lasciata perché innocua.
+--- a/ggml/src/ggml-vulkan/vulkan-shaders/types.glsl	2026-11-23 15:38:38.486152273 +0100
++++ b/ggml/src/ggml-vulkan/vulkan-shaders/types.glsl	2026-11-23 15:38:38.491152178 +0100
+@@ -1877,9 +1877,12 @@
+ };
+ 
+ #ifdef KVALUES_IQ4NL_I8
+-shared int8_t kvalues_iq4nl[16];
++// Same Vega/RADV issue as kvalues_mxfp4: neighbouring int8 shared stores from
++// separate invocations can be lost. Store each entry as an independent 32-bit int.
++shared int kvalues_iq4nl[16];
+ #else
+-shared FLOAT_TYPE kvalues_iq4nl[16];
++// 32-bit entries: f16 (FLOAT_TYPE) shared stores are unreliable on Vega/RADV.
++shared float kvalues_iq4nl[16];
+ #endif
+ 
+ #if defined(DATA_A_IQ4_NL) || defined(DATA_A_IQ4_XS)
+@@ -1887,12 +1890,16 @@
+ void init_iq_shmem(uvec3 wgsize)
+ {
+     // copy the table into shared memory and sync
+-    for (uint i = gl_LocalInvocationIndex.x; i < kvalues_iq4nl.length(); i += wgsize.x) {
++    // Vega/RADV: sub-32-bit shared stores from separate invocations can be lost
++    // (the FLOAT_TYPE table may be f16). A single invocation writes the whole table.
++    if (gl_LocalInvocationIndex.x == 0) {
++        for (uint i = 0; i < kvalues_iq4nl.length(); ++i) {
+ #ifdef KVALUES_IQ4NL_I8
+-        kvalues_iq4nl[i] = kvalues_iq4nl_const[i];
++            kvalues_iq4nl[i] = kvalues_iq4nl_const[i];
+ #else
+-        kvalues_iq4nl[i] = FLOAT_TYPE(kvalues_iq4nl_const[i]);
++            kvalues_iq4nl[i] = float(kvalues_iq4nl_const[i]);
+ #endif
++        }
+     }
+     barrier();
+ }

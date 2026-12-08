@@ -1,0 +1,14 @@
+[
+  {
+    "name": "llama-server",
+    "production_sha256": "6e596ecd929c7f0d2025918c85b4610eb19288d9a44a36f7240d5bbef3d7af06",
+    "experiment_sha256": "6e596ecd929c7f0d2025918c85b4610eb19288d9a44a36f7240d5bbef3d7af06",
+    "match": true
+  },
+  {
+    "name": "libggml-vulkan.so.1.1.1",
+    "production_sha256": "7de04b1834eee0b4c80da5fc5edb5f13a8905e11ac244d7d6ff3d92c81446cbb",
+    "experiment_sha256": "7de04b1834eee0b4c80da5fc5edb5f13a8905e11ac244d7d6ff3d92c81446cbb",
+    "match": true
+  }
+]

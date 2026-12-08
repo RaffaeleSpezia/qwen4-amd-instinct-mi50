@@ -1,0 +1,14 @@
+{
+  "model": "qwen4-UD-Q4_K_M-gpu",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Un magazzino riceve 17 casse da 23 pezzi. Vende 148 pezzi e ne riacquista 35. Calcola la giacenza finale, mostra i passaggi e verifica con un secondo calcolo."
+    }
+  ],
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "seed": 42
+}

@@ -1,0 +1,115 @@
+{
+  "name": "pippo38",
+  "status": "completed_pending_quality_review",
+  "tests": [
+    {
+      "task": "coding",
+      "elapsed_s": 320.63920554000015,
+      "first_token_s": 1.0688474340004177,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 107,
+        "prompt_ms": 1046.354,
+        "prompt_per_token_ms": 9.779009345794393,
+        "prompt_per_second": 102.25984704985119,
+        "predicted_n": 7516,
+        "predicted_ms": 319568.167,
+        "predicted_per_token_ms": 42.524040851630076,
+        "predicted_per_second": 23.51610947532205
+      },
+      "usage": {
+        "completion_tokens": 7516,
+        "prompt_tokens": 107,
+        "total_tokens": 7623,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish_reasons": [
+        "stop"
+      ]
+    },
+    {
+      "task": "long-context",
+      "elapsed_s": 85.97804598099992,
+      "first_token_s": 70.39187064299995,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 15970,
+        "prompt_ms": 69702.03,
+        "prompt_per_token_ms": 4.364560425798372,
+        "prompt_per_second": 229.1181476350115,
+        "predicted_n": 335,
+        "predicted_ms": 15573.012,
+        "predicted_per_token_ms": 46.625784431137724,
+        "predicted_per_second": 21.447360343650924
+      },
+      "usage": {
+        "completion_tokens": 335,
+        "prompt_tokens": 15970,
+        "total_tokens": 16305,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish_reasons": [
+        "stop"
+      ],
+      "needle_found": true
+    }
+  ],
+  "generation_cap": null,
+  "inference_timeout": null,
+  "command": [
+    "/home/lele/ai-provider/runtimes/mi50-rocm72/llama-server",
+    "--model",
+    "/mnt/raid0/llm/models/pippo38/pippo38.gguf",
+    "--alias",
+    "pippo38",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18084",
+    "--n-gpu-layers",
+    "all",
+    "--ctx-size",
+    "0",
+    "--fit",
+    "off",
+    "--parallel",
+    "-1",
+    "--kv-unified",
+    "--cont-batching",
+    "--cache-prompt",
+    "--cache-ram",
+    "-1",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--flash-attn",
+    "on",
+    "--jinja",
+    "--predict",
+    "-1",
+    "--timeout",
+    "-1",
+    "--no-context-shift",
+    "--reasoning",
+    "auto",
+    "--reasoning-effort",
+    "default",
+    "--reasoning-budget",
+    "-1",
+    "--reasoning-preserve",
+    "--metrics",
+    "--slots",
+    "--mmproj",
+    "/mnt/raid0/llm/models/qwen3.8-27b/mmproj-Qwen3.8-27B-Q8_0.gguf"
+  ],
+  "expected_context": 262144,
+  "startup_s": 26.33762855399982,
+  "vram_after_load": 28206002176,
+  "effective_context": 262144,
+  "total_s": 433.839341808
+}

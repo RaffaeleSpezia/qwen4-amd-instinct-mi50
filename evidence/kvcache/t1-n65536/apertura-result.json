@@ -1,0 +1,28 @@
+{
+  "content": "```json\n{\n  \"reparto\": \"legatoria\"\n}\n```",
+  "reasoning": "The header says \"Registro sintetico del reparto legatoria.\" So reparto = \"legatoria\".",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 65536,
+    "prompt_ms": 535330.207,
+    "prompt_per_token_ms": 8.168490707397462,
+    "prompt_per_second": 122.42163648351716,
+    "predicted_n": 40,
+    "predicted_ms": 1435.05,
+    "predicted_per_token_ms": 36.79615384615384,
+    "predicted_per_second": 27.17675342322567
+  },
+  "usage": {
+    "completion_tokens": 40,
+    "prompt_tokens": 65536,
+    "total_tokens": 65576,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "finish": "stop",
+  "done": true,
+  "elapsed_s": 539.4476990010007,
+  "first_reasoning_s": 538.0054365860015,
+  "first_content_s": 538.76207282
+}

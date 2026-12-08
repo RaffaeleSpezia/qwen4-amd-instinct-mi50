@@ -1,0 +1,5 @@
+{
+  "f16": {"key": "f16", "value": "f16", "status": "baseline"},
+  "q8": {"key": "q8_0", "value": "q8_0", "status": "requires_model_benchmark"},
+  "mixed-q8-q4": {"key": "q8_0", "value": "q4_0", "status": "requires_model_benchmark"}
+}

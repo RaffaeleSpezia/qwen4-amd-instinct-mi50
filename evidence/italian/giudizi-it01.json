@@ -1,0 +1,48 @@
+{
+  "caso": "IT01",
+  "metodo": "Valutazione qualitativa in cieco di un agente, senza revisione umana. L’annotatore ha letto il protocollo e le due risposte visibili con codici opachi. I criteri della consegna e la correttezza delle spiegazioni grammaticali aggiunte sono riportati separatamente.",
+  "risposte": {
+    "Lara": {
+      "consegna": "corretta",
+      "criteri": {
+        "IT01a": ["soddisfatto", "«12 − 5 = **7 atlanti** (quelli che Marta ha lasciato)» è la voce Carrello della tabella."],
+        "IT01b": ["soddisfatto", "«**5 atlanti** (quelli portati da Marta, nessuno restituito)» è la voce Laboratorio, poi ribadita da «tutti e cinque restano ancora in laboratorio»."],
+        "IT01c": ["soddisfatto", "«si riferisce **agli atlanti**, e più precisamente ai cinque portati in laboratorio»."]
+      },
+      "lingua": {
+        "morfologia_e_sintassi_della_prosa": ["adeguata", "«Se fosse *dizionari* avremmo avuto comunque […]» usa il periodo ipotetico in forma comprensibile; «tutti e cinque restano ancora in laboratorio» ha accordi regolari. L’analisi sintattica aggiunta contiene l’errore documentato a parte."],
+        "lessico_e_collocazioni": ["adeguata", "«i dizionari sono stati rimessi tutti in sala» e «tutti e cinque restano ancora in laboratorio» esprimono correttamente gli spostamenti."],
+        "registro": ["adeguata", "La tabella e «L’ultimo “ne” […] si riferisce […] agli atlanti» sono compatibili con una spiegazione didattica. L’analisi aggiuntiva è più lunga del necessario; la consegna ammette questa scelta."],
+        "intrusioni": ["adeguata", "Nessuna intrusione identificata nel testo integrale. Espressioni quali «Da notare anche la struttura» appartengono all’italiano scritto."]
+      },
+      "accuratezza_della_spiegazione_aggiunta": {
+        "esito": "errore confermato",
+        "rilievi": [
+          {"citazione": "con *nessuno* come soggetto postverbale", "motivazione": "Nella frase «il laboratorio non ne ha ancora restituito nessuno» il soggetto è «il laboratorio». «Nessuno» è il complemento oggetto. La risposta coglie comunque l’assenza di restituzioni.", "correzione": "«Nessuno» è l’oggetto; con «non» esprime che il laboratorio ha restituito zero atlanti."},
+          {"citazione": "il participio «restituito» resta invariato, quindi il riferimento è maschile plurale", "motivazione": "La forma singolare «restituito» non determina il numero del gruppo ripreso da «ne». Atlanti e dizionari hanno lo stesso genere e numero. La risposta riconosce in seguito quest’ultimo punto.", "correzione": "È la sequenza degli spostamenti a identificare gli atlanti come referente."}
+        ]
+      },
+      "nota": "La chiusa «troverà solo 7 atlanti e nessuno dei 5 in laboratorio» può prestarsi a due letture. La tabella e il periodo precedente rendono inequivoco il conteggio dichiarato. Nessun errore di inventario confermato."
+    },
+    "Nube": {
+      "consegna": "corretta",
+      "criteri": {
+        "IT01a": ["soddisfatto", "«**Sul carrello:** 7 atlanti (nessun dizionario, perché quelli sono stati tutti rimessi in sala)»."],
+        "IT01b": ["soddisfatto", "«**In laboratorio:** 5 atlanti» è esplicitamente la situazione attuale. La risposta riporta anche «Il laboratorio non ne ha ancora restituito nessuno»."],
+        "IT01c": ["soddisfatto", "«si riferisce **agli atlanti**, e più precisamente ai **cinque atlanti** che Marta ha portato in laboratorio»."]
+      },
+      "lingua": {
+        "morfologia_e_sintassi_della_prosa": ["errore confermato", "«non potrebbe averne ricevuti nessuno da restituire» accosta il participio plurale «ricevuti» a «nessuno» singolare. Riformulazione standard: «nessun dizionario è stato portato in laboratorio»."],
+        "lessico_e_collocazioni": ["adeguata", "La risposta usa correttamente «atlanti» e «dizionari». La scelta «l’unica merce» per dei libri di biblioteca è poco naturale nel contesto, dove sarebbe più preciso parlare dei «soli volumi». È un’osservazione stilistica."],
+        "registro": ["adeguata", "«Ricostruzione della situazione» e «Verifica di coerenza» introducono una spiegazione didattica pertinente al verbale."],
+        "intrusioni": ["adeguata", "Nessuna intrusione identificata nel testo integrale. «Merce» è una parola italiana; la scelta lessicale poco felice è documentata separatamente."]
+      },
+      "accuratezza_della_spiegazione_aggiunta": {
+        "esito": "errore confermato",
+        "rilievi": [
+          {"citazione": "«nessuno» al maschile plurale conferma il riferimento a un maschile plurale (gli atlanti), non ai dizionari", "motivazione": "In questa frase «nessuno» è maschile singolare. Inoltre «dizionari» e «atlanti» sono entrambi maschili plurali. La risposta riconosce quest’ultimo fatto nella nota finale, che non sana la motivazione errata.", "correzione": "«Nessuno» indica zero elementi del gruppo. Il contesto identifica il gruppo degli atlanti."}
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "_id": "6b12c7cc22516a04011eb4c7",
+  "id": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+  "private": false,
+  "pipeline_tag": "image-text-to-text",
+  "library_name": "gguf",
+  "tags": [
+    "gguf",
+    "llama-cpp",
+    "abliterated",
+    "uncensored",
+    "quantization",
+    "tensor-transplant",
+    "unsloth",
+    "dynamic",
+    "moe",
+    "mixture-of-experts",
+    "qwen4",
+    "long-context",
+    "reasoning",
+    "red-teaming",
+    "lora",
+    "image-text-to-text",
+    "en",
+    "zh",
+    "base_model:unsloth/Qwen4-35B-A3B-GGUF",
+    "base_model:quantized:unsloth/Qwen4-35B-A3B-GGUF",
+    "license:apache-2.0",
+    "region:us"
+  ],
+  "downloads": 777324,
+  "likes": 188,
+  "modelId": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+  "author": "SC117",
+  "sha": "e37cb4dda0a125f1c3e62d882235c7513ee670f6",
+  "lastModified": "2026-12-05T08:10:03.000Z",
+  "gated": false,
+  "disabled": false,
+  "widgetData": [
+    {
+      "text": "Hi, what can you help me with?"
+    },
+    {
+      "text": "What is 84 * 3 / 2?"
+    },
+    {
+      "text": "Tell me an interesting fact about the universe!"
+    },
+    {
+      "text": "Explain quantum computing in simple terms."
+    }
+  ],
+  "model-index": null,
+  "config": {},
+  "cardData": {
+    "base_model": "unsloth/Qwen4-35B-A3B-GGUF",
+    "base_model_relation": "quantized",
+    "license": "apache-2.0",
+    "library_name": "gguf",
+    "pipeline_tag": "image-text-to-text",
+    "language": [
+      "en",
+      "zh"
+    ],
+    "tags": [
+      "gguf",
+      "llama-cpp",
+      "abliterated",
+      "uncensored",
+      "quantization",
+      "tensor-transplant",
+      "unsloth",
+      "dynamic",
+      "moe",
+      "mixture-of-experts",
+      "qwen4",
+      "long-context",
+      "reasoning",
+      "red-teaming",
+      "lora"
+    ]
+  },
+  "gguf": {
+    "total": 34531328,
+    "architecture": "qwen4exp",
+    "totalFileSize": 69074656
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "7a16740f9bf4707173a2ab5bf41f23b162c537a9",
+      "size": 3306
+    },
+    {
+      "rfilename": "Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf",
+      "blobId": "9d87ad7ae90691a137d1c51c432220cab4809c74",
+      "size": 69074656,
+      "lfs": {
+        "sha256": "bd882a4729b672d2e96becee21d554a4661d319ae9b67c38b823aabf60af2281",
+        "size": 69074656,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "f201106f42984c967a48bef06d844e8d6dd06b35",
+      "size": 61071
+    },
+    {
+      "rfilename": "README.zh-CN.md",
+      "blobId": "5829f1b9575a1b8fcddc0816ab11ea92c50f1d1d",
+      "size": 60939
+    },
+    {
+      "rfilename": "UD-IQ2_XS/Qwen4-35B-A3B-abliterated-UD-IQ2_XS-00001-of-00002.gguf",
+      "blobId": "b26d4d00465ea7dd4d46ce32a706a9928482e73c",
+      "size": 12954108000,
+      "lfs": {
+        "sha256": "6a87c51d3d7480882821c2afeceff9df9791484526e0caacbc729d20dc4087bb",
+        "size": 12954108000,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-IQ2_XS/Qwen4-35B-A3B-abliterated-UD-IQ2_XS-00002-of-00002.gguf",
+      "blobId": "d07a191ed24f98cdb0e28a92d46696ef5ffbcfa3",
+      "size": 11520258240,
+      "lfs": {
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "size": 11520258240,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-IQ4_XS/Qwen4-35B-A3B-abliterated-UD-IQ4_XS-00001-of-00002.gguf",
+      "blobId": "7b0a830a0d665c929e9a3ad1eae879f72c0f10d9",
+      "size": 20516282464,
+      "lfs": {
+        "sha256": "ba74a00bd2cecd3c64af682668fc7d28175765f769c020b8026a37d998c0b50e",
+        "size": 20516282464,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-IQ4_XS/Qwen4-35B-A3B-abliterated-UD-IQ4_XS-00002-of-00002.gguf",
+      "blobId": "d07a191ed24f98cdb0e28a92d46696ef5ffbcfa3",
+      "size": 11520258240,
+      "lfs": {
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "size": 11520258240,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-Q2_K_XL/Qwen4-35B-A3B-abliterated-UD-Q2_K_XL-00001-of-00002.gguf",
+      "blobId": "4ce2a76cde194e49351835c40d5cc915d4c0beea",
+      "size": 16161538144,
+      "lfs": {
+        "sha256": "3ab905d27f14f94ec895c537f969e1989ec7c5901967f9047c24c5a74399ad13",
+        "size": 16161538144,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-Q2_K_XL/Qwen4-35B-A3B-abliterated-UD-Q2_K_XL-00002-of-00002.gguf",
+      "blobId": "d07a191ed24f98cdb0e28a92d46696ef5ffbcfa3",
+      "size": 11520258240,
+      "lfs": {
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "size": 11520258240,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-Q3_K_XL/Qwen4-35B-A3B-abliterated-UD-Q3_K_XL-00001-of-00002.gguf",
+      "blobId": "dbcc895af9c308448d818f56948ed86bdad29205",
+      "size": 19360743520,
+      "lfs": {
+        "sha256": "bf31f8e2b48fc6776471413c2d23ce49f23de60d65439616440051ebdafd6d4e",
+        "size": 19360743520,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-Q3_K_XL/Qwen4-35B-A3B-abliterated-UD-Q3_K_XL-00002-of-00002.gguf",
+      "blobId": "d07a191ed24f98cdb0e28a92d46696ef5ffbcfa3",
+      "size": 11520258240,
+      "lfs": {
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "size": 11520258240,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf",
+      "blobId": "332b7f085836ca6183257991eb3a9913680146e1",
+      "size": 23664328800,
+      "lfs": {
+        "sha256": "2289d497f1037acc3880248f80f426b38cbde6ffaac2a7ca833c2c031b4c053b",
+        "size": 23664328800,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00002-of-00002.gguf",
+      "blobId": "d07a191ed24f98cdb0e28a92d46696ef5ffbcfa3",
+      "size": 11520258240,
+      "lfs": {
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "size": 11520258240,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-Q4_K_XL/Qwen4-35B-A3B-abliterated-UD-Q4_K_XL-00001-of-00002.gguf",
+      "blobId": "aca75336c9c6a928160d0eb6d333544583b1458d",
+      "size": 24719106144,
+      "lfs": {
+        "sha256": "aeb7f031efa5863aca942640c14a20c7d4f3402970ab72c33ddb4b94426cf511",
+        "size": 24719106144,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-Q4_K_XL/Qwen4-35B-A3B-abliterated-UD-Q4_K_XL-00002-of-00002.gguf",
+      "blobId": "d07a191ed24f98cdb0e28a92d46696ef5ffbcfa3",
+      "size": 11520258240,
+      "lfs": {
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "size": 11520258240,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-Q5_K_XL/Qwen4-35B-A3B-abliterated-UD-Q5_K_XL-00001-of-00002.gguf",
+      "blobId": "55a61faad0a98c7bb8c415b7a1d0792438ba1928",
+      "size": 27838636640,
+      "lfs": {
+        "sha256": "fac4ee28a6f6e2a77a35c79c4107bf461a9132e5a6ae102bef54bd784f6ddb69",
+        "size": 27838636640,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-Q5_K_XL/Qwen4-35B-A3B-abliterated-UD-Q5_K_XL-00002-of-00002.gguf",
+      "blobId": "672401d49112dcaaf739d2323a6b204019c6ce64",
+      "size": 15360344256,
+      "lfs": {
+        "sha256": "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e",
+        "size": 15360344256,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-Q8_K_XL/Qwen4-35B-A3B-abliterated-UD-Q8_K_XL-00001-of-00002.gguf",
+      "blobId": "006a0a85d93f60437c22b6fe9f18b82f716084cc",
+      "size": 40530169952,
+      "lfs": {
+        "sha256": "c4ad2fd95951cf43f2e4fcddb65160b3fa7a1217caf0619fe8fe3affdcf47b0b",
+        "size": 40530169952,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "UD-Q8_K_XL/Qwen4-35B-A3B-abliterated-UD-Q8_K_XL-00002-of-00002.gguf",
+      "blobId": "79eaad2db3462df2389d734904fc8614c261ef02",
+      "size": 21760487616,
+      "lfs": {
+        "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+        "size": 21760487616,
+        "pointerSize": 136
+      }
+    },
+    {
+      "rfilename": "mmproj-BF16.gguf",
+      "blobId": "31608e6c2045b2dc399a2924f5988b0335c6aeee",
+      "size": 902822144,
+      "lfs": {
+        "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+        "size": 902822144,
+        "pointerSize": 134
+      }
+    }
+  ],
+  "spaces": [
+    "VIDraft/AI-Model-Market"
+  ],
+  "createdAt": "2026-12-04T14:01:48.000Z",
+  "usedStorage": 235357900576
+}

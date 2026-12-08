@@ -1,0 +1,4911 @@
+{
+  "token_counts": {
+    "it": 70,
+    "en": 67
+  },
+  "user_token_counts": {
+    "it": 48,
+    "en": 45
+  },
+  "arithmetic": {
+    "cpu/it": [
+      {
+        "layer": 0,
+        "gate_rel_l2": 4.7231200443787956e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 1,
+        "gate_rel_l2": 4.811353982965841e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 2,
+        "gate_rel_l2": 4.73051118334065e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 3,
+        "gate_rel_l2": 4.7036875848601404e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 4,
+        "gate_rel_l2": 4.5976802273679083e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 5,
+        "gate_rel_l2": 4.70580945103162e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 6,
+        "gate_rel_l2": 4.775732881765887e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 7,
+        "gate_rel_l2": 4.723874484402126e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 8,
+        "gate_rel_l2": 4.683515829891066e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 9,
+        "gate_rel_l2": 4.56568167427868e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 10,
+        "gate_rel_l2": 4.651507189861919e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 11,
+        "gate_rel_l2": 4.639033191255591e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 12,
+        "gate_rel_l2": 4.6591846885146255e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 13,
+        "gate_rel_l2": 4.63109233764213e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 14,
+        "gate_rel_l2": 4.804836604686343e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 15,
+        "gate_rel_l2": 4.675029385872659e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 16,
+        "gate_rel_l2": 4.691958412686643e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 17,
+        "gate_rel_l2": 4.7052266328708766e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 18,
+        "gate_rel_l2": 4.81737606492506e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 19,
+        "gate_rel_l2": 4.7391656898476674e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 20,
+        "gate_rel_l2": 4.771622676778507e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 21,
+        "gate_rel_l2": 4.6988964629137e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 22,
+        "gate_rel_l2": 4.638046498900773e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 23,
+        "gate_rel_l2": 4.786445379745518e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 24,
+        "gate_rel_l2": 4.721078473426395e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 25,
+        "gate_rel_l2": 4.801296266007533e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 26,
+        "gate_rel_l2": 4.84356668423107e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 27,
+        "gate_rel_l2": 4.8309881188995225e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 28,
+        "gate_rel_l2": 4.8464808343604225e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 29,
+        "gate_rel_l2": 4.9285450736510995e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 30,
+        "gate_rel_l2": 4.8386003446204646e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 31,
+        "gate_rel_l2": 4.822239353728145e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 32,
+        "gate_rel_l2": 4.802028458077082e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 33,
+        "gate_rel_l2": 4.807046286217075e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 34,
+        "gate_rel_l2": 4.7774422785606525e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 35,
+        "gate_rel_l2": 4.946821736406255e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 36,
+        "gate_rel_l2": 5.0530656723341825e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 37,
+        "gate_rel_l2": 4.887428571034356e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 38,
+        "gate_rel_l2": 4.9475950044177853e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 39,
+        "gate_rel_l2": 5.631328944773694e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      }
+    ],
+    "rocm/it": [
+      {
+        "layer": 0,
+        "gate_rel_l2": 4.1013331204415e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 1,
+        "gate_rel_l2": 4.264282167004051e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 2,
+        "gate_rel_l2": 4.1637294202778747e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 3,
+        "gate_rel_l2": 4.1532367831714474e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 4,
+        "gate_rel_l2": 4.116170614496062e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 5,
+        "gate_rel_l2": 4.143199054232737e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 6,
+        "gate_rel_l2": 4.1660234429287804e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 7,
+        "gate_rel_l2": 4.157528043820156e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 8,
+        "gate_rel_l2": 4.165214658181811e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 9,
+        "gate_rel_l2": 4.1083418782279474e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 10,
+        "gate_rel_l2": 4.166495142319216e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 11,
+        "gate_rel_l2": 4.121485172568706e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 12,
+        "gate_rel_l2": 4.0898256100068124e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 13,
+        "gate_rel_l2": 4.114838704885238e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 14,
+        "gate_rel_l2": 4.086594173892642e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 15,
+        "gate_rel_l2": 4.0695786516200943e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 16,
+        "gate_rel_l2": 4.058038995854406e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 17,
+        "gate_rel_l2": 4.1560234180589997e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 18,
+        "gate_rel_l2": 4.1109931818023475e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 19,
+        "gate_rel_l2": 4.142216810198312e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 20,
+        "gate_rel_l2": 4.1544698450840316e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 21,
+        "gate_rel_l2": 4.079865454639616e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 22,
+        "gate_rel_l2": 4.0994532735621056e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 23,
+        "gate_rel_l2": 4.1507178024726314e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 24,
+        "gate_rel_l2": 4.1025700420895916e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 25,
+        "gate_rel_l2": 4.1606398588641507e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 26,
+        "gate_rel_l2": 4.087775226597549e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 27,
+        "gate_rel_l2": 4.132108805866671e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 28,
+        "gate_rel_l2": 4.0760398351983095e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 29,
+        "gate_rel_l2": 4.167305742833245e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 30,
+        "gate_rel_l2": 4.0893497561089167e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 31,
+        "gate_rel_l2": 4.1651085582981144e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 32,
+        "gate_rel_l2": 4.115831248337875e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 33,
+        "gate_rel_l2": 4.1705965392470786e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 34,
+        "gate_rel_l2": 4.117989866305689e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 35,
+        "gate_rel_l2": 4.169547597664857e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 36,
+        "gate_rel_l2": 4.2716431551292246e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 37,
+        "gate_rel_l2": 4.186034272923988e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 38,
+        "gate_rel_l2": 4.192649458724112e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 39,
+        "gate_rel_l2": 4.451426680662901e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      }
+    ],
+    "vulkan/it": [
+      {
+        "layer": 0,
+        "gate_rel_l2": 4.1515993666636364e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 1,
+        "gate_rel_l2": 4.2330657034535224e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 2,
+        "gate_rel_l2": 4.0798213396001314e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 3,
+        "gate_rel_l2": 4.155294064406021e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 4,
+        "gate_rel_l2": 4.083556897258059e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 5,
+        "gate_rel_l2": 4.154484940555641e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 6,
+        "gate_rel_l2": 4.183613062048948e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 7,
+        "gate_rel_l2": 4.1363167537916374e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 8,
+        "gate_rel_l2": 4.062696437815175e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 9,
+        "gate_rel_l2": 4.027060660065102e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 10,
+        "gate_rel_l2": 4.0843447197104366e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 11,
+        "gate_rel_l2": 4.017514705385582e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 12,
+        "gate_rel_l2": 4.0488308639424276e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 13,
+        "gate_rel_l2": 4.058870062088172e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 14,
+        "gate_rel_l2": 4.056457899379066e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 15,
+        "gate_rel_l2": 4.01114286502971e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 16,
+        "gate_rel_l2": 4.0584058148690645e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 17,
+        "gate_rel_l2": 4.043567863579671e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 18,
+        "gate_rel_l2": 4.101092450042648e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 19,
+        "gate_rel_l2": 4.154718327453285e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 20,
+        "gate_rel_l2": 4.096657522192779e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 21,
+        "gate_rel_l2": 3.9988339488632237e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 22,
+        "gate_rel_l2": 4.046884629926148e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 23,
+        "gate_rel_l2": 4.0905588748801964e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 24,
+        "gate_rel_l2": 4.121890264710332e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 25,
+        "gate_rel_l2": 4.1126572829514146e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 26,
+        "gate_rel_l2": 4.066889668694232e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 27,
+        "gate_rel_l2": 4.0640584353824786e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 28,
+        "gate_rel_l2": 4.0411093077101005e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 29,
+        "gate_rel_l2": 4.1107488194880466e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 30,
+        "gate_rel_l2": 4.080986783345331e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 31,
+        "gate_rel_l2": 4.1278809368617824e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 32,
+        "gate_rel_l2": 4.0953594682817704e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 33,
+        "gate_rel_l2": 4.135279582647594e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 34,
+        "gate_rel_l2": 4.040267604195091e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 35,
+        "gate_rel_l2": 4.115843566475197e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 36,
+        "gate_rel_l2": 4.1036909440563706e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 37,
+        "gate_rel_l2": 4.075028134252843e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 38,
+        "gate_rel_l2": 4.1218316875267573e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 39,
+        "gate_rel_l2": 4.348862003193226e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      }
+    ],
+    "cpu/en": [
+      {
+        "layer": 0,
+        "gate_rel_l2": 4.719340032346722e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 1,
+        "gate_rel_l2": 4.749767750949217e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 2,
+        "gate_rel_l2": 4.7799528543520475e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 3,
+        "gate_rel_l2": 4.6726536594867066e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 4,
+        "gate_rel_l2": 4.631942693013089e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 5,
+        "gate_rel_l2": 4.6338921834037067e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 6,
+        "gate_rel_l2": 4.73836382248963e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 7,
+        "gate_rel_l2": 4.712438402962816e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 8,
+        "gate_rel_l2": 4.62885276984109e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 9,
+        "gate_rel_l2": 4.605001908254682e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 10,
+        "gate_rel_l2": 4.690707749276481e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 11,
+        "gate_rel_l2": 4.633389222932573e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 12,
+        "gate_rel_l2": 4.587880075876724e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 13,
+        "gate_rel_l2": 4.646253814314269e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 14,
+        "gate_rel_l2": 4.728335235584346e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 15,
+        "gate_rel_l2": 4.637231629793472e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 16,
+        "gate_rel_l2": 4.669029741461813e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 17,
+        "gate_rel_l2": 4.76283713186978e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 18,
+        "gate_rel_l2": 4.776702906877785e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 19,
+        "gate_rel_l2": 4.711351645834482e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 20,
+        "gate_rel_l2": 4.721804611301142e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 21,
+        "gate_rel_l2": 4.649653133522183e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 22,
+        "gate_rel_l2": 4.714385685820756e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 23,
+        "gate_rel_l2": 4.7636162376600976e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 24,
+        "gate_rel_l2": 4.794558400565997e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 25,
+        "gate_rel_l2": 4.740093455523114e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 26,
+        "gate_rel_l2": 4.8789872957158455e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 27,
+        "gate_rel_l2": 4.8006915154770976e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 28,
+        "gate_rel_l2": 4.8086381075388384e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 29,
+        "gate_rel_l2": 5.0659545287139374e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 30,
+        "gate_rel_l2": 4.795375598922131e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 31,
+        "gate_rel_l2": 4.827743626203965e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 32,
+        "gate_rel_l2": 4.740028827779725e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 33,
+        "gate_rel_l2": 4.745922370348505e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 34,
+        "gate_rel_l2": 4.712449768647742e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 35,
+        "gate_rel_l2": 4.942767105581948e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 36,
+        "gate_rel_l2": 5.071071653533339e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 37,
+        "gate_rel_l2": 4.782413015158684e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 38,
+        "gate_rel_l2": 4.779939287207797e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 39,
+        "gate_rel_l2": 5.820599112272532e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      }
+    ],
+    "rocm/en": [
+      {
+        "layer": 0,
+        "gate_rel_l2": 4.1838934067065475e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 1,
+        "gate_rel_l2": 4.2377177686114366e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 2,
+        "gate_rel_l2": 4.1879807239365115e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 3,
+        "gate_rel_l2": 4.1541811852687546e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 4,
+        "gate_rel_l2": 4.0961525014885066e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 5,
+        "gate_rel_l2": 4.1884463212188707e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 6,
+        "gate_rel_l2": 4.152310950442198e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 7,
+        "gate_rel_l2": 4.1590275682720145e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 8,
+        "gate_rel_l2": 4.1380994887219105e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 9,
+        "gate_rel_l2": 4.099992144872813e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 10,
+        "gate_rel_l2": 4.12886474800808e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 11,
+        "gate_rel_l2": 4.09863525863016e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 12,
+        "gate_rel_l2": 4.1261794077177145e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 13,
+        "gate_rel_l2": 4.093480042399487e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 14,
+        "gate_rel_l2": 4.055400211238067e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 15,
+        "gate_rel_l2": 4.0729238996231485e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 16,
+        "gate_rel_l2": 4.0905750787361364e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 17,
+        "gate_rel_l2": 4.1110038420851226e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 18,
+        "gate_rel_l2": 4.0971954836837016e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 19,
+        "gate_rel_l2": 4.103952569481777e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 20,
+        "gate_rel_l2": 4.159632750997494e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 21,
+        "gate_rel_l2": 4.062172472556179e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 22,
+        "gate_rel_l2": 4.040890382350705e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 23,
+        "gate_rel_l2": 4.1141849015258266e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 24,
+        "gate_rel_l2": 4.146130992852404e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 25,
+        "gate_rel_l2": 4.151288539197962e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 26,
+        "gate_rel_l2": 4.180836016680271e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 27,
+        "gate_rel_l2": 4.09535942947811e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 28,
+        "gate_rel_l2": 4.11981062104431e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 29,
+        "gate_rel_l2": 4.181326665262608e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 30,
+        "gate_rel_l2": 4.0733842107910014e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 31,
+        "gate_rel_l2": 4.1707455694400456e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 32,
+        "gate_rel_l2": 4.1250757344919104e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 33,
+        "gate_rel_l2": 4.1369857109559903e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 34,
+        "gate_rel_l2": 4.115069332175468e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 35,
+        "gate_rel_l2": 4.2264205450616416e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 36,
+        "gate_rel_l2": 4.3191929743233044e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 37,
+        "gate_rel_l2": 4.15290911015527e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 38,
+        "gate_rel_l2": 4.1851200620017383e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 39,
+        "gate_rel_l2": 4.714312421909081e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      }
+    ],
+    "vulkan/en": [
+      {
+        "layer": 0,
+        "gate_rel_l2": 4.069336171348006e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 1,
+        "gate_rel_l2": 4.193479223921851e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 2,
+        "gate_rel_l2": 4.141152430185653e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 3,
+        "gate_rel_l2": 4.203336029927177e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 4,
+        "gate_rel_l2": 4.134230828613931e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 5,
+        "gate_rel_l2": 4.156034251405084e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 6,
+        "gate_rel_l2": 4.217146924880621e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 7,
+        "gate_rel_l2": 4.126276363934915e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 8,
+        "gate_rel_l2": 4.11333122017711e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 9,
+        "gate_rel_l2": 4.06857898425061e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 10,
+        "gate_rel_l2": 4.0648889245845235e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 11,
+        "gate_rel_l2": 4.0065415729586315e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 12,
+        "gate_rel_l2": 4.0461504554354856e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 13,
+        "gate_rel_l2": 4.087273230231507e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 14,
+        "gate_rel_l2": 4.0025137566770825e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 15,
+        "gate_rel_l2": 4.055941396470556e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 16,
+        "gate_rel_l2": 4.071465793757507e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 17,
+        "gate_rel_l2": 4.0926644936860856e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 18,
+        "gate_rel_l2": 4.085821025929054e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 19,
+        "gate_rel_l2": 4.1370250750096855e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 20,
+        "gate_rel_l2": 4.153558671923102e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 21,
+        "gate_rel_l2": 4.0340118485925895e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 22,
+        "gate_rel_l2": 4.06139683125606e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 23,
+        "gate_rel_l2": 4.065862731151506e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 24,
+        "gate_rel_l2": 4.0868894339831894e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 25,
+        "gate_rel_l2": 4.135783382572339e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 26,
+        "gate_rel_l2": 4.090070108597975e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 27,
+        "gate_rel_l2": 4.103677518200164e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 28,
+        "gate_rel_l2": 4.0939865391463445e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 29,
+        "gate_rel_l2": 4.140734656108712e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 30,
+        "gate_rel_l2": 4.0897732373785774e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 31,
+        "gate_rel_l2": 4.114355038842311e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 32,
+        "gate_rel_l2": 4.084225622011e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 33,
+        "gate_rel_l2": 4.048812934333005e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 34,
+        "gate_rel_l2": 4.0187881299234665e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 35,
+        "gate_rel_l2": 4.1726471662842e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 36,
+        "gate_rel_l2": 4.2510850396095973e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 37,
+        "gate_rel_l2": 4.111253863103096e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 38,
+        "gate_rel_l2": 4.155926305117843e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      },
+      {
+        "layer": 39,
+        "gate_rel_l2": 4.749539936924621e-08,
+        "native_top8_violations": 0,
+        "max_native_violation": 0.0,
+        "double_top8_violations": 0,
+        "max_double_violation": 0.0
+      }
+    ]
+  },
+  "pairs": {
+    "cpu-rocm/it": {
+      "rows": 1920,
+      "same_sets": 1184,
+      "mean_shared_of_8": 7.545833333333333,
+      "first_different_layer": {
+        "layer": 1,
+        "position": 19,
+        "token": {
+          "id": 571,
+          "piece": "ve"
+        },
+        "cpu": [
+          248,
+          76,
+          190,
+          39,
+          117,
+          49,
+          141,
+          145
+        ],
+        "rocm": [
+          248,
+          76,
+          190,
+          39,
+          117,
+          49,
+          141,
+          64
+        ]
+      },
+      "early_relative_l2": {
+        "model.input_embed": 0.0,
+        "hc_init": 0.0,
+        "linear_attn_out-0": 0.00013826039136558541,
+        "router_input-0": 0.0008812683487650144,
+        "ffn_out-0": 0.009728510736699189
+      },
+      "output_top1_same": 39,
+      "mean_output_symmetric_kl": 0.0644576369679697,
+      "layers": [
+        {
+          "layer": 0,
+          "identical_sets": 48,
+          "identical_order": 48,
+          "common": 384,
+          "router_input_rel_l2": 0.0008812683487650144
+        },
+        {
+          "layer": 1,
+          "identical_sets": 44,
+          "identical_order": 38,
+          "common": 380,
+          "router_input_rel_l2": 0.01242360488290999
+        },
+        {
+          "layer": 2,
+          "identical_sets": 43,
+          "identical_order": 29,
+          "common": 379,
+          "router_input_rel_l2": 0.03281076777838322
+        },
+        {
+          "layer": 3,
+          "identical_sets": 42,
+          "identical_order": 28,
+          "common": 378,
+          "router_input_rel_l2": 0.03961927336355616
+        },
+        {
+          "layer": 4,
+          "identical_sets": 41,
+          "identical_order": 29,
+          "common": 377,
+          "router_input_rel_l2": 0.03937023923005492
+        },
+        {
+          "layer": 5,
+          "identical_sets": 40,
+          "identical_order": 25,
+          "common": 376,
+          "router_input_rel_l2": 0.04327560514959329
+        },
+        {
+          "layer": 6,
+          "identical_sets": 40,
+          "identical_order": 25,
+          "common": 376,
+          "router_input_rel_l2": 0.0545883812520353
+        },
+        {
+          "layer": 7,
+          "identical_sets": 35,
+          "identical_order": 15,
+          "common": 371,
+          "router_input_rel_l2": 0.061762951228491944
+        },
+        {
+          "layer": 8,
+          "identical_sets": 33,
+          "identical_order": 14,
+          "common": 367,
+          "router_input_rel_l2": 0.07567383191317428
+        },
+        {
+          "layer": 9,
+          "identical_sets": 39,
+          "identical_order": 22,
+          "common": 375,
+          "router_input_rel_l2": 0.07886433509728025
+        },
+        {
+          "layer": 10,
+          "identical_sets": 39,
+          "identical_order": 13,
+          "common": 375,
+          "router_input_rel_l2": 0.0829743305105309
+        },
+        {
+          "layer": 11,
+          "identical_sets": 35,
+          "identical_order": 20,
+          "common": 371,
+          "router_input_rel_l2": 0.08205095923410698
+        },
+        {
+          "layer": 12,
+          "identical_sets": 39,
+          "identical_order": 20,
+          "common": 375,
+          "router_input_rel_l2": 0.08000943283065123
+        },
+        {
+          "layer": 13,
+          "identical_sets": 36,
+          "identical_order": 17,
+          "common": 372,
+          "router_input_rel_l2": 0.08184265418308036
+        },
+        {
+          "layer": 14,
+          "identical_sets": 40,
+          "identical_order": 22,
+          "common": 376,
+          "router_input_rel_l2": 0.05597735520706721
+        },
+        {
+          "layer": 15,
+          "identical_sets": 34,
+          "identical_order": 11,
+          "common": 370,
+          "router_input_rel_l2": 0.08515403776997005
+        },
+        {
+          "layer": 16,
+          "identical_sets": 22,
+          "identical_order": 8,
+          "common": 356,
+          "router_input_rel_l2": 0.1103022454728651
+        },
+        {
+          "layer": 17,
+          "identical_sets": 23,
+          "identical_order": 6,
+          "common": 357,
+          "router_input_rel_l2": 0.12338729814396823
+        },
+        {
+          "layer": 18,
+          "identical_sets": 38,
+          "identical_order": 18,
+          "common": 374,
+          "router_input_rel_l2": 0.08745018099831936
+        },
+        {
+          "layer": 19,
+          "identical_sets": 24,
+          "identical_order": 5,
+          "common": 359,
+          "router_input_rel_l2": 0.14138961010936288
+        },
+        {
+          "layer": 20,
+          "identical_sets": 25,
+          "identical_order": 7,
+          "common": 359,
+          "router_input_rel_l2": 0.15521592792109787
+        },
+        {
+          "layer": 21,
+          "identical_sets": 23,
+          "identical_order": 7,
+          "common": 354,
+          "router_input_rel_l2": 0.16306489932520593
+        },
+        {
+          "layer": 22,
+          "identical_sets": 36,
+          "identical_order": 11,
+          "common": 369,
+          "router_input_rel_l2": 0.12944590157801214
+        },
+        {
+          "layer": 23,
+          "identical_sets": 27,
+          "identical_order": 9,
+          "common": 359,
+          "router_input_rel_l2": 0.13744557483934408
+        },
+        {
+          "layer": 24,
+          "identical_sets": 23,
+          "identical_order": 6,
+          "common": 355,
+          "router_input_rel_l2": 0.15220598593855153
+        },
+        {
+          "layer": 25,
+          "identical_sets": 19,
+          "identical_order": 6,
+          "common": 351,
+          "router_input_rel_l2": 0.155990978530102
+        },
+        {
+          "layer": 26,
+          "identical_sets": 34,
+          "identical_order": 12,
+          "common": 369,
+          "router_input_rel_l2": 0.11503357330531383
+        },
+        {
+          "layer": 27,
+          "identical_sets": 19,
+          "identical_order": 2,
+          "common": 343,
+          "router_input_rel_l2": 0.16796671032584348
+        },
+        {
+          "layer": 28,
+          "identical_sets": 21,
+          "identical_order": 3,
+          "common": 349,
+          "router_input_rel_l2": 0.16047391978413017
+        },
+        {
+          "layer": 29,
+          "identical_sets": 19,
+          "identical_order": 2,
+          "common": 351,
+          "router_input_rel_l2": 0.15929753260806623
+        },
+        {
+          "layer": 30,
+          "identical_sets": 17,
+          "identical_order": 3,
+          "common": 345,
+          "router_input_rel_l2": 0.16508835038440767
+        },
+        {
+          "layer": 31,
+          "identical_sets": 13,
+          "identical_order": 3,
+          "common": 342,
+          "router_input_rel_l2": 0.16379815724676375
+        },
+        {
+          "layer": 32,
+          "identical_sets": 14,
+          "identical_order": 0,
+          "common": 339,
+          "router_input_rel_l2": 0.1762435660056081
+        },
+        {
+          "layer": 33,
+          "identical_sets": 21,
+          "identical_order": 2,
+          "common": 348,
+          "router_input_rel_l2": 0.18954971176718138
+        },
+        {
+          "layer": 34,
+          "identical_sets": 23,
+          "identical_order": 1,
+          "common": 349,
+          "router_input_rel_l2": 0.19196249892888334
+        },
+        {
+          "layer": 35,
+          "identical_sets": 20,
+          "identical_order": 4,
+          "common": 349,
+          "router_input_rel_l2": 0.17160506693589975
+        },
+        {
+          "layer": 36,
+          "identical_sets": 25,
+          "identical_order": 6,
+          "common": 348,
+          "router_input_rel_l2": 0.16501517303244317
+        },
+        {
+          "layer": 37,
+          "identical_sets": 25,
+          "identical_order": 6,
+          "common": 355,
+          "router_input_rel_l2": 0.16035113458892578
+        },
+        {
+          "layer": 38,
+          "identical_sets": 20,
+          "identical_order": 1,
+          "common": 352,
+          "router_input_rel_l2": 0.14682245192796856
+        },
+        {
+          "layer": 39,
+          "identical_sets": 25,
+          "identical_order": 8,
+          "common": 354,
+          "router_input_rel_l2": 0.1534425132097964
+        }
+      ]
+    },
+    "cpu-vulkan/it": {
+      "rows": 1920,
+      "same_sets": 68,
+      "mean_shared_of_8": 4.711458333333334,
+      "first_different_layer": {
+        "layer": 0,
+        "position": 45,
+        "token": {
+          "id": 13,
+          "piece": "."
+        },
+        "cpu": [
+          221,
+          105,
+          111,
+          7,
+          245,
+          234,
+          180,
+          144
+        ],
+        "vulkan": [
+          221,
+          105,
+          111,
+          7,
+          245,
+          234,
+          180,
+          97
+        ]
+      },
+      "early_relative_l2": {
+        "model.input_embed": 0.0,
+        "hc_init": 0.0,
+        "linear_attn_out-0": 0.015693742318965958,
+        "router_input-0": 0.016207753770003573,
+        "ffn_out-0": 0.42290102370324884
+      },
+      "output_top1_same": 19,
+      "mean_output_symmetric_kl": 1.7140940714775634,
+      "layers": [
+        {
+          "layer": 0,
+          "identical_sets": 46,
+          "identical_order": 42,
+          "common": 382,
+          "router_input_rel_l2": 0.016207753770003573
+        },
+        {
+          "layer": 1,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 263,
+          "router_input_rel_l2": 0.4457300184958705
+        },
+        {
+          "layer": 2,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 216,
+          "router_input_rel_l2": 0.6601546984368463
+        },
+        {
+          "layer": 3,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 213,
+          "router_input_rel_l2": 0.7164234031215709
+        },
+        {
+          "layer": 4,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 199,
+          "router_input_rel_l2": 0.7453827256077276
+        },
+        {
+          "layer": 5,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 177,
+          "router_input_rel_l2": 0.7981602294215081
+        },
+        {
+          "layer": 6,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 188,
+          "router_input_rel_l2": 0.8193376085545067
+        },
+        {
+          "layer": 7,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 189,
+          "router_input_rel_l2": 0.8685923495765835
+        },
+        {
+          "layer": 8,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 180,
+          "router_input_rel_l2": 0.9318017064320734
+        },
+        {
+          "layer": 9,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 237,
+          "router_input_rel_l2": 0.8689628376757387
+        },
+        {
+          "layer": 10,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 173,
+          "router_input_rel_l2": 0.8942783862679742
+        },
+        {
+          "layer": 11,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 189,
+          "router_input_rel_l2": 0.8861626291717775
+        },
+        {
+          "layer": 12,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 219,
+          "router_input_rel_l2": 0.863112870604895
+        },
+        {
+          "layer": 13,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 194,
+          "router_input_rel_l2": 0.8632704230843836
+        },
+        {
+          "layer": 14,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 271,
+          "router_input_rel_l2": 0.702849155382769
+        },
+        {
+          "layer": 15,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 207,
+          "router_input_rel_l2": 0.9222400044358031
+        },
+        {
+          "layer": 16,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 201,
+          "router_input_rel_l2": 0.8905134011246115
+        },
+        {
+          "layer": 17,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 218,
+          "router_input_rel_l2": 0.8755813429695781
+        },
+        {
+          "layer": 18,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 251,
+          "router_input_rel_l2": 0.7799062899159385
+        },
+        {
+          "layer": 19,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 218,
+          "router_input_rel_l2": 0.8824282689158601
+        },
+        {
+          "layer": 20,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 241,
+          "router_input_rel_l2": 0.8748353912255382
+        },
+        {
+          "layer": 21,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 223,
+          "router_input_rel_l2": 0.8656761298029494
+        },
+        {
+          "layer": 22,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 264,
+          "router_input_rel_l2": 0.8024675750926156
+        },
+        {
+          "layer": 23,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 230,
+          "router_input_rel_l2": 0.7948294835557757
+        },
+        {
+          "layer": 24,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 244,
+          "router_input_rel_l2": 0.755427583090047
+        },
+        {
+          "layer": 25,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 229,
+          "router_input_rel_l2": 0.7413620433632927
+        },
+        {
+          "layer": 26,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 274,
+          "router_input_rel_l2": 0.7114861185177603
+        },
+        {
+          "layer": 27,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 237,
+          "router_input_rel_l2": 0.7515581819195307
+        },
+        {
+          "layer": 28,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 219,
+          "router_input_rel_l2": 0.7291875116769175
+        },
+        {
+          "layer": 29,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 230,
+          "router_input_rel_l2": 0.7300550819957339
+        },
+        {
+          "layer": 30,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 214,
+          "router_input_rel_l2": 0.7646606112941704
+        },
+        {
+          "layer": 31,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 227,
+          "router_input_rel_l2": 0.7470255880610507
+        },
+        {
+          "layer": 32,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 211,
+          "router_input_rel_l2": 0.7520841177598336
+        },
+        {
+          "layer": 33,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 210,
+          "router_input_rel_l2": 0.7600547062215364
+        },
+        {
+          "layer": 34,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 215,
+          "router_input_rel_l2": 0.7754321933721785
+        },
+        {
+          "layer": 35,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 233,
+          "router_input_rel_l2": 0.7373515594792784
+        },
+        {
+          "layer": 36,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 217,
+          "router_input_rel_l2": 0.698631569730118
+        },
+        {
+          "layer": 37,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 244,
+          "router_input_rel_l2": 0.6659754028126738
+        },
+        {
+          "layer": 38,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 236,
+          "router_input_rel_l2": 0.6297823708929653
+        },
+        {
+          "layer": 39,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 263,
+          "router_input_rel_l2": 0.6364318256175991
+        }
+      ]
+    },
+    "rocm-vulkan/it": {
+      "rows": 1920,
+      "same_sets": 70,
+      "mean_shared_of_8": 4.697395833333333,
+      "first_different_layer": {
+        "layer": 0,
+        "position": 45,
+        "token": {
+          "id": 13,
+          "piece": "."
+        },
+        "rocm": [
+          221,
+          105,
+          111,
+          7,
+          245,
+          234,
+          180,
+          144
+        ],
+        "vulkan": [
+          221,
+          105,
+          111,
+          7,
+          245,
+          234,
+          180,
+          97
+        ]
+      },
+      "early_relative_l2": {
+        "model.input_embed": 0.0,
+        "hc_init": 0.0,
+        "linear_attn_out-0": 0.015694042694573772,
+        "router_input-0": 0.016202437877691,
+        "ffn_out-0": 0.4229772890049572
+      },
+      "output_top1_same": 21,
+      "mean_output_symmetric_kl": 1.6415908770593959,
+      "layers": [
+        {
+          "layer": 0,
+          "identical_sets": 46,
+          "identical_order": 42,
+          "common": 382,
+          "router_input_rel_l2": 0.016202437877691
+        },
+        {
+          "layer": 1,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 262,
+          "router_input_rel_l2": 0.4455928094602055
+        },
+        {
+          "layer": 2,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 215,
+          "router_input_rel_l2": 0.6619063463571502
+        },
+        {
+          "layer": 3,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 213,
+          "router_input_rel_l2": 0.7165472732311998
+        },
+        {
+          "layer": 4,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 199,
+          "router_input_rel_l2": 0.744743372741641
+        },
+        {
+          "layer": 5,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 176,
+          "router_input_rel_l2": 0.7987721306121485
+        },
+        {
+          "layer": 6,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 189,
+          "router_input_rel_l2": 0.8197171330188814
+        },
+        {
+          "layer": 7,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 192,
+          "router_input_rel_l2": 0.8690205229075219
+        },
+        {
+          "layer": 8,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 183,
+          "router_input_rel_l2": 0.9322230557360139
+        },
+        {
+          "layer": 9,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 239,
+          "router_input_rel_l2": 0.8695557938633386
+        },
+        {
+          "layer": 10,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 174,
+          "router_input_rel_l2": 0.8942124850633971
+        },
+        {
+          "layer": 11,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 188,
+          "router_input_rel_l2": 0.8867523060897144
+        },
+        {
+          "layer": 12,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 220,
+          "router_input_rel_l2": 0.8644351255105908
+        },
+        {
+          "layer": 13,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 196,
+          "router_input_rel_l2": 0.8646002421918879
+        },
+        {
+          "layer": 14,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 273,
+          "router_input_rel_l2": 0.7031589820078986
+        },
+        {
+          "layer": 15,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 205,
+          "router_input_rel_l2": 0.924212461981774
+        },
+        {
+          "layer": 16,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 202,
+          "router_input_rel_l2": 0.8933459412392014
+        },
+        {
+          "layer": 17,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 218,
+          "router_input_rel_l2": 0.878177019852982
+        },
+        {
+          "layer": 18,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 255,
+          "router_input_rel_l2": 0.7797018265259698
+        },
+        {
+          "layer": 19,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 214,
+          "router_input_rel_l2": 0.8831287800707256
+        },
+        {
+          "layer": 20,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 240,
+          "router_input_rel_l2": 0.8761576782679678
+        },
+        {
+          "layer": 21,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 218,
+          "router_input_rel_l2": 0.8669614178301196
+        },
+        {
+          "layer": 22,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 259,
+          "router_input_rel_l2": 0.8060189970917381
+        },
+        {
+          "layer": 23,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 226,
+          "router_input_rel_l2": 0.7987428069230336
+        },
+        {
+          "layer": 24,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 249,
+          "router_input_rel_l2": 0.756214363747203
+        },
+        {
+          "layer": 25,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 230,
+          "router_input_rel_l2": 0.7416118951407766
+        },
+        {
+          "layer": 26,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 268,
+          "router_input_rel_l2": 0.712948193241934
+        },
+        {
+          "layer": 27,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 229,
+          "router_input_rel_l2": 0.7528098796328682
+        },
+        {
+          "layer": 28,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 224,
+          "router_input_rel_l2": 0.7309594365474723
+        },
+        {
+          "layer": 29,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 232,
+          "router_input_rel_l2": 0.7326116446629277
+        },
+        {
+          "layer": 30,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 210,
+          "router_input_rel_l2": 0.7672326994777383
+        },
+        {
+          "layer": 31,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 223,
+          "router_input_rel_l2": 0.7476671776369449
+        },
+        {
+          "layer": 32,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 204,
+          "router_input_rel_l2": 0.7548568193001073
+        },
+        {
+          "layer": 33,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 210,
+          "router_input_rel_l2": 0.7642221663944287
+        },
+        {
+          "layer": 34,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 208,
+          "router_input_rel_l2": 0.7811353151012149
+        },
+        {
+          "layer": 35,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 229,
+          "router_input_rel_l2": 0.7432107139677978
+        },
+        {
+          "layer": 36,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 217,
+          "router_input_rel_l2": 0.7039705663533873
+        },
+        {
+          "layer": 37,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 240,
+          "router_input_rel_l2": 0.667614817347695
+        },
+        {
+          "layer": 38,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 245,
+          "router_input_rel_l2": 0.6279692817417015
+        },
+        {
+          "layer": 39,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 263,
+          "router_input_rel_l2": 0.6351530798896844
+        }
+      ]
+    },
+    "cpu-rocm/en": {
+      "rows": 1800,
+      "same_sets": 1068,
+      "mean_shared_of_8": 7.490555555555556,
+      "first_different_layer": {
+        "layer": 1,
+        "position": 37,
+        "token": {
+          "id": 321,
+          "piece": " and"
+        },
+        "cpu": [
+          190,
+          185,
+          204,
+          225,
+          93,
+          38,
+          18,
+          3
+        ],
+        "rocm": [
+          190,
+          185,
+          204,
+          225,
+          93,
+          38,
+          18,
+          178
+        ]
+      },
+      "early_relative_l2": {
+        "model.input_embed": 0.0,
+        "hc_init": 0.0,
+        "linear_attn_out-0": 0.00048952319741398,
+        "router_input-0": 0.0029023620721919897,
+        "ffn_out-0": 0.008852537544954601
+      },
+      "output_top1_same": 45,
+      "mean_output_symmetric_kl": 0.0328690231865589,
+      "layers": [
+        {
+          "layer": 0,
+          "identical_sets": 45,
+          "identical_order": 45,
+          "common": 360,
+          "router_input_rel_l2": 0.0029023620721919897
+        },
+        {
+          "layer": 1,
+          "identical_sets": 43,
+          "identical_order": 36,
+          "common": 358,
+          "router_input_rel_l2": 0.01205618058816165
+        },
+        {
+          "layer": 2,
+          "identical_sets": 42,
+          "identical_order": 38,
+          "common": 357,
+          "router_input_rel_l2": 0.018458211447904774
+        },
+        {
+          "layer": 3,
+          "identical_sets": 37,
+          "identical_order": 32,
+          "common": 352,
+          "router_input_rel_l2": 0.022789072796909924
+        },
+        {
+          "layer": 4,
+          "identical_sets": 38,
+          "identical_order": 25,
+          "common": 353,
+          "router_input_rel_l2": 0.030840468521560065
+        },
+        {
+          "layer": 5,
+          "identical_sets": 39,
+          "identical_order": 23,
+          "common": 354,
+          "router_input_rel_l2": 0.03436962782728782
+        },
+        {
+          "layer": 6,
+          "identical_sets": 34,
+          "identical_order": 27,
+          "common": 349,
+          "router_input_rel_l2": 0.040015800061909926
+        },
+        {
+          "layer": 7,
+          "identical_sets": 37,
+          "identical_order": 20,
+          "common": 352,
+          "router_input_rel_l2": 0.05602774873475401
+        },
+        {
+          "layer": 8,
+          "identical_sets": 31,
+          "identical_order": 13,
+          "common": 345,
+          "router_input_rel_l2": 0.06203850086810585
+        },
+        {
+          "layer": 9,
+          "identical_sets": 36,
+          "identical_order": 24,
+          "common": 351,
+          "router_input_rel_l2": 0.06559267271854245
+        },
+        {
+          "layer": 10,
+          "identical_sets": 33,
+          "identical_order": 11,
+          "common": 347,
+          "router_input_rel_l2": 0.07188697362732462
+        },
+        {
+          "layer": 11,
+          "identical_sets": 37,
+          "identical_order": 11,
+          "common": 351,
+          "router_input_rel_l2": 0.07413621639061069
+        },
+        {
+          "layer": 12,
+          "identical_sets": 37,
+          "identical_order": 21,
+          "common": 351,
+          "router_input_rel_l2": 0.07293453377185784
+        },
+        {
+          "layer": 13,
+          "identical_sets": 32,
+          "identical_order": 16,
+          "common": 346,
+          "router_input_rel_l2": 0.07400334619891516
+        },
+        {
+          "layer": 14,
+          "identical_sets": 43,
+          "identical_order": 32,
+          "common": 358,
+          "router_input_rel_l2": 0.05420922934954201
+        },
+        {
+          "layer": 15,
+          "identical_sets": 31,
+          "identical_order": 14,
+          "common": 346,
+          "router_input_rel_l2": 0.08235876044310757
+        },
+        {
+          "layer": 16,
+          "identical_sets": 25,
+          "identical_order": 10,
+          "common": 338,
+          "router_input_rel_l2": 0.1051316045297802
+        },
+        {
+          "layer": 17,
+          "identical_sets": 25,
+          "identical_order": 12,
+          "common": 339,
+          "router_input_rel_l2": 0.1110620149974523
+        },
+        {
+          "layer": 18,
+          "identical_sets": 31,
+          "identical_order": 12,
+          "common": 346,
+          "router_input_rel_l2": 0.07975255539635667
+        },
+        {
+          "layer": 19,
+          "identical_sets": 22,
+          "identical_order": 7,
+          "common": 335,
+          "router_input_rel_l2": 0.127679832153987
+        },
+        {
+          "layer": 20,
+          "identical_sets": 23,
+          "identical_order": 6,
+          "common": 335,
+          "router_input_rel_l2": 0.14713495826269507
+        },
+        {
+          "layer": 21,
+          "identical_sets": 24,
+          "identical_order": 7,
+          "common": 335,
+          "router_input_rel_l2": 0.15997602673005237
+        },
+        {
+          "layer": 22,
+          "identical_sets": 34,
+          "identical_order": 13,
+          "common": 348,
+          "router_input_rel_l2": 0.1251963948882177
+        },
+        {
+          "layer": 23,
+          "identical_sets": 21,
+          "identical_order": 11,
+          "common": 329,
+          "router_input_rel_l2": 0.131039184332559
+        },
+        {
+          "layer": 24,
+          "identical_sets": 22,
+          "identical_order": 6,
+          "common": 334,
+          "router_input_rel_l2": 0.14758851067081208
+        },
+        {
+          "layer": 25,
+          "identical_sets": 18,
+          "identical_order": 3,
+          "common": 330,
+          "router_input_rel_l2": 0.1510239933336728
+        },
+        {
+          "layer": 26,
+          "identical_sets": 31,
+          "identical_order": 13,
+          "common": 344,
+          "router_input_rel_l2": 0.11329369665685364
+        },
+        {
+          "layer": 27,
+          "identical_sets": 15,
+          "identical_order": 3,
+          "common": 319,
+          "router_input_rel_l2": 0.1627192731633803
+        },
+        {
+          "layer": 28,
+          "identical_sets": 17,
+          "identical_order": 2,
+          "common": 324,
+          "router_input_rel_l2": 0.16030841955178926
+        },
+        {
+          "layer": 29,
+          "identical_sets": 12,
+          "identical_order": 0,
+          "common": 321,
+          "router_input_rel_l2": 0.1636073362075804
+        },
+        {
+          "layer": 30,
+          "identical_sets": 15,
+          "identical_order": 3,
+          "common": 315,
+          "router_input_rel_l2": 0.22577672045740763
+        },
+        {
+          "layer": 31,
+          "identical_sets": 13,
+          "identical_order": 3,
+          "common": 313,
+          "router_input_rel_l2": 0.1765285063395304
+        },
+        {
+          "layer": 32,
+          "identical_sets": 13,
+          "identical_order": 0,
+          "common": 316,
+          "router_input_rel_l2": 0.19820363069387825
+        },
+        {
+          "layer": 33,
+          "identical_sets": 17,
+          "identical_order": 4,
+          "common": 317,
+          "router_input_rel_l2": 0.21219481822105773
+        },
+        {
+          "layer": 34,
+          "identical_sets": 14,
+          "identical_order": 1,
+          "common": 314,
+          "router_input_rel_l2": 0.2181861600327114
+        },
+        {
+          "layer": 35,
+          "identical_sets": 11,
+          "identical_order": 0,
+          "common": 304,
+          "router_input_rel_l2": 0.18664490546548182
+        },
+        {
+          "layer": 36,
+          "identical_sets": 13,
+          "identical_order": 0,
+          "common": 315,
+          "router_input_rel_l2": 0.17258167216325848
+        },
+        {
+          "layer": 37,
+          "identical_sets": 17,
+          "identical_order": 1,
+          "common": 320,
+          "router_input_rel_l2": 0.14083154866368108
+        },
+        {
+          "layer": 38,
+          "identical_sets": 22,
+          "identical_order": 9,
+          "common": 333,
+          "router_input_rel_l2": 0.11773801963271181
+        },
+        {
+          "layer": 39,
+          "identical_sets": 18,
+          "identical_order": 2,
+          "common": 329,
+          "router_input_rel_l2": 0.12083812993621544
+        }
+      ]
+    },
+    "cpu-vulkan/en": {
+      "rows": 1800,
+      "same_sets": 83,
+      "mean_shared_of_8": 5.351111111111111,
+      "first_different_layer": {
+        "layer": 1,
+        "position": 16,
+        "token": {
+          "id": 32,
+          "piece": "A"
+        },
+        "cpu": [
+          190,
+          242,
+          189,
+          96,
+          240,
+          49,
+          154,
+          152
+        ],
+        "vulkan": [
+          190,
+          245,
+          57,
+          240,
+          196,
+          130,
+          189,
+          152
+        ]
+      },
+      "early_relative_l2": {
+        "model.input_embed": 0.0,
+        "hc_init": 0.0,
+        "linear_attn_out-0": 0.018114237998212736,
+        "router_input-0": 0.018265641553084144,
+        "ffn_out-0": 0.4065141379083042
+      },
+      "output_top1_same": 37,
+      "mean_output_symmetric_kl": 0.33905711275968636,
+      "layers": [
+        {
+          "layer": 0,
+          "identical_sets": 45,
+          "identical_order": 37,
+          "common": 360,
+          "router_input_rel_l2": 0.018265641553084144
+        },
+        {
+          "layer": 1,
+          "identical_sets": 4,
+          "identical_order": 1,
+          "common": 286,
+          "router_input_rel_l2": 0.4393392855974325
+        },
+        {
+          "layer": 2,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 198,
+          "router_input_rel_l2": 0.657483477950887
+        },
+        {
+          "layer": 3,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 189,
+          "router_input_rel_l2": 0.6875553116625334
+        },
+        {
+          "layer": 4,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 202,
+          "router_input_rel_l2": 0.6869118947900065
+        },
+        {
+          "layer": 5,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 202,
+          "router_input_rel_l2": 0.7128104853085302
+        },
+        {
+          "layer": 6,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 241,
+          "router_input_rel_l2": 0.7184910778695162
+        },
+        {
+          "layer": 7,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 208,
+          "router_input_rel_l2": 0.7572761258108717
+        },
+        {
+          "layer": 8,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 210,
+          "router_input_rel_l2": 0.8179735661875039
+        },
+        {
+          "layer": 9,
+          "identical_sets": 3,
+          "identical_order": 0,
+          "common": 267,
+          "router_input_rel_l2": 0.746437273132977
+        },
+        {
+          "layer": 10,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 229,
+          "router_input_rel_l2": 0.7261005814949345
+        },
+        {
+          "layer": 11,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 235,
+          "router_input_rel_l2": 0.6895787360863948
+        },
+        {
+          "layer": 12,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 261,
+          "router_input_rel_l2": 0.6664878272127757
+        },
+        {
+          "layer": 13,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 251,
+          "router_input_rel_l2": 0.6381293138583481
+        },
+        {
+          "layer": 14,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 269,
+          "router_input_rel_l2": 0.5770555417558385
+        },
+        {
+          "layer": 15,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 259,
+          "router_input_rel_l2": 0.6695732056008358
+        },
+        {
+          "layer": 16,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 233,
+          "router_input_rel_l2": 0.6653073670666885
+        },
+        {
+          "layer": 17,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 258,
+          "router_input_rel_l2": 0.6469170461632079
+        },
+        {
+          "layer": 18,
+          "identical_sets": 4,
+          "identical_order": 0,
+          "common": 263,
+          "router_input_rel_l2": 0.5863842700077119
+        },
+        {
+          "layer": 19,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 254,
+          "router_input_rel_l2": 0.6468782222902136
+        },
+        {
+          "layer": 20,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 255,
+          "router_input_rel_l2": 0.6506515491734111
+        },
+        {
+          "layer": 21,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 243,
+          "router_input_rel_l2": 0.6503068757350478
+        },
+        {
+          "layer": 22,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 279,
+          "router_input_rel_l2": 0.5760076486588356
+        },
+        {
+          "layer": 23,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 235,
+          "router_input_rel_l2": 0.5703253231405258
+        },
+        {
+          "layer": 24,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 249,
+          "router_input_rel_l2": 0.5769633856794322
+        },
+        {
+          "layer": 25,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 236,
+          "router_input_rel_l2": 0.5706363724923261
+        },
+        {
+          "layer": 26,
+          "identical_sets": 4,
+          "identical_order": 0,
+          "common": 285,
+          "router_input_rel_l2": 0.5033527811116262
+        },
+        {
+          "layer": 27,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 227,
+          "router_input_rel_l2": 0.5804826953937084
+        },
+        {
+          "layer": 28,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 228,
+          "router_input_rel_l2": 0.5640329015797095
+        },
+        {
+          "layer": 29,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 222,
+          "router_input_rel_l2": 0.5634685214474301
+        },
+        {
+          "layer": 30,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 223,
+          "router_input_rel_l2": 0.5715182249035449
+        },
+        {
+          "layer": 31,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 207,
+          "router_input_rel_l2": 0.5768634959576802
+        },
+        {
+          "layer": 32,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 209,
+          "router_input_rel_l2": 0.5956793956077492
+        },
+        {
+          "layer": 33,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 233,
+          "router_input_rel_l2": 0.609814594482602
+        },
+        {
+          "layer": 34,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 229,
+          "router_input_rel_l2": 0.6040062292555698
+        },
+        {
+          "layer": 35,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 215,
+          "router_input_rel_l2": 0.5434787842746343
+        },
+        {
+          "layer": 36,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 212,
+          "router_input_rel_l2": 0.4843036827791725
+        },
+        {
+          "layer": 37,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 236,
+          "router_input_rel_l2": 0.420839690768459
+        },
+        {
+          "layer": 38,
+          "identical_sets": 4,
+          "identical_order": 0,
+          "common": 280,
+          "router_input_rel_l2": 0.38598710768624994
+        },
+        {
+          "layer": 39,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 254,
+          "router_input_rel_l2": 0.38137730366851047
+        }
+      ]
+    },
+    "rocm-vulkan/en": {
+      "rows": 1800,
+      "same_sets": 83,
+      "mean_shared_of_8": 5.334444444444444,
+      "first_different_layer": {
+        "layer": 1,
+        "position": 16,
+        "token": {
+          "id": 32,
+          "piece": "A"
+        },
+        "rocm": [
+          190,
+          242,
+          189,
+          96,
+          240,
+          49,
+          154,
+          152
+        ],
+        "vulkan": [
+          190,
+          245,
+          57,
+          240,
+          196,
+          130,
+          189,
+          152
+        ]
+      },
+      "early_relative_l2": {
+        "model.input_embed": 0.0,
+        "hc_init": 0.0,
+        "linear_attn_out-0": 0.018117711806449225,
+        "router_input-0": 0.01823866115209682,
+        "ffn_out-0": 0.4064312085281512
+      },
+      "output_top1_same": 37,
+      "mean_output_symmetric_kl": 0.36168743850578905,
+      "layers": [
+        {
+          "layer": 0,
+          "identical_sets": 45,
+          "identical_order": 37,
+          "common": 360,
+          "router_input_rel_l2": 0.01823866115209682
+        },
+        {
+          "layer": 1,
+          "identical_sets": 4,
+          "identical_order": 1,
+          "common": 287,
+          "router_input_rel_l2": 0.43934642805198
+        },
+        {
+          "layer": 2,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 197,
+          "router_input_rel_l2": 0.6576201313722619
+        },
+        {
+          "layer": 3,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 186,
+          "router_input_rel_l2": 0.6875203568648333
+        },
+        {
+          "layer": 4,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 203,
+          "router_input_rel_l2": 0.6868049571646506
+        },
+        {
+          "layer": 5,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 202,
+          "router_input_rel_l2": 0.7122531919926903
+        },
+        {
+          "layer": 6,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 239,
+          "router_input_rel_l2": 0.7185830049667212
+        },
+        {
+          "layer": 7,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 208,
+          "router_input_rel_l2": 0.7567628318625872
+        },
+        {
+          "layer": 8,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 209,
+          "router_input_rel_l2": 0.8183936285955551
+        },
+        {
+          "layer": 9,
+          "identical_sets": 3,
+          "identical_order": 0,
+          "common": 267,
+          "router_input_rel_l2": 0.7466676140290951
+        },
+        {
+          "layer": 10,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 230,
+          "router_input_rel_l2": 0.7262690541318225
+        },
+        {
+          "layer": 11,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 240,
+          "router_input_rel_l2": 0.6890852167681195
+        },
+        {
+          "layer": 12,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 261,
+          "router_input_rel_l2": 0.6665386974193089
+        },
+        {
+          "layer": 13,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 250,
+          "router_input_rel_l2": 0.637949766617152
+        },
+        {
+          "layer": 14,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 269,
+          "router_input_rel_l2": 0.5769166770650549
+        },
+        {
+          "layer": 15,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 260,
+          "router_input_rel_l2": 0.6705840373505324
+        },
+        {
+          "layer": 16,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 238,
+          "router_input_rel_l2": 0.664595904768483
+        },
+        {
+          "layer": 17,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 263,
+          "router_input_rel_l2": 0.6450464527710971
+        },
+        {
+          "layer": 18,
+          "identical_sets": 3,
+          "identical_order": 0,
+          "common": 262,
+          "router_input_rel_l2": 0.5864513665384733
+        },
+        {
+          "layer": 19,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 254,
+          "router_input_rel_l2": 0.6434996140080709
+        },
+        {
+          "layer": 20,
+          "identical_sets": 3,
+          "identical_order": 0,
+          "common": 255,
+          "router_input_rel_l2": 0.6475252174394908
+        },
+        {
+          "layer": 21,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 243,
+          "router_input_rel_l2": 0.6480797309238877
+        },
+        {
+          "layer": 22,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 282,
+          "router_input_rel_l2": 0.5755382833349929
+        },
+        {
+          "layer": 23,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 236,
+          "router_input_rel_l2": 0.5673947017724388
+        },
+        {
+          "layer": 24,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 242,
+          "router_input_rel_l2": 0.5753664936981596
+        },
+        {
+          "layer": 25,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 231,
+          "router_input_rel_l2": 0.570269902379711
+        },
+        {
+          "layer": 26,
+          "identical_sets": 4,
+          "identical_order": 0,
+          "common": 287,
+          "router_input_rel_l2": 0.5029034106934543
+        },
+        {
+          "layer": 27,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 230,
+          "router_input_rel_l2": 0.5806682457721322
+        },
+        {
+          "layer": 28,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 225,
+          "router_input_rel_l2": 0.5664914694232172
+        },
+        {
+          "layer": 29,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 222,
+          "router_input_rel_l2": 0.5655242492308128
+        },
+        {
+          "layer": 30,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 217,
+          "router_input_rel_l2": 0.585281829588525
+        },
+        {
+          "layer": 31,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 198,
+          "router_input_rel_l2": 0.5815185515381218
+        },
+        {
+          "layer": 32,
+          "identical_sets": 2,
+          "identical_order": 0,
+          "common": 207,
+          "router_input_rel_l2": 0.6008732841285407
+        },
+        {
+          "layer": 33,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 230,
+          "router_input_rel_l2": 0.6163143833224934
+        },
+        {
+          "layer": 34,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 228,
+          "router_input_rel_l2": 0.6122279746095699
+        },
+        {
+          "layer": 35,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 211,
+          "router_input_rel_l2": 0.5514245208783364
+        },
+        {
+          "layer": 36,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 208,
+          "router_input_rel_l2": 0.4902100365715589
+        },
+        {
+          "layer": 37,
+          "identical_sets": 0,
+          "identical_order": 0,
+          "common": 238,
+          "router_input_rel_l2": 0.42525229968962547
+        },
+        {
+          "layer": 38,
+          "identical_sets": 4,
+          "identical_order": 0,
+          "common": 273,
+          "router_input_rel_l2": 0.3894553988163829
+        },
+        {
+          "layer": 39,
+          "identical_sets": 1,
+          "identical_order": 0,
+          "common": 254,
+          "router_input_rel_l2": 0.3837178183269972
+        }
+      ]
+    }
+  },
+  "common_prefix_control": {
+    "cpu": {
+      "tokens": 16,
+      "changed_sets": 0,
+      "logits_identical": true
+    },
+    "rocm": {
+      "tokens": 16,
+      "changed_sets": 0,
+      "logits_identical": true
+    },
+    "vulkan": {
+      "tokens": 16,
+      "changed_sets": 0,
+      "logits_identical": true
+    }
+  },
+  "italian_phrase": {
+    "38": {
+      "piece": " ne",
+      "same_sets": 1,
+      "first_difference": {
+        "layer": 1,
+        "only_rocm": [
+          84,
+          154,
+          225
+        ],
+        "only_vulkan": [
+          16,
+          53,
+          212
+        ]
+      },
+      "common_by_layer": [
+        8,
+        5,
+        3,
+        3,
+        3,
+        3,
+        5,
+        4,
+        2,
+        4,
+        2,
+        2,
+        3,
+        3,
+        4,
+        2,
+        0,
+        1,
+        3,
+        1,
+        0,
+        0,
+        3,
+        4,
+        5,
+        3,
+        4,
+        6,
+        4,
+        5,
+        6,
+        5,
+        4,
+        6,
+        3,
+        5,
+        4,
+        7,
+        5,
+        5
+      ]
+    },
+    "39": {
+      "piece": " r",
+      "same_sets": 1,
+      "first_difference": {
+        "layer": 1,
+        "only_rocm": [
+          184,
+          204
+        ],
+        "only_vulkan": [
+          100,
+          212
+        ]
+      },
+      "common_by_layer": [
+        8,
+        6,
+        3,
+        5,
+        3,
+        1,
+        3,
+        2,
+        1,
+        2,
+        1,
+        2,
+        3,
+        1,
+        4,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        4,
+        1,
+        2,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        4,
+        5
+      ]
+    },
+    "40": {
+      "piece": "iac",
+      "same_sets": 1,
+      "first_difference": {
+        "layer": 1,
+        "only_rocm": [
+          54,
+          89,
+          141,
+          145
+        ],
+        "only_vulkan": [
+          12,
+          29,
+          212,
+          254
+        ]
+      },
+      "common_by_layer": [
+        8,
+        4,
+        6,
+        5,
+        6,
+        2,
+        4,
+        3,
+        4,
+        4,
+        3,
+        1,
+        3,
+        0,
+        4,
+        3,
+        2,
+        1,
+        5,
+        6,
+        7,
+        4,
+        6,
+        5,
+        7,
+        3,
+        6,
+        5,
+        6,
+        6,
+        6,
+        4,
+        5,
+        5,
+        5,
+        5,
+        4,
+        6,
+        3,
+        5
+      ]
+    },
+    "41": {
+      "piece": "quista",
+      "same_sets": 1,
+      "first_difference": {
+        "layer": 1,
+        "only_rocm": [
+          54,
+          89,
+          190
+        ],
+        "only_vulkan": [
+          29,
+          39,
+          196
+        ]
+      },
+      "common_by_layer": [
+        8,
+        5,
+        4,
+        5,
+        7,
+        4,
+        6,
+        4,
+        3,
+        5,
+        3,
+        6,
+        6,
+        5,
+        5,
+        6,
+        2,
+        4,
+        5,
+        5,
+        5,
+        4,
+        5,
+        3,
+        4,
+        4,
+        5,
+        6,
+        4,
+        4,
+        3,
+        2,
+        2,
+        4,
+        1,
+        1,
+        4,
+        5,
+        4,
+        5
+      ]
+    }
+  },
+  "layer0_reference": {
+    "cpu/it/model.input_embed": {
+      "relative_l2": 0.0,
+      "relative_l2_by_user_token": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "cpu/it/linear_attn_out-0": {
+      "relative_l2": 0.016193832551181713,
+      "relative_l2_by_user_token": [
+        0.02020704193357435,
+        0.009241293438128668,
+        0.021327523145755544,
+        0.019822987049762698,
+        0.019302863109706112,
+        0.017897599382661118,
+        0.01673677283677599,
+        0.016048345060671158,
+        0.021578356008000937,
+        0.020608129553557026,
+        0.012612318743756937,
+        0.014459444940963474,
+        0.014581247399085224,
+        0.012703338393581606,
+        0.012554594481548675,
+        0.020936206283554686,
+        0.018904825368726296,
+        0.01769297242015035,
+        0.01644946303591892,
+        0.014995635645615148,
+        0.014823945127811438,
+        0.011583749629937188,
+        0.00895403616752133,
+        0.013914058729989775,
+        0.01345886039859141,
+        0.017084932694626978,
+        0.018284713932493143,
+        0.015172807107951276,
+        0.011919029310953459,
+        0.01407857585968401,
+        0.013679316074588103,
+        0.010279667675336866,
+        0.008736394475960247,
+        0.02542277860076877,
+        0.01597369105124569,
+        0.032700326697039775,
+        0.01909954723024212,
+        0.01457471519500085,
+        0.014609574714130151,
+        0.021592440869051942,
+        0.009498345872899754,
+        0.011994202003470055,
+        0.010813269776619774,
+        0.008738399204948046,
+        0.012469546674859552,
+        0.012262924375691004,
+        0.008450535429173536,
+        0.012338728468953753
+      ]
+    },
+    "rocm/it/model.input_embed": {
+      "relative_l2": 0.0,
+      "relative_l2_by_user_token": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rocm/it/linear_attn_out-0": {
+      "relative_l2": 0.016194071745505374,
+      "relative_l2_by_user_token": [
+        0.020207038933017885,
+        0.009241294019156833,
+        0.021327523769090247,
+        0.019823289145828787,
+        0.019302860568516548,
+        0.017897606322499756,
+        0.01673677792269594,
+        0.0160483445113147,
+        0.021578355062264503,
+        0.020608140225692594,
+        0.012612318979344804,
+        0.014459451595736202,
+        0.014581249189729398,
+        0.012703330617054132,
+        0.012554584761712489,
+        0.02093620750092101,
+        0.01890482008511431,
+        0.017692969655441714,
+        0.016449458447629867,
+        0.014995629614759148,
+        0.01482393580080675,
+        0.011583748005237834,
+        0.00895403133668526,
+        0.013914053792467107,
+        0.013458867820142878,
+        0.017084925876085184,
+        0.018284706191431504,
+        0.015172812086785371,
+        0.01191903076231725,
+        0.014078575483041053,
+        0.013679320856787431,
+        0.010279667530490625,
+        0.008736391959713019,
+        0.02542277007729452,
+        0.015973686781711665,
+        0.03270031761155401,
+        0.019099545146646444,
+        0.014574711387033043,
+        0.014609577628891373,
+        0.021592442527618234,
+        0.009500108888766665,
+        0.011988837382855111,
+        0.010818296089826143,
+        0.008733273579216607,
+        0.012470791146108695,
+        0.01227503143248561,
+        0.008450494323472111,
+        0.012338724968134743
+      ]
+    },
+    "vulkan/it/model.input_embed": {
+      "relative_l2": 0.0,
+      "relative_l2_by_user_token": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "vulkan/it/linear_attn_out-0": {
+      "relative_l2": 0.008043232096784005,
+      "relative_l2_by_user_token": [
+        0.008091174376844484,
+        0.007607973894083571,
+        0.007322939443299516,
+        0.007755211034297369,
+        0.008503595157387446,
+        0.008031333453873885,
+        0.008108867347746733,
+        0.007734041315444987,
+        0.007931832938670818,
+        0.008516106234652163,
+        0.007905961351561797,
+        0.008103115514376695,
+        0.01398395615044586,
+        0.009230206749109019,
+        0.008189169503703162,
+        0.0077057383160108375,
+        0.00876251370244102,
+        0.008242671845200318,
+        0.00785819657037122,
+        0.008107827796945986,
+        0.013346213104437045,
+        0.008042318791782193,
+        0.007744454293192411,
+        0.008089827754844767,
+        0.00813285640013585,
+        0.008076911235286144,
+        0.00875149188156089,
+        0.008328560346587311,
+        0.008068446821107102,
+        0.008598810098140163,
+        0.007581175628444229,
+        0.007796417661003477,
+        0.007940499527286059,
+        0.007510378664160975,
+        0.007723147737093359,
+        0.008367338383825706,
+        0.0075682560858253995,
+        0.00841114727490093,
+        0.00853728372472475,
+        0.007953906440804277,
+        0.007945228622740908,
+        0.00799994736341661,
+        0.007558718156604969,
+        0.008026278525353845,
+        0.008128770533046748,
+        0.008233863807790297,
+        0.008054969139318666,
+        0.008636565712877263
+      ]
+    },
+    "cpu/en/model.input_embed": {
+      "relative_l2": 0.0,
+      "relative_l2_by_user_token": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "cpu/en/linear_attn_out-0": {
+      "relative_l2": 0.01860734320719214,
+      "relative_l2_by_user_token": [
+        0.026745858819308386,
+        0.019237091687872014,
+        0.009315814611744593,
+        0.01810417494874657,
+        0.017219776618705097,
+        0.016747999897164644,
+        0.028821078278947868,
+        0.021047142092862348,
+        0.021072517081181668,
+        0.01310263018426887,
+        0.013909591266901809,
+        0.018709962282293418,
+        0.022293733383369752,
+        0.01502089890336678,
+        0.020641948396384068,
+        0.024626801416218487,
+        0.021109229459302145,
+        0.019832703975744336,
+        0.018211768625062498,
+        0.015427992871274382,
+        0.01949568349469802,
+        0.016940238026572966,
+        0.01822062966740688,
+        0.00922230898406804,
+        0.018805366437128872,
+        0.015549727233167252,
+        0.011136080064998142,
+        0.014843027564103304,
+        0.009429653565663785,
+        0.013622418465677041,
+        0.027746318686591446,
+        0.024414102936706927,
+        0.014845662902670571,
+        0.021838609759596235,
+        0.026163436700763966,
+        0.016189701138438515,
+        0.015295083649496555,
+        0.01615813837437197,
+        0.025725813970898955,
+        0.019025195584730557,
+        0.016920650967062446,
+        0.013209080862309118,
+        0.010253254052850033,
+        0.008423241737808578,
+        0.011998622998395771
+      ]
+    },
+    "rocm/en/model.input_embed": {
+      "relative_l2": 0.0,
+      "relative_l2_by_user_token": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rocm/en/linear_attn_out-0": {
+      "relative_l2": 0.018609518381380703,
+      "relative_l2_by_user_token": [
+        0.026709263118267546,
+        0.01929851436316774,
+        0.009312064364306778,
+        0.01811350329398631,
+        0.017240375998242834,
+        0.01675746767438461,
+        0.028826156245626126,
+        0.02105056236101955,
+        0.021075787076438843,
+        0.013097439855567102,
+        0.013909759493106478,
+        0.018707525329426378,
+        0.022289375125900415,
+        0.01502095717688261,
+        0.020644119464076235,
+        0.024630226945070267,
+        0.021113123682188914,
+        0.019821612835487206,
+        0.018207473301278348,
+        0.015424001191019616,
+        0.019501549218657474,
+        0.016941667923507264,
+        0.018223685988898796,
+        0.009223146905400196,
+        0.01880888959543381,
+        0.015551884487328423,
+        0.01112903338574752,
+        0.014841514545673487,
+        0.009430549151294897,
+        0.013625230142442931,
+        0.027746356542879578,
+        0.024412708073692283,
+        0.014839245288462335,
+        0.02184169846923127,
+        0.026165093433463755,
+        0.016204577445734086,
+        0.015334395075581524,
+        0.016195225503944144,
+        0.02572347250883538,
+        0.019005036852078386,
+        0.016913554991943833,
+        0.013210857817688916,
+        0.01025539561870975,
+        0.008407615375248341,
+        0.012003219698658014
+      ]
+    },
+    "vulkan/en/model.input_embed": {
+      "relative_l2": 0.0,
+      "relative_l2_by_user_token": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "vulkan/en/linear_attn_out-0": {
+      "relative_l2": 0.007838664642716023,
+      "relative_l2_by_user_token": [
+        0.008461981921084405,
+        0.007227688234378246,
+        0.007641994365500361,
+        0.007861487382631633,
+        0.008091459969501228,
+        0.008020391037271661,
+        0.00770850956384011,
+        0.008817306859963334,
+        0.008539979558262311,
+        0.007385208217529206,
+        0.008131248105446234,
+        0.007436097179648712,
+        0.008147441100870094,
+        0.00830752219551666,
+        0.00793115262605936,
+        0.007058008175161702,
+        0.008271794669242539,
+        0.007936250519981813,
+        0.007653140267133023,
+        0.007896428017201087,
+        0.00740420732167037,
+        0.008372404794028659,
+        0.007780260320672238,
+        0.0077191150534998525,
+        0.00795925377476266,
+        0.00773222573784008,
+        0.008065967785158812,
+        0.008150773503877945,
+        0.007482033899718138,
+        0.008371459666482697,
+        0.007396261215543801,
+        0.007569740817375877,
+        0.00814353420794905,
+        0.007168216176351226,
+        0.008098271241254335,
+        0.007388555334850786,
+        0.008232891390472747,
+        0.008451444982087147,
+        0.007320236088712609,
+        0.008105842163428705,
+        0.008092103068165806,
+        0.00819761658234335,
+        0.007388070743840443,
+        0.007444116381405633,
+        0.008414764170603821
+      ]
+    }
+  },
+  "layer0_ffn_reference": {
+    "cpu/it/0": {
+      "piece": "<|im_start|>",
+      "relative_l2": 0.010513858706694468,
+      "component_fit": [
+        1.0038623113593095,
+        1.000603100712434,
+        1.0031307376757628,
+        0.9974953969877318,
+        0.9922936831704358,
+        0.9857866910886747,
+        1.0077058633813474,
+        0.9972560398368239,
+        0.9993198650689605
+      ],
+      "fit_residual": 0.010422998573789026
+    },
+    "cpu/it/38": {
+      "piece": " ne",
+      "relative_l2": 0.01895208765528328,
+      "component_fit": [
+        1.0001330850097534,
+        1.012578834720975,
+        0.9866206541177392,
+        1.003017408918109,
+        1.0000656319493615,
+        0.9878314070483095,
+        0.9776886622034041,
+        0.9738957882917099,
+        0.9981453805151692
+      ],
+      "fit_residual": 0.018823891266600383
+    },
+    "rocm/it/0": {
+      "piece": "<|im_start|>",
+      "relative_l2": 0.0049551111509939134,
+      "component_fit": [
+        1.0029190861100608,
+        0.998080197503185,
+        1.0005587179243676,
+        0.9981881773471248,
+        1.0027291322853562,
+        0.9990063366036708,
+        1.0026394812666355,
+        1.004731034958557,
+        0.9995274859683121
+      ],
+      "fit_residual": 0.004896850135207883
+    },
+    "rocm/it/38": {
+      "piece": " ne",
+      "relative_l2": 0.0070209775519126764,
+      "component_fit": [
+        1.0027746154740704,
+        1.0007792740500112,
+        0.9992096487095692,
+        1.0033129433890353,
+        1.0004780985471236,
+        1.0027071152058245,
+        0.9968357856215582,
+        1.000203884519004,
+        1.0003392020170097
+      ],
+      "fit_residual": 0.00675531639662146
+    },
+    "vulkan/it/0": {
+      "piece": "<|im_start|>",
+      "relative_l2": 0.3680046308620936,
+      "component_fit": [
+        0.3326271218265761,
+        0.4461550630711655,
+        0.3344218556125492,
+        0.33542287581719166,
+        0.30818887304657827,
+        0.5078554050859037,
+        0.28111746017473727,
+        0.4067882172937419,
+        1.0202948900554896
+      ],
+      "fit_residual": 0.07314450594076748
+    },
+    "vulkan/it/38": {
+      "piece": " ne",
+      "relative_l2": 0.5818656384161237,
+      "component_fit": [
+        0.18492025681845303,
+        0.2394285550606381,
+        0.262849255481526,
+        0.1644805509828124,
+        0.19608141294072085,
+        0.14051347135210596,
+        0.24404969347604322,
+        0.29423376897218917,
+        1.010710031280253
+      ],
+      "fit_residual": 0.1119564363657291
+    },
+    "cpu/en/39": {
+      "piece": " back",
+      "relative_l2": 0.00840413971373514,
+      "component_fit": [
+        0.9984860743899837,
+        0.9987216990591001,
+        1.0018530647370536,
+        1.0056854237830133,
+        0.9996281254030285,
+        0.9987095499731832,
+        1.0073332095585694,
+        1.005342959304201,
+        1.000720774109757
+      ],
+      "fit_residual": 0.008353921574965815
+    },
+    "rocm/en/39": {
+      "piece": " back",
+      "relative_l2": 0.004837034429482877,
+      "component_fit": [
+        0.9986445866893,
+        0.9981810429181439,
+        0.997400379940223,
+        0.9981465097834469,
+        0.9974940290064406,
+        0.9982003800857937,
+        0.9997298719385419,
+        0.9982829602366543,
+        1.0004803375771232
+      ],
+      "fit_residual": 0.004738965054926669
+    },
+    "vulkan/en/39": {
+      "piece": " back",
+      "relative_l2": 0.3968958498166755,
+      "component_fit": [
+        0.23551068685893367,
+        0.24247005291565937,
+        0.3361598961715505,
+        0.19934058162307572,
+        0.2097398203199229,
+        0.2208001588079317,
+        0.3317454742004955,
+        0.26852897259730146,
+        1.0161534673159738
+      ],
+      "fit_residual": 0.0883233332827552
+    }
+  }
+}

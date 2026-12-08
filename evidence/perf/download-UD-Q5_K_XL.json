@@ -1,0 +1,27 @@
+{
+  "repo": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+  "revision": "e37cb4dda0a125f1c3e62d882235c7513ee670f6",
+  "quant": "UD-Q5_K_XL",
+  "files": [
+    {
+      "path": "/mnt/raid0/llm/models/qwen4-35b-a3b-abliterated-sc117/UD-Q5_K_XL/Qwen4-35B-A3B-abliterated-UD-Q5_K_XL-00001-of-00002.gguf",
+      "bytes": 27838636640,
+      "sha256": "fac4ee28a6f6e2a77a35c79c4107bf461a9132e5a6ae102bef54bd784f6ddb69",
+      "verified": true
+    },
+    {
+      "path": "/mnt/raid0/llm/models/qwen4-35b-a3b-abliterated-sc117/UD-Q5_K_XL/Qwen4-35B-A3B-abliterated-UD-Q5_K_XL-00002-of-00002.gguf",
+      "bytes": 15360344256,
+      "sha256": "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e",
+      "verified": true
+    },
+    {
+      "path": "/mnt/raid0/llm/models/qwen4-35b-a3b-abliterated-sc117/mmproj-BF16.gguf",
+      "bytes": 902822144,
+      "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+      "verified": true
+    }
+  ],
+  "started": "2026-12-06T10:56:58.006746+01:00",
+  "complete": true
+}

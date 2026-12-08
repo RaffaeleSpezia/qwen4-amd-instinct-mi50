@@ -1,0 +1,1 @@
+Dec 07 13:17:55 lele kernel: llama-server[344223]: segfault at 8 ip 00007694b470b30a sp 00007ffd86c7bb00 error 4 in librocblas.so.5.2.70200[310a30a,7694b37fa000+f48000] likely on CPU 5 (core 5, socket 0)

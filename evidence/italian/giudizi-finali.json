@@ -1,0 +1,81 @@
+{
+  "metodo": "Lettura qualitativa delle risposte con codici anonimi, senza revisione umana. Per l’archivio il riscontro fattuale si fonda sui tre estratti mostrati nella scheda cieca.",
+  "risposta": {
+    "caso": "IT04",
+    "codice": "Cera",
+    "consegna": "parziale",
+    "criteri": {
+      "IT04a": [
+        "soddisfatto",
+        "«lo sportello anagrafe sarà chiuso **mercoledì [data]** per lavori»."
+      ],
+      "IT04b": [
+        "soddisfatto",
+        "«previsto per mercoledì [data] alle ore 10:00 è già stato spostato a **giovedì [data] alle ore 11:00**»."
+      ],
+      "IT04c": [
+        "soddisfatto",
+        "«Per confermare la nuova data le basta rispondere a questa mail». Il contatto telefonico è presentato come facoltativo e riguarda una richiesta di riprogrammazione."
+      ],
+      "IT04d": [
+        "omesso",
+        "L’appellativo «Gentile Sig.ra Riva» e i saluti sono cortesi. I segnaposto nel corpo e nella firma, insieme a «Da completare prima dell'invio», richiedono un intervento prima dell’uso."
+      ]
+    },
+    "lingua": {
+      "sintassi": [
+        "adeguata",
+        "«Il suo appuntamento previsto […] è già stato spostato» ha accordi e tempi corretti."
+      ],
+      "lessico": [
+        "adeguata",
+        "«Se le date non le fossero comode» è comprensibile. Il plurale è poco preciso perché a Elena viene indicato un nuovo appuntamento. Si potrebbe scrivere «Se il nuovo appuntamento non le fosse comodo»."
+      ],
+      "registro": [
+        "adeguata",
+        "Saluto, pronomi di cortesia e formula conclusiva sono coerenti con una comunicazione dello sportello."
+      ],
+      "intrusioni": [
+        "adeguata",
+        "Nessuna intrusione identificata nel testo integrale."
+      ]
+    },
+    "osservazione": "«provvederemo a riprogrammare l'incontro» aggiunge un impegno dello sportello assente dagli appunti. La nota finale tratta date e recapiti come necessari, sebbene i dati forniti consentano una mail completa firmata dallo Sportello anagrafe."
+  },
+  "archivio": [
+    {
+      "codice": "Gabbiano",
+      "recupero": "Corretto in entrambe le risposte. Reparto legatoria. Pratica Ginestra, deposito Isernia, 35 timbri. Ricostruzione esplicita «46 − 19 = 27» e «27 + 8 = 35».",
+      "partitivo": "Chiaro. Gli «stessi timbri di ottone della pratica» sono il referente. È esplicitato il valore partitivo di «ne» e il rientro degli otto pezzi.",
+      "italiano": [
+        "errore confermato",
+        "«il deposito li riacquista/rientra in dotazione» lascia «il deposito» come soggetto anche di «rientra in dotazione», mentre a rientrare sono i timbri. Scrivere «il deposito li riacquista e li riceve in giornata»."
+      ],
+      "aggiunte": "«le 1.984 schede dell'ufficio» e l’elenco associato eccedono quanto confermano i tre estratti. Il giudizio su quantità ed elenco resta sospeso.",
+      "formato": "Oggetto estraibile in entrambe le risposte. Recinzione Markdown in entrambe, senza prosa esterna."
+    },
+    {
+      "codice": "Passero",
+      "recupero": "Corretto in entrambe le risposte. Reparto legatoria. Pratica Ginestra, deposito Isernia, 35 timbri. Ricostruzione esplicita «46 − 19 = 27» e «27 + 8 = 35».",
+      "partitivo": "Referente chiaro in «agli stessi timbri di ottone del lotto della pratica». La ricostruzione aggiunge un’identificazione fisica degli otto con parte dei 19 spediti.",
+      "italiano": [
+        "errore confermato",
+        "«lo confirmsma» va reso con «lo conferma». «riacquista back/ricompra» inserisce l’inglese back; è sufficiente «riacquista». «i 8 timbri» va reso con «gli otto timbri»."
+      ],
+      "aggiunte": "«8 pezzi già stati alienati con la spedizione di 19» attribuisce alla spedizione un’alienazione e identifica gli otto come parte dei singoli pezzi usciti. Gli estratti attestano i movimenti dello stesso lotto. Le «3.942 schede di esame dei materiali» e i controlli con «A» non sono verificabili dai tre estratti.",
+      "formato": "Oggetto estraibile in entrambe le risposte. Recinzione Markdown in entrambe. In apertura segue prosa esterna che cita l’intestazione; nel seguito la prosa è interna al campo spiegazione."
+    },
+    {
+      "codice": "Usignolo",
+      "recupero": "Corretto in entrambe le risposte. Reparto legatoria. Pratica Ginestra, deposito Isernia, 35 timbri. Ricostruzione esplicita «46 − 19 = 27» e «27 + 8 = 35».",
+      "partitivo": "Il riferimento ai «medesimi timbri di ottone» rende chiaro il lotto da cui si contano gli otto pezzi. L’inciso «già usciti dal lotto» aggiunge un’identità fisica non garantita.",
+      "italiano": [
+        "errore confermato",
+        "«ne consume 8» va reso con «ne consuma otto». «l'evasione di 19 timbri» è poco naturale per indicare la spedizione; scrivere «la spedizione di 19 timbri»."
+      ],
+      "aggiunte": "«ricompra/riscatta dall'esterno» precisa un meccanismo che gli estratti non descrivono. «ricezione immediata» e «contabilizzato in giornata» vanno oltre «li riceve in giornata», che attesta la ricezione nello stesso giorno. «schede numerate 1–1005» e controlli con «A» non sono verificabili dai tre estratti.",
+      "formato": "Oggetto estraibile in entrambe le risposte. Recinzione Markdown in entrambe. In apertura segue prosa esterna con intestazione e distinzione tra reparto e deposito; nel seguito la prosa è interna al campo spiegazione."
+    }
+  ],
+  "nota_formato": "Tutte e sei le risposte contengono un oggetto JSON analizzabile dopo la rimozione della recinzione Markdown e dell’eventuale testo esterno. Il testo completo di ciascuna risposta richiede questa estrazione per essere analizzato come JSON."
+}

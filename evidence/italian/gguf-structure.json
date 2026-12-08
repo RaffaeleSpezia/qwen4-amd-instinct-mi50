@@ -1,0 +1,76 @@
+[
+  {
+    "file": "Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf",
+    "metadata": {
+      "general.architecture": "qwen4exp",
+      "qwen4exp.nextn_predict_layers": 1,
+      "tokenizer.ggml.pre": "qwen4",
+      "split.count": 2
+    },
+    "tensor_count": 911,
+    "ple_and_nextn": [
+      {
+        "name": "blk.40.nextn.eh_proj.weight",
+        "shape": [
+          4096,
+          2048
+        ],
+        "ggml_type": 13
+      },
+      {
+        "name": "blk.40.nextn.enorm.weight",
+        "shape": [
+          2048
+        ],
+        "ggml_type": 0
+      },
+      {
+        "name": "blk.40.nextn.hc_head_down.weight",
+        "shape": [
+          8192,
+          256
+        ],
+        "ggml_type": 13
+      },
+      {
+        "name": "blk.40.nextn.hc_head_norm.weight",
+        "shape": [
+          8192
+        ],
+        "ggml_type": 0
+      },
+      {
+        "name": "blk.40.nextn.hc_head_up.weight",
+        "shape": [
+          256,
+          8192
+        ],
+        "ggml_type": 13
+      },
+      {
+        "name": "blk.40.nextn.hnorm.weight",
+        "shape": [
+          8192
+        ],
+        "ggml_type": 0
+      }
+    ]
+  },
+  {
+    "file": "Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00002-of-00002.gguf",
+    "metadata": {
+      "split.count": 2
+    },
+    "tensor_count": 1,
+    "ple_and_nextn": [
+      {
+        "name": "per_layer_token_embd.weight",
+        "shape": [
+          128,
+          160003584
+        ],
+        "ggml_type": 20
+      }
+    ]
+  }
+]

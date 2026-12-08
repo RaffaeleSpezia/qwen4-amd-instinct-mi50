@@ -1,0 +1,15 @@
+diff --git a/ggml/src/ggml-vulkan/vulkan-shaders/types.glsl b/ggml/src/ggml-vulkan/vulkan-shaders/types.glsl
+index b7e5a31..f6afbf3 100644
+--- a/ggml/src/ggml-vulkan/vulkan-shaders/types.glsl
++++ b/ggml/src/ggml-vulkan/vulkan-shaders/types.glsl
+@@ -1917,7 +1917,9 @@ const int8_t kvalues_mxfp4_const[16] = {
+     int8_t(0), int8_t(-1), int8_t(-2), int8_t(-3), int8_t(-4), int8_t(-6), int8_t(-8), int8_t(-12),
+ };
+ 
+-shared int8_t kvalues_mxfp4[16];
++// Use independent 32-bit shared-memory stores. Vega/RADV 24.2 can lose
++// neighboring byte stores when separate invocations initialize packed int8.
++shared int kvalues_mxfp4[16];
+ #endif
+ 
+ #if defined(DATA_A_NVFP4) && !defined(USE_OCP_FP4)

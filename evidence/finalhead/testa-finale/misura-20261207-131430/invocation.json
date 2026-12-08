@@ -1,0 +1,121 @@
+{
+  "command": [
+    "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261207-italiano-esteso/testa-finale/testa",
+    "measure",
+    "/mnt/raid0/llm/models/qwen4-35b-a3b-abliterated-sc117/UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf",
+    "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261207-italiano-esteso/testa-finale",
+    "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261207-italiano-esteso/testa-finale/misura-20261207-131430",
+    "12"
+  ],
+  "environment": {
+    "HIP_VISIBLE_DEVICES": "0",
+    "LD_LIBRARY_PATH": "/home/lele/ai-provider/runtimes/mi50-vulkan-mapped-kv",
+    "GGML_VK_DISABLE_INTEGER_DOT_PRODUCT": "1",
+    "GGML_VK_MAPPED_KV": "1",
+    "GGML_VK_ALLOW_SYSMEM_FALLBACK": "1",
+    "HSA_OVERRIDE_GFX_VERSION": "9.0.6",
+    "HSA_ENABLE_SDMA": "0",
+    "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/radeon_icd.x86_64.json",
+    "VK_DRIVER_FILES": "/usr/share/vulkan/icd.d/radeon_icd.x86_64.json"
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "prefisso": {
+    "coppie_di_newline_ricomposte": 16,
+    "fonte": "Tokenizzazione dei frammenti testuali SSE. Ricostruzione, senza ID originali.",
+    "prompt_api": 88,
+    "prompt_ricostruito": 88,
+    "totale_api": 2102,
+    "totale_ragionamento_ricostruito": 1122,
+    "chiusura_ragionamento": 1,
+    "totale_risposta_ricostruita": 890,
+    "totale_testo_tokenizzato_in_blocco": 2099,
+    "totale_ricostruito_senza_eog": 2101,
+    "ipotesi_eog": {
+      "id": 248046,
+      "testo": "<|im_end|>"
+    },
+    "residuo_api_con_eog_ipotizzato": 0,
+    "prefisso_punto_misura": 1906,
+    "ultimo_token_riprodotto": {
+      "id": 2972,
+      "byte": " **"
+    },
+    "alternativi": {
+      "entro venerdì": {
+        "primo_id": 169943,
+        "primi_byte": "entro",
+        "id_suffisso": [
+          169943,
+          184880,
+          220,
+          16,
+          18,
+          173942,
+          332
+        ],
+        "confine_bpe_stabile": true
+      },
+      "da venerdì": {
+        "primo_id": 3131,
+        "primi_byte": "da",
+        "id_suffisso": [
+          3131,
+          184880,
+          220,
+          16,
+          18,
+          173942,
+          332
+        ],
+        "confine_bpe_stabile": true
+      },
+      "a partire da venerdì": {
+        "primo_id": 64,
+        "primi_byte": "a",
+        "id_suffisso": [
+          64,
+          174400,
+          2899,
+          184880,
+          220,
+          16,
+          18,
+          173942,
+          332
+        ],
+        "confine_bpe_stabile": true
+      }
+    },
+    "delta_sse": {
+      "('role', 'content')": 1,
+      "('reasoning_content',)": 1110,
+      "('content',)": 890,
+      "()": 1
+    }
+  }
+}

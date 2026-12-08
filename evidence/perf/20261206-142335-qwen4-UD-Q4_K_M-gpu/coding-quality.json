@@ -1,0 +1,11 @@
+{
+  "model_tests_syntax_error": {
+    "line": 78,
+    "message": "expected '('",
+    "source": "def test_puts Ripetuti_stessa_chiave():"
+  },
+  "model_test_inconsistent_expectation": "test_chiavi_hashable_tuple_string_int expects four keys retained at capacity three",
+  "implementation_passed_reference_operations": 3000,
+  "reference": "OrderedDict, capacities 1/2/7, seed 286",
+  "original_edited": false
+}

@@ -1,0 +1,37 @@
+{
+  "recorded_opencode_model": "qwen4-35b-a3b-abliterated",
+  "main_system_chars": 23284,
+  "tool_count": 12,
+  "same_default_tone_section": true,
+  "history_first_request_keys": [
+    "messages",
+    "model",
+    "stream",
+    "stream_options",
+    "tool_choice",
+    "tools"
+  ],
+  "built_in_4_line_advice": true,
+  "no_sampling_override": true,
+  "tool_names": [
+    "bash",
+    "edit",
+    "glob",
+    "grep",
+    "question",
+    "read",
+    "skill",
+    "task",
+    "todowrite",
+    "webfetch",
+    "websearch",
+    "write"
+  ],
+  "history_text_included_in_report": false,
+  "same_build_prompt_outside_env": true,
+  "same_skill_catalog": true,
+  "visible_answer_identical_to_gateway": true,
+  "visible_answer_characters": 412,
+  "backend_reasoning_characters": 26084,
+  "visible_answer_sha256": "02a5e219cea3770cdd7fb38b355e7f0a50361f7581453f13412e4ed5299d225f"
+}

@@ -1,0 +1,21 @@
+{
+  "lang": "it",
+  "token_position": 38,
+  "token": {
+    "id": 808,
+    "piece": " ne"
+  },
+  "backend_input": "vulkan",
+  "layer": 0,
+  "expert_ids": [
+    155,
+    146,
+    236,
+    240,
+    251,
+    97,
+    93,
+    129
+  ],
+  "down_input": "Independent F64 SwiGLU conversion to F32, same bytes for all backends."
+}

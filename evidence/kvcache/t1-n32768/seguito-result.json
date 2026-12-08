@@ -1,0 +1,28 @@
+{
+  "content": "```json\n{\n  \"pratica\": \"Ginestra\",\n  \"deposito\": \"Isernia\",\n  \"giacenza\": 35,\n  \"spiegazione\": \"La pratica Ginestra riguarda i timbri di ottone e si apre con una giacenza iniziale di 46 pezzi. Il verbale di trasferimento sposta il deposito competente a Isernia e registra l'evasione di 19 timbri dal lotto: 46 − 19 = 27 pezzi rimasti in giacenza. Il verbale di chiusura indica che il deposito «ne riacquista 8»: l'espressione non significa che ne restituisce o ne consume 8, bensì che il deposito riacquista, cioè ricompra/riscatta dall'esterno 8 dei medesimi timbri di ottone già usciti dal lotto, e che tale riacquisto è contabilizzato in giornata (ricezione immediata). Si tratta quindi di un movimento di ingresso, che accresce la giacenza: 27 + 8 = 35. La giacenza finale dei timbri di ottone alla chiusura della pratica è dunque di 35 pezzi. Le schede numerate 1–1005 e i controlli contrassegnati con «A» della scheda riepilogativa descrivono le verifiche per ufficio e per materiale e non incidono sul numero dei timbri di ottone.\"\n}\n```",
+  "reasoning": "We need to compute: initial 46 brass stamps. Transfer verbale: 19 shipped out from the lot. Closing verbale: the deposit \"ne riacquista 8\" and receives them same day. \"riacquista\" = buys back / repurchases 8 (re-acquires). So final = 46 - 19 + 8 = 35.\n\nDeposito: Isernia (from the transfer verbale, \"Il deposito competente diventa quello di Isernia\").\n\nPratica: Ginestra.\n\nSpiegazione in standard Italian: 46 initial, 19 shipped → 27 remaining, then 8 repurchased/returned (riacquistati = riscattati, riacquistati dal deposito, ricezione in giornata) → 35.\n\nAlso note the \"Controlli contrassegnati\" A's — maybe irrelevant. Note 54 A's? Doesn't matter for timbri. Let's produce.\n\n\"ne riacquista 8\" refers to the same brass stamps: the deposit redeems/repurchases 8 units previously dispatched, returning them into stock (ricezione in giornata = same day receipt). So it's an increase.\n\nFinal: 35.",
+  "timings": {
+    "cache_n": 32940,
+    "prompt_n": 88,
+    "prompt_ms": 1402.811,
+    "prompt_per_token_ms": 15.94103409090909,
+    "prompt_per_second": 62.73118759405224,
+    "predicted_n": 586,
+    "predicted_ms": 19447.297,
+    "predicted_per_token_ms": 33.243242735042735,
+    "predicted_per_second": 30.08130127287098
+  },
+  "usage": {
+    "completion_tokens": 586,
+    "prompt_tokens": 33028,
+    "total_tokens": 33614,
+    "prompt_tokens_details": {
+      "cached_tokens": 32940
+    }
+  },
+  "finish": "stop",
+  "done": true,
+  "elapsed_s": 20.916766729998926,
+  "first_reasoning_s": 1.4653325599992968,
+  "first_content_s": 10.14956962999895
+}

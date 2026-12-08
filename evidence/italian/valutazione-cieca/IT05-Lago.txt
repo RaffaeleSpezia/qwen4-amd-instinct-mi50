@@ -1,0 +1,40 @@
+## Che cosa si può dedurre davvero dall'avviso
+
+L'unica informazione certa è una: **«non prima di venerdì» fissa un limite minimo**. Quindi l'ascensore non funzionerà certainly giovedì e nei giorni precedenti.
+
+Sul resto l'avviso **non dice nulla**, e in particolare non dice nulla proprio sul punto che interessa al vicino, cioè **venerdì mattina**:
+
+- **Non stabilisce un'ora.** "Venerdì" può significare venerdì sera, o venerdì alle 23:59. Il trasloco di venerdì mattina potrebbe benissimo trovarsi ancora in una finestra in cui l'ascensore è fermo.
+- **Non garantisce il funzionamento.** "Non prima di" lascia aperta la possibilità che il ripristino slitti a sabato o oltre: l'arrivo dei ricambi, per esempio, non dipende dal condominio.
+- **Non identifica il venerdì.** Se il cartello è esposto, poniamo, lunedì o martedì, si intende il venerdì successivo; ma se fosse esposto di venerdì stesso, potrebbe anche trattarsi del venerdì seguente. Va messo il numero.
+- **Non dice se il servizio sarà completo.** A volte un ascensore "rientra in servizio" in via parziale (una sola cabina su due, o solo per determinati piani).
+- **Non dice se è fermo per manutenzione programmata o per guasto**, cosa che cambia molto le aspettative sui tempi.
+
+C'è però un indizio di tipo "pragmatico": chi scrive "non prima di venerdì" di solito sta riferendo una stima dei tecnici, e una stima espressa in quei termini fa pensare che **venerdì sia il giorno previsto**. È un'indicazione plausibile, non una certezza: chi organizza un trasloco non dovrebbe basarcisi.
+
+**Conclusione per il vicino:** dall'avviso non può dedurre che venerdì mattina l'ascensore sarà funzionante. Deve chiedere conferma all'amministratore (o direttamente alla ditta) e, nel frattempo, prevedere un piano B: trasloco in orario successivo, più persone per portare le scatole a mano, conferma scritta della ditta di traslochi sulla disponibilità di un secondo intervento.
+
+---
+
+## Una formulazione più chiara
+
+Un cartello utile deve rispondere a: *quale* ascensore, *da quando* è fermo, *quando* torna (data con giorno e mese + ora), *cosa succede* se slitta, *chi chiamare*, *quando è stato aggiornato*.
+
+**Se l'orario è già noto:**
+
+> **ASCENSORE IN MANUTENZIONE**
+> L'ascensore (cabina 1, scala A) è fuori servizio da giovedì 12 giugno per manutenzione.
+> **Tornerà in servizio venerdì 13 giugno alle ore 14:00.**
+> Ultimo aggiornamento: 11 giugno, ore 18:00.
+> Informazioni: amministratore, tel. 333/… – mail …
+
+**Se l'orario non è ancora noto (il caso più probabile):**
+
+> **ASCENSORE FUORI SERVIZIO**
+> L'ascensore (cabina 1, scala A) è fermo dal 12 giugno per sostituzione del quadro elettrico.
+> La ditta prevede il ripristino **entro venerdì 13 giugno**; **l'orario preciso non è ancora confermato** e potrebbe slittare.
+> **Vi aggiorniamo entro giovedì 12, ore 20:00**, con l'esito del controllo tecnico.
+> Per informazioni urgenti (mobili pesanti, persone con difficoltà a muoversi): amministratore, tel. 333/… – mail …
+> Ultimo aggiornamento: 11 giugno, ore 18:00.
+
+**Perché questa versione funziona:** la data è assoluta (niente "venerdì" sospeso), si dichiara esplicitamente il grado di incertezza invece di celarlo, si mette un *vincolo proprio* ("vi aggiorniamo entro…") che rende l'avviso verificabile nel tempo, e si dà un canale per le esigenze particolari — che è esattamente il tipo di informazione di cui il vicino col trasloco ha bisogno.

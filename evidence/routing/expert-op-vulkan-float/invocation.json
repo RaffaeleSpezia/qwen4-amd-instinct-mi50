@@ -1,0 +1,19 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0-5",
+    "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261207-qwen4-routing/expert_op",
+    "Vulkan0",
+    "/mnt/raid0/llm/models/qwen4-35b-a3b-abliterated-sc117/UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf",
+    "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261207-qwen4-routing/expert-op-input",
+    "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261207-qwen4-routing/expert-op-vulkan-float"
+  ],
+  "environment": {
+    "HIP_VISIBLE_DEVICES": "0",
+    "LD_LIBRARY_PATH": "/home/lele/ai-provider/runtimes/mi50-vulkan-mapped-kv",
+    "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/radeon_icd.x86_64.json",
+    "VK_DRIVER_FILES": "/usr/share/vulkan/icd.d/radeon_icd.x86_64.json",
+    "GGML_VK_DISABLE_INTEGER_DOT_PRODUCT": "1"
+  }
+}

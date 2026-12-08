@@ -1,0 +1,74 @@
+{
+  "coppie_di_newline_ricomposte": 16,
+  "fonte": "Tokenizzazione dei frammenti testuali SSE. Ricostruzione, senza ID originali.",
+  "prompt_api": 88,
+  "prompt_ricostruito": 88,
+  "totale_api": 2102,
+  "totale_ragionamento_ricostruito": 1122,
+  "chiusura_ragionamento": 1,
+  "totale_risposta_ricostruita": 890,
+  "totale_testo_tokenizzato_in_blocco": 2099,
+  "totale_ricostruito_senza_eog": 2101,
+  "ipotesi_eog": {
+    "id": 248046,
+    "testo": "<|im_end|>"
+  },
+  "residuo_api_con_eog_ipotizzato": 0,
+  "prefisso_punto_misura": 1906,
+  "ultimo_token_riprodotto": {
+    "id": 2972,
+    "byte": " **"
+  },
+  "alternativi": {
+    "entro venerdì": {
+      "primo_id": 169943,
+      "primi_byte": "entro",
+      "id_suffisso": [
+        169943,
+        184880,
+        220,
+        16,
+        18,
+        173942,
+        332
+      ],
+      "confine_bpe_stabile": true
+    },
+    "da venerdì": {
+      "primo_id": 3131,
+      "primi_byte": "da",
+      "id_suffisso": [
+        3131,
+        184880,
+        220,
+        16,
+        18,
+        173942,
+        332
+      ],
+      "confine_bpe_stabile": true
+    },
+    "a partire da venerdì": {
+      "primo_id": 64,
+      "primi_byte": "a",
+      "id_suffisso": [
+        64,
+        174400,
+        2899,
+        184880,
+        220,
+        16,
+        18,
+        173942,
+        332
+      ],
+      "confine_bpe_stabile": true
+    }
+  },
+  "delta_sse": {
+    "('role', 'content')": 1,
+    "('reasoning_content',)": 1110,
+    "('content',)": 890,
+    "()": 1
+  }
+}

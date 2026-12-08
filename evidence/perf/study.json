@@ -1,0 +1,229 @@
+{
+  "status": "q4_mapped_kv_throughput_validated",
+  "production_changed": true,
+  "model": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+  "revision": "e37cb4dda0a125f1c3e62d882235c7513ee670f6",
+  "hardware": {
+    "gpu": "MI50 32 GiB gfx906",
+    "cpu": "2 x Xeon E5-2620 v2, AVX, no AVX2",
+    "host_ram_gib": 168,
+    "ram_available_before_probe_gib": 164,
+    "pcie_host_link": "PCIe 3 x16 (8 GT/s); internal downstream links report 16 GT/s",
+    "gpu_numa_node": 0
+  },
+  "constraints": {
+    "minimum_decode_tok_s": 10,
+    "preferred_decode_tok_s": 20,
+    "native_qwen4_context": 1048576,
+    "native_baseline_context": 262144,
+    "reasoning": "model default/high, preserve history",
+    "generation_cap": null,
+    "inference_timeout": null,
+    "no_silent_precision_changes": true,
+    "qwen4_initial_kv": "FP16"
+  },
+  "candidate_sizes_decimal_gb": {
+    "Q5_weights": 43.198980896,
+    "Q8_weights": 62.290657568,
+    "vision": 0.902822144
+  },
+  "qwen4_memory_estimate_not_measurement": {
+    "fp16_attention_plus_index_gib": 25,
+    "excludes": [
+      "recurrent state",
+      "compute buffers",
+      "model weights",
+      "vision",
+      "optional MTP"
+    ],
+    "implication": "Full native context requires substantial expert offload; model size alone does not establish feasibility."
+  },
+  "matrix": [
+    {
+      "name": "baseline",
+      "purpose": "Existing pippo38 production precision/runtime, identical comparison prompts"
+    },
+    {
+      "name": "cpu-experts",
+      "purpose": "All routed experts and PLE in RAM; non-expert work on MI50"
+    },
+    {
+      "name": "gpu-cache",
+      "purpose": "Same weights; vary GPU expert cache and share of misses computed by CPU"
+    },
+    {
+      "name": "gpu-cache-numa0",
+      "purpose": "Place RAM and CPU threads on the GPU-local socket"
+    },
+    {
+      "name": "selective-expert-offload",
+      "purpose": "Keep as many static experts in VRAM as native context permits"
+    },
+    {
+      "name": "MTP",
+      "purpose": "Measure integrated speculative head if full native context fits, with same precision"
+    }
+  ],
+  "historical_tests": {
+    "source": "/home/lele/ai-provider/README.md",
+    "cpu_glm_decode_tok_s": {
+      "node0_6threads": 4.6,
+      "node0_12threads": 5.4,
+      "interleave_12threads": 4.5,
+      "interleave_24threads": 1.1
+    },
+    "caveat": "Different model; CPU figures do not predict Qwen4 MoE speed. Old confronto_runtime.py imposed output caps; affected quality/completion results require re-evaluation."
+  },
+  "sources": [
+    "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+    "https://unsloth.ai/docs/models/qwen4",
+    "https://github.com/ggml-org/llama.cpp/blob/master/docs/moe-cache.md",
+    "https://github.com/xxDoman/strata-gfx906/blob/master/README.md",
+    "https://github.com/Martin1701/MI50-llama.cpp/blob/master/README.md",
+    "https://github.com/MrLordCat/llama.cpp-rdna-lab/blob/master/docs/RESULTS.md"
+  ],
+  "source_assessment": {
+    "Strata_prebuilt": "AVX2 baseline incompatible with these CPUs; would require a separately checked AVX build",
+    "rdna_lab": "RDNA-specific kernels, different hardware and altered cache precision; no MI50 performance claim",
+    "MI50_fork": "Potential later comparison; published context/precision/clock settings differ from this server",
+    "native_moe_cache": "Implemented in installed source/runtime; actual Qwen4 HIP support and throughput still need local validation"
+  },
+  "baseline_result": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-103009-pippo38/result.json",
+  "baseline_review": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-103009-pippo38/review.json",
+  "baseline_summary": {
+    "coding_decode_tok_s": 23.51610947532205,
+    "coding_completion_tokens": 7516,
+    "coding_total_s": 320.63920554,
+    "context_15970_decode_tok_s": 21.447360343650924,
+    "context_15970_prefill_tok_s": 229.1181476350115,
+    "retrieval_pass": true,
+    "native_context": 262144,
+    "repetitions": 1
+  },
+  "download_status": {
+    "UD-Q4_K_M": "complete, SHA256 verified",
+    "UD-Q5_K_XL": "complete, SHA256 verified",
+    "vision": "complete, SHA256 verified"
+  },
+  "selected_quant": "UD-Q5_K_XL",
+  "production_changes": [
+    "Gateway response audit writes are grouped off the event loop",
+    "Slot cache files have distinct names per committed generation",
+    "Pippo38 restores native cache across unloads after a verified follow-up with 16304 cached tokens",
+    "Managed gateway requests wait for the MI50 lock and release cancelled waiters"
+  ],
+  "comparison": "/home/lele/ai-provider/experiments/qwen4-20261206/comparison.json",
+  "pippo_native_slot_benchmark": "/home/lele/ai-provider/experiments/qwen4-20261206/pippo-slot-comparison.json",
+  "production_validation": {
+    "gateway_tests": 11,
+    "slot_cache_tests": 4,
+    "live_wait_cancel": "passed",
+    "live_stream_evidence": "/home/lele/ai-provider/experiments/qwen4-20261206/pippo-gateway-proof.json"
+  },
+  "q4_decision": {
+    "reviewed_at": "2026-12-06T14:10:46.701283+01:00",
+    "summary": "/home/lele/ai-provider/experiments/qwen4-20261206/comparison-q4.json",
+    "minimum_decode_tok_s": 10,
+    "desired_decode_tok_s": 15,
+    "workload": "single arithmetic prompt, native context and FP16 KV",
+    "automated_inference_queue": "stopped",
+    "production_choice": "retain Pippo38",
+    "completed": [
+      {
+        "profile": "kv-ram-ubatch1",
+        "generated": 1381,
+        "decode_tok_s": 0.6644787375276096,
+        "duration_s": 2163.8303430529995,
+        "time_to_visible_content_s": 895.5715777059995,
+        "finish": [
+          "stop"
+        ],
+        "answer": 278,
+        "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-132459-qwen4-UD-Q4_K_M-host-kv"
+      },
+      {
+        "profile": "vulkan-gpu-system-memory",
+        "generated": 927,
+        "decode_tok_s": 3.357919894674165,
+        "duration_s": 286.9023861250007,
+        "time_to_visible_content_s": 168.6057846549993,
+        "finish": [
+          "stop"
+        ],
+        "answer": 278,
+        "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-140332-qwen4-UD-Q4_K_M-gpu"
+      }
+    ],
+    "observations": [
+      "ROCm mean includes compiler contention; without the compiler a 20-second window measured 1.00 token/s.",
+      "Vulkan ran without the concurrent compiler, answered 278 twice and drifted into dialect.",
+      "GPU backend requested 21657.75 MiB of weights and 25600 MiB of FP16 KV including the index. The test did not attribute execution time per kernel."
+    ],
+    "superseded_by": "q4_mapped_kv"
+  },
+  "q4_mapped_kv": {
+    "model": "UD-Q4_K_M",
+    "context": 1048576,
+    "kv": "FP16",
+    "baseline_screen_tok_s": 3.357919894674165,
+    "mapped_screen_tok_s": 37.59327374325808,
+    "same_message_sha256": "4870119bd7a282d660c9d1709315cd98a327918b1c4c6e01994d2d8bbe65ec7b",
+    "baseline_run": "runs/20261206-140332-qwen4-UD-Q4_K_M-gpu",
+    "mapped_run": "runs/20261206-141838-qwen4-UD-Q4_K_M-gpu",
+    "profile": "runs/20261206-141309-qwen4-UD-Q4_K_M-gpu/transfer-profile.json",
+    "implementation": "build-74e7f44/vulkan-mapped-kv/mapped-kv.patch",
+    "runtime_sha256": "7de04b1834eee0b4c80da5fc5edb5f13a8905e11ac244d7d6ff3d92c81446cbb",
+    "test_args": [
+      "--profile",
+      "gpu",
+      "--runtime",
+      "mi50-vulkan",
+      "--vk-system-memory",
+      "--vk-mapped-kv",
+      "--host-mmproj",
+      "--ubatch",
+      "32"
+    ],
+    "decode_median_vram_gib": 24.059,
+    "decode_median_gtt_gib": 25.528,
+    "status": "throughput_validated_generated_test_suite_defective",
+    "validation_run": "runs/20261206-142335-qwen4-UD-Q4_K_M-gpu",
+    "validation": [
+      {
+        "task": "coding",
+        "prompt_tokens": 77,
+        "generated": 6124,
+        "decode_tok_s": 33.32883033964087,
+        "prefill_tok_s": 63.143013184589165,
+        "elapsed_s": 184.94661457599796,
+        "first_content_s": 107.41143605199977
+      },
+      {
+        "task": "long-context",
+        "prompt_tokens": 15940,
+        "generated": 971,
+        "decode_tok_s": 31.93360443975865,
+        "prefill_tok_s": 182.3648123868221,
+        "elapsed_s": 118.44192856999871,
+        "first_content_s": 110.4068367209984
+      }
+    ],
+    "startup_seconds": [
+      239.70836720100124,
+      53.7580196279996
+    ],
+    "coding_quality": {
+      "model_tests_syntax_error": {
+        "line": 78,
+        "message": "expected '('",
+        "source": "def test_puts Ripetuti_stessa_chiave():"
+      },
+      "model_test_inconsistent_expectation": "test_chiavi_hashable_tuple_string_int expects four keys retained at capacity three",
+      "implementation_passed_reference_operations": 3000,
+      "reference": "OrderedDict, capacities 1/2/7, seed 286",
+      "original_edited": false
+    },
+    "long_context_exact_note": true,
+    "scope": "One run per workload. The benchmark preceded deployment of this mapped-KV profile on 2026-12-06. Full-window and tool-call quality were not benchmarked in that run."
+  }
+}

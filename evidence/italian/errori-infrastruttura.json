@@ -1,0 +1,17 @@
+[
+  {
+    "file": "risposte/Prato",
+    "instance": {
+      "directory": "server-rocm-ub32-131549",
+      "pid": 344223,
+      "ubatch": 32,
+      "backend": "rocm"
+    },
+    "errore": {
+      "type": "RemoteProtocolError",
+      "message": "peer closed connection without sending complete message body (incomplete chunked read)"
+    },
+    "finish": null,
+    "content_received": false
+  }
+]

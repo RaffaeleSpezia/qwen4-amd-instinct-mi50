@@ -1,0 +1,6 @@
+{
+  "directory": "server-rocm-ub32-131549",
+  "pid": 344223,
+  "ubatch": 32,
+  "backend": "rocm"
+}

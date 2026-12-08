@@ -1,0 +1,11 @@
+{
+  "n_token": 248320,
+  "hidden": 2048,
+  "weights": "Q8_0",
+  "max_abs_error": 1.9651030900291744e-06,
+  "mean_abs_error": 1.9175277277258373e-07,
+  "relative_l2": 1.0837716929429569e-07,
+  "argmax_cpu": 169943,
+  "argmax_vulkan": 169943,
+  "top20_same_order": true
+}

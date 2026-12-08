@@ -1,0 +1,22 @@
+{
+  "runner_pid": 245271,
+  "process_executable": "/home/lele/ai-provider/runtimes/mi50-vulkan-mapped-kv/llama-server",
+  "environment": {
+    "GGML_VK_DISABLE_INTEGER_DOT_PRODUCT": "1",
+    "GGML_VK_ALLOW_SYSMEM_FALLBACK": "1",
+    "GGML_VK_MAPPED_KV": "1"
+  },
+  "n_ctx": 1048576,
+  "n_predict": -1,
+  "ubatch_size": 32,
+  "reasoning_effort": "high",
+  "reasoning_budget": -1,
+  "inference_timeout": -1,
+  "cache_k": "f16",
+  "cache_v": "f16",
+  "request_sha256_in_both_gateway_audits": "8281e2d4bd5eb13205d939cbbc61c171eda5fc1ccbc3fa55506246bc83e181c5",
+  "unchanged_request_ids": [
+    "45c05f500af046c48ba019729cb9f986",
+    "aaafc8b2f1664a32abb446b58a3631db"
+  ]
+}

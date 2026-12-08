@@ -1,0 +1,25 @@
+{
+  "finish_reasons": [
+    "stop"
+  ],
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 70,
+    "prompt_ms": 1763.484,
+    "prompt_per_token_ms": 25.19262857142857,
+    "prompt_per_second": 39.69415089674758,
+    "predicted_n": 1248,
+    "predicted_ms": 34027.775,
+    "predicted_per_token_ms": 27.287710505212512,
+    "predicted_per_second": 36.64653360379866
+  },
+  "usage": {
+    "completion_tokens": 1248,
+    "prompt_tokens": 70,
+    "total_tokens": 1318,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "gateway_wall_seconds_including_load": 83.29730029799975
+}

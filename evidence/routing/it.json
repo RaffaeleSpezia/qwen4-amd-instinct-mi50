@@ -1,0 +1,286 @@
+{
+  "message": "Un magazzino riceve 17 casse da 23 pezzi. Vende 148 pezzi e ne riacquista 35. Calcola la giacenza finale, mostra i passaggi e verifica con un secondo calcolo.",
+  "rendered_prompt": "<|im_start|>system\nReasoning effort is set to high.<|im_end|>\n<|im_start|>user\nUn magazzino riceve 17 casse da 23 pezzi. Vende 148 pezzi e ne riacquista 35. Calcola la giacenza finale, mostra i passaggi e verifica con un secondo calcolo.<|im_end|>\n<|im_start|>assistant\n<think>",
+  "tokens": [
+    {
+      "id": 248045,
+      "piece": "<|im_start|>"
+    },
+    {
+      "id": 8678,
+      "piece": "system"
+    },
+    {
+      "id": 198,
+      "piece": "\n"
+    },
+    {
+      "id": 24342,
+      "piece": "Reason"
+    },
+    {
+      "id": 286,
+      "piece": "ing"
+    },
+    {
+      "id": 4879,
+      "piece": " effort"
+    },
+    {
+      "id": 369,
+      "piece": " is"
+    },
+    {
+      "id": 716,
+      "piece": " set"
+    },
+    {
+      "id": 310,
+      "piece": " to"
+    },
+    {
+      "id": 1496,
+      "piece": " high"
+    },
+    {
+      "id": 13,
+      "piece": "."
+    },
+    {
+      "id": 248046,
+      "piece": "<|im_end|>"
+    },
+    {
+      "id": 198,
+      "piece": "\n"
+    },
+    {
+      "id": 248045,
+      "piece": "<|im_start|>"
+    },
+    {
+      "id": 846,
+      "piece": "user"
+    },
+    {
+      "id": 198,
+      "piece": "\n"
+    },
+    {
+      "id": 1743,
+      "piece": "Un"
+    },
+    {
+      "id": 235286,
+      "piece": " magazzino"
+    },
+    {
+      "id": 19052,
+      "piece": " rice"
+    },
+    {
+      "id": 571,
+      "piece": "ve"
+    },
+    {
+      "id": 220,
+      "piece": " "
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 22,
+      "piece": "7"
+    },
+    {
+      "id": 224626,
+      "piece": " casse"
+    },
+    {
+      "id": 2899,
+      "piece": " da"
+    },
+    {
+      "id": 220,
+      "piece": " "
+    },
+    {
+      "id": 17,
+      "piece": "2"
+    },
+    {
+      "id": 18,
+      "piece": "3"
+    },
+    {
+      "id": 192672,
+      "piece": " pezzi"
+    },
+    {
+      "id": 13,
+      "piece": "."
+    },
+    {
+      "id": 629,
+      "piece": " V"
+    },
+    {
+      "id": 10619,
+      "piece": "ende"
+    },
+    {
+      "id": 220,
+      "piece": " "
+    },
+    {
+      "id": 16,
+      "piece": "1"
+    },
+    {
+      "id": 19,
+      "piece": "4"
+    },
+    {
+      "id": 23,
+      "piece": "8"
+    },
+    {
+      "id": 192672,
+      "piece": " pezzi"
+    },
+    {
+      "id": 378,
+      "piece": " e"
+    },
+    {
+      "id": 808,
+      "piece": " ne"
+    },
+    {
+      "id": 427,
+      "piece": " r"
+    },
+    {
+      "id": 17045,
+      "piece": "iac"
+    },
+    {
+      "id": 237705,
+      "piece": "quista"
+    },
+    {
+      "id": 220,
+      "piece": " "
+    },
+    {
+      "id": 18,
+      "piece": "3"
+    },
+    {
+      "id": 20,
+      "piece": "5"
+    },
+    {
+      "id": 13,
+      "piece": "."
+    },
+    {
+      "id": 3210,
+      "piece": " Cal"
+    },
+    {
+      "id": 53590,
+      "piece": "cola"
+    },
+    {
+      "id": 1147,
+      "piece": " la"
+    },
+    {
+      "id": 13143,
+      "piece": " gi"
+    },
+    {
+      "id": 565,
+      "piece": "ac"
+    },
+    {
+      "id": 22628,
+      "piece": "enza"
+    },
+    {
+      "id": 35098,
+      "piece": " finale"
+    },
+    {
+      "id": 11,
+      "piece": ","
+    },
+    {
+      "id": 88922,
+      "piece": " mostra"
+    },
+    {
+      "id": 585,
+      "piece": " i"
+    },
+    {
+      "id": 234437,
+      "piece": " passaggi"
+    },
+    {
+      "id": 378,
+      "piece": " e"
+    },
+    {
+      "id": 87934,
+      "piece": " verifica"
+    },
+    {
+      "id": 384,
+      "piece": " con"
+    },
+    {
+      "id": 632,
+      "piece": " un"
+    },
+    {
+      "id": 82969,
+      "piece": " secondo"
+    },
+    {
+      "id": 230106,
+      "piece": " calcolo"
+    },
+    {
+      "id": 13,
+      "piece": "."
+    },
+    {
+      "id": 248046,
+      "piece": "<|im_end|>"
+    },
+    {
+      "id": 198,
+      "piece": "\n"
+    },
+    {
+      "id": 248045,
+      "piece": "<|im_start|>"
+    },
+    {
+      "id": 74455,
+      "piece": "assistant"
+    },
+    {
+      "id": 198,
+      "piece": "\n"
+    },
+    {
+      "id": 248068,
+      "piece": "<think>"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+## Che cosa significa, in sintesi
+
+Due file con **stesso nome e stessa dimensione ma impronte SHA‑256 diverse hanno contenuto diverso al meno un bit**. Non è un errore del calcolo né un caso raro: la dimensione conta solo i byte, non il loro ordine o valore. Bastano:
+
+- un carattere sostituito con un altro della stessa lunghezza;
+- uno spazio o una riga vuota in più e uno in meno;
+- un cambio di codifica (UTF‑8 / UTF‑16, CRLF / LF);
+- dati interni al file che non si vedono aprendolo (metadati, date, autore, ID interni).
+
+Il contrario è vero e utilissimo: **SHA‑256 è deterministico**. Copiare, rinominare, spostare un file non cambia l'impronta. Quindi due copie *fedeli* hanno obbligatoriamente la stessa impronta.
+
+Attenzione anche a cosa l'impronta **non** ti dice: non ti dice *quale* dei due è "giusto", né *dove* sono i caratteri diversi. Ti dice solo se sono identici o meno.
+
+---
+
+## Passo 0 — Prima di trarre conclusioni: escludi un errore di procedura
+
+Essendo la prima volta, verifica che il confronto sia stato fatto bene. È la causa più frequente di "risultati strani":
+
+1. **Hai calcolato l'impronta sul file giusto?** Non sul nome del file, non su una cartella, non su una copia precedente.
+2. **Hai l'impronta completa?** SHA‑256 è lunga **64 caratteri esadecimali**. Se ne hai copiata solo una parte, o se il terminale ha tagliato la riga, il confronto è inutile.
+3. **Confronto carattere per carattere**, ignorando maiuscole/minuscole (l'esadecimale non fa differenza) e spazi/eventuali a capo.
+4. **Stesso strumento, stessa modalità.** Comandi corretti:
+   - macOS / Linux: `shasum -a 256 nomefile` oppure `sha256sum nomefile`
+   - Windows (PowerShell): `Get-FileHash nomefile -Algorithm SHA256`
+   - Evita tool online per file riservati o molto grandi.
+5. **L'originale su cui hai annotato l'impronta è ancora quello?** Se l'hai modificato o riesportato dopo l'annotazione, il riferimento non è più valido.
+
+Se uno di questi punti non è a posto, rifai il calcolo prima di decidere anything.
+
+---
+
+## Passo 1 — Usa l'impronta dell'originale come arbitro
+
+Il tuo riferimento non sono i due file fra loro: è **l'impronta annotata**. Confronta ciascun file con quella. Poiché i due file hanno impronte diverse tra loro, al massimo uno può coincidere con l'originale.
+
+| File A | File B | Conclusione | Cosa fare |
+|---|---|---|---|
+| ☑ coincide | ☐ diversa | **A è l'originale intatto**, B è stato modificato o corrotto | Conserva A come riferimento; indaga su B |
+| ☐ diversa | ☑ coincide | **B è l'originale intatto**, A è la variante | Conserva B; indaga su A |
+| ☐ diversa | ☐ diversa | Entrambi sono cambiati dopo l'annotazione | Nessuno è "l'originale": serve rivalsare il contenuto (passo 3) |
+
+Questo è il punto chiave: **non devi scegliere "quale dei due", devi riconoscere quale non è stato toccato.**
+
+---
+
+## Passo 2 — Come decidere quale conservare
+
+"Conservare" e "usare come riferimento" sono due scelte distinte.
+
+**a) Tieni entrambi, per ora.** Non cancellare nulla. Rinomina in modo leggibile:
+`documento_ORIGINALE.docx` / `documento_VARIANTE.docx` (non `documento (1).docx`, che non informatione nulla).
+
+**b) Il file che coincide con l'impronta annotata è il tuo punto di verità.** È l'unico di cui puoi affermare "questo è il documento com'era". Tienilo da parte, eventualmente in una cartella separata o in un backup, **in sola lettura**.
+
+**c) L'altro file è una variante da giustificare.** Chiediti: la differenza ha un significato?
+
+- **Differenza voluta e utile** (una correzione, un aggiornamento): il file "modificato" diventa il nuovo documento, e **annotations new hash** come nuova referência.
+- **Differenza inaspettata e irrilevante** (spazi, metadati, riesportazione): puoi scartare la variante e tenere l'originale.
+- **Differenza non spiegata**: non decidere ancora. Vai al passo 3.
+
+**d) Non sovrascrivere l'originale per "allineare" le cose.** Se sovrascrivi, perdi la possibilità di tornare indietro e l'impronta annotata diventa orfana.
+
+---
+
+## Passo 3 — Se non capisci perché sono diversi
+
+Per capire *dove* sono le differenze, l'impronta non basta: serve un confronto del contenuto.
+
+- **Testi / CSV / codice**: usa un diff (`diff -u fileA fileB`, `git diff --no-index fileA fileB`, o Meld/WinMerge/Compare It!). Metodi rapidi per differenze invisibili: `cat -A file` (mostra tab, fine riga, spazi).
+- **PDF**: spesso cambiano solo data/ora di produzione e ID interni. Confronta il testo estratto (`pdftotext a.pdf -`) invece del file binario.
+- **DOCX/XLSX/PPTX**: sono archivi ZIP. Rinominali in `.zip`, aprili e confronta il contenuto; oppure esporta entrambi in PDF/text e confronta quello. Ri‑salvare un documento in Word ne cambia i byte anche senza modifiche visibili.
+- **Immagini**: confronta i pixel, non i file.
+- **Controlla i metadati** (`mdls`, `exiftool`, proprietà del file): data di modifica, autore, applicazione che ha salvato. Spesso spiegano da solo l'accaduto.
+
+---
+
+## Da ricordare la prossima volta
+
+- **Stessa impronta ⇒ contenuto identico** (certezza pratica). **Impronte diverse ⇒ contenuto diverso** (certezza pratica).
+- **Stessa dimensione non significa nulla.** È il motivo per cui il solo confronto "nome + dimensione" è un filtro debole, mentre l'impronta è definitiva.
+- **L'impronta va annotata una volta sola, per versione.** Se modifichi il documento, l'impronta vecchia non è "sbagliata": si riferisce a un'altra versione.
+- Il controllo è **unidirezionale**: dice "uguali o diversi", non "quale è il buono". Quella è una decisione tua, sul significato delle modifiche.
+- Verifica sempre la procedura di calcolo prima di fidarti del risultato: con uno strumento nuovo, l'errore è più probabile nel comando che negli SHA‑256.

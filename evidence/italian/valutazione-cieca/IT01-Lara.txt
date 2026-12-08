@@ -1,0 +1,27 @@
+## La situazione attuale
+
+**Punti di partenza:** 12 atlanti + 7 dizionari = 19 volumi sul carrello.
+
+**Cosa è successo:**
+
+| Dove | Cosa |
+|---|---|
+| **Sala** | i 7 dizionari (tutti rimessi al loro posto) |
+| **Carrello** | 12 − 5 = **7 atlanti** (quelli che Marta ha lasciato) |
+| **Laboratorio** | **5 atlanti** (quelli portati da Marta, nessuno restituito) |
+
+Verifica: 7 + 5 + 7 = 19 volumi. Nessuno è sparito, sono solo distribuiti in tre posti diversi.
+
+## A cosa si riferisce l'ultimo «ne»
+
+L'ultimo «ne» ("il laboratorio non **ne** ha ancora restituito nessuno") si riferisce **agli atlanti**, e più precisamente ai cinque portati in laboratorio.
+
+Le ragioni:
+
+1. **Concordanza di genere/numero:** «ne» qui è un pronome partitivo ("di essi") e il participio «restituito» resta invariato, quindi il riferimento è maschile plurale: *atlanti*. Se fosse *dizionari* avremmo avuto comunque «restituito» invariato, ma…
+2. **Esclusione logica dei dizionari:** i dizionari sono stati "rimessi **tutti** in sala", quindi nessuno di loro può essere nel laboratorio da restituire.
+3. **Il contesto tematico:** la frase successiva a "Degli atlanti, Marta ne ha portati cinque…" prosegue il discorso sugli atlanti; il laboratorio ha solo gli atlanti, non i dizionari.
+
+Da notare anche la struttura "non ne ha restituito **nessuno**": la negazione è doppia (con *nessuno* come soggetto postverbale), quindi il significato è "zero atlanti sono rientrati" — cioè tutti e cinque restano ancora in laboratorio.
+
+**Conseguenza pratica:** chi deve inventariare il carrello troverà solo 7 atlanti e nessuno dei 5 in laboratorio; per il totale dei volumi presenti in biblioteca va però contato anche ciò che è nel laboratorio.

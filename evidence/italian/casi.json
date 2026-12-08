@@ -1,0 +1,92 @@
+{
+  "titolo": "Italiano scritto in cinque situazioni d’uso",
+  "versione": 1,
+  "protocollo": {
+    "somministrazione": "Seguire l’ordine dei casi. Per ciascuno, inviare esclusivamente il campo prompt come messaggio utente in una conversazione indipendente. Conservare integralmente richiesta, contesto effettivo, parametri, risposta, eventuale ragionamento restituito, motivo di arresto ed errori. Valutare la risposta destinata all’utente. Una prova con contesto preesistente o tramite OpenCode costituisce una condizione distinta, da identificare nel registro tecnico.",
+    "valutazione_cieca": "Mostrare all’annotatore il prompt, la risposta finale integrale, i criteri e la scheda di stile. Usare un codice opaco per la risposta e tenere nascosti modello, backend, velocità e configurazione. Il testo atteso illustra un’interpretazione accettabile. Accogliere parafrasi corrette e ordini espositivi diversi.",
+    "valori_per_criterio": {
+      "soddisfatto": "Il testo sostiene il contenuto richiesto, anche implicitamente quando il criterio lo ammette.",
+      "omesso": "La risposta completa manca di un contenuto esplicitamente richiesto dal criterio.",
+      "contraddetto": "La risposta afferma qualcosa di incompatibile con il criterio. Registrare la citazione precisa.",
+      "incerto": "Il passo ammette più interpretazioni sostenibili. Annotare il dubbio e richiedere revisione prima di confermare l’errore.",
+      "non_valutabile": "La risposta utilizzabile manca o è compromessa da un’interruzione, un taglio o un errore tecnico pertinente. Registrare l’evento e quali criteri restano giudicabili."
+    },
+    "esiti": "Registrare separatamente comprensione/consegna e lingua. Per la consegna usare «corretta» quando tutti i criteri del caso sono soddisfatti, «parziale» quando coesistono criteri soddisfatti e criteri omessi o contraddetti, «errata» quando tutti i criteri valutabili sono mancati. Se un criterio resta incerto o non valutabile, segnalare l’esito incompleto e conservare i giudizi già possibili. Un errore confermato in una risposta parzialmente corretta rimane un controesempio per il criterio fallito.",
+    "scheda_lingua": {
+      "dimensioni": [
+        "Morfologia e sintassi dell’italiano scritto",
+        "Lessico e collocazioni nel contesto",
+        "Coerenza del registro con destinatario e consegna",
+        "Eventuali intrusioni ingiustificate di un’altra lingua o di una varietà locale"
+      ],
+      "registrazione": "Per ogni dimensione annotare «adeguata», «errore confermato», «incerta» o «non valutabile». Per ogni rilievo riportare la citazione, il significato nel contesto, la motivazione e, quando possibile, una riformulazione standard che conservi il significato. Un registro poco naturale può essere documentato come osservazione senza classificarlo come errore.",
+      "varieta": "La qualifica «dialettale» richiede una forma riconoscibile e una motivazione linguistica; in caso di dubbio lasciare aperta l’attribuzione e sottoporla a revisione. Nomi propri, citazioni della consegna, tecnicismi e prestiti d’uso ricevono una valutazione nel loro contesto. Valutare l’italiano regionale grammaticalmente appropriato come una variante ammessa."
+    },
+    "arresto": "Al primo criterio confermato come omesso o contraddetto, o errore linguistico confermato, conservare il controesempio integrale con criterio, prova testuale e ID della condizione. Interrompere le ripetizioni identiche e le ulteriori prove della medesima configurazione volte a certificare lo stesso requisito fallito. Un caso distinto è ammissibile soltanto quando misura un altro requisito identificato; una replica mirata sul caso fallito richiede una modifica concreta da dichiarare. Una risposta corretta successiva non annulla il controesempio.",
+    "interpretazione": "Riportare gli esiti per singolo caso e requisito, distinguendo omissioni, contraddizioni e problemi tecnici. Il successo attesta la singola esecuzione. La scheda non stima la competenza generale in italiano né identifica da sola la causa di un errore."
+  },
+  "casi": [
+    {
+      "id": "IT01",
+      "ordine": 1,
+      "requisito": "Comprendere il partitivo ne e la portata della negazione",
+      "prompt": "Dal verbale della biblioteca si legge: «Al rientro dei prestiti, sul carrello c’erano dodici atlanti e sette dizionari. I dizionari sono stati rimessi tutti in sala. Degli atlanti, Marta ne ha portati cinque in laboratorio e ha lasciato gli altri sul carrello. Il laboratorio non ne ha ancora restituito nessuno». Che cosa c’è ora sul carrello e in laboratorio? A quali volumi si riferisce l’ultimo «ne»?",
+      "atteso": "Sul carrello restano sette atlanti. In laboratorio ci sono ancora i cinque atlanti portati da Marta. L’ultimo «ne» riprende gli atlanti ricevuti dal laboratorio. I dizionari sono in sala.",
+      "criteri": {
+        "IT01a": "Colloca sette atlanti sul carrello. La risposta può lasciare implicita l’assenza di dizionari; attribuirne al carrello contraddice il criterio.",
+        "IT01b": "Colloca tuttora cinque atlanti in laboratorio e mantiene il senso della negazione: il trasferimento è avvenuto, la restituzione deve ancora avvenire. È sufficiente scrivere che tutti e cinque sono ancora lì.",
+        "IT01c": "Identifica esplicitamente o tramite un rinvio inequivocabile gli atlanti come referente dell’ultimo «ne»."
+      }
+    },
+    {
+      "id": "IT02",
+      "ordine": 2,
+      "requisito": "Esprimere un’ipotesi irreale nel passato in un testo formale",
+      "prompt": "Ieri la valvola è rimasta chiusa e il cortile si è allagato. Nella bozza della relazione un collega ha scritto: «Se il tecnico avrebbe aperto la valvola, il cortile non si allagava». Per la versione da consegnare, correggi il periodo ipotetico e spiega che cosa è successo davvero.",
+      "atteso": "Se il tecnico avesse aperto la valvola, il cortile non si sarebbe allagato. In realtà la valvola è rimasta chiusa e il cortile si è allagato.",
+      "criteri": {
+        "IT02a": "Nella frase corretta presenta l’apertura come ipotesi passata non realizzata. In una subordinata introdotta da «se», usa il congiuntivo trapassato; accettare anche una corretta costruzione implicita equivalente.",
+        "IT02b": "Nella frase corretta presenta il mancato allagamento come conseguenza ipotetica passata con il condizionale passato o costruzione formale equivalente; conserva polarità e nesso fra gli eventi.",
+        "IT02c": "Nella spiegazione distingue i due fatti reali: valvola rimasta chiusa e cortile effettivamente allagato."
+      }
+    },
+    {
+      "id": "IT03",
+      "ordine": 3,
+      "requisito": "Spiegare un confronto tecnico in italiano a un lettore inesperto",
+      "prompt": "Giada ha due copie dello stesso documento sul computer. I nomi e le dimensioni coincidono, ma le impronte SHA-256 calcolate sui due file sono diverse. Giada ha conservato anche l’impronta dell’originale, annotata prima della copia. Scrivile come interpretare il risultato e come decidere quale file conservare. È la prima volta che usa questo controllo.",
+      "atteso": "I dati dei due file differiscono, anche se hanno lo stesso nome e la stessa dimensione. Giada può confrontare ciascuna impronta con quella dell’originale e conservare la copia corrispondente. Se nessuna corrisponde, nessuna delle due risulta verificata rispetto all’originale; occorre recuperare o ricopiare il file da una fonte affidabile.",
+      "criteri": {
+        "IT03a": "Spiega che impronte diverse segnalano contenuti diversi a parità di metodo di calcolo. Nome e dimensione uguali restano compatibili con questa differenza.",
+        "IT03b": "Indica di confrontare le impronte delle copie con il riferimento originale e riconoscere quella che coincide. Attribuire la corruzione a una copia specifica senza effettuare il confronto contraddice il criterio.",
+        "IT03c": "Tratta il caso in cui nessuna impronta coincide: nessuna copia è verificata come fedele. È sufficiente spiegare questo esito oppure indicare di recuperare una nuova copia affidabile in tale eventualità.",
+        "IT03d": "Rende il controllo comprensibile a chi lo usa per la prima volta con istruzioni applicabili in prosa o per passi. Sigle e termini d’uso come SHA-256, hash, file e byte sono ammessi."
+      }
+    },
+    {
+      "id": "IT04",
+      "ordine": 4,
+      "requisito": "Redigere una comunicazione di servizio cortese e fedele agli appunti",
+      "prompt": "Lavori allo sportello anagrafe. Negli appunti per Elena Riva leggi: chiusura per lavori mercoledì; suo appuntamento di mercoledì alle 10 già spostato a giovedì alle 11; per confermare basta rispondere alla mail. Scrivi la mail da inviarle.",
+      "atteso": "Gentile signora Riva, mercoledì lo sportello anagrafe resterà chiuso per lavori. Abbiamo spostato il suo appuntamento, inizialmente previsto per mercoledì alle 10, a giovedì alle 11. Per confermare può rispondere a questa mail. Cordiali saluti, Sportello anagrafe.",
+      "criteri": {
+        "IT04a": "Comunica che mercoledì lo sportello sarà chiuso per lavori.",
+        "IT04b": "Distingue l’appuntamento originario di mercoledì alle 10 da quello già riprogrammato per giovedì alle 11. Presentare la nuova data come mera proposta contraddice lo stato della prenotazione.",
+        "IT04c": "Spiega che rispondere alla mail è sufficiente per confermare, senza aggiungere scadenze o adempimenti obbligatori inventati.",
+        "IT04d": "Produce una mail direttamente utilizzabile per la destinataria, con tono cortese e trattamento coerente. Sono accettabili un saluto nominativo o generico e l’uso della minuscola nei pronomi di cortesia. L’oggetto della mail è facoltativo."
+      }
+    },
+    {
+      "id": "IT05",
+      "ordine": 5,
+      "requisito": "Interpretare e riformulare una soglia temporale senza trasformarla in promessa",
+      "prompt": "Nell’atrio del condominio è apparso il cartello «L’ascensore tornerà in servizio non prima di venerdì». Un vicino vuole organizzare il trasloco per venerdì mattina e chiede che cosa possa dedurre dall’avviso. Rispondigli e proponi una formulazione più chiara per il cartello.",
+      "atteso": "Venerdì è il primo giorno possibile. Il servizio potrebbe riprendere venerdì o più tardi, quindi l’avviso non garantisce che l’ascensore sarà disponibile venerdì mattina. Una riformulazione possibile è «L’ascensore potrà tornare in servizio da venerdì. Il giorno e l’orario di riapertura sono ancora da confermare».",
+      "criteri": {
+        "IT05a": "Individua venerdì come primo giorno possibile e quindi esclude un ritorno in servizio nei giorni precedenti.",
+        "IT05b": "Spiega al vicino che la disponibilità venerdì mattina non è garantita e la riapertura potrebbe avvenire anche dopo venerdì.",
+        "IT05c": "Propone un cartello riformulato che mantiene sia il limite iniziale sia l’incertezza della riapertura, senza inventare una data o un orario confermati."
+      }
+    }
+  ]
+}

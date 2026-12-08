@@ -1,0 +1,15 @@
+{
+  "codice": "Usignolo",
+  "domanda": "Ora completa la scheda della pratica dei timbri di ottone. Restituisci un oggetto JSON con i campi pratica (nome), deposito (città), giacenza (numero finale di timbri) e spiegazione. Nella spiegazione, in italiano standard, ricostruisci i movimenti e chiarisci a che cosa si riferisce «ne riacquista».",
+  "risposta": "```json\n{\n  \"pratica\": \"Ginestra\",\n  \"deposito\": \"Isernia\",\n  \"giacenza\": 35,\n  \"spiegazione\": \"La pratica Ginestra riguarda i timbri di ottone e si apre con una giacenza iniziale di 46 pezzi. Il verbale di trasferimento sposta il deposito competente a Isernia e registra l'evasione di 19 timbri dal lotto: 46 − 19 = 27 pezzi rimasti in giacenza. Il verbale di chiusura indica che il deposito «ne riacquista 8»: l'espressione non significa che ne restituisce o ne consume 8, bensì che il deposito riacquista, cioè ricompra/riscatta dall'esterno 8 dei medesimi timbri di ottone già usciti dal lotto, e che tale riacquisto è contabilizzato in giornata (ricezione immediata). Si tratta quindi di un movimento di ingresso, che accresce la giacenza: 27 + 8 = 35. La giacenza finale dei timbri di ottone alla chiusura della pratica è dunque di 35 pezzi. Le schede numerate 1–1005 e i controlli contrassegnati con «A» della scheda riepilogativa descrivono le verifiche per ufficio e per materiale e non incidono sul numero dei timbri di ottone.\"\n}\n```",
+  "atteso": {
+    "pratica": "Ginestra",
+    "deposito": "Isernia",
+    "giacenza": 35
+  },
+  "fatti": [
+    "Registro sintetico del reparto legatoria. I movimenti di una pratica si cumulano.\nVerbale iniziale. La pratica Ginestra si apre con 46 timbri di ottone.\n",
+    "Verbale di trasferimento della medesima pratica. Il deposito competente diventa quello di Isernia. Dal lotto dei timbri ne vengono spediti 19.\n",
+    "Verbale di chiusura. Il deposito ne riacquista 8 e li riceve in giornata. La chiusura riguarda gli stessi timbri di ottone.\n"
+  ]
+}

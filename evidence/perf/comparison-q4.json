@@ -1,0 +1,279 @@
+{
+  "quant": "UD-Q4_K_M",
+  "status": "q4_mapped_kv_above_target_quality_limits_documented",
+  "runs": [
+    {
+      "profile": "experts-ram",
+      "args": [
+        "--profile",
+        "cpu-experts",
+        "--ubatch",
+        "128"
+      ],
+      "screening": true,
+      "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-130811-qwen4-UD-Q4_K_M-cpu-experts",
+      "status": "failed",
+      "exit_code": 1,
+      "tests": []
+    },
+    {
+      "profile": "cache-1GiB",
+      "args": [
+        "--profile",
+        "gpu-cache",
+        "--cache-mib",
+        "1024",
+        "--ubatch",
+        "128"
+      ],
+      "screening": true,
+      "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-130935-qwen4-UD-Q4_K_M-gpu-cache",
+      "status": "failed",
+      "exit_code": 1,
+      "tests": []
+    },
+    {
+      "profile": "cache-2GiB-numa0",
+      "args": [
+        "--profile",
+        "gpu-cache-numa0",
+        "--cache-mib",
+        "2048",
+        "--ubatch",
+        "128"
+      ],
+      "screening": true,
+      "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-131043-qwen4-UD-Q4_K_M-gpu-cache-numa0",
+      "status": "failed",
+      "exit_code": 1,
+      "tests": []
+    },
+    {
+      "profile": "cache-2GiB-numa0-cpu50",
+      "args": [
+        "--profile",
+        "gpu-cache-numa0",
+        "--cache-mib",
+        "2048",
+        "--cpu-share",
+        "0.5",
+        "--ubatch",
+        "128"
+      ],
+      "screening": true,
+      "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-131144-qwen4-UD-Q4_K_M-gpu-cache-numa0",
+      "status": "failed",
+      "exit_code": 1,
+      "tests": []
+    },
+    {
+      "profile": "layers-split",
+      "args": [
+        "--profile",
+        "split",
+        "--gpu-layers",
+        "24",
+        "--host-expert-layers",
+        "30",
+        "--ubatch",
+        "128"
+      ],
+      "screening": true,
+      "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-131246-qwen4-UD-Q4_K_M-split",
+      "status": "failed",
+      "exit_code": 1,
+      "tests": []
+    },
+    {
+      "profile": "kv-ram",
+      "args": [
+        "--profile",
+        "host-kv",
+        "--ubatch",
+        "128"
+      ],
+      "screening": true,
+      "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-131516-qwen4-UD-Q4_K_M-host-kv",
+      "status": "failed",
+      "exit_code": 1,
+      "tests": []
+    },
+    {
+      "profile": "kv-ram-partial-experts",
+      "args": [
+        "--profile",
+        "host-kv",
+        "--host-expert-layers",
+        "12",
+        "--ubatch",
+        "64"
+      ],
+      "screening": true,
+      "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-131710-qwen4-UD-Q4_K_M-host-kv",
+      "status": "failed",
+      "exit_code": 1,
+      "tests": []
+    },
+    {
+      "profile": "experts-ram-ubatch16",
+      "args": [
+        "--profile",
+        "cpu-experts",
+        "--ubatch",
+        "16"
+      ],
+      "screening": true,
+      "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-132351-qwen4-UD-Q4_K_M-cpu-experts",
+      "status": "failed",
+      "exit_code": 1,
+      "tests": []
+    },
+    {
+      "profile": "kv-ram-ubatch1",
+      "args": [
+        "--profile",
+        "host-kv",
+        "--ubatch",
+        "1"
+      ],
+      "screening": true,
+      "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-132459-qwen4-UD-Q4_K_M-host-kv",
+      "status": "completed_pending_quality_review",
+      "exit_code": 0,
+      "tests": [
+        {
+          "task": "screen",
+          "elapsed_s": 2163.8303430529995,
+          "first_content_s": 895.5715777059995,
+          "gen_tok_s": 0.6644787375276096,
+          "prefill_tok_s": 0.8045595354344512,
+          "generated": 1381,
+          "finish": [
+            "stop"
+          ],
+          "visible_answer": true,
+          "screen_number_present": true,
+          "retrieval": null
+        }
+      ]
+    },
+    {
+      "profile": "vulkan-gpu-system-memory",
+      "args": [
+        "--profile",
+        "gpu",
+        "--runtime",
+        "mi50-vulkan",
+        "--vk-system-memory",
+        "--host-mmproj",
+        "--ubatch",
+        "32"
+      ],
+      "screening": true,
+      "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-140332-qwen4-UD-Q4_K_M-gpu",
+      "status": "completed_pending_quality_review",
+      "exit_code": 0,
+      "tests": [
+        {
+          "task": "screen",
+          "elapsed_s": 286.9023861250007,
+          "first_content_s": 168.6057846549993,
+          "gen_tok_s": 3.357919894674165,
+          "prefill_tok_s": 6.2940182280162755,
+          "generated": 927,
+          "finish": [
+            "stop"
+          ],
+          "visible_answer": true,
+          "screen_number_present": true,
+          "retrieval": null
+        }
+      ]
+    },
+    {
+      "profile": "vulkan-mapped-kv",
+      "args": [
+        "--profile",
+        "gpu",
+        "--runtime",
+        "mi50-vulkan",
+        "--vk-system-memory",
+        "--vk-mapped-kv",
+        "--host-mmproj",
+        "--ubatch",
+        "32"
+      ],
+      "screening": true,
+      "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-141838-qwen4-UD-Q4_K_M-gpu",
+      "status": "completed_pending_quality_review",
+      "exit_code": 0,
+      "tests": [
+        {
+          "task": "screen",
+          "elapsed_s": 25.830597463998856,
+          "first_content_s": 15.152190470998903,
+          "gen_tok_s": 37.59327374325808,
+          "prefill_tok_s": 59.026401666230996,
+          "generated": 927,
+          "finish": [
+            "stop"
+          ],
+          "visible_answer": true,
+          "screen_number_present": true,
+          "retrieval": null
+        }
+      ]
+    },
+    {
+      "profile": "vulkan-mapped-kv",
+      "args": [
+        "--profile",
+        "gpu",
+        "--runtime",
+        "mi50-vulkan",
+        "--vk-system-memory",
+        "--vk-mapped-kv",
+        "--host-mmproj",
+        "--ubatch",
+        "32"
+      ],
+      "screening": false,
+      "path": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-142335-qwen4-UD-Q4_K_M-gpu",
+      "status": "completed_pending_quality_review",
+      "exit_code": 0,
+      "tests": [
+        {
+          "task": "coding",
+          "elapsed_s": 184.94661457599796,
+          "first_content_s": 107.41143605199977,
+          "gen_tok_s": 33.32883033964087,
+          "prefill_tok_s": 63.143013184589165,
+          "generated": 6124,
+          "finish": [
+            "stop"
+          ],
+          "visible_answer": true,
+          "screen_number_present": null,
+          "retrieval": null
+        },
+        {
+          "task": "long-context",
+          "elapsed_s": 118.44192856999871,
+          "first_content_s": 110.4068367209984,
+          "gen_tok_s": 31.93360443975865,
+          "prefill_tok_s": 182.3648123868221,
+          "generated": 971,
+          "finish": [
+            "stop"
+          ],
+          "visible_answer": true,
+          "screen_number_present": null,
+          "retrieval": true
+        }
+      ]
+    }
+  ],
+  "decision_screen_tok_s": 37.59327374325808,
+  "throughput_candidate": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-142335-qwen4-UD-Q4_K_M-gpu",
+  "quality_review": "/home/lele/ai-provider/experiments/qwen4-20261206/runs/20261206-142335-qwen4-UD-Q4_K_M-gpu/coding-quality.json"
+}

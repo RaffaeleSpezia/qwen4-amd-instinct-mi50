@@ -1,0 +1,26 @@
+{
+  "entro venerdì": {
+    "id": "169943",
+    "bytes_hex": "656e74726f",
+    "rank_vulkan": "1",
+    "vulkan_f32": "24.676925659179688",
+    "cpu_dot_f64": "24.67692518223425",
+    "diff_vulkan_cpu": "4.7694543781062748e-07"
+  },
+  "da venerdì": {
+    "id": "3131",
+    "bytes_hex": "6461",
+    "rank_vulkan": "62",
+    "vulkan_f32": "11.406305313110352",
+    "cpu_dot_f64": "11.406305192133514",
+    "diff_vulkan_cpu": "1.2097683743661491e-07"
+  },
+  "a partire da venerdì": {
+    "id": "64",
+    "bytes_hex": "61",
+    "rank_vulkan": "23",
+    "vulkan_f32": "13.592872619628906",
+    "cpu_dot_f64": "13.592874584731996",
+    "diff_vulkan_cpu": "-1.9651030900291744e-06"
+  }
+}

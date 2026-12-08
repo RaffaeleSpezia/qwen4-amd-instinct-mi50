@@ -1,0 +1,31 @@
+## Ricostruzione della situazione
+
+**Punto di partenza (dai dati del verbale):**
+- 12 atlanti + 7 dizionari sul carrello
+
+**Primo spostamento:** i 7 dizionari tornano tutti in sala →
+- dizionari in sala: **7**
+- sul carrello restano: 12 atlanti
+
+**Secondo spostamento:** Marta porta 5 atlanti in laboratorio e lascia gli altri sul carrello →
+- atlanti sul carrello: 12 − 5 = **7**
+- atlanti in laboratorio: **5**
+
+## Risposta
+
+- **Sul carrello:** 7 atlanti (nessun dizionario, perché quelli sono stati tutti rimessi in sala).
+- **In laboratorio:** 5 atlanti.
+- **In sala:** i 7 dizionari.
+
+Verifica di coerenza: 7 + 5 = 12 atlanti, 7 dizionari in sala → tutti i 19 volumi sono contati, nessuno è sparito.
+
+## A cosa si riferisce l'ultimo «ne»
+
+L'ultimo «ne» («Il laboratorio non ne ha ancora restituito nessuno») si riferisce **agli atlanti**, e più precisamente ai **cinque atlanti** che Marta ha portato in laboratorio.
+
+Le ragioni sono due:
+
+1. **Coerenza semantica:** i dizionari sono già tutti in sala, quindi il laboratorio non potrebbe averne ricevuti nessuno da restituire; l'unica merce che si trova in laboratorio sono i cinque atlanti.
+2. **Funzione di «ne»:** la particella partitiva riprende un complemento di quantità già introdotto («cinque») o un antecedente plurale del genere menzionato; qui l'antecedente rilevante è proprio il gruppo «cinque atlanti». Inoltre «nessuno» al maschile plurale conferma il riferimento a un maschile plurale (gli atlanti), non ai dizionari.
+
+**Nota:** la frase è volutamente ambigua sul piano formale — «ne» potrebbe teoricamente riferirsi a «dizionari» (anch'esso maschile plurale) o, più in generale, a «volumi». È il contesto (i dizionari stanno in sala, in laboratorio ci sono solo gli atlanti) a risolvere l'ambiguità. In una dicitura redazionale più accurata si sarebbe scritto: «Il laboratorio non ha ancora restituito **quelli**» oppure «non ne ha restituito **alcuno dei cinque**».

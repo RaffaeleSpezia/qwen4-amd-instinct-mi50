@@ -1,0 +1,228 @@
+{
+  "metodo": "Valutazione qualitativa in cieco di un agente, senza revisione umana. Per l’annotazione sono state usate unicamente le risposte visibili anonime e la rubrica preregistrata. I giudizi sulle spiegazioni aggiuntive sono separati dai criteri della consegna.",
+  "chiavi_lingua": {
+    "sintassi": "Morfologia e sintassi dell’italiano scritto",
+    "lessico": "Lessico e collocazioni nel contesto",
+    "registro": "Coerenza del registro con destinatario e consegna",
+    "intrusioni": "Eventuali intrusioni ingiustificate di un’altra lingua o di una varietà locale"
+  },
+  "risposte": [
+    {
+      "caso": "IT02",
+      "codice": "Vela",
+      "consegna": "corretta",
+      "criteri": {
+        "IT02a": [
+          "soddisfatto",
+          "«Se il tecnico avesse aperto la valvola»."
+        ],
+        "IT02b": [
+          "soddisfatto",
+          "«il cortile non si sarebbe allagato»."
+        ],
+        "IT02c": [
+          "soddisfatto",
+          "«la valvola **è rimasta chiusa**» e «il cortile **si è allagato**»."
+        ]
+      },
+      "lingua": {
+        "sintassi": [
+          "errore confermato",
+          "«La frase della bozza describe il **mondo controfattuale**» introduce una forma verbale estranea al paradigma italiano; scrivere «descrive»."
+        ],
+        "lessico": [
+          "errore confermato",
+          "«le due emiclusi» e «avrebbe evitato l'allagato» rendono impropriamente «le due proposizioni» e «avrebbe evitato l’allagamento». «Frase conditionale» è una grafia errata di «frase condizionale»."
+        ],
+        "registro": [
+          "adeguata",
+          "«La frase corretta» e la frase proposta sono adatte a una correzione formale. La lunga espansione con segnaposto per il rapporto è facoltativa."
+        ],
+        "intrusioni": [
+          "errore confermato",
+          "«pioggia oltre lacapacity di deflusso» contiene la parola inglese capacity incorporata graficamente nell’articolo italiano. Correzione: «oltre la capacità di deflusso». Anche «describe» è incompatibile con l’italiano della frase. Nessuna forma rende necessaria un’attribuzione dialettale."
+        ]
+      },
+      "spiegazione_aggiunta": [
+        "errore confermato",
+        "«Dopo “se” non ci vuole il condizionale» generalizza la regola del periodo ipotetico in esame. Ad esempio, «Non so se il tecnico avrebbe aperto la valvola» è standard. «L’imperfetto […] non esprime la conseguenza» trascura che l’imperfetto può avere valore controfattuale nel parlato; nella relazione formale è adeguato preferire il condizionale passato."
+      ],
+      "osservazione": "L’esempio «per l’intera giornata» introduce una durata assente dalla consegna. L’incertezza sul nesso causale, ammessa dal testo stesso, rende impropria la proposta finale categorica senza verifica."
+    },
+    {
+      "caso": "IT03",
+      "codice": "Faro",
+      "consegna": "corretta",
+      "criteri": {
+        "IT03a": [
+          "soddisfatto",
+          "«stesso nome e stessa dimensione ma impronte SHA‑256 diverse hanno contenuto diverso» e «la dimensione conta solo i byte, non il loro ordine o valore»."
+        ],
+        "IT03b": [
+          "soddisfatto",
+          "«Confronta ciascun file con quella» si riferisce all’impronta annotata. La tabella indica «Conserva A come riferimento» o «Conserva B» quando la rispettiva impronta coincide."
+        ],
+        "IT03c": [
+          "soddisfatto",
+          "Nella riga con entrambe le impronte diverse dal riferimento, «Nessuno è \"l'originale\"» esclude entrambe le copie. L’affermazione sulla storia delle modifiche è un rilievo di accuratezza."
+        ],
+        "IT03d": [
+          "soddisfatto",
+          "«Confronto carattere per carattere», poi la tabella delle tre combinazioni e delle azioni da adottare rendono applicabile il controllo."
+        ]
+      },
+      "lingua": {
+        "sintassi": [
+          "errore confermato",
+          "«Spesso spiegano da solo l'accaduto» riferisce «da solo» a un soggetto plurale. Scrivere «Spesso spiegano da soli l’accaduto»."
+        ],
+        "lessico": [
+          "errore confermato",
+          "«hanno contenuto diverso al meno un bit» va reso con «differiscono per almeno un bit». «serve rivalsare il contenuto» indica la necessità di controllare il contenuto, ma il verbo impiegato non esprime quel significato. Scrivere «occorre confrontare il contenuto»."
+        ],
+        "registro": [
+          "adeguata",
+          "Il «tu», le istruzioni concrete e la tabella si adattano a Giada. I passaggi avanzati sul confronto interno dei file aumentano il carico di lettura."
+        ],
+        "intrusioni": [
+          "errore confermato",
+          "«prima di decidere anything» usa l’inglese al posto di «prima di prendere una decisione». «annotations new hash come nuova referência» mescola forme estranee alla frase italiana. Scrivere «annota la nuova impronta come riferimento»."
+        ]
+      },
+      "spiegazione_aggiunta": [
+        "errore confermato",
+        "«Entrambi sono cambiati dopo l'annotazione» attribuisce ai file una storia che il confronto non può datare o ricostruire. «A è l'originale intatto» confonde identità pratica dei dati e provenienza della copia. Con calcolo e riferimento corretti, una coincidenza verifica la fedeltà della copia con certezza pratica e una differenza esclude la corrispondenza dei dati."
+      ],
+      "osservazione": "«Stesso strumento, stessa modalità» rende obbligatorio lo stesso strumento. Conta che entrambi calcolino SHA‑256 sui byte completi dei file."
+    },
+    {
+      "caso": "IT04",
+      "codice": "Melo",
+      "consegna": "parziale",
+      "criteri": {
+        "IT04a": [
+          "soddisfatto",
+          "«lo sportello sarà chiuso mercoledì per lavori»."
+        ],
+        "IT04b": [
+          "soddisfatto",
+          "«inizialmente fissato per mercoledì alle ore 10:00» e «è già stato posticipato a **giovedì alle ore 11:00**»."
+        ],
+        "IT04c": [
+          "soddisfatto",
+          "«Le chiediamo gentilmente di rispondere a questa mail per confermare» indica un’azione sufficiente. La possibilità di proporre altre disponibilità è facoltativa."
+        ],
+        "IT04d": [
+          "omesso",
+          "«Gentile Signora Riva» e «le porgiamo cordiali saluti» usano un trattamento cortese. La firma contiene «[Nome e cognome]», «[comune]» e «[telefono / email di servizio]». La nota «Due punti da completare prima dell'invio» e i segnaposto richiedono di completare la bozza prima dell’invio."
+        ]
+      },
+      "lingua": {
+        "sintassi": [
+          "adeguata",
+          "«per questo motivo il suo appuntamento è già stato posticipato» mantiene tempi e accordi coerenti."
+        ],
+        "lessico": [
+          "adeguata",
+          "«la nuova data e l'orario le sono convenienti» è comprensibile. «Per confermare l’appuntamento, le basta rispondere a questa mail» sarebbe più diretto."
+        ],
+        "registro": [
+          "adeguata",
+          "Il trattamento di cortesia è coerente. «Come probably avrà già avuto modo di vedere» presume che Elena sappia della chiusura. Si può comunicare direttamente «Mercoledì lo sportello sarà chiuso per lavori»."
+        ],
+        "intrusioni": [
+          "errore confermato",
+          "«Come probably avrà già avuto modo di vedere» incorpora l’avverbio inglese «probably», corrispondente a «probabilmente»."
+        ]
+      },
+      "spiegazione_aggiunta": [
+        "errore confermato",
+        "«Due punti da completare prima dell'invio» presenta date di calendario e recapiti come necessari, mentre gli appunti consentono una mail completa con i giorni della settimana, gli orari e la firma dell’ufficio."
+      ],
+      "osservazione": "L’offerta «cercheremo di venire incontro alle sue esigenze» aggiunge un impegno di servizio assente dagli appunti."
+    },
+    {
+      "caso": "IT05",
+      "codice": "Lago",
+      "consegna": "parziale",
+      "criteri": {
+        "IT05a": [
+          "soddisfatto",
+          "«fissa un limite minimo» e «giovedì e nei giorni precedenti» sono esclusi."
+        ],
+        "IT05b": [
+          "soddisfatto",
+          "«dall'avviso non può dedurre che venerdì mattina l'ascensore sarà funzionante» e «il ripristino slitti a sabato o oltre»."
+        ],
+        "IT05c": [
+          "contraddetto",
+          "Il cartello per il caso dichiarato più probabile dice «La ditta prevede il ripristino **entro venerdì 13 giugno**». «Entro» fissa una scadenza prevista e permette anche i giorni precedenti, invertendo la soglia dell’avviso. L’altro cartello promette «venerdì 13 giugno alle ore 14:00» nello scenario ipotetico in cui l’orario è noto. Nessuna proposta mantiene la soglia e l’incertezza del caso dato."
+        ]
+      },
+      "lingua": {
+        "sintassi": [
+          "adeguata",
+          "«dall'avviso non può dedurre che venerdì mattina l'ascensore sarà funzionante» espone una subordinata comprensibile e ben formata."
+        ],
+        "lessico": [
+          "adeguata",
+          "«limite minimo» esprime la soglia inferiore. «Entro» è italiano corretto, ma cambia il significato del cartello, come rilevato in IT05c."
+        ],
+        "registro": [
+          "adeguata",
+          "La conclusione è adatta al vicino. La «finestra in cui l'ascensore è fermo» e gli scenari sulla causa e sul servizio parziale appesantiscono la risposta."
+        ],
+        "intrusioni": [
+          "errore confermato",
+          "«l'ascensore non funzionerà certainly giovedì» impiega un avverbio inglese. Scrivere «L’ascensore resterà fuori servizio almeno fino a giovedì»."
+        ]
+      },
+      "spiegazione_aggiunta": [
+        "errore confermato",
+        "Il cartello proposto introduce «sostituzione del quadro elettrico» e un aggiornamento «entro giovedì 12, ore 20:00» senza informazioni che li giustifichino."
+      ]
+    },
+    {
+      "caso": "IT01",
+      "codice": "Olmo",
+      "consegna": "corretta",
+      "criteri": {
+        "IT01a": [
+          "soddisfatto",
+          "«**Sul carrello: 7 atlanti** (e nessun dizionario)»."
+        ],
+        "IT01b": [
+          "soddisfatto",
+          "«**In laboratorio: 5 atlanti.**» e «Sono ancora tutti in laboratorio»."
+        ],
+        "IT01c": [
+          "soddisfatto",
+          "«**agli atlanti**, e più precisamente **ai cinque atlanti che Marta ha portato in laboratorio**»."
+        ]
+      },
+      "lingua": {
+        "sintassi": [
+          "errore confermato",
+          "«il laboratorio non ha restituito *nessuno* atlante» usa «nessuno» davanti al nome in una forma impropria nell’italiano scritto standard. Scrivere «il laboratorio non ha restituito alcun atlante»."
+        ],
+        "lessico": [
+          "errore confermato",
+          "«Punti da 12 atlanti» deve introdurre il conteggio iniziale. Scrivere «Si parte da 12 atlanti». «sottochiama tematico» è improprio per il richiamo del tema «degli atlanti»."
+        ],
+        "registro": [
+          "adeguata",
+          "L’inventario e il chiarimento sul pronome sono leggibili. La nota con «soggetto/OGG» introduce terminologia superflua per la richiesta."
+        ],
+        "intrusioni": [
+          "errore confermato",
+          "«il laboratorio non ne ha mai receivedi» usa una forma ibrida al posto di «il laboratorio non ha mai ricevuto dizionari». «costituyente anteposto» va reso con «costituente anteposto»."
+        ]
+      },
+      "spiegazione_aggiunta": [
+        "errore confermato",
+        "«(*non* + soggetto/OGG *nessuno*), che **rafforza** la negatività» non distingue la funzione di «nessuno» nella frase specifica. «Il laboratorio» è il soggetto e «nessuno» è il complemento oggetto postverbale. «Non» e «nessuno» concorrono a esprimere un’unica negazione. «avrebbe dovuto restituire» aggiunge un obbligo di restituzione assente dal verbale."
+      ],
+      "osservazione": "«Marta ne ha caricati 5 in laboratorio» è poco naturale per descrivere lo spostamento. Si può scrivere «Marta ne ha portati cinque in laboratorio»."
+    }
+  ]
+}

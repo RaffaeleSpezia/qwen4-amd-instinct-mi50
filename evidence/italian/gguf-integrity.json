@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-07T09:31:37.278480+01:00",
+  "source": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+  "pin": "e37cb4dda0a125f1c3e62d882235c7513ee670f6",
+  "repositories": {
+    "installed": {
+      "id": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "revision": "e37cb4dda0a125f1c3e62d882235c7513ee670f6",
+      "last_modified": "2026-12-05T08:10:03.000Z",
+      "selected_lfs": {
+        "UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf": "2289d497f1037acc3880248f80f426b38cbde6ffaac2a7ca833c2c031b4c053b",
+        "UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00002-of-00002.gguf": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "mmproj-BF16.gguf": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+      }
+    },
+    "current": {
+      "id": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "revision": "d6cec190754f0c03e18b8e20bb48768f55ab6914",
+      "last_modified": "2026-12-07T00:23:17.000Z",
+      "selected_lfs": {
+        "UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf": "2289d497f1037acc3880248f80f426b38cbde6ffaac2a7ca833c2c031b4c053b",
+        "UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00002-of-00002.gguf": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "mmproj-BF16.gguf": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+      }
+    },
+    "unsloth": {
+      "id": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "last_modified": "2026-12-04T05:25:36.000Z",
+      "selected_lfs": {
+        "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf": "e726deb276e49404c7f4c9f9b095755f658504fc7a2debd81c23f50be45f7d76",
+        "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "mmproj-BF16.gguf": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+      }
+    },
+    "upstream": {
+      "id": "Qwen/Qwen4-35B-A3B",
+      "revision": "849378c8db0d4537b7c6731738147378729d8920",
+      "last_modified": "2026-12-04T04:11:15.000Z",
+      "selected_lfs": {}
+    }
+  },
+  "files": [
+    {
+      "file": "Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf",
+      "bytes": 23664328800,
+      "sha256": "2289d497f1037acc3880248f80f426b38cbde6ffaac2a7ca833c2c031b4c053b",
+      "pin_match": true,
+      "current_match": true,
+      "unsloth_identical_files": []
+    },
+    {
+      "file": "Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00002-of-00002.gguf",
+      "bytes": 11520258240,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+      "pin_match": true,
+      "current_match": true,
+      "unsloth_identical_files": [
+        "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
+      ]
+    },
+    {
+      "file": "mmproj-BF16.gguf",
+      "bytes": 902822144,
+      "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+      "pin_match": true,
+      "current_match": true,
+      "unsloth_identical_files": [
+        "mmproj-BF16.gguf"
+      ]
+    }
+  ]
+}

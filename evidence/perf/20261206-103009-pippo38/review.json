@@ -1,0 +1,8 @@
+{
+  "coding": "Reviewed implementation; 11 model-authored tests pass. No broad quality claim.",
+  "retrieval": "Correct code VERDE-4721 and exact note retrieved from 15970-token input.",
+  "completion": "Both responses stop naturally; no output caps or inference timeout; reasoning retained.",
+  "context": "262144 native available; occupied prompt lengths 107 and 15970. Not a full-window stress test.",
+  "repetitions": 1,
+  "first_final_content_latency": "Not separately recorded in this baseline; enabled in subsequent harness version."
+}

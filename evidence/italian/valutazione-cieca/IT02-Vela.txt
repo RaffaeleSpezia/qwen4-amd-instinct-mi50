@@ -1,0 +1,44 @@
+## La frase corretta
+
+> **«Se il tecnico avesse aperto la valvola, il cortile non si sarebbe allagato.»**
+
+## Perché la versione del collega non va
+
+Nella bozza c'è un errore in **entrambe** le due emiclusi:
+
+| | Nella bozza | Corretto |
+|---|---|---|
+| Frase conditionale (se…) | «Se il tecnico **avrebbe aperto**» (condizionale passato) | «Se il tecnico **avesse aperto**» (congiuntivo trapassato) |
+| Frase principale | «il cortile **non si allagava**» (imperfetto indicativo) | «il cortile **non si sarebbe allagato**» (condizionale passato) |
+
+Due punti distinti:
+
+1. **Dopo «se» non ci vuole il condizionale.** In italiano standard la forma corretta è il congiuntivo («se avessi», «se avesse», «se avessi aperto»). «Se avrebbe aperto» è un errore frequente, proprio perché si tende a "raddoppiare" il condizionale per simmetria.
+2. **L'imperfetto «non si allagava» non esprime la conseguenza.** Letto da solo, quel tempo indica un'abitudine o uno stato («di norma il cortile non si allagava»), non un risultato ipotetico. La conseguenza di un fatto irrealizzato va messa al **condizionale passato**: «non si sarebbe allagato» (ausiliare *essere*, con il participio accordato).
+
+Per riferimento, gli stessi contenuti nei tre tipi di ipotesi:
+
+- **Realtà:** «Se il tecnico apre la valvola, il cortile non si allaga.»
+- **Possibilità:** «Se il tecnico aprisse la valvola, il cortile non si allagherebbe.»
+- **Irrealtà (fatto contrario nel passato):** «Se il tecnico **avesse aperto** la valvola, il cortile **non si sarebbe allagato**.» ← è il caso vostro.
+
+## Che cosa è successo davvero
+
+La frase della bozza describe il **mondo controfattuale**, cioè ciò che *non* è accaduto. I fatti, invece, sono l'esatto contrario e vanno riferiti all'indicativo, senza forma ipotetica:
+
+- la valvola **è rimasta chiusa**;
+- di conseguenza il cortile **si è allagato**.
+
+Il condizionale serve solo per il **commento** ("avrebbe evitato l'allagato"), non per la ricostruzione dei fatti. In una relazione tecnica conviene tenere le due cose separate.
+
+**Attenzione a un punto non verificabile da qui:** che la valvola chiusa sia la *causa* dell'allagamento è un'ipotesi, non un dato. Prima di consegnare, verificate se esistano altre concause (scarico intasato, pioggia oltre lacapacity di deflusso, altro guasto) e se sia documentato il motivo per cui la valvola non è stata aperta (manovra non eseguita? manovra impossibile? mancata segnalazione?). Una concausa non rilevata cambierebbe la conclusione.
+
+## Proposta di testo per la versione da consegnare
+
+> **Dati di fatto.** Il [data], la valvola [identificazione/ubicazione] risulta rimasta chiusa per l'intera giornata; il cortile si è allagato a partire da [ora], con [entità/durata/danni].
+>
+> **Valutazione.** L'allagamento risulta riconducibile alla mancata apertura della valvola: se il tecnico l'avesse aperta, il cortile non si sarebbe allagato. [Oppure, se il nesso causale non è acclarato: «L'allagamento è compatibile con la mancata apertura della valvola; resta da verificare se abbiano concorso altre cause.»]
+>
+> **Da chiarire.** Motivo per cui la valvola non è stata aperta: [da acquisire: registro delle manovre / colloquio con il tecnico].
+
+Se nel documento preferite un registro impersonale, la stessa valutazione si può rendere senza condizionale: *«La valvola non è stata aperta; l'allagamento del cortile ne costituisce la conseguenza diretta.»*

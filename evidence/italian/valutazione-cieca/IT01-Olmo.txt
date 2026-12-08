@@ -1,0 +1,24 @@
+## La situazione attuale
+
+**Sul carrello: 7 atlanti** (e nessun dizionario).
+
+- Punti da 12 atlanti, di cui Marta ne ha caricati 5 in laboratorio → 12 − 5 = 7 restano sul carrello.
+- I 7 dizionari sono stati rimessi tutti in sala, quindi non sono sul carrello.
+
+**In laboratorio: 5 atlanti.**
+
+- Marta vi ha portato 5 atlanti e «il laboratorio non ne ha ancora restituito nessuno»: dunque nessuno di quei 5 è tornato indietro. Sono ancora tutti in laboratorio (quindi i 7 sul carrello sono quelli *rimasti*, non quelli *restituiti*).
+
+**In sala: 7 dizionari** (per completezza del rendiconto: 12 + 7 = 19 volumi, di cui 7 sul carrello, 5 in laboratorio, 7 in sala).
+
+## A cosa si riferisce l'ultimo «ne»
+
+Il «ne» si riferisce **agli atlanti**, e più precisamente **ai cinque atlanti che Marta ha portato in laboratorio** (quelli che il laboratorio avrebbe dovuto restituire).
+
+Perché non può riferirsi ad altro:
+
+- **Non ai dizionari**: sono stati ricollocati in sala, e il laboratorio non ne ha mai receivedi; «restituire» presuppone che il volume fosse in mano a chi restituisce.
+- **Non "a nessun libro in generale"**: il valore partitivo di *ne* è vincolato dal sottochiama tematico («Degli atlanti, Marta **ne** ha portati cinque…»): il riferimento è già stato fissato dal costituyente anteposto *degli atlanti*.
+- **Non "a tutti i dodici atlanti"**: logicamente sì, il laboratorio non ha restituito *nessuno* atlante, ma l'insieme rilevante è quello dei soli 5 a lui consegnati; gli altri 7 non sono mai passati dal laboratorio.
+
+Nota formale: in «non ne ha ancora restituito **nessuno**» c'è la negazione concordante italiana (*non* + soggetto/OGG *nessuno*), che **rafforza** la negatività e non introduce alcun riferimento nuovo: significa semplicemente «nessuno di quei cinque atlanti».
