@@ -1,3 +1,7 @@
+![Qwen4-35B-A3B on AMD Instinct MI50 — expert agreement across the 40 layers: CPU and ROCm stay together, Vulkan falls away after the second layer](art/cover.svg)
+
+<sub>The cover is a plot of real measurements from this repository: mean experts in common, of the 8 selected from 256, across all 40 layers — [`evidence/routing/comparison.json`](evidence/routing/comparison.json), redrawn by [`art/make_cover.py`](art/make_cover.py).</sub>
+
 # Qwen4-35B-A3B on an AMD Instinct MI50
 
 **A field report and installation guide for running a 35B MoE model with a

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Qwen4-35B-A3B on AMD Instinct MI50 — expert agreement across 40 layers">
+<rect width="1280" height="640" fill="#0A0E14"/>
+<rect x="0.5" y="0.5" width="1279" height="639" fill="none" stroke="#1A2432"/>
+<text x="48" y="62" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="27" font-weight="700" letter-spacing="1.4" fill="#E6EDF3">QWEN4-35B-A3B<tspan fill="#3C4C5E" dx="14">·</tspan><tspan dx="14">AMD INSTINCT MI50</tspan></text>
+<text x="48" y="88" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12.5" letter-spacing="0.3" fill="#6E7D8C">Vega 20 · gfx906 · RADV 24.2 · llama.cpp 74e7f44 · 1 048 576-token context</text>
+<line x1="48" y1="108" x2="1232" y2="108" stroke="#1A2432"/>
+<text transform="translate(104 284.0) rotate(-90)" text-anchor="middle" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="11" letter-spacing="0.7" fill="#3C4C5E">EXPERTS IN COMMON, OF 8 CHOSEN FROM 256</text>
+<line x1="150" y1="410.0" x2="1000" y2="410.0" stroke="#16202C" stroke-dasharray="1 5"/>
+<text x="137" y="414.0" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#6E7D8C" text-anchor="end">0</text>
+<line x1="150" y1="347.0" x2="1000" y2="347.0" stroke="#16202C" stroke-dasharray="1 5"/>
+<text x="137" y="351.0" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#6E7D8C" text-anchor="end">2</text>
+<line x1="150" y1="284.0" x2="1000" y2="284.0" stroke="#16202C" stroke-dasharray="1 5"/>
+<text x="137" y="288.0" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#6E7D8C" text-anchor="end">4</text>
+<line x1="150" y1="221.0" x2="1000" y2="221.0" stroke="#16202C" stroke-dasharray="1 5"/>
+<text x="137" y="225.0" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#6E7D8C" text-anchor="end">6</text>
+<line x1="150" y1="158.0" x2="1000" y2="158.0" stroke="#16202C" stroke-dasharray="1 5"/>
+<text x="137" y="162.0" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#6E7D8C" text-anchor="end">8</text>
+<line x1="150.0" y1="410" x2="150.0" y2="416" stroke="#3C4C5E"/>
+<text x="150.0" y="433" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#6E7D8C" text-anchor="middle">0</text>
+<line x1="367.9" y1="410" x2="367.9" y2="416" stroke="#3C4C5E"/>
+<text x="367.9" y="433" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#6E7D8C" text-anchor="middle">10</text>
+<line x1="585.9" y1="410" x2="585.9" y2="416" stroke="#3C4C5E"/>
+<text x="585.9" y="433" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#6E7D8C" text-anchor="middle">20</text>
+<line x1="803.8" y1="410" x2="803.8" y2="416" stroke="#3C4C5E"/>
+<text x="803.8" y="433" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#6E7D8C" text-anchor="middle">30</text>
+<line x1="1000.0" y1="410" x2="1000.0" y2="416" stroke="#3C4C5E"/>
+<text x="1000.0" y="433" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#6E7D8C" text-anchor="middle">39</text>
+<text x="1026.0" y="433" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#3C4C5E">layer</text>
+<path d="M 150.0 158.0 L 171.8 160.6 L 193.6 161.3 L 215.4 161.9 L 237.2 162.6 L 259.0 163.2 L 280.8 163.2 L 302.6 166.5 L 324.4 169.2 L 346.2 163.9 L 367.9 163.9 L 389.7 166.5 L 411.5 163.9 L 433.3 165.9 L 455.1 163.2 L 476.9 167.2 L 498.7 176.4 L 520.5 175.7 L 542.3 164.6 L 564.1 174.4 L 585.9 174.4 L 607.7 177.7 L 629.5 167.8 L 651.3 174.4 L 673.1 177.0 L 694.9 179.7 L 716.7 167.8 L 738.5 184.9 L 760.3 181.0 L 782.1 179.7 L 803.8 183.6 L 825.6 185.6 L 847.4 187.5 L 869.2 181.6 L 891.0 181.0 L 912.8 181.0 L 934.6 181.6 L 956.4 177.0 L 978.2 179.0 L 1000.0 177.7 L 1000.0 237.4 L 978.2 249.2 L 956.4 252.5 L 934.6 267.6 L 912.8 259.7 L 891.0 273.5 L 869.2 272.2 L 847.4 276.1 L 825.6 263.7 L 803.8 272.2 L 782.1 257.8 L 760.3 263.0 L 738.5 259.7 L 716.7 234.1 L 694.9 259.1 L 673.1 246.6 L 651.3 261.7 L 629.5 240.0 L 607.7 266.9 L 585.9 252.5 L 564.1 269.6 L 542.3 242.7 L 520.5 266.9 L 498.7 277.4 L 476.9 275.5 L 455.1 230.8 L 433.3 281.4 L 411.5 265.6 L 389.7 286.6 L 367.9 295.8 L 346.2 253.2 L 324.4 289.9 L 302.6 284.0 L 280.8 286.0 L 259.0 294.5 L 237.2 279.4 L 215.4 270.2 L 193.6 268.9 L 171.8 238.1 L 150.0 159.3 Z" fill="#F0862E" fill-opacity="0.09"/>
+<path d="M 150.0 158.0 L 171.8 160.6 L 193.6 161.3 L 215.4 161.9 L 237.2 162.6 L 259.0 163.2 L 280.8 163.2 L 302.6 166.5 L 324.4 169.2 L 346.2 163.9 L 367.9 163.9 L 389.7 166.5 L 411.5 163.9 L 433.3 165.9 L 455.1 163.2 L 476.9 167.2 L 498.7 176.4 L 520.5 175.7 L 542.3 164.6 L 564.1 174.4 L 585.9 174.4 L 607.7 177.7 L 629.5 167.8 L 651.3 174.4 L 673.1 177.0 L 694.9 179.7 L 716.7 167.8 L 738.5 184.9 L 760.3 181.0 L 782.1 179.7 L 803.8 183.6 L 825.6 185.6 L 847.4 187.5 L 869.2 181.6 L 891.0 181.0 L 912.8 181.0 L 934.6 181.6 L 956.4 177.0 L 978.2 179.0 L 1000.0 177.7" fill="none" stroke="#5FD4C4" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 150.0 159.3 L 171.8 238.1 L 193.6 268.9 L 215.4 270.2 L 237.2 279.4 L 259.0 294.5 L 280.8 286.0 L 302.6 284.0 L 324.4 289.9 L 346.2 253.2 L 367.9 295.8 L 389.7 286.6 L 411.5 265.6 L 433.3 281.4 L 455.1 230.8 L 476.9 275.5 L 498.7 277.4 L 520.5 266.9 L 542.3 242.7 L 564.1 269.6 L 585.9 252.5 L 607.7 266.9 L 629.5 240.0 L 651.3 261.7 L 673.1 246.6 L 694.9 259.1 L 716.7 234.1 L 738.5 259.7 L 760.3 263.0 L 782.1 257.8 L 803.8 272.2 L 825.6 263.7 L 847.4 276.1 L 869.2 272.2 L 891.0 273.5 L 912.8 259.7 L 934.6 267.6 L 956.4 252.5 L 978.2 249.2 L 1000.0 237.4" fill="none" stroke="#F0862E" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="150.0" cy="159.3" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="171.8" cy="238.1" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="193.6" cy="268.9" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="215.4" cy="270.2" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="237.2" cy="279.4" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="259.0" cy="294.5" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="280.8" cy="286.0" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="302.6" cy="284.0" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="324.4" cy="289.9" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="346.2" cy="253.2" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="367.9" cy="295.8" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="389.7" cy="286.6" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="411.5" cy="265.6" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="433.3" cy="281.4" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="455.1" cy="230.8" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="476.9" cy="275.5" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="498.7" cy="277.4" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="520.5" cy="266.9" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="542.3" cy="242.7" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="564.1" cy="269.6" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="585.9" cy="252.5" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="607.7" cy="266.9" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="629.5" cy="240.0" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="651.3" cy="261.7" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="673.1" cy="246.6" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="694.9" cy="259.1" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="716.7" cy="234.1" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="738.5" cy="259.7" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="760.3" cy="263.0" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="782.1" cy="257.8" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="803.8" cy="272.2" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="825.6" cy="263.7" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="847.4" cy="276.1" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="869.2" cy="272.2" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="891.0" cy="273.5" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="912.8" cy="259.7" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="934.6" cy="267.6" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="956.4" cy="252.5" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="978.2" cy="249.2" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<circle cx="1000.0" cy="237.4" r="1.9" fill="#F0862E" fill-opacity="0.8"/>
+<text x="1016.0" y="181.7" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#5FD4C4">CPU ∩ ROCm</text>
+<text x="1016.0" y="241.4" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="13" font-weight="700" fill="#F0862E">ROCm ∩ VULKAN</text>
+<circle cx="150.0" cy="158.0" r="6" fill="#0A0E14" stroke="#E6EDF3" stroke-width="1.7"/>
+<line x1="150.0" y1="148.0" x2="150.0" y2="140.0" stroke="#3C4C5E"/>
+<text x="150.0" y="132.0" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#6E7D8C">at layer 0 they choose the same 8 experts</text>
+<circle cx="193.6" cy="268.9" r="3.2" fill="#F0862E"/>
+<path d="M 193.6 277.9 L 193.6 344.0 L 245.6 344.0" fill="none" stroke="#3C4C5E" stroke-width="1.1"/>
+<text x="259.6" y="348.0" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12.5" font-weight="400" fill="#6E7D8C">from the second layer on, they share fewer than five.</text>
+<text x="259.6" y="368.0" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12.5" font-weight="700" fill="#F0862E">upstream, the IQ4_XS gate and up projections are wrong</text>
+<text x="259.6" y="388.0" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12.5" font-weight="700" fill="#F0862E">by 67.72% and 71.67%, losing half their magnitude.</text>
+<line x1="48" y1="458" x2="1232" y2="458" stroke="#1A2432"/>
+<text x="48" y="500" font-family="'Iowan Old Style','Palatino Linotype','DejaVu Serif',Georgia,serif" font-size="25" fill="#E6EDF3">« … Vende 148 pezzi e <tspan fill="#F0862E" font-weight="700" font-style="italic">ne</tspan> riacquista 35 »</text>
+<text x="48" y="526" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#6E7D8C">italian  ·  “and buys back 35 of them”  —  «ne» is also the Friulian negation particle</text>
+<text x="48" y="556" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="11.5" letter-spacing="0.6" fill="#6E7D8C">READ AS A PARTITIVE</text>
+<text x="48" y="598" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="40" font-weight="700" fill="#5FD4C4">278</text>
+<text x="348" y="556" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="11.5" letter-spacing="0.6" fill="#6E7D8C">READ AS A NEGATION</text>
+<text x="348" y="598" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="40" font-weight="700" fill="#F0862E">243</text>
+<line x1="318" y1="538" x2="318" y2="604" stroke="#1A2432"/>
+<text x="1232" y="566" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12.5" fill="#6E7D8C" text-anchor="end">an arithmetic error becomes an error of meaning</text>
+<text x="1232" y="590" font-family="ui-monospace,'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12.5" fill="#6E7D8C" text-anchor="end">the fix is one environment variable</text>
+</svg>

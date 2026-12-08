@@ -1,3 +1,7 @@
+![Qwen4-35B-A3B su AMD Instinct MI50 — esperti in comune nei 40 strati: CPU e ROCm restano insieme, Vulkan si stacca dal secondo strato](art/cover-it.svg)
+
+<sub>La copertina è il grafico di misure reali contenute in questo repository: media degli esperti in comune, sugli 8 scelti fra 256, lungo tutti i 40 strati — [`evidence/routing/comparison.json`](evidence/routing/comparison.json), ridisegnato da [`art/make_cover.py`](art/make_cover.py).</sub>
+
 # Qwen4-35B-A3B su AMD Instinct MI50
 
 **Resoconto di lavoro e guida all'installazione per far girare un MoE da 35 miliardi
