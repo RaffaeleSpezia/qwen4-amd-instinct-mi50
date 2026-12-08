@@ -152,6 +152,6 @@ of Codex and Claude models. Lele set the standard-Italian requirement and the
 stop-at-first-counterexample rule, reported the Italian behaviour and proposed
 comparing expert selection.
 
-Documentation and patches released under the **MIT licence** — see [LICENSE](LICENSE).
-Model weights and llama.cpp carry their own licences (Apache-2.0 and MIT
-respectively).
+Documentation, patches, scripts and cover artwork are released under the **MIT
+licence** — see [LICENSE](LICENSE), and [NOTICE.md](NOTICE.md) for what the licence
+does and does not cover. The repository is citable via [CITATION.cff](CITATION.cff).

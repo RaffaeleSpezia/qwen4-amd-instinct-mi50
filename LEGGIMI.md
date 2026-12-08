@@ -156,6 +156,6 @@ l'assistenza di modelli Codex e Claude. Lele ha definito il requisito di italian
 standard e il criterio di arresto al primo controesempio, ha segnalato il
 comportamento in italiano e ha proposto di confrontare la selezione degli esperti.
 
-Documentazione e patch sono rilasciate con **licenza MIT** — vedi
-[LICENSE](LICENSE). I pesi del modello e llama.cpp hanno licenze proprie
-(rispettivamente Apache-2.0 e MIT).
+Documentazione, patch, script e copertina sono rilasciati con **licenza MIT** —
+vedi [LICENSE](LICENSE), e [NOTICE.md](NOTICE.md) per cosa la licenza copre e cosa
+no. Il repository è citabile tramite [CITATION.cff](CITATION.cff).

@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-NOTE ON SCOPE
-
-This licence covers the documentation, patches, scripts and measurement data in
-this repository. It does not cover:
-
-  - the Qwen4-35B-A3B model weights (Apache-2.0, see the model card);
-  - llama.cpp, from which the patches derive (MIT, see the upstream project);
-  - any third-party material linked from these pages.

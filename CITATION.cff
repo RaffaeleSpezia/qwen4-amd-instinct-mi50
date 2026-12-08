@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Qwen4-35B-A3B on an AMD Instinct MI50: an 11.2x KV-cache speedup and a Vulkan IQ4_XS numerical defect"
+abstract: >-
+  A field report and installation guide for running the Qwen4-35B-A3B
+  mixture-of-experts model with its native 1,048,576-token context on a single
+  32 GiB AMD Instinct MI50 (Vega 20, gfx906). Two results are documented with
+  their full evidence: an 11.2x decode speedup (3.36 to 37.59 tokens/s) obtained
+  by allocating the KV cache in GPU-addressable system RAM while keeping
+  attention on the GPU; and the identification of a numerical defect in the
+  Vulkan integer dot-product path on gfx906, which computes IQ4_XS expert gate
+  and up projections with 67.72% and 71.67% relative error against an FP64
+  reference, losing roughly half the output magnitude and causing the model to
+  misread an Italian partitive pronoun as a negation.
+type: dataset
+authors:
+  - family-names: Spezia
+    given-names: Raffaele
+    alias: RaffaeleSpezia
+repository-code: "https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50"
+license: MIT
+date-released: 2026-12-08
+keywords:
+  - llama.cpp
+  - Vulkan
+  - AMD Instinct MI50
+  - gfx906
+  - Vega 20
+  - mixture of experts
+  - Qwen4
+  - quantization
+  - IQ4_XS
+  - KV cache
+  - local inference
+  - numerical accuracy
