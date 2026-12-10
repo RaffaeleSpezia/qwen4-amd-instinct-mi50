@@ -57,6 +57,8 @@ una variabile d'ambiente → 278 corretto a 36,65 token/s.**
 
 **La storia intera in forma didattica:** [Lezione](LEZIONE.md) · **Controlli riutilizzabili:** [suite di validazione](../../scripts/validation/LEGGIMI.md)
 
+*Separata dalla storia di Qwen4:* [Appendice — MI50 e driver Mesa, per altri modelli](APPENDICE-MI50-ALTRI-MODELLI.md)
+
 ## I due paper originali
 
 Scritti sul server durante il lavoro, in italiano:

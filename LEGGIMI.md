@@ -98,6 +98,7 @@ e la richiesta identica byte per byte restituisce **278**.
 | **Capire come è stato trovato il bug** | [**Lezione**](docs/it/LEZIONE.md) — da «il modello parla friulano» a una moltiplicazione che perde metà del risultato, con le risposte vere del modello |
 | **Riusare il metodo** | [Passo 17 — metodo e lezioni](docs/it/17-metodo-e-lezioni.md) |
 | **Validare la propria installazione** | [**Suite di validazione**](scripts/validation/LEGGIMI.md) — numeri e senso, tarata sulle risposte vere |
+| *Altri modelli su una MI50 (appendice separata)* | [Appendice — MI50 e driver Mesa](docs/it/APPENDICE-MI50-ALTRI-MODELLI.md) — quali formati di quantizzazione Mesa 24.x calcola male, come usare un Mesa recente senza aggiornare il sistema |
 
 ## Prestazioni finali
 

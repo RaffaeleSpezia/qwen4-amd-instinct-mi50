@@ -57,6 +57,8 @@ environment variable → correct 278 at 36.65 tok/s.**
 
 **Teaching version of the whole story:** [Lesson](LESSON.md) · **Reusable checks:** [validation suite](../../scripts/validation/README.md)
 
+*Separate from the Qwen4 story:* [Appendix — MI50 and the Mesa driver, for other models](APPENDIX-MI50-OTHER-MODELS.md)
+
 ## The two original papers
 
 Written on the server during the work. Italian originals with English translations:

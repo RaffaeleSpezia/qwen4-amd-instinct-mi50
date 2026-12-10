@@ -95,6 +95,7 @@ the byte-identical request then returns **278**.
 | **Learn how the bug was found** | [**Lesson**](docs/en/LESSON.md) — from "the model speaks Friulian" to a multiplication losing half its result, using the model's real answers |
 | **Reuse the method** | [Step 17 — method and lessons](docs/en/17-method-and-lessons.md) |
 | **Validate your own setup** | [**Validation suite**](scripts/validation/README.md) — numbers and meaning, self-calibrating on the real answers |
+| *Other models on a MI50 (separate appendix)* | [Appendix — MI50 and the Mesa driver](docs/en/APPENDIX-MI50-OTHER-MODELS.md) — which quantization formats Mesa 24.x miscomputes, how to run a newer Mesa without upgrading the OS |
 
 ## Final performance
 
