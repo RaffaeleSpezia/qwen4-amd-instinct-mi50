@@ -15,6 +15,13 @@ trovato.**
 
 ## Cos'è successo, in una riga
 
+> ⚠️ **Aggiornamento del 10 dicembre 2026 — era il driver.** L'errore IQ4_XS è
+> un bug di **Mesa RADV 24.2.8** su gfx906, corretto da **Mesa 25.2.8 in poi**
+> (verificato su 25.2.8 e 26.3.1, stessa build di llama.cpp: risposte corrette
+> con il prodotto intero **acceso**). **Usate Mesa ≥ 25.2.8.** Tenete
+> `GGML_VK_DISABLE_INTEGER_DOT_PRODUCT=1` solo se siete bloccati su Mesa 24.x.
+> → [Passo 18](docs/it/18-verifica-driver.md)
+
 > **0,66 token/s su ROCm → 3,36 su Vulkan → 37,59 con la cache KV mappata in RAM di
 > sistema → risposta sbagliata in friulano → due moltiplicazioni IQ4_XS sbagliate
 > del 68% → una variabile d'ambiente → risposta corretta a 36,65 token/s.**
@@ -93,7 +100,7 @@ e la richiesta identica byte per byte restituisce **278**.
 ## Prestazioni finali
 
 Misurate su 2× Xeon E5-2620 v2 (senza AVX2), 168 GiB di RAM, una MI50 da 32 GiB,
-PCIe 3.0 ×16, Ubuntu 24.10, Mesa RADV 24.2.8.
+PCIe 3.0 ×16, Ubuntu 24.10, Mesa RADV 24.2.8 (prodotto intero spento; per Mesa più recenti vedi il Passo 18).
 
 | Carico | Prompt | Generazione |
 |---|---:|---:|

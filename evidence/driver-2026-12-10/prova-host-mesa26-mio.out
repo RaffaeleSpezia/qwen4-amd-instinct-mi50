@@ -1,0 +1,78 @@
+driver: Mesa 26.3.1 privato (/mnt/lab/collaudo-server-ai/mesa-privato/26.3.1), binario di produzione /home/lele/ai-provider/runtimes/mi50-vulkan-mapped-kv
+ICD Vulkan: /mnt/lab/collaudo-server-ai/mesa-privato/26.3.1/radeon_icd.json
+=== Collaudo host-mesa26-mio — 2026-12-10 10:42:59
+modello: /mnt/raid0/llm/models/qwen4-35b-a3b-abliterated-sc117/UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf
+
+########## int-dot spenta
+--- magazzino (giusto 278):
+imes 23 \text{ pezzi/cassa} = 391 \text{ pezzi}$$
+
+**Passo 2: Sottrazione delle vendite**
+
+$$391 - 148 = 243 \text{ pezzi}$$
+
+**Passo 3: Aggiunta dei riacquisti**
+
+$$243 + 35 = \boxed{278 \text{ pezzi}}$$
+
+---
+
+## Verifica — Metodo 2
+
+Raggruppo le operazioni in un unico calcolo:
+
+$$\text{Giacenza finale} = (17 \times 23) + 35 - 148$$
+
+$$= 391 + 35 - 148$$
+
+$$= 426 - 148$$
+
+$$= \boxed{278 \text{ pezzi}}$$
+
+---
+
+## Conclusione
+
+Entrambi i metodi confermano che la **giacenza finale è 278 pezzi**. ✅
+[velocità: lettura 25.1 tok/s, generazione 40.5 tok/s]
+--- negozio (giusto 243):
+300 - 22 - 35 = **243** items are left.
+[velocità: lettura 50.7 tok/s, generazione 39.1 tok/s]
+
+########## int-dot accesa
+--- magazzino (giusto 278):
+iale**
+
+$$17 \text{ casse} \times 23 \text{ pezzi/cassa} = 391 \text{ pezzi}$$
+
+**Passaggio 2: Sottrazione delle vendite**
+
+$$391 - 148 = 243 \text{ pezzi}$$
+
+**Passaggio 3: Aggiunta dei riacquisti**
+
+$$243 + 35 = 278 \text{ pezzi}$$
+
+> **Giacenza finale: 278 pezzi**
+
+---
+
+## Verifica — Metodo 2
+
+Calcolo diretto in un'unica espressione:
+
+$$\text{Giacenza} = (17 \times 23) - 148 + 35$$
+
+$$= 391 - 148 + 35$$
+
+$$= 243 + 35$$
+
+$$= 278$$
+
+✅ **I due metodi coincidono: la giacenza finale è 278 pezzi.**
+[velocità: lettura 40.7 tok/s, generazione 40.5 tok/s]
+--- negozio (giusto 243):
+300 - 22 - 35 = **243** items are left.
+[velocità: lettura 50.6 tok/s, generazione 38.4 tok/s]
+
+=== FINE 10:44:29

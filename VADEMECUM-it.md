@@ -15,7 +15,7 @@ di 1.048.576 token, risposte numericamente corrette.
 |---|---|---|
 | GPU | AMD Instinct MI50 32 GiB (Vega 20, `gfx906`) | Radeon Pro VII è la stessa scheda |
 | RAM di sistema | **≥ 64 GiB** | la cache KV ci vive dentro (25 GiB a contesto nativo); il server di riferimento ne ha 168 |
-| Driver | Mesa RADV ≥ 24.2 | riferimento: `mesa-vulkan-drivers` 24.2.8 |
+| Driver | **Mesa RADV ≥ 25.2.8 consigliato** | **la 24.2.8 sbaglia IQ4_XS sul prodotto intero** (serve `GGML_VK_DISABLE_INTEGER_DOT_PRODUCT=1`); corretto dalla 25.2.8 — [Passo 18](docs/it/18-verifica-driver.md) |
 | Vulkan SDK | 1.4.363.0 | serve solo per compilare (`glslc`) |
 | Kernel | ≥ 6.11 | riferimento: 6.11.0-29 |
 | Spazio su disco | ~40 GB | pesi Q4 + proiettore |
@@ -108,10 +108,11 @@ sha256sum build-vulkan/bin/libggml-vulkan.so.*
 export HSA_OVERRIDE_GFX_VERSION=9.0.6
 export HIP_VISIBLE_DEVICES=0
 export HSA_ENABLE_SDMA=0
-export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.x86_64.json
+# Mesa < 25: radeon_icd.x86_64.json — Mesa >= 25: radeon_icd.json (controllo: ls /usr/share/vulkan/icd.d/)
+export VK_ICD_FILENAMES=$(ls /usr/share/vulkan/icd.d/radeon_icd*.json | head -1)
 
 # le tre variabili che contano — fanno tre cose DIVERSE
-export GGML_VK_DISABLE_INTEGER_DOT_PRODUCT=1   # correttezza  (senza: risposte sbagliate)
+export GGML_VK_DISABLE_INTEGER_DOT_PRODUCT=1   # correttezza con Mesa 24.x (senza: risposte sbagliate); facoltativa con Mesa >= 25.2.8
 export GGML_VK_MAPPED_KV=1                     # velocità     (senza: ~3 token/s)
 export GGML_VK_ALLOW_SYSMEM_FALLBACK=1         # sopravvivenza (senza: OOM)
 
@@ -143,7 +144,7 @@ llama-server \
 
 | Variabile | Fa | Se manca |
 |---|---|---|
-| `GGML_VK_DISABLE_INTEGER_DOT_PRODUCT=1` | corregge i prodotti IQ4_XS, sbagliati del **68-72%** su gfx906 | il modello **cambia il significato delle frasi** |
+| `GGML_VK_DISABLE_INTEGER_DOT_PRODUCT=1` | corregge i prodotti IQ4_XS, sbagliati del **68-72%** su gfx906 **con Mesa 24.2.8** (bug del driver, corretto da Mesa ≥ 25.2.8) | con Mesa 24.x il modello **cambia il significato delle frasi**; con Mesa ≥ 25.2.8 si può omettere (lettura del prompt più veloce) |
 | `GGML_VK_MAPPED_KV=1` | mette la cache KV in RAM di sistema | **3,36 invece di 37,59 token/s** |
 | `GGML_VK_ALLOW_SYSMEM_FALLBACK=1` | permette allocazioni fuori dalla VRAM | il processo muore |
 
@@ -248,7 +249,8 @@ cache.
 | Sintomo | Causa probabile | Verifica |
 |---|---|---|
 | **~3 token/s** | `GGML_VK_MAPPED_KV` assente, o libreria sbagliata caricata | cerca le due righe `mapped KV in system RAM`; controlla da dove viene `libggml-vulkan.so` |
-| **Risposta 243 invece di 278** | prodotto scalare intero attivo | `GGML_VK_DISABLE_INTEGER_DOT_PRODUCT=1` |
+| **Risposta 243 invece di 278**, o italiano in dialetto | prodotto scalare intero attivo **con Mesa 24.x** | aggiornare a Mesa ≥ 25.2.8, oppure `GGML_VK_DISABLE_INTEGER_DOT_PRODUCT=1` |
+| **`no devices` / `invalid device: Vulkan0`** dopo un aggiornamento di Mesa | `VK_ICD_FILENAMES` punta ancora a `radeon_icd.x86_64.json`, rinominato `radeon_icd.json` da Mesa 25 | puntarla al file esistente |
 | **Testo in dialetto o parole straniere** | (a) prodotto intero attivo; (b) difetto noto del modello | prima verifica (a) col test del magazzino; se 278 è corretto, vedi [questioni aperte](docs/it/16-questioni-aperte.md) |
 | **Muore al primo prefill** | memoria esaurita | serve `-ot per_layer_token_embd=CPU`, `--no-mmproj-offload`, `GGML_VK_ALLOW_SYSMEM_FALLBACK=1` |
 | **`failed to allocate compute pp buffers`** | microbatch troppo grande | usa 32, non 128 |

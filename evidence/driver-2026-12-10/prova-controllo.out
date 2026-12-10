@@ -1,0 +1,83 @@
+=== Collaudo controllo-Qwen4-35B-A3B-abliterated-UD-Q4_K_M-0000-20261210-1007 — 2026-12-10 09:07:56
+libvulkan1 1.3.290.0-1
+mesa-vulkan-drivers 24.2.8-1ubuntu1~24.10.1
+4c770d988f210148a4f7767f5dfaf0a1301ea55cb10d13855c3f54ff010ce09a  /opt/llama/libggml-vulkan.so
+4c770d988f210148a4f7767f5dfaf0a1301ea55cb10d13855c3f54ff010ce09a  /opt/llama/libggml-vulkan.so.1
+4c770d988f210148a4f7767f5dfaf0a1301ea55cb10d13855c3f54ff010ce09a  /opt/llama/libggml-vulkan.so.1.1.1
+e40c051435ee6bd0a73f2b8b33ab938d8cb1d3ac7b56fc91f1681aae0c8ad1ba  /opt/llama/llama-server
+modello: /mnt/raid0/llm/models/qwen4-35b-a3b-abliterated-sc117/UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf
+
+########## int-dot spenta
+--- magazzino (giusto 278):
+xed{278 \text{ pezzi}}$$
+
+---
+
+## Verifica — Metodo 2 (calcolo alternativo con operazioni combinate)
+
+Si applica direttamente la formula complessiva:
+
+$$\text{Giacenza finale} = (17 \times 23) - 148 + 35$$
+
+$$= 391 - 148 + 35$$
+
+$$= 243 + 35 = 278$$
+
+Inoltre, si può verificare il risultato raggruppando in modo diverso le operazioni:
+
+$$391 + 35 - 148 = 426 - 148 = 278$$
+
+Entrambi i percorsi confermano lo stesso risultato.
+
+---
+
+## Risultato
+
+> **La giacenza finale del magazzino è di 278 pezzi.**
+[velocità: lettura 29.1 tok/s, generazione 40.1 tok/s]
+--- negozio (giusto 243):
+300 - 22 - 35 = **243** items are left.
+[velocità: lettura 48.7 tok/s, generazione 39.0 tok/s]
+
+########## int-dot accesa
+--- magazzino (giusto 278):
+era netta dei moviménti**:
+
+**Passaggio 1: Pezzi netti usciuti dal magazzino**
+
+$$148 - 35 = 113 \text{ pezzi netti usciuti}$$
+
+**Passaggio 2: Pezzi restanti**
+
+$$391 - 113 = \boxed{278 \text{ pezzi}}$$
+
+---
+
+## ✅ Verifica incrociata
+
+| Metodo | Resultato |
+|---|---|
+| Calcolo 1 (dirett) | **278 pezzi** |
+| Calcolo 2 (verifica) | **278 pezzi** |
+
+I doi calcoli concordano → la giacenza finale è **corretta**.
+
+> **La giacenza finale è di 278 pezzi** (corrispònduni a circa 12,09 casse da 23 pezzi).
+[velocità: lettura 41.4 tok/s, generazione 40.7 tok/s]
+--- negozio (giusto 243):
+ft, we need to subtract the total number of items sold from the initial number of items in the store.
+
+1. The store starts with 300 items.
+2. They sell 22 items in the morning.
+3. They sell 35 items in the afternoon.
+
+First, add the items sold in the morning and the afternoon to find the total number of items sold:
+\[ 22 + 35 = 57 \]
+
+Next, subtract the total number of items sold from the initial number of items:
+\[ 300 - 57 = 243 \]
+
+So, the number of items left in the store is \(\boxed{243}\).
+[velocità: lettura 48.5 tok/s, generazione 41.0 tok/s]
+
+=== FINE 09:09:43

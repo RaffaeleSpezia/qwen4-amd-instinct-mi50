@@ -1,0 +1,83 @@
+ICD Vulkan: /usr/share/vulkan/icd.d/radeon_icd.json
+=== Collaudo stabile-Qwen4-35B-A3B-abliterated-UD-Q4_K_M-0000-20261210-1033 — 2026-12-10 09:33:19
+libvulkan1 1.3.275.0-1build1
+mesa-vulkan-drivers 26.3.1~kisak3~n
+b4460227a6f36240fbe5ac3a292ecfd8946ac8761c175d6be78e7177d3c8616d  /opt/llama/libggml-vulkan.so
+b4460227a6f36240fbe5ac3a292ecfd8946ac8761c175d6be78e7177d3c8616d  /opt/llama/libggml-vulkan.so.1
+b4460227a6f36240fbe5ac3a292ecfd8946ac8761c175d6be78e7177d3c8616d  /opt/llama/libggml-vulkan.so.1.1.1
+9e238185d22d972aa227c230844af71b35c66e1c6d3b818744c6ee9179b60cfb  /opt/llama/llama-server
+modello: /mnt/raid0/llm/models/qwen4-35b-a3b-abliterated-sc117/UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf
+
+########## int-dot spenta
+--- magazzino (giusto 278):
+imes 23 \text{ pezzi/cassa} = 391 \text{ pezzi}$$
+
+**Passo 2: Sottrazione delle vendite**
+
+$$391 - 148 = 243 \text{ pezzi}$$
+
+**Passo 3: Aggiunta dei riacquisti**
+
+$$243 + 35 = \boxed{278 \text{ pezzi}}$$
+
+---
+
+## Verifica — Metodo 2
+
+Raggruppo le operazioni in un unico calcolo:
+
+$$\text{Giacenza finale} = (17 \times 23) + 35 - 148$$
+
+$$= 391 + 35 - 148$$
+
+$$= 426 - 148$$
+
+$$= \boxed{278 \text{ pezzi}}$$
+
+---
+
+## Conclusione
+
+Entrambi i metodi confermano che la **giacenza finale è 278 pezzi**. ✅
+[velocità: lettura 24.7 tok/s, generazione 39.7 tok/s]
+--- negozio (giusto 243):
+300 - 22 - 35 = **243** items are left.
+[velocità: lettura 51.6 tok/s, generazione 40.9 tok/s]
+
+########## int-dot accesa
+--- magazzino (giusto 278):
+iale**
+
+$$17 \text{ casse} \times 23 \text{ pezzi/cassa} = 391 \text{ pezzi}$$
+
+**Passaggio 2: Sottrazione delle vendite**
+
+$$391 - 148 = 243 \text{ pezzi}$$
+
+**Passaggio 3: Aggiunta dei riacquisti**
+
+$$243 + 35 = 278 \text{ pezzi}$$
+
+> **Giacenza finale: 278 pezzi**
+
+---
+
+## Verifica — Metodo 2
+
+Calcolo diretto in un'unica espressione:
+
+$$\text{Giacenza} = (17 \times 23) - 148 + 35$$
+
+$$= 391 - 148 + 35$$
+
+$$= 243 + 35$$
+
+$$= 278$$
+
+✅ **I due metodi coincidono: la giacenza finale è 278 pezzi.**
+[velocità: lettura 40.9 tok/s, generazione 39.4 tok/s]
+--- negozio (giusto 243):
+300 - 22 - 35 = **243** items are left.
+[velocità: lettura 49.8 tok/s, generazione 37.7 tok/s]
+
+=== FINE 09:34:44

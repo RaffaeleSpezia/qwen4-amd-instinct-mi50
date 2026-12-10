@@ -53,6 +53,7 @@ environment variable → correct 278 at 36.65 tok/s.**
 | 15 | [**The final configuration**](15-final-configuration.md) | Full command, environment, catalog, hashes, all performance figures, how to repeat a test. |
 | 16 | [Open questions and external corroboration](16-open-questions.md) | The language intrusions are documented on RTX 5080, BF16, FP8 and greedy decoding: **not an MI50 issue**. Seven checks still to do. |
 | 17 | [Method and lessons](17-method-and-lessons.md) | The seven rules that worked, the five traps, and why a "linguistic" defect should first be treated as a numerical bug. |
+| 18 | [It was the driver](18-driver-verification.md) | Mesa RADV 24.2.8 miscomputes IQ4_XS on the integer-dot path; 25.2.8 and 26.3.1 are correct with the same build. Use Mesa ≥ 25.2.8. |
 
 ## The two original papers
 

@@ -14,6 +14,13 @@ made it change the meaning of sentences, and how it was found.**
 
 ## What happened, in one line
 
+> ⚠️ **Update, 10 December 2026 — it was the driver.** The IQ4_XS
+> miscomputation is a bug of **Mesa RADV 24.2.8** on gfx906, fixed in **Mesa
+> 25.2.8 and later** (verified on 25.2.8 and 26.3.1, same llama.cpp build:
+> correct answers with integer dot **on**). **Use Mesa ≥ 25.2.8.** Keep
+> `GGML_VK_DISABLE_INTEGER_DOT_PRODUCT=1` only if you are stuck on Mesa 24.x.
+> → [Step 18](docs/en/18-driver-verification.md)
+
 > **0.66 tok/s on ROCm → 3.36 on Vulkan → 37.59 with the KV cache mapped into
 > system RAM → a wrong answer in Friulian → two IQ4_XS multiplications wrong by
 > 68% → one environment variable → correct answer at 36.65 tok/s.**
@@ -90,7 +97,7 @@ the byte-identical request then returns **278**.
 ## Final performance
 
 Measured on 2× Xeon E5-2620 v2 (no AVX2), 168 GiB RAM, one MI50 32 GiB, PCIe 3.0
-×16, Ubuntu 24.10, Mesa RADV 24.2.8.
+×16, Ubuntu 24.10, Mesa RADV 24.2.8 (integer dot off; see Step 18 for newer Mesa).
 
 | Workload | Prompt | Decode |
 |---|---:|---:|

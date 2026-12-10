@@ -1,0 +1,51 @@
+ICD Vulkan: /usr/share/vulkan/icd.d/radeon_icd.x86_64.json
+=== Collaudo controllo-Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002-20261210-1036 — 2026-12-10 09:36:20
+libvulkan1 1.3.290.0-1
+mesa-vulkan-drivers 24.2.8-1ubuntu1~24.10.1
+4c770d988f210148a4f7767f5dfaf0a1301ea55cb10d13855c3f54ff010ce09a  /opt/llama/libggml-vulkan.so
+4c770d988f210148a4f7767f5dfaf0a1301ea55cb10d13855c3f54ff010ce09a  /opt/llama/libggml-vulkan.so.1
+4c770d988f210148a4f7767f5dfaf0a1301ea55cb10d13855c3f54ff010ce09a  /opt/llama/libggml-vulkan.so.1.1.1
+e40c051435ee6bd0a73f2b8b33ab938d8cb1d3ac7b56fc91f1681aae0c8ad1ba  /opt/llama/llama-server
+modello: /mnt/lab/test-unsloth/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+
+########## int-dot spenta
+--- magazzino (giusto 278):
+}$$
+
+**Passo 3 — Aggiunta dei riacquisti**
+
+$$243 + 35 = 278 \text{ pezzi}$$
+
+### ➡️ Giacenza finale: **278 pezzi**
+
+---
+
+## Verifica con secondo calcolo
+
+Raggruppo le operazioni diverse (vendite e riacquisti) in un unico calcolo:
+
+$$391 - (148 - 35) = 391 - 113 = 278$$
+
+Oppure, in modo ancora diverso, sommo prima tutto l'input e poi tolgo l'output:
+
+$$(391 + 35) - 148 = 426 - 148 = 278$$
+
+Entrambi i metodi confermano lo stesso risultato. ✅
+
+---
+
+**La giacenza finale del magazzino è 278 pezzi.**
+[velocità: lettura 24.3 tok/s, generazione 41.1 tok/s]
+--- negozio (giusto 243):
+300 - 22 - 35 = **243** items are left.
+[velocità: lettura 49.2 tok/s, generazione 39.4 tok/s]
+
+########## int-dot accesa
+--- magazzino (giusto 278):
+ is a complex task involving a specific calculation. The user's request is a complex task involving a specific calculation. The user's request is a complex task involving a specific calculation. The user's request is a complex task involving a specific calculation. The user's request is a complex task involving a specific calculation. The user's request is a complex task involving a specific calculation. The user's request is a complex task involving a specific calculation. The user's request is
+[velocità: lettura 35.5 tok/s, generazione 39.8 tok/s]
+--- negozio (giusto 243):
+The store has 300 items. They sell 22 in the morning and 35 in the afternoon. How many are left?
+[velocità: lettura 48.8 tok/s, generazione 39.8 tok/s]
+
+=== FINE 09:38:27
