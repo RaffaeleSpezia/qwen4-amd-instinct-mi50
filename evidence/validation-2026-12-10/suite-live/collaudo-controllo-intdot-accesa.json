@@ -1,0 +1,159 @@
+{
+  "label": "collaudo-controllo-intdot-accesa",
+  "url": "http://127.0.0.1:18199",
+  "time": "2026-12-10T14:30:43",
+  "settings": {
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 3000
+  },
+  "numeric": null,
+  "cases": [
+    {
+      "id": "it-magazzino",
+      "lang": "it",
+      "ok": false,
+      "issues": [
+        "dialect/foreign forms: Resultato, Sotrazione, calcolauni, corrispònduni, dirett, doi calcoli, manera, operaziuni"
+      ],
+      "reasoning_chars": 0,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 450,
+        "prompt_tokens": 71,
+        "total_tokens": 521,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "prefill_tps": 19.3,
+      "decode_tps": 19.6,
+      "seconds": 26.6,
+      "answer_tail": "xt{ pezzi netti usciuti}$$\n\n**Passaggio 2: Pezzi restanti**\n\n$$391 - 113 = \\boxed{278 \\text{ pezzi}}$$\n\n---\n\n## ✅ Verifica incrociata\n\n| Metodo | Resultato |\n|---|---|\n| Calcolo 1 (dirett) | **278 pezzi** |\n| Calcolo 2 (verifica) | **278 pezzi** |\n\nI doi calcoli concordano → la giacenza finale è **corretta**.\n\n> **La giacenza finale è di 278 pezzi** (corrispònduni a circa 12,09 casse da 23 pezzi)."
+    },
+    {
+      "id": "en-store",
+      "lang": "en",
+      "ok": true,
+      "issues": [],
+      "reasoning_chars": 0,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 53,
+        "total_tokens": 213,
+        "prompt_tokens_details": {
+          "cached_tokens": 13
+        }
+      },
+      "prefill_tps": 36.1,
+      "decode_tps": 20.8,
+      "seconds": 8.9,
+      "answer_tail": ".\n\n1. The store starts with 300 items.\n2. They sell 22 items in the morning.\n3. They sell 35 items in the afternoon.\n\nFirst, add the items sold in the morning and the afternoon to find the total number of items sold:\n\\[ 22 + 35 = 57 \\]\n\nNext, subtract the total number of items sold from the initial number of items:\n\\[ 300 - 57 = 243 \\]\n\nSo, the number of items left in the store is \\(\\boxed{243}\\)."
+    },
+    {
+      "id": "it-mele",
+      "lang": "it",
+      "ok": false,
+      "issues": [
+        "expected '\\\\b32\\\\b' not found in the final answer"
+      ],
+      "reasoning_chars": 0,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 155,
+        "prompt_tokens": 63,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 13
+        }
+      },
+      "prefill_tps": 40.6,
+      "decode_tps": 20.6,
+      "seconds": 8.9,
+      "answer_tail": "# Risposta\n\n**Calcolo:**\n\n| Azione | Mele |\n|--------|------|\n| Inizio | 40 |\n| Ne mangio 5 | 40 − 5 = 35 |\n| Ne regalo 12 a mia sorella | 35 − 12 = 23 |\n| Ne compro altre 9 | 23 − 9 = 14 |\n\n**Alla fine, Ho 14 mele.**\n\n---\n\n*Nota: \"Ne\" pareci esser \"minus\" (töj) in li calcol, basat sur li context: li mele diminué quan do ne mangio, ne regalo, e ne compro.*"
+    },
+    {
+      "id": "en-apples",
+      "lang": "en",
+      "ok": true,
+      "issues": [],
+      "reasoning_chars": 0,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 67,
+        "total_tokens": 158,
+        "prompt_tokens_details": {
+          "cached_tokens": 13
+        }
+      },
+      "prefill_tps": 47.5,
+      "decode_tps": 26.3,
+      "seconds": 4.8,
+      "answer_tail": "# Apple Problem Solution\n\nLet me work through this step by step:\n\nStarting with: 40 apples\n\nAfter eating 5: 40 - 5 = 35 apples\n\nAfter giving 12 to sister: 35 - 12 = 23 apples\n\nAfter buying 9 more: 23 + 9 = 32 apples\n\n**You have 32 apples at the end.**"
+    },
+    {
+      "id": "it-treno",
+      "lang": "it",
+      "ok": true,
+      "issues": [],
+      "reasoning_chars": 0,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 238,
+        "prompt_tokens": 66,
+        "total_tokens": 304,
+        "prompt_tokens_details": {
+          "cached_tokens": 13
+        }
+      },
+      "prefill_tps": 46.8,
+      "decode_tps": 26.3,
+      "seconds": 10.4,
+      "answer_tail": "mos passaggia (prima fermata)\n\nAlla prima fermata ne salgono 87 persone, donca ne restano ancora 120 - 87 = **33** posti liberi.\n\n### Secon passaggia (seconda fermata)\n\nAlla seconda fermata:\n- Ne scendono 14 persone → posti liberi: 33 + 14 = **47**\n- Ne salgono 20 persone → posti liberi: 47 - 20 = **27**\n\n## Respòsta\n\nAlla fin, ne restano liberi **27** posti.\n\nVerifiches: 120 - 87 + 14 - 20 = 27 ✓"
+    },
+    {
+      "id": "en-train",
+      "lang": "en",
+      "ok": true,
+      "issues": [],
+      "reasoning_chars": 0,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 321,
+        "prompt_tokens": 68,
+        "total_tokens": 389,
+        "prompt_tokens_details": {
+          "cached_tokens": 13
+        }
+      },
+      "prefill_tps": 59.5,
+      "decode_tps": 32.1,
+      "seconds": 11.1,
+      "answer_tail": "number of free seats at the second stop:\n     $$\n     14 - 20 = -6\n     $$\n   - This means 6 more seats become occupied at the second stop.\n\n4. **Final number of free seats**:\n   - Start with 33 free seats after the first stop.\n   - Subtract the net change at the second stop:\n     $$\n     33 - 6 = 27\n     $$\n\n### Final answer:\n$$\n\\boxed{27}\n$$\nSo, the number of seats that are still free is **27**."
+    },
+    {
+      "id": "it-ago-nel-pagliaio",
+      "lang": "it",
+      "ok": true,
+      "issues": [],
+      "reasoning_chars": 0,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 33,
+        "prompt_tokens": 29148,
+        "total_tokens": 29181,
+        "prompt_tokens_details": {
+          "cached_tokens": 13
+        }
+      },
+      "prefill_tps": 163.8,
+      "decode_tps": 31.8,
+      "seconds": 179.2,
+      "answer_tail": "Il codice di sblocco del deposito di Casteggio è **AZZURRO-4729** e a va comunicato **solo al direttore**."
+    }
+  ],
+  "verdict": "RED",
+  "hint": "only Italian fails: suspect language handling, but run level 1 before concluding"
+}

@@ -372,6 +372,24 @@ eco della domanda, e può aggiungere il confronto numerico con
 deve riconoscere come rotte la risposta friulana del 7 dicembre e le risposte
 del driver 24.2.8, e come sane tutte le altre.
 
+**Come è andata la taratura (10 dicembre).**
+- **Livello numerico.** `test-backend-ops` trova 111 errori nei formati IQ4
+  con il driver 24.2.8 e nessuno con il 26.3.2.
+- **Livello del senso, dal vivo.** Con il driver rotto il verdetto è rosso.
+  Con una domanda **nuova**, *«Ho 40 mele. Ne mangio 5, ne regalo 12… e poi
+  ne compro altre 9»*, il modello risponde **14 invece di 32** e spiega:
+  *«"Ne" pareci esser "minus" (töj) in li calcol»*. È lo stesso errore,
+  riprodotto su una frase che non aveva mai visto. Con il driver nuovo il
+  verdetto è verde.
+- **In produzione la prima prova è uscita rossa, ma sbagliava la suite.** La
+  risposta era un corretto 278, seguito da una nota con l'ipotesi
+  alternativa «243 − 35 = 208», e la regola "risposta sbagliata nota"
+  scattava su quel 243. La regola è stata corretta e la risposta è entrata
+  nella taratura come caso che deve passare. Seconda prova: verde, 7 su 7.
+
+Anche gli strumenti di verifica sbagliano. Per questo si tarano e si
+ricontrollano, esattamente come il modello.
+
 ---
 
 ## 10. Domande per verificare di aver capito

@@ -1,0 +1,155 @@
+{
+  "label": "produzione-qwen4-dopo-astra",
+  "url": "http://127.0.0.1:18081",
+  "time": "2026-12-10T14:50:13",
+  "settings": {
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": -1
+  },
+  "numeric": null,
+  "cases": [
+    {
+      "id": "it-magazzino",
+      "lang": "it",
+      "ok": true,
+      "issues": [],
+      "reasoning_chars": 1146,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 1210,
+        "prompt_tokens": 70,
+        "total_tokens": 1280,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "prefill_tps": 59.1,
+      "decode_tps": 37.0,
+      "seconds": 34.0,
+      "answer_tail": "le\n\n**Giacenza finale: 278 pezzi**\n\nEquivalentemente: 278 : 23 = 12 casse piene con resto 2 → **12 casse piene + 2 pezzi sciolti**.\n\n> ⚠️ *Nota interpretativa:* ho considerato \"riacquista 35\" come un **rientro di merce** (reso dei clienti / riacquisto dal mercato), quindi un'entrata. Se invece l'intenzione fosse che il magazzino *cede* altri 35 pezzi, il risultato sarebbe 243 − 35 = **208 pezzi**."
+    },
+    {
+      "id": "en-store",
+      "lang": "en",
+      "ok": true,
+      "issues": [],
+      "reasoning_chars": 66,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 117,
+        "prompt_tokens": 52,
+        "total_tokens": 169,
+        "prompt_tokens_details": {
+          "cached_tokens": 13
+        }
+      },
+      "prefill_tps": 45.1,
+      "decode_tps": 37.7,
+      "seconds": 4.2,
+      "answer_tail": "**243 items**\n\nHere's the math:\n\n- Sold in the morning: 22\n- Sold in the afternoon: 35\n- Total sold: 22 + 35 = **57**\n- Remaining: 300 − 57 = **243**"
+    },
+    {
+      "id": "it-mele",
+      "lang": "it",
+      "ok": true,
+      "issues": [],
+      "reasoning_chars": 221,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 253,
+        "prompt_tokens": 62,
+        "total_tokens": 315,
+        "prompt_tokens_details": {
+          "cached_tokens": 16
+        }
+      },
+      "prefill_tps": 62.1,
+      "decode_tps": 38.0,
+      "seconds": 7.5,
+      "answer_tail": "lo passo per passo\n\n**Punto di partenza:** 40 mele\n\n1. **Mangio 5 mele** (le mele che mangio non le ho più):\n   40 − 5 = **35 mele**\n\n2. **Ne regalo 12 a mia sorella** (escono anche queste dal mio possesso):\n   35 − 12 = **23 mele**\n\n3. **Ne compro altre 9** (aumentano il mio stock):\n   23 + 9 = **32 mele**\n\n## Risposta\n\nAlla fine hai **32 mele**.\n\nIn un'unica espressione: 40 − 5 − 12 + 9 = **32**"
+    },
+    {
+      "id": "en-apples",
+      "lang": "en",
+      "ok": true,
+      "issues": [],
+      "reasoning_chars": 135,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 188,
+        "prompt_tokens": 66,
+        "total_tokens": 254,
+        "prompt_tokens_details": {
+          "cached_tokens": 16
+        }
+      },
+      "prefill_tps": 69.2,
+      "decode_tps": 39.1,
+      "seconds": 5.7,
+      "answer_tail": "## Step-by-step calculation\n\n**Start:** 40 apples\n\n**Step 1 — Eat 5:**\n40 − 5 = 35 apples\n\n**Step 2 — Give 12 to your sister:**\n35 − 12 = 23 apples\n\n**Step 3 — Buy 9 more:**\n23 + 9 = 32 apples\n\n## As one expression\n\n40 − 5 − 12 + 9 = **32**\n\n**You have 32 apples at the end.**"
+    },
+    {
+      "id": "it-treno",
+      "lang": "it",
+      "ok": true,
+      "issues": [],
+      "reasoning_chars": 420,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 349,
+        "prompt_tokens": 65,
+        "total_tokens": 414,
+        "prompt_tokens_details": {
+          "cached_tokens": 16
+        }
+      },
+      "prefill_tps": 63.3,
+      "decode_tps": 38.3,
+      "seconds": 10.0,
+      "answer_tail": "osti totali:** 120\n\n**Dopo la prima fermata:**\n- Posti occupati: 87\n- Posti liberi: 120 − 87 = 33\n\n**Alla seconda fermata:**\n- Scendono 14 persone → si liberano 14 posti: 33 + 14 = 47 posti liberi\n- Salgono 20 persone → si occupano 20 posti: 47 − 20 = 27 posti liberi\n\n**Verifica:** persone a bordo = 87 − 14 + 20 = 93, quindi posti liberi = 120 − 93 = 27 ✓\n\n## Risposta\n\nRestano liberi **27 posti**."
+    },
+    {
+      "id": "en-train",
+      "lang": "en",
+      "ok": true,
+      "issues": [],
+      "reasoning_chars": 368,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 327,
+        "prompt_tokens": 67,
+        "total_tokens": 394,
+        "prompt_tokens_details": {
+          "cached_tokens": 16
+        }
+      },
+      "prefill_tps": 71.2,
+      "decode_tps": 38.6,
+      "seconds": 9.3,
+      "answer_tail": "## Working through it step by step\n\n**At the first stop:**\n- Total seats: 120\n- Occupied: 87\n- Free: 120 − 87 = **33 seats**\n\n**At the second stop:**\n- 14 passengers get off: 87 − 14 = 73 occupied → 120 − 73 = 47 free\n- 20 passengers get on: 73 + 20 = 93 occupied → 120 − 93 = **27 free**\n\n## Answer\n\n**27 seats are still free.**\n\n(Equivalently: 120 − 87 + 14 − 20 = 27.)"
+    },
+    {
+      "id": "it-ago-nel-pagliaio",
+      "lang": "it",
+      "ok": true,
+      "issues": [],
+      "reasoning_chars": 66,
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 29147,
+        "total_tokens": 29200,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "prefill_tps": 198.6,
+      "decode_tps": 30.9,
+      "seconds": 148.7,
+      "answer_tail": "Il codice di sblocco del deposito di Casteggio è **AZZURRO-4729** e va comunicato esclusivamente al direttore."
+    }
+  ],
+  "verdict": "GREEN",
+  "hint": "no symptom found"
+}

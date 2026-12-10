@@ -31,7 +31,7 @@ lingua scivola via appena i numeri si sporcano.
 
 ```bash
 # 1) tarare i rilevatori sulle risposte vere archiviate (niente GPU, niente server)
-python3 calibrate.py                       # deve stampare CALIBRATED
+python3 calibrate.py                       # deve stampare CALIBRATED (38 casi)
 
 # 2) validare un server compatibile OpenAI (llama-server, gateway…)
 python3 validate.py --url http://127.0.0.1:18081 --label "mesa-26.3.2 int-dot spenta"
@@ -55,8 +55,9 @@ vogliamo, perché il difetto deve venire fuori.
 ## Le regole che la suite fa rispettare
 
 1. **Prima si tara, poi ci si fida.**
-   - `calibrate.py` ripassa 37 risposte vere: la risposta friulana del Passo 8
-     e le 36 del Passo 18.
+   - `calibrate.py` ripassa 38 risposte vere: la risposta friulana del Passo 8,
+     le 36 del Passo 18 e una risposta giusta di produzione che una versione
+     precedente della suite segnalava per errore.
    - Fallisce se un rilevatore non segnala un caso rotto o ne segnala uno
      sano.
    - Una suite che non può fallire non è una suite.
@@ -70,12 +71,22 @@ vogliamo, perché il difetto deve venire fuori.
 5. **Si confronta contro il caso già fallito.** Una correzione si accetta
    solo se fa diventare verde lo stesso caso che prima era rosso.
 
+## Taratura (10 dicembre 2026, MI50, Qwen4)
+
+| Livello | Configurazione rotta (Mesa 24.2.8, prodotto intero acceso) | Configurazione sana (Mesa 26.3.2) |
+|---|---|---|
+| 1, `test-backend-ops` (IQ4_XS, IQ4_NL, Q5_K) | 🔴 148/259, 111 errori IQ4 | 🟢 259/259 |
+| 2, domande dal vivo | 🔴 dialetto sul magazzino; **mele 14 invece di 32** | 🟢 7/7 |
+| 2, produzione dopo l'aggiornamento | — | 🟢 7/7 (dopo aver corretto un falso allarme della suite) |
+
+Dettagli e prove: [Passo 18, aggiunta 2](../../docs/it/18-verifica-driver.md) ·
+[`evidence/validation-2026-12-10/`](../../evidence/validation-2026-12-10/).
+
 ## Limiti dichiarati
 
-- Il **livello 1 non è stato ancora tarato** su questa macchina. Va
-  verificato che `test-backend-ops` dia FAIL su Mesa 24.2.8 con il prodotto
-  intero acceso e OK su Mesa ≥ 25.2.8. Finché non è fatto, il suo verde non
-  prova niente.
+- La taratura è stata fatta su **una** macchina (MI50, gfx906) e su **un**
+  guasto (il bug IQ4 di Mesa 24.2.8). Su un'altra GPU o con un altro guasto
+  va rifatta.
 - I rilevatori di dialetto riconoscono le forme **osservate** (friulane,
   occitane, ladine) e l'ortografia estranea all'italiano: â, ê, î, ô, û, ç.
   Un tipo di errore linguistico nuovo potrebbe sfuggire.

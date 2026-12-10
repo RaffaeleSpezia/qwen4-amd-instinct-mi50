@@ -157,18 +157,72 @@ production provider generates:
 
 On long prompts integer dot brings no speed gain.
 
-**Other Vulkan models on the same server.** These were run on the host with
-the production binaries. The only change was the private Mesa 26.3.2
-selected via `VK_ICD_FILENAMES`. `llama-bench` numbers, pp512 / tg128 in
-tok/s:
+Raw outputs: `prova-mesa2632-*.out`.
 
-| Model | Mesa 24.2.8 | Mesa 26.3.2 |
+## Addendum 2 — the validation suite, calibrated, and the production check
+
+The method of this repository became a [validation suite](../../scripts/validation/README.md).
+Before trusting it, both of its levels were calibrated on the known fault.
+
+**Level 1, numeric.** llama.cpp's `test-backend-ops` was built from the
+production sources (`74e7f44` with the same patches). It compares `MUL_MAT`
+and `MUL_MAT_ID` on Vulkan against the CPU, for the three weight formats of
+the Qwen4 `UD-Q4_K_M` file:
+- IQ4_XS: expert `gate`/`up`;
+- Q5_K: expert `down`;
+- IQ4_NL: the per-layer embedding table.
+
+| Mesa | integer dot | passed | IQ4_XS failures | IQ4_NL failures | Q5_K failures |
+|---|---|---:|---:|---:|---:|
+| 24.2.8 | on | 148 / 259 | **73** | **38** | 0 |
+| 24.2.8 | off | 221 / 259 | 0 | **38** | 0 |
+| 26.3.2 | on | **259 / 259** | 0 | 0 | 0 |
+| 26.3.2 | off | **259 / 259** | 0 | 0 | 0 |
+
+The failures are gross: normalized error ≈ 1, i.e. completely wrong outputs.
+This confirms Step 10 on a different instrument. On Mesa 24.2.8, IQ4_XS is
+wrong only on the integer path, and disabling it fixes IQ4_XS.
+
+It also adds a new fact: **on Mesa 24.2.8 IQ4_NL is wrong even with integer
+dot off**. In this setup Qwen4's IQ4_NL table runs on the CPU
+(`-ot per_layer_token_embd=CPU`), so production was not affected. Anyone who
+moves that table to the GPU on Mesa 24.x would be, which is one more reason
+to use Mesa ≥ 25.2.8.
+
+**Level 2, meaning, live.** The suite sends 6 questions with one checkable
+answer and a 29k-token needle. It was run in the Collaudo bench with integer
+dot **on**:
+
+| Mesa | Verdict | What it saw |
 |---|---|---|
-| gemma-4-31B Q5_K_M | 133 / 19.5 | 142 / **21.5** |
-| Inkling-2-Mini IQ4_NL | 404 / 18.9 | 441 / **16.9** |
+| 24.2.8 | 🔴 RED | warehouse in dialect («operaziuni», «calcolauni», «manera», «Sotrazione», «corrispònduni»); and a **new** question, *«Ho 40 mele. Ne mangio 5, ne regalo 12… e poi ne compro altre 9»*, answered **14 instead of 32**, explained as *«"Ne" pareci esser "minus" (töj) in li calcol»*: the partitive read as a minus sign, on a question the model had never been asked |
+| 26.3.2 | 🟢 GREEN | 7 / 7 |
 
-Answers were correct with both drivers. Decode on Inkling is about 10 %
-slower with the newer driver.
+**Production check.** This was run after the driver update on the server.
+Qwen4 was started exactly as the gateway starts it. Checks on the live
+process:
+- private RADV 26.3.2 and libdrm 2.4.134 mapped in the process;
+- integer dot off;
+- GTT 25.47 GiB, i.e. the KV is in system RAM;
+- `n_ctx` 1,048,576.
 
-Raw outputs: `prova-mesa2632-*.out`, `prova-host-vulkan-26.3.2.out`,
-`bench-host-vulkan-26.3.2.out`.
+Then the full suite.
+
+- **The first run came back RED, and the suite was wrong.** The answer was a
+  correct **278**. In a closing note, though, the model wrote *«if instead
+  the warehouse gave away 35 more, it would be 243 − 35 = 208»*. The suite's
+  "known wrong answer" rule fired on any 243 after the last 278. The rule
+  was changed: a known wrong value now counts only when the right final
+  answer is missing. That production answer was added to `calibrate.py` as
+  a case that must pass.
+- **Second run: 🟢 GREEN, 7 / 7.** Decode was 37–38 tok/s on the short
+  questions and 30.6 tok/s on the 29k-token needle.
+
+The false alarm is itself the Step 17 lesson: *a red test can be right about
+the fact and wrong about the culprit*. Here the fact was a 243 in the text.
+The culprit was the test, not the model.
+
+Evidence: [`evidence/validation-2026-12-10/`](../../evidence/validation-2026-12-10/):
+- `numeric/`: full `test-backend-ops` output;
+- `suite-live/`: RED and GREEN reports;
+- `production/`: process checks, the false alarm and the green run.

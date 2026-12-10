@@ -31,7 +31,7 @@ weaker in a language slides away from it as soon as the numbers get dirty.
 
 ```bash
 # 1) calibrate the detectors on real archived answers (no GPU, no server)
-python3 calibrate.py                       # must print CALIBRATED
+python3 calibrate.py                       # must print CALIBRATED (38 cases)
 
 # 2) validate an OpenAI-compatible server (llama-server, a gateway...)
 python3 validate.py --url http://127.0.0.1:18081 --label "mesa-26.3.2 int-dot off"
@@ -55,8 +55,9 @@ show up.
 ## Rules the suite enforces
 
 1. **Calibrate first, trust second.**
-   - `calibrate.py` replays 37 real answers: the Step 8 Friulian answer and
-     the 36 answers from Step 18.
+   - `calibrate.py` replays 38 real answers: the Step 8 Friulian answer, the
+     36 answers from Step 18, and a correct production answer that an earlier
+     version of the suite flagged by mistake.
    - It fails if a detector misses a broken case or flags a healthy one.
    - A suite that cannot fail is not a suite.
 2. **One checkable answer per question.** No style judgements; those need the
@@ -69,11 +70,21 @@ show up.
 5. **Compare against the case that already failed.** A fix is accepted only
    if it turns the same red case green.
 
+## Calibration (10 December 2026, MI50, Qwen4)
+
+| Level | Broken setup (Mesa 24.2.8, integer dot on) | Healthy setup (Mesa 26.3.2) |
+|---|---|---|
+| 1, `test-backend-ops` (IQ4_XS, IQ4_NL, Q5_K) | 🔴 148/259, 111 IQ4 failures | 🟢 259/259 |
+| 2, live questions | 🔴 dialect on the warehouse; **apples 14 instead of 32** | 🟢 7/7 |
+| 2, production after the update | — | 🟢 7/7 (after fixing a false alarm of the suite) |
+
+Details and evidence: [Step 18, addendum 2](../../docs/en/18-driver-verification.md) ·
+[`evidence/validation-2026-12-10/`](../../evidence/validation-2026-12-10/).
+
 ## Stated limits
 
-- **Level 1 has not been calibrated on this machine yet.** It still has to be
-  shown that `test-backend-ops` reports FAIL on Mesa 24.2.8 with integer dot
-  on, and OK on Mesa ≥ 25.2.8. Until then, a green on level 1 proves nothing.
+- Calibration was done on **one** machine (MI50, gfx906) and **one** fault
+  (the Mesa 24.2.8 IQ4 bug). Redo it on another GPU or for another fault.
 - The dialect detectors know the forms **actually observed** (Friulian,
   Occitan, Ladin) and the spelling foreign to Italian: â, ê, î, ô, û, ç. A new
   kind of language failure might slip through.

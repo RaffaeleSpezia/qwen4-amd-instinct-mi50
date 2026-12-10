@@ -1,0 +1,12 @@
+processo: 516508 /home/lele/ai-provider/runtimes/mi50-vulkan-mapped-kv/llama-server
+driver caricato: /home/lele/ai-provider/runtimes/mesa-radv-26.3.2/lib/libvulkan_radeon.so
+libdrm caricate: /home/lele/ai-provider/runtimes/mesa-radv-26.3.2/lib/libdrm_amdgpu.so.1 /home/lele/ai-provider/runtimes/mesa-radv-26.3.2/lib/libdrm.so.2 
+variabili: GGML_VK_ALLOW_SYSMEM_FALLBACK=1 GGML_VK_MAPPED_KV=1 VK_ICD_FILENAMES=/home/lele/ai-provider/runtimes/mesa-radv-26.3.2/radeon_icd.json GGML_VK_DISABLE_INTEGER_DOT_PRODUCT=1 
+GTT 25.47 GiB
+VRAM 24.06 GiB
+n_ctx 1048576 n_predict -1
+        "LD_LIBRARY_PATH": "/home/lele/ai-provider/runtimes/mi50-vulkan-mapped-kv:/home/lele/ai-provider/runtimes/mesa-radv-26.3.2/lib",
+        "VK_ICD_FILENAMES": "/home/lele/ai-provider/runtimes/mesa-radv-26.3.2/radeon_icd.json",
+        "VULKAN_DRIVER": "mesa-vulkan-drivers 26.3.2 (sorgente ufficiale, sha256 a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d, /opt/mesa)",
+        "GGML_VK_DISABLE_INTEGER_DOT_PRODUCT": "1",
+        "GGML_VK_MAPPED_KV": "1"

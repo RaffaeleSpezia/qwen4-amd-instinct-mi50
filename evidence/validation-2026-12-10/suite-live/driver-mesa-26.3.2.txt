@@ -1,0 +1,3 @@
+mesa-vulkan-drivers 26.3.2 (sorgente ufficiale, sha256 a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d, /opt/mesa)
+  con libdrm-2.4.134.tar.xz
+libvulkan1 1.3.275.0-1build1

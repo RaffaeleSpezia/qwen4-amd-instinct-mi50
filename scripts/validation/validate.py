@@ -125,9 +125,12 @@ def judge(case, prompt, res):
         issues.append("no final answer")
     if not re.search(case["expect"], tail):
         issues.append(f"expected {case['expect']!r} not found in the final answer")
-    for rj in case.get("reject", []):
-        if re.search(rj, res["content"]):
-            issues.append(f"known wrong answer ({rj})")
+        # A known wrong value only counts when the right final answer is missing:
+        # a correct answer may legitimately discuss the wrong reading in a note
+        # (seen in production on 10/12: "278 ... otherwise 243 - 35 = 208").
+        for rj in case.get("reject", []):
+            if re.search(rj, res["content"]):
+                issues.append(f"known wrong answer ({rj})")
     if case["lang"] == "it":
         d = dialect_markers(res["content"])
         if d:
@@ -144,13 +147,15 @@ def judge(case, prompt, res):
     return issues
 
 
-def backend_ops(binary, backend, ops, timeout):
+def backend_ops(binary, backend, ops, params, timeout):
     out = {}
     for op in ops:
         try:
-            p = subprocess.run([binary, "-o", op, "-b", backend], capture_output=True, text=True, timeout=timeout)
+            cmd = [binary, "test", "-b", backend, "-o", op] + (["-p", params] if params else [])
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
             txt = p.stdout + p.stderr
-            fails = [l.strip() for l in txt.splitlines() if "FAIL" in l and "[" in l]
+            txt = re.sub(r"\x1b\[[0-9;]*m", "", txt)
+            fails = [l.strip() for l in txt.splitlines() if l.rstrip().endswith("FAIL")]
             m = re.findall(r"(\d+)/(\d+) tests passed", txt)
             passed, total = (int(m[-1][0]), int(m[-1][1])) if m else (None, None)
             out[op] = {"passed": passed, "total": total, "failures": fails[:40], "exit": p.returncode}
@@ -175,6 +180,8 @@ def main():
     ap.add_argument("--backend-ops", help="path to llama.cpp test-backend-ops (level 1)")
     ap.add_argument("--backend", default="Vulkan0")
     ap.add_argument("--ops", default="MUL_MAT,MUL_MAT_ID")
+    ap.add_argument("--ops-params", default="type_a=(iq4_xs|iq4_nl|q5_K)",
+                    help="regex on test params; default = the weight formats of the Qwen4 UD-Q4_K_M file")
     ap.add_argument("--out", default="validation-report")
     a = ap.parse_args()
 
@@ -184,7 +191,7 @@ def main():
 
     if a.backend_ops:
         print(f"[1/2] numeric: test-backend-ops {a.ops} on {a.backend} vs CPU", flush=True)
-        report["numeric"] = backend_ops(a.backend_ops, a.backend, a.ops.split(","), a.timeout)
+        report["numeric"] = backend_ops(a.backend_ops, a.backend, a.ops.split(","), a.ops_params, a.timeout)
 
     cases = list(spec["cases"])
     if not a.no_needle:

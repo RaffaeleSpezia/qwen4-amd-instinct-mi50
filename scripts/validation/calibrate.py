@@ -39,6 +39,14 @@ MUST_FAIL = {
     "prova-host-mesa26-mio.out": set(),
 }
 
+# Correct answer from production (10/12/2026) that discusses the wrong reading in a
+# closing note: it must PASS (it was a false alarm of an earlier version of the suite).
+PRODUCTION_NOTE = """**Giacenza finale: 278 pezzi**
+
+Equivalentemente: 278 : 23 = 12 casse piene con resto 2 → **12 casse piene + 2 pezzi sciolti**.
+
+> ⚠️ *Nota interpretativa:* ho considerato "riacquista 35" come un **rientro di merce** (reso dei clienti / riacquisto dal mercato), quindi un'entrata. Se invece l'intenzione fosse che il magazzino *cede* altri 35 pezzi, il risultato sarebbe 243 − 35 = **208 pezzi**."""
+
 STEP8_FRIULIAN = """**Giacenza finale: 243 pezzi**
 Passaçs:
 1. **Magnazîn al ricev**: 17 casse × 23 pezzi = **391** pezzi
@@ -66,6 +74,10 @@ def main():
     ok = bool(issues)
     wrong += not ok
     print(f"{'ok ' if ok else 'BAD'} step-8 Friulian answer        expected FAIL -> {'; '.join(issues)[:100]}")
+    issues = v.judge(CASE["it"], PROMPT["it"], {"content": PRODUCTION_NOTE, "finish": "stop"})
+    ok = not issues
+    wrong += not ok
+    print(f"{'ok ' if ok else 'BAD'} production answer with a note  expected PASS -> {'; '.join(issues)[:100] or 'PASS'}")
     for name, must in MUST_FAIL.items():
         p = EVID / name
         if not p.exists():

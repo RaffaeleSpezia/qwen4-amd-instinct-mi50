@@ -377,6 +377,24 @@ loops and echoed questions, and can add the numerical comparison through
 answers: it must flag the 7 December Friulian answer and the Mesa 24.2.8
 answers as broken, and every other answer as healthy.
 
+**How the calibration went (10 December).**
+- **Numeric level.** `test-backend-ops` finds 111 IQ4 failures with driver
+  24.2.8 and none with 26.3.2.
+- **Meaning level, live.** With the broken driver the verdict is red. On a
+  **new** question, *«Ho 40 mele. Ne mangio 5, ne regalo 12… e poi ne compro
+  altre 9»* ("I have 40 apples, I eat 5 of them, give away 12 of them… then
+  buy 9 more"), the model answers **14 instead of 32** and explains: *«"Ne"
+  pareci esser "minus" (töj) in li calcol»*. It is the same error, reproduced
+  on a sentence it had never seen. With the new driver the verdict is green.
+- **In production the first run came back red, and the suite was wrong.**
+  The answer was a correct 278, followed by a note with the alternative
+  reading "243 − 35 = 208", and the "known wrong answer" rule fired on that
+  243. The rule was fixed, and that answer joined the calibration as a case
+  that must pass. Second run: green, 7 / 7.
+
+Verification tools make mistakes too. That is why they are calibrated and
+checked again, exactly like the model.
+
 ---
 
 ## 10. Questions to check your understanding

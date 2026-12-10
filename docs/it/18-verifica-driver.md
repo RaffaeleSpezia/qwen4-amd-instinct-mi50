@@ -123,10 +123,73 @@ in RAM (GTT 25,6 GiB), ragionamento alto.
 
 Sui prompt lunghi il prodotto intero non porta vantaggi di velocità.
 
-**Altri modelli Vulkan.** Misure con `llama-bench`, lettura pp512 /
-generazione tg128 in tok/s:
-- **gemma-4-31B:** con Mesa 24.2.8 133 / 19,5, con 26.3.2 142 / 21,5;
-- **Inkling-2-Mini:** con Mesa 24.2.8 404 / 18,9, con 26.3.2 441 / 16,9.
+## Aggiunta 2 — la suite di validazione, tarata, e il controllo in produzione
 
-Le risposte sono corrette con entrambi i driver. Inkling genera circa il
-10 % più piano con il driver nuovo.
+Il metodo di questo repository è diventato una
+[suite di validazione](../../scripts/validation/LEGGIMI.md). Prima di fidarsene,
+entrambi i suoi livelli sono stati tarati sul guasto noto.
+
+**Livello 1, numerico.** `test-backend-ops` di llama.cpp è stato compilato
+dai sorgenti di produzione (`74e7f44` con le stesse patch). Confronta
+`MUL_MAT` e `MUL_MAT_ID` su Vulkan con il processore, nei tre formati di
+pesi del file Qwen4 `UD-Q4_K_M`:
+- IQ4_XS: `gate` e `up` degli esperti;
+- Q5_K: `down`;
+- IQ4_NL: la tabella degli embedding per strato.
+
+| Mesa | prodotto intero | superati | errori IQ4_XS | errori IQ4_NL | errori Q5_K |
+|---|---|---:|---:|---:|---:|
+| 24.2.8 | acceso | 148 / 259 | **73** | **38** | 0 |
+| 24.2.8 | spento | 221 / 259 | 0 | **38** | 0 |
+| 26.3.2 | acceso | **259 / 259** | 0 | 0 | 0 |
+| 26.3.2 | spento | **259 / 259** | 0 | 0 | 0 |
+
+Gli errori sono grossolani: errore normalizzato ≈ 1, cioè risultati del
+tutto sbagliati. È la conferma del Passo 10 con uno strumento diverso: con
+Mesa 24.2.8 IQ4_XS sbaglia solo sul percorso intero, e spegnerlo lo
+corregge.
+
+C'è anche un fatto nuovo: **con Mesa 24.2.8 IQ4_NL sbaglia anche con il
+prodotto intero spento**. Qui la tabella IQ4_NL di Qwen4 gira sul processore
+(`-ot per_layer_token_embd=CPU`), quindi la produzione non ne era toccata.
+Chi la spostasse sulla GPU con Mesa 24.x invece sì: un motivo in più per
+usare Mesa ≥ 25.2.8.
+
+**Livello 2, senso, dal vivo.** La suite fa 6 domande con una sola risposta
+verificabile più un ago nel pagliaio da 29k token. È stata lanciata nel
+banco Collaudo con il prodotto intero **acceso**:
+
+| Mesa | Verdetto | Cosa ha visto |
+|---|---|---|
+| 24.2.8 | 🔴 ROSSO | magazzino in dialetto («operaziuni», «calcolauni», «manera», «Sotrazione», «corrispònduni»); e una domanda **nuova**, *«Ho 40 mele. Ne mangio 5, ne regalo 12… e poi ne compro altre 9»*, con risposta **14 invece di 32**, spiegata con *«"Ne" pareci esser "minus" (töj) in li calcol»*: il partitivo letto come un segno meno, su una domanda mai fatta prima al modello |
+| 26.3.2 | 🟢 VERDE | 7 su 7 |
+
+**Controllo in produzione**, dopo l'aggiornamento del driver sul server.
+Qwen4 è stato avviato esattamente come lo avvia il gateway. Controlli sul
+processo vero:
+- RADV 26.3.2 e libdrm 2.4.134 private caricate nel processo;
+- prodotto intero spento;
+- GTT 25,47 GiB, cioè la cache KV è nella RAM di sistema;
+- `n_ctx` 1.048.576.
+
+Poi la suite completa.
+
+- **La prima prova è uscita ROSSA, e sbagliava la suite.** La risposta era
+  un corretto **278**. In una nota finale però il modello scriveva *«se
+  invece il magazzino cedesse altri 35 pezzi, il risultato sarebbe
+  243 − 35 = 208»*. La regola "risposta sbagliata nota" scattava su
+  qualunque 243 scritto dopo l'ultimo 278. La regola è stata corretta: un
+  valore sbagliato noto conta solo se manca la risposta giusta finale.
+  Quella risposta di produzione è stata aggiunta a `calibrate.py` come caso
+  che deve passare.
+- **Seconda prova: 🟢 VERDE, 7 su 7.** Generazione a 37–38 tok/s sulle
+  domande brevi e 30,6 tok/s sull'ago da 29k token.
+
+Il falso allarme è la lezione del Passo 17: *un test rosso può avere ragione
+sul fatto e torto sul colpevole*. Il fatto era un 243 nel testo; il
+colpevole era il test, non il modello.
+
+Prove: [`evidence/validation-2026-12-10/`](../../evidence/validation-2026-12-10/):
+- `numeric/`: le uscite complete di `test-backend-ops`;
+- `suite-live/`: i rapporti ROSSO e VERDE;
+- `production/`: i controlli sul processo, il falso allarme e la prova verde.

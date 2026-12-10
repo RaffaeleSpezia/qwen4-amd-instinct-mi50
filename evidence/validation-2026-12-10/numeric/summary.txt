@@ -1,0 +1,5 @@
+sistema int-dot accesa: exit 1 |   148/259 tests passed | FAIL: 113 | iq4_xs FAIL: 73 | iq4_nl FAIL: 38 | q5_K FAIL: 0
+sistema int-dot spenta: exit 1 |   221/259 tests passed | FAIL: 40 | iq4_xs FAIL: 0 | iq4_nl FAIL: 38 | q5_K FAIL: 0
+privato int-dot accesa: exit 0 |   259/259 tests passed | FAIL: 0 | iq4_xs FAIL: 0 | iq4_nl FAIL: 0 | q5_K FAIL: 0
+privato int-dot spenta: exit 0 |   259/259 tests passed | FAIL: 0 | iq4_xs FAIL: 0 | iq4_nl FAIL: 0 | q5_K FAIL: 0
+=== FINE 14:42:53
