@@ -130,3 +130,45 @@ prompts was not measured here.
 [`evidence/driver-2026-12-10/`](../../evidence/driver-2026-12-10/): the full
 output of every run, with the driver versions and build hashes printed by the
 container.
+
+## Addendum — Mesa 26.3.2 and the full production configuration
+
+The same day, the latest stable Mesa, **26.3.2** (released 9 December 2026),
+was built in Collaudo from the official tarball. Its GPG signature (Dylan
+Baker) was verified. Only RADV was built, without LLVM, on top of libdrm
+2.4.134, which was also built from its signed tarball (Simon Ser): Mesa
+26.3.2 needs libdrm ≥ 2.4.133.
+
+**Short tests** (both models, integer dot off and on): all correct, no
+dialect.
+
+**Full production configuration** of qwen4, i.e. the exact command line the
+production provider generates:
+- 1,048,576-token context, KV mapped into system RAM, reasoning high;
+- GTT shows 25.6 GiB = 20,480 + 5,120 MiB of mapped KV.
+
+| Check | int-dot off | int-dot on |
+|---|---|---|
+| warehouse | ✅ 278 | ✅ 278 |
+| 29,147-token needle-in-a-haystack prompt | ✅ found | ✅ found |
+| prefill on the long prompt | 198 tok/s | 187 tok/s |
+| decode on the long prompt | 30.4 tok/s | 30.5 tok/s |
+| decode on the short prompt | 37.5 tok/s | 37.2 tok/s |
+
+On long prompts integer dot brings no speed gain.
+
+**Other Vulkan models on the same server.** These were run on the host with
+the production binaries. The only change was the private Mesa 26.3.2
+selected via `VK_ICD_FILENAMES`. `llama-bench` numbers, pp512 / tg128 in
+tok/s:
+
+| Model | Mesa 24.2.8 | Mesa 26.3.2 |
+|---|---|---|
+| gemma-4-31B Q5_K_M | 133 / 19.5 | 142 / **21.5** |
+| Inkling-2-Mini IQ4_NL | 404 / 18.9 | 441 / **16.9** |
+
+Answers were correct with both drivers. Decode on Inkling is about 10 %
+slower with the newer driver.
+
+Raw outputs: `prova-mesa2632-*.out`, `prova-host-vulkan-26.3.2.out`,
+`bench-host-vulkan-26.3.2.out`.

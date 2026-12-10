@@ -100,3 +100,33 @@ generazione resta invariata, intorno ai 39–40 tok/s.
 
 [`evidence/driver-2026-12-10/`](../../evidence/driver-2026-12-10/): l'output
 completo di ogni prova, con le versioni del driver e le impronte della build.
+
+## Aggiunta — Mesa 26.3.2 e configurazione completa di produzione
+
+Lo stesso giorno è stata costruita nel Collaudo anche l'ultima versione stabile,
+**Mesa 26.3.2** (uscita il 9/12/2026):
+- dal pacchetto ufficiale, con firma GPG di Dylan Baker verificata;
+- solo RADV, senza LLVM;
+- con libdrm 2.4.134, anche questa firmata (Simon Ser).
+
+**Prove brevi:** tutte corrette, senza dialetto.
+
+**Configurazione esatta di produzione** di qwen4: contesto da 1M, cache KV
+in RAM (GTT 25,6 GiB), ragionamento alto.
+
+| Controllo | prodotto intero spento | prodotto intero acceso |
+|---|---|---|
+| magazzino | ✅ 278 | ✅ 278 |
+| prompt da 29.147 token (ago nel pagliaio) | ✅ trovato | ✅ trovato |
+| lettura del prompt lungo | 198 tok/s | 187 tok/s |
+| generazione | ~30 tok/s | ~30 tok/s |
+
+Sui prompt lunghi il prodotto intero non porta vantaggi di velocità.
+
+**Altri modelli Vulkan.** Misure con `llama-bench`, lettura pp512 /
+generazione tg128 in tok/s:
+- **gemma-4-31B:** con Mesa 24.2.8 133 / 19,5, con 26.3.2 142 / 21,5;
+- **Inkling-2-Mini:** con Mesa 24.2.8 404 / 18,9, con 26.3.2 441 / 16,9.
+
+Le risposte sono corrette con entrambi i driver. Inkling genera circa il
+10 % più piano con il driver nuovo.

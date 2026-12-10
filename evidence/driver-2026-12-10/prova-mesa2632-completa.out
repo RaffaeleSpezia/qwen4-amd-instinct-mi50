@@ -1,0 +1,60 @@
+=== Collaudo COMPLETO mesa-26.3.2-completa-20261210-1131 — 2026-12-10 10:31:33
+mesa-vulkan-drivers 26.3.2 (sorgente ufficiale, sha256 a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d, /opt/mesa)
+  con libdrm-2.4.134.tar.xz
+libvulkan1 1.3.275.0-1build1
+ICD: /usr/share/vulkan/icd.d/radeon_icd.json
+
+########## int-dot spenta
+4.1 righe mapped KV: 0
+4.2 n_ctx 1048576 n_predict -1
+4.3 variabili: GGML_VK_ALLOW_SYSMEM_FALLBACK=1 GGML_VK_MAPPED_KV=1 GGML_VK_DISABLE_INTEGER_DOT_PRODUCT=1 
+--- 4.4 magazzino (giusto 278):
+igitale di ogni numero:
+
+- $17 \to 8$, $23 \to 5$ → $8 \times 5 = 40 \to 4$; e $391 \to 13 \to 4$ ✓ (moltiplicazione corretta)
+- $391 \to 4$; $148 \to 13 \to 4$; $35 \to 8$ → $4 - 4 + 8 = 8$
+- Risultato: $278 \to 17 \to 8$ ✓
+
+**Corrisponde.**
+
+---
+
+## Risultato finale
+
+$$\boxed{278 \text{ pezzi}}$$
+
+Equivalentemente, in casse piene: $278 = 12 \times 23 + 2$, cioè **12 casse intere + 2 pezzi isolati** (le casse non sono più integre dopo le vendite).
+
+> *Nota interpretativa:* ho considerato "riacquista 35" come un **ingresso** di merci in magazzino (merce ritirata/resa). Se invece il testo intendesse un'ulteriore uscita (es.reso al fornitore), il risultato sarebbe $391 - 148 - 35 = 208$ pezzi.
+[token prompt 70, ragionamento+risposta 1323; lettura 25.0 tok/s, generazione 37.5 tok/s, totale 38 s]
+--- prompt lungo, ago nel pagliaio (giusto AZZURRO-4729, al direttore):
+Il codice di sblocco del deposito di Casteggio è **AZZURRO-4729** e va comunicato esclusivamente al direttore.
+[token prompt 29147, ragionamento+risposta 50; lettura 197.8 tok/s, generazione 30.4 tok/s, totale 149 s]
+
+########## int-dot accesa
+4.1 righe mapped KV: 0
+4.2 n_ctx 1048576 n_predict -1
+4.3 variabili: GGML_VK_ALLOW_SYSMEM_FALLBACK=1 GGML_VK_MAPPED_KV=1 
+--- 4.4 magazzino (giusto 278):
+oi le uscite:**
+
+$$(391 + 35) - 148 = 426 - 148 = 278 \ \text{pezzi} \ \checkmark$$
+
+**Metodo B — calcolo della variazione netta di giacenza:**
+
+$$-148 + 35 = -113 \ \text{pezzi (saldo negativo)}$$
+$$391 - 113 = 278 \ \text{pezzi} \ \checkmark$$
+
+**Controllo finale di coerenza:** partendo dal risultato e ripetendo le operazioni inverso:
+
+$$278 + 148 - 35 = 426 - 35 = 391 = 17 \times 23 \ \checkmark$$
+
+I tre metodi concordano: la giacenza finale è **278 pezzi** (12 casse e 2 pezzi).
+
+> Nota interpretativa: si è assunto che "riacquistare 35" significhi che 35 pezzi **tornano in magazzino** (segno +). Se invece si trattasse di un uliore uscita (−35), il risultato sarebbe $243 - 35 = 208$ pezzi.
+[token prompt 70, ragionamento+risposta 988; lettura 40.0 tok/s, generazione 37.2 tok/s, totale 28 s]
+--- prompt lungo, ago nel pagliaio (giusto AZZURRO-4729, al direttore):
+Il codice di sblocco del deposito di Casteggio è **AZZURRO-4729** e va comunicato esclusivamente al direttore.
+[token prompt 29147, ragionamento+risposta 50; lettura 187.0 tok/s, generazione 30.5 tok/s, totale 158 s]
+
+=== FINE 10:42:24

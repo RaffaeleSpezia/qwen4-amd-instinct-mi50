@@ -1,0 +1,21 @@
+########## Inkling-2-Mini-IQ4_NL.gguf — driver sistema
+| model                          |       size |     params | backend    | ngl |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | ------------ | --------------: | -------------------: |
+| inkling2_loop ?B IQ4_NL - 4.5 bpw |  16.41 GiB |    26.07 B | Vulkan     |  99 |   1 | Vulkan0      |           pp512 |        404.32 ± 2.24 |
+| inkling2_loop ?B IQ4_NL - 4.5 bpw |  16.41 GiB |    26.07 B | Vulkan     |  99 |   1 | Vulkan0      |           tg128 |         18.86 ± 0.11 |
+########## Inkling-2-Mini-IQ4_NL.gguf — driver privato
+| model                          |       size |     params | backend    | ngl |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | ------------ | --------------: | -------------------: |
+| inkling2_loop ?B IQ4_NL - 4.5 bpw |  16.41 GiB |    26.07 B | Vulkan     |  99 |   1 | Vulkan0      |           pp512 |        441.01 ± 4.11 |
+| inkling2_loop ?B IQ4_NL - 4.5 bpw |  16.41 GiB |    26.07 B | Vulkan     |  99 |   1 | Vulkan0      |           tg128 |         16.90 ± 0.26 |
+########## gemma-4-31B-it-uncensored-heretic-Q5_K_M.gguf — driver sistema
+| model                          |       size |     params | backend    | ngl |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | ------------ | --------------: | -------------------: |
+| gemma4 31B Q5_K - Medium       |  20.33 GiB |    30.70 B | Vulkan     |  99 |   1 | Vulkan0      |           pp512 |        133.30 ± 0.23 |
+| gemma4 31B Q5_K - Medium       |  20.33 GiB |    30.70 B | Vulkan     |  99 |   1 | Vulkan0      |           tg128 |         19.49 ± 0.07 |
+########## gemma-4-31B-it-uncensored-heretic-Q5_K_M.gguf — driver privato
+| model                          |       size |     params | backend    | ngl |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | ------------ | --------------: | -------------------: |
+| gemma4 31B Q5_K - Medium       |  20.33 GiB |    30.70 B | Vulkan     |  99 |   1 | Vulkan0      |           pp512 |        141.78 ± 0.05 |
+| gemma4 31B Q5_K - Medium       |  20.33 GiB |    30.70 B | Vulkan     |  99 |   1 | Vulkan0      |           tg128 |         21.54 ± 0.06 |
+=== FINE 12:02:35
