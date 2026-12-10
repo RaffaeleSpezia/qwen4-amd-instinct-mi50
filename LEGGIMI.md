@@ -95,7 +95,9 @@ e la richiesta identica byte per byte restituisce **278**.
 | **Installarlo e farlo bene** | [**VADEMECUM-it.md**](VADEMECUM-it.md) — prerequisiti, patch, build, riga di comando completa, 4 controlli obbligatori, tabella di diagnostica |
 | **Seguire tutta l'indagine** | [**docs/it/INDICE.md**](docs/it/INDICE.md) — 18 passi, con tutti i tentativi falliti |
 | **Leggere i paper** | [studio della causa numerica](docs/papers/paper-1-errore-numerico-it.md) · [validazione applicativa](docs/papers/paper-2-italiano-cache-kv-it.md) |
+| **Capire come è stato trovato il bug** | [**Lezione**](docs/it/LEZIONE.md) — da «il modello parla friulano» a una moltiplicazione che perde metà del risultato, con le risposte vere del modello |
 | **Riusare il metodo** | [Passo 17 — metodo e lezioni](docs/it/17-metodo-e-lezioni.md) |
+| **Validare la propria installazione** | [**Suite di validazione**](scripts/validation/LEGGIMI.md) — numeri e senso, tarata sulle risposte vere |
 
 ## Prestazioni finali
 

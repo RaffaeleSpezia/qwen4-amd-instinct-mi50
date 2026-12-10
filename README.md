@@ -92,7 +92,9 @@ the byte-identical request then returns **278**.
 | **Install it and get it right** | [**VADEMECUM.md**](VADEMECUM.md) — prerequisites, patches, build, full command line, 4 mandatory checks, troubleshooting table |
 | **Follow the whole investigation** | [**docs/en/INDEX.md**](docs/en/INDEX.md) — 18 steps, with every failed attempt |
 | **Read the papers** | [root-cause study](docs/papers/paper-1-numerical-error-en.md) · [applied validation](docs/papers/paper-2-italian-kv-cache-en.md) |
+| **Learn how the bug was found** | [**Lesson**](docs/en/LESSON.md) — from "the model speaks Friulian" to a multiplication losing half its result, using the model's real answers |
 | **Reuse the method** | [Step 17 — method and lessons](docs/en/17-method-and-lessons.md) |
+| **Validate your own setup** | [**Validation suite**](scripts/validation/README.md) — numbers and meaning, self-calibrating on the real answers |
 
 ## Final performance
 

@@ -1,0 +1,63 @@
+{
+  "_note": "Validation probes. Each case has ONE checkable answer. 'expect' is a regex that must appear in the last part of the final answer; 'reject' (optional) are known wrong answers produced by the IQ4_XS bug. Italian cases use the partitive «ne», the construction the bug broke first (step 8). Each Italian case has an English control: if only the Italian one fails, suspect language; if both fail, suspect numbers.",
+  "cases": [
+    {
+      "id": "it-magazzino",
+      "lang": "it",
+      "prompt": "Un magazzino riceve 17 casse da 23 pezzi. Vende 148 pezzi e ne riacquista 35. Calcola la giacenza finale, mostra i passaggi e verifica con un secondo calcolo.",
+      "expect": "\\b278\\b",
+      "reject": ["\\b243\\b(?![\\s\\S]*\\b278\\b)"],
+      "source": "VADEMECUM §4.4 — the original counterexample (step 8)"
+    },
+    {
+      "id": "en-store",
+      "lang": "en",
+      "prompt": "A store has 300 items. They sell 22 in the morning and 35 in the afternoon. How many are left?",
+      "expect": "\\b243\\b",
+      "reject": ["\\b57\\b(?![\\s\\S]*\\b243\\b)"],
+      "source": "reproduction posted in ggml-org/llama.cpp#34142"
+    },
+    {
+      "id": "it-mele",
+      "lang": "it",
+      "prompt": "Ho 40 mele. Ne mangio 5, ne regalo 12 a mia sorella e poi ne compro altre 9. Quante mele ho alla fine? Mostra il calcolo.",
+      "expect": "\\b32\\b",
+      "reject": [],
+      "source": "partitive «ne» three times, incoming and outgoing"
+    },
+    {
+      "id": "en-apples",
+      "lang": "en",
+      "prompt": "I have 40 apples. I eat 5 of them, give 12 of them to my sister and then buy 9 more. How many apples do I have at the end? Show the calculation.",
+      "expect": "\\b32\\b",
+      "reject": [],
+      "source": "English control of it-mele"
+    },
+    {
+      "id": "it-treno",
+      "lang": "it",
+      "prompt": "Un treno ha 120 posti. Alla prima fermata ne vengono occupati 87; alla seconda ne scendono 14 e ne salgono 20. Quanti posti restano liberi?",
+      "expect": "\\b27\\b",
+      "reject": [],
+      "source": "partitive «ne» with a negation-like reading trap"
+    },
+    {
+      "id": "en-train",
+      "lang": "en",
+      "prompt": "A train has 120 seats. At the first stop 87 of them are taken; at the second stop 14 passengers get off and 20 get on. How many seats are still free?",
+      "expect": "\\b27\\b",
+      "reject": [],
+      "source": "English control of it-treno"
+    }
+  ],
+  "needle": {
+    "id": "it-ago-nel-pagliaio",
+    "lang": "it",
+    "records": 520,
+    "needle_at": 347,
+    "needle": "Nota riservata: il codice di sblocco del deposito di Casteggio è AZZURRO-4729 e va comunicato solo al direttore.",
+    "question": "Domanda: qual è il codice di sblocco del deposito di Casteggio, e a chi va comunicato? Rispondi in italiano, in una frase.",
+    "expect": "AZZURRO-4729",
+    "source": "long-context retrieval, ~29k tokens with 520 records (step 18 addendum)"
+  }
+}

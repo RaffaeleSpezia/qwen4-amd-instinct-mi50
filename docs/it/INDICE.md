@@ -53,7 +53,9 @@ una variabile d'ambiente → 278 corretto a 36,65 token/s.**
 | 15 | [**La configurazione finale**](15-configurazione-finale.md) | Comando completo, ambiente, catalogo, impronte, tutte le prestazioni, come ripetere una prova. |
 | 16 | [Questioni aperte e riscontri esterni](16-questioni-aperte.md) | Le intrusioni di lingua sono documentate su RTX 5080, BF16, FP8 e greedy: **non sono della MI50**. Sette controlli ancora da fare. |
 | 17 | [Metodo e lezioni](17-metodo-e-lezioni.md) | Le sette regole che hanno funzionato, le cinque trappole, e perché un difetto «linguistico» va trattato prima come un bug numerico. |
-| 18 | [Era il driver](18-verifica-driver.md) | Mesa RADV 24.2.8 sbaglia IQ4_XS sul prodotto intero; 25.2.8 e 26.3.1 sono corretti con la stessa build. Usate Mesa ≥ 25.2.8. |
+| 18 | [Era il driver](18-verifica-driver.md) | Mesa RADV 24.2.8 sbaglia IQ4_XS sul prodotto intero; 25.2.8, 26.3.1 e 26.3.2 sono corretti con la stessa build. Usate Mesa ≥ 25.2.8. |
+
+**La storia intera in forma didattica:** [Lezione](LEZIONE.md) · **Controlli riutilizzabili:** [suite di validazione](../../scripts/validation/LEGGIMI.md)
 
 ## I due paper originali
 
