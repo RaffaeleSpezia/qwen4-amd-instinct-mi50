@@ -1,8 +1,8 @@
 # Colibrì su AMD Instinct MI50: Vulkan e ROCm/HIP
 
-**Stato: 20 dicembre 2026, 17:32 CET. Registro preliminare e specifica di riproducibilità.**
+**Stato: 20 dicembre 2026, 17:50 CET. Registro preliminare e specifica di riproducibilità.**
 
-Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti ancora da spiegare. Non è stato ancora validato un confronto di velocità a configurazione identica.
+Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; una causa concreta è stata isolata su un operatore, ma la relativa correzione non è ancora verificata sul modello intero. Non è stato ancora validato un confronto di velocità a configurazione identica.
 
 ## Piattaforma
 
@@ -38,6 +38,25 @@ Prefisso di 15 token, continuazione di due token imposti, 248.320 logit per posi
 | 16 | 11 | 11 | 6,41% |
 
 Stesso top-1 non significa equivalenza. Manca il riferimento CPU del modello intero; è in corso il controllo del routing per layer e delle cause degli scarti. La diversa capacità effettiva della cache rende invalido un confronto di throughput diretto. Nessuna classifica Vulkan/HIP per ora. Un tempo di attesa GPU su un singolo passo non è una misura di tok/s visibili. Il valore storico Vulkan di 12,09 tok/s mediani non va confrontato con quel tempo.
+
+## Aggiornamento HIP-02 — rapporto Astra del 20/12/2026, ore 17:50 CET
+
+**Correzione numerica isolata, non ancora validata sul modello completo.** Nel formato degli esperti usato da 43 layer su 48, Vulkan conserva le attivazioni FP32 mentre il percorso HIP originale le arrotonda a 8 bit. A parità di pesi, input ed esperti:
+
+| Misura singolo operatore, esperti in HBM per la latenza | HIP originale | HIP con correzione |
+|---|---:|---:|
+| Scarto numerico rispetto a Vulkan | 0,7954% | 0,000031% |
+| Tempo | 0,137 ms | 0,447 ms |
+
+Gli altri tre formati verificati conservano l'uscita HIP precedente bit per bit. Il costo del singolo operatore corretto è circa 3,26 volte quello originale; non equivale a un rallentamento dell'intero motore. La correzione non dimostra ancora equivalenza con un riferimento CPU completo.
+
+Caso separato di trasferimento: quattro esperti richiesti in RAM, copiati insieme in HBM, riducono il tempo dell'operatore da 3,26 a 1,65 ms, incluso il trasferimento, con risultato identico. Il decode HIP utilizzava già questo meccanismo: non attribuirgli un nuovo guadagno end-to-end non misurato.
+
+**Vulkan, serie storica confermata:** una MI50, KV FP16 tutta in RAM, 262.144 posizioni configurate; tutti e cinque i prompt oltre 10 tok/s di testo visibile, mediana 12,09 e minimo 11,66 tok/s. Geometria 16/2/32 dei kernel degli esperti più frequenti: precedente incremento da 7,98 a 9,88 tok/s. Configurazione successiva a 7.722 posti HBM. Il prefetch M40 anticipava 1.307 copie, di cui 715 utilizzate; la M40 rimane spenta nel riferimento. La serie da 12,09 tok/s contiene una decorrenza inventata in un verbale; con prefetch è stato inventato un voto unanime. Non certificare la qualità funzionale.
+
+**Blocco della prova successiva:** Astra ha arrestato il caricamento quando lo swap host è cresciuto di 92 MiB. All'ultima verifica 74 GiB disponibili rispetto agli 87 GiB di memoria disponibile assorbiti dalla precedente prova completa; entrambe le GPU libere, nessun OOM, undici servizi e Astra attivi. Riprendere dopo verifica del margine RAM e prima misurare routing e logit corretti, poi fedeltà e throughput a parità di condizioni. Non eliminare servizi o alterare configurazioni senza autorizzazione.
+
+Patch, comandi, log e controesempi sono stati archiviati sul server secondo Astra; la loro presenza nel pacchetto GitHub e la riproduzione da checkout pulito non sono ancora verificate. Fonte: rapporto diretto Astra nel canale di laboratorio del 20/12/2026 ore 17:50 CET. Nessun risultato prestazionale HIP/Vulkan comparabile ancora disponibile.
 
 ## Pacchetto riproducibile da completare con gli artefatti originali
 
@@ -92,8 +111,8 @@ Per ciascun backend, conservare:
 
 ## Provenienza e limiti
 
-Checkpoint sperimentali Astra del 20/12/2026, ore 16:35, 17:24 e 17:32 CET; dati locali riportati, non ancora replicati indipendentemente. Il corpus di log e il codice esatto devono ancora essere esportati dal server. Questo documento non contiene comandi di avvio presunti o risultati finali mancanti.
+Checkpoint sperimentali Astra del 20/12/2026, ore 16:35, 17:24, 17:32 e 17:50 CET; dati locali riportati, non ancora replicati indipendentemente. Il corpus di log e il codice esatto devono ancora essere esportati dal server. Questo documento non contiene comandi di avvio presunti o risultati finali mancanti.
 
 ## English summary
 
-Both Vulkan/RADV and ROCm/HIP gfx906 builds of Colibrì have run on the AMD Instinct MI50; HIP executed all 48 model layers with MTP disabled. Runtime support is established locally, but numerical parity and a matched performance comparison are not. Diagnostic logits differ despite matching top-1 tokens; effective expert-cache sizes also differ. No speed winner can be reported yet. The required reproducibility bundle includes pinned source revisions, ordered patches, tested build/run scripts for both backends, isolated HIP environment, model checksums, full configs, public test fixtures, raw logs, comparison scripts, and bilingual instructions. Matched correctness-first benchmarks and backend-specific optimized benchmarks must be kept separate. The proposed bundle above is a specification, not a claim that those artifacts already exist.
+Both Vulkan/RADV and ROCm/HIP gfx906 builds of Colibrì have run on the AMD Instinct MI50; HIP executed all 48 model layers with MTP disabled. Runtime support is established locally, but numerical parity and a matched performance comparison are not. Diagnostic logits differ despite matching top-1 tokens; effective expert-cache sizes also differ. A preliminary FP32-activation correction reduced single-operator mismatch from 0.7954% to 0.000031%, but increased operator latency from 0.137 to 0.447 ms; full-model validation was halted during loading due to host swap growth. No speed winner can be reported yet. The required reproducibility bundle includes pinned source revisions, ordered patches, tested build/run scripts for both backends, isolated HIP environment, model checksums, full configs, public test fixtures, raw logs, comparison scripts, and bilingual instructions. Matched correctness-first benchmarks and backend-specific optimized benchmarks must be kept separate. The proposed bundle above is a specification, not a claim that those artifacts already exist.
