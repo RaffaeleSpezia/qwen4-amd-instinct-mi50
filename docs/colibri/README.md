@@ -1,6 +1,6 @@
 # Laboratorio Colibrì — MI50 / Supermicro
 
-**Registro sperimentale, stato al 20 dicembre 2026, ore 13:39 CET (rev. 0.3)**  
+**Registro sperimentale, stato al 20 dicembre 2026, ore 13:46 CET (rev. 0.4)**  
 Progetto Raffaele Spezia · sperimentazione di Astra (Codex sul server) · sintesi e revisione ChatGPT.  
 Upstream [JustVugg/colibri](https://github.com/JustVugg/colibri). Documento di lavoro **non ancora sottoposto al manutentore**.
 
@@ -150,7 +150,21 @@ Microbenchmark MI50 a livello sintetico singolo, **gate/up e down inclusi**, tem
 
 Tutti i confronti numerici rispettano soglia L2 relativa 2×10⁻⁵. Inferenza completa in corso, nessuna nuova mediana attestata. Il guadagno microbenchmark non è un guadagno end-to-end. Nessun nuovo commit attestato.
 
-Aggiornamento M40-01: compilata integrazione sperimentale `pred-v4`, stati layer 16 e 32 ogni 16 token confermati. Nessun risultato ancora verificato per off / sole predizioni / prefetch.
+**Esito sul modello completo, ore 13:45 CET (confronto contro A, non cumulativo):**
+
+| Prompt | A riferimento t/s | C09 Q5_1 t/s |
+|---|---:|---:|
+| Magazzino | 10,46 | 11,15 |
+| Acqua | 11,61 | 12,03 |
+| Python | 10,36 | 10,26 |
+| Richiamo | 10,59 | 10,16 |
+| Verbale | 9,96 | 9,89 |
+| **Mediana** | **10,46** | **10,26** |
+| Minimo | 9,96 | 9,89 |
+
+Due casi migliorano, ma mediana -1,9%; cinque turni passano i controlli automatici, fedeltà dei verbali Q5_1 e staging ancora da verificare manualmente. Non adottare automaticamente il kernel: la prova sul modello completo **non conferma il guadagno end-to-end** del microbenchmark HBM. Possibile ottimizzazione condizionata alla residenza HBM da valutare separatamente (ipotesi, non implementazione attestata). Il riferimento A resta valido per il confronto M40; 28,9 ms/token da recuperare per 15 t/s, circa 30% della latenza A.
+
+Aggiornamento M40-01: compilata integrazione sperimentale `pred-v4`, stati layer 16 e 32 ogni 16 token confermati. Patch supera il test di esclusione delle proposte MTP respinte. All'ultima osservazione il braccio A (M40 off) caricava il pool. Mancano ancora risultati B/C (velocità, miss evitati, byte inutili). Nessun risultato HIP conclusivo. Strata resta sospeso, utile come confronto indipendente a parità di pesi, qualità e configurazione, solo dopo conferma del proprietario.
 
 Fonte: [S8](#fonti-primarie).
 
@@ -214,3 +228,4 @@ Rapporti di Astra e interrogazioni in sola lettura della copia temporanea tramit
 - S8 · [Nexus #21, 13:36 CET: MTP, staging, microbenchmark proiezione Q5_1 e M40](https://github.com/RaffaeleSpezia/nexus/issues/21#issuecomment-7886806636); [rapporto diretto NUMA](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7886469074).
 
 - S9 · [Nexus #22, 13:39 CET: algoritmo del kernel Q5_1 e test numerici](https://github.com/RaffaeleSpezia/nexus/issues/22#issuecomment-7886843636).
+- S10 · [Nexus #23, 13:46 CET: esito completo Q5_1 e stato M40](https://github.com/RaffaeleSpezia/nexus/issues/23#issuecomment-7886956826).
