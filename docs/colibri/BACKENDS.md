@@ -1,8 +1,8 @@
 # Colibrì su AMD Instinct MI50: Vulkan e ROCm/HIP
 
-**Stato: 20 dicembre 2026, 19:22 CET. Registro preliminare e specifica di riproducibilità.**
+**Stato: 20 dicembre 2026, 19:28 CET. Registro preliminare e specifica di riproducibilità.**
 
-Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; sono state isolate due fonti concrete di divergenza (attivazioni MoE e router), ma la correzione del router non ha ancora un esito numerico completo. Il pool compatto GTT ha permesso di completare due forward con la correzione delle attivazioni. Non è stato ancora validato un confronto di velocità a configurazione identica.
+Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; sono state isolate due fonti concrete di divergenza (attivazioni MoE e router), e le verifiche successive documentano 532 insiemi di esperti concordi su 768 sulla fixture del modello intero (HIP-06). Il pool compatto GTT ha permesso di completare due forward con la correzione delle attivazioni. Non è stato ancora validato un confronto di velocità a configurazione identica.
 
 ## Piattaforma
 
@@ -99,6 +99,22 @@ Esperimento separato Vulkan, prompt magazzino: pubblicazione corretta degli scam
 
 Commit locali, patch isolate, ricette, impronte, comandi, log grezzi, vettori logit e tracce routing archiviati secondo il checkpoint di sola lettura del 20/12/2026 alle 19:22 CET. Verifica del pacchetto remoto e replica indipendente ancora non stabilite.
 
+## HIP-06 — Routing e logit dopo la correzione delle proiezioni dense (20 dicembre 2026, 19:28 CET)
+
+Una MI50, M40 e MTP disattivate, stessa fixture con token imposti, contesto 262.144 e KV FP16 in RAM. Ogni prova confronta con Vulkan i dieci esperti selezionati in ciascuno dei 48 layer per 16 posizioni. Le ultime due colonne riportano l’errore relativo L2 sull’intero vettore dei logit.
+
+| ID della prova | Esperti in HBM | Selezioni con lo stesso insieme di esperti | L2 posizione 15 | L2 posizione 16 |
+|---|---:|---:|---:|---:|
+| `HIP-TF-GTT` | 5.953 | 364/768 | 11,82% | 5,72% |
+| `HIP-TF-TRUNK-ORIGINALE` | 5.875 | 413/768 | 10,75% | 5,66% |
+| `HIP-TF-DENSE-FLOAT` | 5.875 | 532/768 | 8,82% | 4,36% |
+
+La seconda prova conserva i pesi originali dei 48 router FP32 e delle 12 matrici indice BF16. Cambia anche il numero di esperti residenti. La terza usa lo stesso binario e la stessa collocazione della seconda, con la sola opzione `COLI_CUDA_BD_FLOAT=1`. I due token di punteggio massimo coincidono con Vulkan. La prima differenza nell’insieme degli esperti compare al layer 3, posizione 9. Coincidono i primi nove esperti, il decimo è 6 su Vulkan e 308 su HIP. La causa resta aperta.
+
+Nelle ultime due prove il contatore del processo registra zero byte di letture fisiche sia nel prefill sia nel passo imposto. Sono misure di correttezza su una fixture. La velocità HIP durante una risposta visibile resta da misurare dopo la verifica numerica.
+
+Le misure provengono dai cataloghi di validazione dei tre esperimenti. Il vettore dei logit Vulkan di riferimento ha SHA-256 `2936e910ef224d3d0735d0c1f3baddf0e00de275261e59b3c94aa28ec72ffe5c`. Quello della terza prova HIP ha SHA-256 `df624bb523ba79a8d16fcdfd10fcb8ede16532ad4a4379349f9ba8762d405a2b`.
+
 ## Pacchetto riproducibile da completare con gli artefatti originali
 
 Struttura proposta (i file elencati non sono ancora attestati come presenti):
@@ -156,4 +172,4 @@ Checkpoint sperimentali Astra del 20/12/2026, ore 16:35, 17:24, 17:32, 17:50, 18
 
 ## English summary
 
-Both Vulkan/RADV and ROCm/HIP gfx906 builds of Colibrì have run on the AMD Instinct MI50; HIP executed all 48 model layers with MTP disabled. Runtime support is established locally, but numerical parity and a matched performance comparison are not. Diagnostic logits differ despite matching top-1 tokens; effective expert-cache sizes also differ. A preliminary FP32-activation correction reduced single-operator mismatch from 0.7954% to 0.000031%, but increased operator latency from 0.137 to 0.447 ms; an initial full-model validation was halted during loading due to host swap writes. Subsequent targeted page-cache reclaim and a compact 54.36-GiB GTT expert pool allowed two full-model forwards without new page-outs or OOM. Residual logit differences (11.82% and 5.72%) and only 364/768 matching expert selections prompted discovery of router INT8 conversion. Loading all 48 routers as FP32 is confirmed, but numerical validation is still pending. No speed winner can be reported yet. The required reproducibility bundle includes pinned source revisions, ordered patches, tested build/run scripts for both backends, isolated HIP environment, model checksums, full configs, public test fixtures, raw logs, comparison scripts, and bilingual instructions. Matched correctness-first benchmarks and backend-specific optimized benchmarks must be kept separate. The proposed bundle above is a specification, not a claim that those artifacts already exist.
+Both Vulkan/RADV and ROCm/HIP gfx906 builds of Colibrì have run on the AMD Instinct MI50; HIP executed all 48 model layers with MTP disabled. Runtime support is established locally, but numerical parity and a matched performance comparison are not. Diagnostic logits differ despite matching top-1 tokens; effective expert-cache sizes also differ. A preliminary FP32-activation correction reduced single-operator mismatch from 0.7954% to 0.000031%, but increased operator latency from 0.137 to 0.447 ms; an initial full-model validation was halted during loading due to host swap writes. Subsequent targeted page-cache reclaim and a compact 54.36-GiB GTT expert pool allowed two full-model forwards without new page-outs or OOM. Residual logit differences (11.82% and 5.72%) and only 364/768 matching expert selections prompted discovery of router INT8 conversion. Keeping all 48 router matrices in FP32 and the 12 index matrices at their original precision raised agreement to 413/768 expert sets. Enabling the dense float path in the same build raised agreement to 532/768, with relative logit errors of 8.82% and 4.36% on the two forced positions. No speed winner can be reported yet. The required reproducibility bundle includes pinned source revisions, ordered patches, tested build/run scripts for both backends, isolated HIP environment, model checksums, full configs, public test fixtures, raw logs, comparison scripts, and bilingual instructions. Matched correctness-first benchmarks and backend-specific optimized benchmarks must be kept separate. The proposed bundle above is a specification, not a claim that those artifacts already exist.
