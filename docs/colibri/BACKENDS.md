@@ -340,3 +340,16 @@ La mappa italiana misura 9,51 token/s visibili, la pubblica 9,45. Entrambe calco
 Abbiamo isolato la prima riga del prompt acqua al layer 0 e l’esperto 136, che cambia residenza fra le due mappe. A input, pesi e numero di righe di questo esperto identici, basta passare da quattro a cinque righe per il solo esperto vicino (242) per cambiare 2.358 delle 2.560 componenti FP32 del primo esperto. Lo scarto relativo L2 è 3,36 × 10⁻⁷. Entrambe le uscite distano meno di 3,5 × 10⁻⁷ dall’oracolo CPU che accumula in double.
 
 Con lo stesso binario e il controllo del backend COLI_VK_XB_GEMV=0, le due uscite coincidono bit per bit fra loro e con il precedente braccio da cinque righe. È una dipendenza aritmetica riprodotta sul singolo operatore. Il legame con la divergenza dei logit dell’intero modello rimane da verificare. [Dati e impronte](EVIDENZE-ACQUA-OPERATORE.json) · [Fixture dell’operatore](patches/esperto-prefill.c)
+
+## VK-ACQUA-PREFILL-STABILE · Causa della divergenza fra mappe sul prompt delle cisterne
+
+Con la normale selezione dei kernel, cambiare la mappa iniziale produceva uno scarto relativo del 2,73% nei logit a fine prefill e del 12,55% sulla prima riga della verifica MTP. Il backend poteva scegliere il kernel di tutto un sottogruppo in base al numero di righe di un altro esperto. Durante il solo prefill abbiamo escluso quel percorso nei 20 sottogruppi interessati con la mappa italiana e nei 13 con la pubblica. Il modulo di controllo ricostruito con GCC 13.3.0 coincide byte per byte con quello storico.
+
+I due processi hanno 7.671 posti HBM congelati e scambiano 2.659 assegnazioni di residenza. Con la modifica coincidono bit per bit le attivazioni osservate nei 48 layer, tutti gli 1.489.920 logit dei tre forward registrati e l’intera risposta di 726 token. Entrambe le risposte assegnano 30 litri a ciascun bidone e verificano il totale di 210 litri. Questo circoscrive la causa sul prefisso misurato e permette di confrontare le due collocazioni a testo identico.
+
+| Mappa congelata | Prima, token/s visibili | Dopo, token/s visibili | Intervalli visibili dopo |
+|---|---:|---:|---:|
+| Italiana | 9,51 | 9,42 | 299 |
+| Pubblica | 9,45 | 8,87 | 299 |
+
+Una risposta completa per braccio, promozioni disattivate. Il controllo numerico giustifica conservare la modifica per una serie con promozioni ordinarie sul riferimento veloce. I contatori fisici indicano zero byte letti nelle richieste. Nessun nuovo OOM, page-out o riavvio degli undici servizi. [Misure per layer e impronte](EVIDENZE-ACQUA-PREFILL-STABILE.json) · [Patch isolata](patches/prefill-stabile.diff)
