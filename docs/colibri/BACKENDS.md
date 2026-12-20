@@ -326,3 +326,11 @@ Sul prompt delle due cisterne abbiamo bloccato la collocazione degli esperti dop
 Su questa singola risposta i 254 intervalli visibili misurano 9,51 token/s con lo shader originale e 10,02 con il nuovo ordine. La copertura HBM nel decode è rispettivamente 55,6% e 55,7%. Entrambi registrano zero promozioni, espulsioni, letture fisiche nelle richieste, nuovi OOM e page-out. Le misure del benchmark su cinque prompt e il controesempio del verbale restano aperti per la qualificazione.
 
 Con le promozioni attive e due turni precedenti, lo storico mostrava al primo ingresso di decode 36 ordini uguali su 48 e 46 insiemi uguali su 48, con prima differenza al layer 12. A collocazione congelata coincidono tutti i 48 ordini. La prova circoscrive la divergenza storica senza attribuirla alle sole promozioni. [Dati e impronte delle tracce](EVIDENZE-ACQUA-PREFILL.json) · [Patch dell’osservatore](patches/osservatore-acqua.diff)
+
+## 20 dicembre, 22:35 CET · VK-ACQUA-COLLOCAZIONE
+
+Con lo shader originale, abbiamo cambiato soltanto la mappa iniziale, riutilizzando il braccio italiano di VK-ACQUA-PREFILL. Entrambi conservano 7.671 posti HBM. La mappa pubblica ne assegna 2.659 a esperti diversi, per 5.318 cambi di residenza fra RAM e HBM. Le sei istantanee confermano le due collocazioni e l’assenza di promozioni.
+
+A parità di token, gli ingressi al router del layer 0 coincidono. Al layer 1 compaiono le prime differenze durante il prefill. Lo scarto L2 relativo dei logit è 0,0563% dopo 99 token, 2,73% al termine dei 101 token del prompt e 12,55% sulla prima riga della verifica MTP. I sei argmax osservati coincidono. Sul primo token in ingresso al decode coincidono 37 ordini e 44 insiemi di esperti su 48; il primo ordine diverso è al layer 20.
+
+La mappa italiana misura 9,51 token/s visibili, la pubblica 9,45. Entrambe calcolano e verificano correttamente i 30 litri per bidone; producono rispettivamente 623 e 302 token nativi totali, con un prefisso identico di 80. La copertura HBM nel decode è 55,6% e 59,2%. Il confronto conferma che la mappa di residenza può cambiare il risultato numerico. Resta da isolare l’operatore responsabile. Entrambi i bracci restano esclusi come configurazioni di velocità. [Logit, attivazioni per layer e impronte](EVIDENZE-ACQUA-COLLOCAZIONE.json)

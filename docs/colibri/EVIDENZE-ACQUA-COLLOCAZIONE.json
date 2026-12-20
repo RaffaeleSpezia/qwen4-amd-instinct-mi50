@@ -1,0 +1,1545 @@
+{
+  "id": "VK-ACQUA-COLLOCAZIONE",
+  "bracci": [
+    {
+      "serie": "mtp-pool-diretto-q8-q51-intero-gu-probabilita-acqua",
+      "richiesta": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+      "risposta": "cd1073d176d4e6d33b9775535297dc1f1d824d1dfe4763c5b248ddb03240372c",
+      "forma": [
+        [
+          1,
+          0,
+          99
+        ],
+        [
+          1,
+          99,
+          2
+        ],
+        [
+          2,
+          101,
+          4
+        ]
+      ],
+      "fonti": {
+        "motore.log": "afa2e4a551c57234385431b4c3d60cab04e1e9de4589f9039d3dcb8345d7c7e8",
+        "manifest-lab.json": "ba4cb66b969fed47d18d2d9807dc6f9e867b035419cfb2b82d2c8e8aeace07fc",
+        "misure.json": "e6fd84a7da6b7cb146194c16549c9cefc231108792a86f487c294f7f31749f72",
+        "rotte.bin": "88ffca59b6e656b74218cad4f77471fb786395cffb1fb0f34774a6d4264256e1",
+        "tokens.tsv": "09aae8ebd9fa2ddf1b3b6efaed8663e8adc36b4e92572b7dc4b4bc3710ba4586",
+        "val-acqua/contatori-io.json": "d2a18145ab3421080a1df981a8e3e19e6dac2138a81b166ed417a3c401a9c968"
+      },
+      "letture_dispositivi": false,
+      "binario": "33b57b81bdd79dc8cbfa808c4586cb278345a60731a10bec2395c23f583e5cc1",
+      "shader": "96397acc7ff7dcaa1de2ad4b2fbab2d0c3569e42c35a74a846e2226b0c24f279",
+      "mappa": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444",
+      "patch": "d6ece6e70acf17c7fac1cf80a6935bf8e27522e97462ab5cfd955d6391ea07ad",
+      "fine": "2026-12-20T22:22:40.880197+01:00",
+      "servizi": true,
+      "copertura_HBM_decode_percento": 55.6,
+      "promozioni": 0,
+      "espulsioni": 0,
+      "byte_letti": 0,
+      "swap_banco_byte": 0,
+      "nuovi_oom": 0,
+      "nuovi_pageout": 0,
+      "misure": {
+        "case": "val-acqua",
+        "correct": true,
+        "finish": "stop",
+        "visible_intervals": 254,
+        "visible_native_tokens": 255,
+        "clock_estimate_intervals": 254,
+        "native_bytes_verified": true,
+        "visible_s": 26.71336795300158,
+        "visible_tok_s": 9.508348046823498,
+        "all_decode_tok_s": 9.57195828092504,
+        "ttft_s": 15.063261989002058,
+        "first_visible_s": 53.33127655000135,
+        "prompt_tokens": 101,
+        "completion_tokens": 623
+      }
+    },
+    {
+      "serie": "mtp-pool-diretto-q8-q51-intero-gu-probabilita-acqua-pubblica",
+      "richiesta": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+      "risposta": "edfac1bcbb2d539807dccf452e37a0c0c76c2952b9d13181006540c114e5b86a",
+      "forma": [
+        [
+          1,
+          0,
+          99
+        ],
+        [
+          1,
+          99,
+          2
+        ],
+        [
+          2,
+          101,
+          4
+        ]
+      ],
+      "fonti": {
+        "motore.log": "7408e180ba0512a7bf53fe79f7a628a0083539081d3dbd490d63a5578f71f90e",
+        "manifest-lab.json": "1090ad09d4a756dea2c085d604aede6b60e4ff3e9dd4f9464b6fc382c3ab0019",
+        "misure.json": "61f1833c96b6251e717557a6cd60a93dc6e9dacd1c3aec28f71add0dcf59c226",
+        "rotte.bin": "a04a63f37b4ffe917427b0d4058d67c8ae2b7ec6a87c92adf0d1fc62a0a404a5",
+        "tokens.tsv": "1ab93b194ff58e815f50faec249ebc20cc4f43e1a0a3c2c1ac831518af39c11b",
+        "val-acqua/contatori-io.json": "d8fb4632cd618326abb2fd05d405e43327626851089a93774cb98aa4bf4d1a6f"
+      },
+      "letture_dispositivi": false,
+      "binario": "33b57b81bdd79dc8cbfa808c4586cb278345a60731a10bec2395c23f583e5cc1",
+      "shader": "96397acc7ff7dcaa1de2ad4b2fbab2d0c3569e42c35a74a846e2226b0c24f279",
+      "mappa": "e01d2a30bd6b9ca8bfe239c217098d0039fe9fd99682e1ebc25e4b90694dbff0",
+      "patch": "d6ece6e70acf17c7fac1cf80a6935bf8e27522e97462ab5cfd955d6391ea07ad",
+      "fine": "2026-12-20T22:35:29.981413+01:00",
+      "servizi": true,
+      "copertura_HBM_decode_percento": 59.2,
+      "promozioni": 0,
+      "espulsioni": 0,
+      "byte_letti": 0,
+      "swap_banco_byte": 0,
+      "nuovi_oom": 0,
+      "nuovi_pageout": 0,
+      "misure": {
+        "case": "val-acqua",
+        "correct": true,
+        "finish": "stop",
+        "visible_intervals": 104,
+        "visible_native_tokens": 105,
+        "clock_estimate_intervals": 103,
+        "native_bytes_verified": true,
+        "visible_s": 10.999660184003005,
+        "visible_tok_s": 9.45483753682218,
+        "all_decode_tok_s": 10.18272520610746,
+        "ttft_s": 14.94849277799949,
+        "first_visible_s": 33.52437495999766,
+        "prompt_tokens": 101,
+        "completion_tokens": 302
+      }
+    }
+  ],
+  "forward": [
+    {
+      "fase": 1,
+      "posizione": 0,
+      "tracce": [
+        "9ea1fe0d9ada1454830e6fef10b907fc3a005ac9fc78cfdad8214dd1ac0a34ed",
+        "fa44e4019b77bcf969e1aa41b18ec4578cbd7289ca010eda7cae94ac1fe48ed7"
+      ],
+      "righe": [
+        99,
+        99
+      ],
+      "input_ids": [
+        [
+          248045,
+          8678,
+          198,
+          24342,
+          286,
+          4879,
+          369,
+          716,
+          310,
+          830,
+          11553,
+          13,
+          5044,
+          1683,
+          15060,
+          1472,
+          279,
+          3274,
+          11,
+          9307,
+          1328,
+          30800,
+          11,
+          2814,
+          47675,
+          25605,
+          11,
+          321,
+          60445,
+          55404,
+          11,
+          27224,
+          11,
+          321,
+          30246,
+          303,
+          279,
+          1534,
+          4087,
+          13,
+          248046,
+          198,
+          248045,
+          846,
+          198,
+          31965,
+          272,
+          1516,
+          785,
+          665,
+          159589,
+          220,
+          16,
+          17,
+          21,
+          378,
+          220,
+          23,
+          19,
+          231542,
+          13,
+          11493,
+          21078,
+          172624,
+          324,
+          6,
+          175345,
+          303,
+          220,
+          22,
+          13699,
+          20149,
+          65374,
+          49444,
+          13,
+          2989,
+          161421,
+          303,
+          57786,
+          58902,
+          52550,
+          13699,
+          588,
+          19052,
+          571,
+          1147,
+          173394,
+          185232,
+          378,
+          157498,
+          64,
+          3687,
+          173275,
+          13,
+          248046,
+          198,
+          248045,
+          74455,
+          198
+        ],
+        [
+          248045,
+          8678,
+          198,
+          24342,
+          286,
+          4879,
+          369,
+          716,
+          310,
+          830,
+          11553,
+          13,
+          5044,
+          1683,
+          15060,
+          1472,
+          279,
+          3274,
+          11,
+          9307,
+          1328,
+          30800,
+          11,
+          2814,
+          47675,
+          25605,
+          11,
+          321,
+          60445,
+          55404,
+          11,
+          27224,
+          11,
+          321,
+          30246,
+          303,
+          279,
+          1534,
+          4087,
+          13,
+          248046,
+          198,
+          248045,
+          846,
+          198,
+          31965,
+          272,
+          1516,
+          785,
+          665,
+          159589,
+          220,
+          16,
+          17,
+          21,
+          378,
+          220,
+          23,
+          19,
+          231542,
+          13,
+          11493,
+          21078,
+          172624,
+          324,
+          6,
+          175345,
+          303,
+          220,
+          22,
+          13699,
+          20149,
+          65374,
+          49444,
+          13,
+          2989,
+          161421,
+          303,
+          57786,
+          58902,
+          52550,
+          13699,
+          588,
+          19052,
+          571,
+          1147,
+          173394,
+          185232,
+          378,
+          157498,
+          64,
+          3687,
+          173275,
+          13,
+          248046,
+          198,
+          248045,
+          74455,
+          198
+        ]
+      ],
+      "posti_hbm": [
+        7671,
+        7671
+      ],
+      "differenze_collocazione": 5318,
+      "prefisso_comune": 99,
+      "attivazioni_layer": [
+        {
+          "elementi": 253440,
+          "bit_diversi": 0,
+          "max_abs": 0.0,
+          "l2_relativa": 0.0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 218798,
+          "max_abs": 2.0265579223632812e-06,
+          "l2_relativa": 2.8159144861571564e-07,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 232804,
+          "max_abs": 2.1457672119140625e-06,
+          "l2_relativa": 4.32521720342593e-07,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 250011,
+          "max_abs": 3.9458274841308594e-05,
+          "l2_relativa": 4.703253589857137e-06,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 249329,
+          "max_abs": 3.3020973205566406e-05,
+          "l2_relativa": 3.9573186821732e-06,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 246354,
+          "max_abs": 2.3066997528076172e-05,
+          "l2_relativa": 3.2840637435108916e-06,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 248769,
+          "max_abs": 4.094839096069336e-05,
+          "l2_relativa": 2.778554590497706e-06,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 251245,
+          "max_abs": 5.030632019042969e-05,
+          "l2_relativa": 6.067170393275785e-06,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 251156,
+          "max_abs": 5.9485435485839844e-05,
+          "l2_relativa": 5.546164370690363e-06,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 251134,
+          "max_abs": 4.4465065002441406e-05,
+          "l2_relativa": 4.961767908043087e-06,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 250998,
+          "max_abs": 2.8207898139953613e-05,
+          "l2_relativa": 4.505519732312845e-06,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252384,
+          "max_abs": 6.681680679321289e-05,
+          "l2_relativa": 1.0667198810925928e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 251955,
+          "max_abs": 5.227327346801758e-05,
+          "l2_relativa": 8.212040135459618e-06,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252237,
+          "max_abs": 4.076957702636719e-05,
+          "l2_relativa": 8.284730857126172e-06,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 251928,
+          "max_abs": 3.9458274841308594e-05,
+          "l2_relativa": 7.138016097795463e-06,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252896,
+          "max_abs": 0.00019305944442749023,
+          "l2_relativa": 2.2624213658080847e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252855,
+          "max_abs": 0.00015717744827270508,
+          "l2_relativa": 2.179630939816856e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252811,
+          "max_abs": 0.00012820959091186523,
+          "l2_relativa": 1.9711286050650125e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252382,
+          "max_abs": 7.256865501403809e-05,
+          "l2_relativa": 1.2848292202076367e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252997,
+          "max_abs": 0.00012981891632080078,
+          "l2_relativa": 2.4723039085368074e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252822,
+          "max_abs": 0.00015804171562194824,
+          "l2_relativa": 2.1855294701831657e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252673,
+          "max_abs": 0.0002053380012512207,
+          "l2_relativa": 1.6699009793962493e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252453,
+          "max_abs": 0.00013272464275360107,
+          "l2_relativa": 1.3517970133395261e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252929,
+          "max_abs": 0.00018775463104248047,
+          "l2_relativa": 2.305661772342134e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252842,
+          "max_abs": 0.00012063980102539062,
+          "l2_relativa": 1.9325726687746106e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252873,
+          "max_abs": 0.0001176595687866211,
+          "l2_relativa": 1.9137507570643407e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252811,
+          "max_abs": 0.00010317564010620117,
+          "l2_relativa": 1.850775407213053e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253033,
+          "max_abs": 0.00015696510672569275,
+          "l2_relativa": 2.8697805319310088e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252937,
+          "max_abs": 0.00015270709991455078,
+          "l2_relativa": 2.416242159117272e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252983,
+          "max_abs": 0.0001569688320159912,
+          "l2_relativa": 2.5423419873587234e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252934,
+          "max_abs": 0.0001605302095413208,
+          "l2_relativa": 2.2912315659915775e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253149,
+          "max_abs": 0.00044724345207214355,
+          "l2_relativa": 5.1298542727065874e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253123,
+          "max_abs": 0.0004021674394607544,
+          "l2_relativa": 4.8068305638951405e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253083,
+          "max_abs": 0.00031697750091552734,
+          "l2_relativa": 4.019215292439806e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252912,
+          "max_abs": 0.00024878978729248047,
+          "l2_relativa": 2.546106521793633e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253085,
+          "max_abs": 0.0002894103527069092,
+          "l2_relativa": 4.211321763384323e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253033,
+          "max_abs": 0.00028634071350097656,
+          "l2_relativa": 3.608039019999745e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253010,
+          "max_abs": 0.0004183053970336914,
+          "l2_relativa": 2.7867014872895832e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252863,
+          "max_abs": 0.0003184080123901367,
+          "l2_relativa": 2.439244440018505e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253138,
+          "max_abs": 0.0015372037887573242,
+          "l2_relativa": 4.480211325397122e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253078,
+          "max_abs": 0.00043010711669921875,
+          "l2_relativa": 4.099617495413129e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253071,
+          "max_abs": 0.0003754943609237671,
+          "l2_relativa": 3.785877850436983e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253015,
+          "max_abs": 0.0003399848937988281,
+          "l2_relativa": 3.096142743521461e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253085,
+          "max_abs": 0.000330604612827301,
+          "l2_relativa": 3.8250324594810416e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253019,
+          "max_abs": 0.0003790557384490967,
+          "l2_relativa": 3.53938704874144e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252990,
+          "max_abs": 0.00039654970169067383,
+          "l2_relativa": 3.517510499823862e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 252979,
+          "max_abs": 0.0004343986511230469,
+          "l2_relativa": 3.3521927494876074e-05,
+          "prima_posizione": 0
+        },
+        {
+          "elementi": 253440,
+          "bit_diversi": 253109,
+          "max_abs": 0.000400543212890625,
+          "l2_relativa": 3.6136461971553853e-05,
+          "prima_posizione": 0
+        }
+      ],
+      "primo_layer_con_differenze": 1,
+      "logit": [
+        {
+          "elementi": 248320,
+          "bit_diversi": 248305,
+          "max_abs": 0.0052449703216552734,
+          "l2_relativa": 0.0005625603343195729,
+          "argmax": [
+            248068,
+            248068
+          ]
+        }
+      ],
+      "esito": "confrontato"
+    },
+    {
+      "fase": 1,
+      "posizione": 99,
+      "tracce": [
+        "539abfafd1d605762cb44add22722c87979809e6f95e43cae9650515a527adf7",
+        "261d3151bd0c6d4024880c8fed1fa2c3791ed0be2fb4a8708706664886607f38"
+      ],
+      "righe": [
+        2,
+        2
+      ],
+      "input_ids": [
+        [
+          248068,
+          198
+        ],
+        [
+          248068,
+          198
+        ]
+      ],
+      "posti_hbm": [
+        7671,
+        7671
+      ],
+      "differenze_collocazione": 5318,
+      "prefisso_comune": 2,
+      "attivazioni_layer": [
+        {
+          "elementi": 5120,
+          "bit_diversi": 0,
+          "max_abs": 0.0,
+          "l2_relativa": 0.0
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 3279,
+          "max_abs": 3.5762786865234375e-07,
+          "l2_relativa": 1.0775763181725879e-07,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 3993,
+          "max_abs": 4.3213367462158203e-07,
+          "l2_relativa": 1.6949055432157936e-07,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5035,
+          "max_abs": 0.0013595223426818848,
+          "l2_relativa": 0.00016818282733927376,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5119,
+          "max_abs": 0.01321101188659668,
+          "l2_relativa": 0.0020013183683157826,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.014088988304138184,
+          "l2_relativa": 0.005171298758056471,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.03847646713256836,
+          "l2_relativa": 0.005542457068967859,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.03409793972969055,
+          "l2_relativa": 0.006807853431317054,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.05305743217468262,
+          "l2_relativa": 0.007461232483912924,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.031093835830688477,
+          "l2_relativa": 0.007439954634668333,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.017726540565490723,
+          "l2_relativa": 0.0074146335240139185,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.03106105327606201,
+          "l2_relativa": 0.00956890433418051,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.036651611328125,
+          "l2_relativa": 0.008032623511465936,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.10227608680725098,
+          "l2_relativa": 0.010952811541925995,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.024682044982910156,
+          "l2_relativa": 0.00896897028411,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.076363205909729,
+          "l2_relativa": 0.01495297896158616,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.043025970458984375,
+          "l2_relativa": 0.014400892030024582,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.036006808280944824,
+          "l2_relativa": 0.01392345701986841,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.03440314531326294,
+          "l2_relativa": 0.011582437972176812,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.04363402724266052,
+          "l2_relativa": 0.014394946367783464,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.05921095609664917,
+          "l2_relativa": 0.014749586282881755,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.046646833419799805,
+          "l2_relativa": 0.01428444372645529,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.06295216083526611,
+          "l2_relativa": 0.013527944784974984,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.055060014128685,
+          "l2_relativa": 0.015168274272232258,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.0578901469707489,
+          "l2_relativa": 0.014935103492016757,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.06532144546508789,
+          "l2_relativa": 0.016219978099045504,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.0642399787902832,
+          "l2_relativa": 0.016817991254057172,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.1406693458557129,
+          "l2_relativa": 0.020379371883073222,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.047989994287490845,
+          "l2_relativa": 0.018110342002657476,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.04944503307342529,
+          "l2_relativa": 0.019164483850248926,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.07766592502593994,
+          "l2_relativa": 0.019276658732767373,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.2785283327102661,
+          "l2_relativa": 0.02604784763498593,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.10273692011833191,
+          "l2_relativa": 0.023742295876940482,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.07381397485733032,
+          "l2_relativa": 0.021238177080634787,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.08608293533325195,
+          "l2_relativa": 0.019709868290098832,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.0957385003566742,
+          "l2_relativa": 0.0213549375501366,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.08844593167304993,
+          "l2_relativa": 0.020127928993704924,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.08148699998855591,
+          "l2_relativa": 0.020457414543999807,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.12828528881072998,
+          "l2_relativa": 0.020635408710753138,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.08989644050598145,
+          "l2_relativa": 0.022869441385835666,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.09889531135559082,
+          "l2_relativa": 0.02205287935981409,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.1331160068511963,
+          "l2_relativa": 0.020928735184178916,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.11561539769172668,
+          "l2_relativa": 0.019720019128451644,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.20940172672271729,
+          "l2_relativa": 0.020979817059215033,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.13045167922973633,
+          "l2_relativa": 0.019754626930548864,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.10854363441467285,
+          "l2_relativa": 0.01930115957641928,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.1265559196472168,
+          "l2_relativa": 0.020265709722681657,
+          "prima_posizione": 99
+        },
+        {
+          "elementi": 5120,
+          "bit_diversi": 5120,
+          "max_abs": 0.11497879028320312,
+          "l2_relativa": 0.020889445384208474,
+          "prima_posizione": 99
+        }
+      ],
+      "primo_layer_con_differenze": 1,
+      "logit": [
+        {
+          "elementi": 248320,
+          "bit_diversi": 248320,
+          "max_abs": 0.2911417484283447,
+          "l2_relativa": 0.027299740132300767,
+          "argmax": [
+            1596,
+            1596
+          ]
+        }
+      ],
+      "esito": "confrontato"
+    },
+    {
+      "fase": 2,
+      "posizione": 101,
+      "tracce": [
+        "9eb40ee13f270970108c0ca0c21aadf1c36e4c769ca3f397852ce4c168f789b0",
+        "91f4802c46ea2e5dca50ca364b31157910c0d3e959f3e1e246405ec0e22c8fc0"
+      ],
+      "righe": [
+        4,
+        4
+      ],
+      "input_ids": [
+        [
+          1596,
+          1144,
+          4087,
+          303
+        ],
+        [
+          1596,
+          1144,
+          4087,
+          303
+        ]
+      ],
+      "posti_hbm": [
+        7671,
+        7671
+      ],
+      "differenze_collocazione": 5318,
+      "prefisso_comune": 4,
+      "attivazioni_layer": [
+        {
+          "elementi": 10240,
+          "bit_diversi": 0,
+          "max_abs": 0.0,
+          "l2_relativa": 0.0
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 6743,
+          "max_abs": 7.450580596923828e-07,
+          "l2_relativa": 1.210312255153471e-07,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 8329,
+          "max_abs": 5.960464477539062e-07,
+          "l2_relativa": 2.1743371929762056e-07,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 9960,
+          "max_abs": 0.00017905235290527344,
+          "l2_relativa": 3.542099936514959e-05,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.01625978946685791,
+          "l2_relativa": 0.0013829056669991079,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.02715349942445755,
+          "l2_relativa": 0.004414807989642969,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.09990334510803223,
+          "l2_relativa": 0.006136789663176857,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.045684099197387695,
+          "l2_relativa": 0.007014704938781439,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.04507136344909668,
+          "l2_relativa": 0.007132294093276331,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.02948927879333496,
+          "l2_relativa": 0.007448723135036621,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.07021629810333252,
+          "l2_relativa": 0.009185562423271131,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.08411133289337158,
+          "l2_relativa": 0.010590761426173557,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.040145158767700195,
+          "l2_relativa": 0.00900279091258288,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.0560225248336792,
+          "l2_relativa": 0.0093912896130081,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.02553260326385498,
+          "l2_relativa": 0.00912362959888662,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.15835976600646973,
+          "l2_relativa": 0.015536133629723224,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.0448644757270813,
+          "l2_relativa": 0.014385918117388971,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.056452155113220215,
+          "l2_relativa": 0.01365417496507681,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.06778144836425781,
+          "l2_relativa": 0.010752055565831045,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.07607275247573853,
+          "l2_relativa": 0.013922414099497812,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.0726093053817749,
+          "l2_relativa": 0.01306985687956703,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.046849846839904785,
+          "l2_relativa": 0.012265638197061368,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.11513158679008484,
+          "l2_relativa": 0.01158638208014458,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.18655610084533691,
+          "l2_relativa": 0.014288199172073272,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.03756362199783325,
+          "l2_relativa": 0.012416211410623807,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10239,
+          "max_abs": 0.04661434888839722,
+          "l2_relativa": 0.013536957057886734,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.06367179751396179,
+          "l2_relativa": 0.013373751546930872,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.1383976936340332,
+          "l2_relativa": 0.0157070988282817,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.06674307584762573,
+          "l2_relativa": 0.014200707432275401,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.1365370750427246,
+          "l2_relativa": 0.01576130965295661,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.09430837631225586,
+          "l2_relativa": 0.014572596404382434,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.12939274311065674,
+          "l2_relativa": 0.02141435123967438,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.15988850593566895,
+          "l2_relativa": 0.021245451178446166,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.10751056671142578,
+          "l2_relativa": 0.01820400639879159,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10239,
+          "max_abs": 0.05257844924926758,
+          "l2_relativa": 0.014040990518606574,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.14242416620254517,
+          "l2_relativa": 0.017390064328437174,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.16274023056030273,
+          "l2_relativa": 0.016000174189229582,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.2059604525566101,
+          "l2_relativa": 0.014699390795985518,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.22602133452892303,
+          "l2_relativa": 0.028557552004468703,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.18154695630073547,
+          "l2_relativa": 0.02377743129790335,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.18491697311401367,
+          "l2_relativa": 0.024295049009962617,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.19331395626068115,
+          "l2_relativa": 0.023552549594519325,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.20409643650054932,
+          "l2_relativa": 0.02311175210629062,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.1340177059173584,
+          "l2_relativa": 0.024696774265268843,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.14888796210289001,
+          "l2_relativa": 0.023903205396178927,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.3655802011489868,
+          "l2_relativa": 0.05282141629816039,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.3932172656059265,
+          "l2_relativa": 0.056028644999496426,
+          "prima_posizione": 101
+        },
+        {
+          "elementi": 10240,
+          "bit_diversi": 10240,
+          "max_abs": 0.4191259294748306,
+          "l2_relativa": 0.06115038608868806,
+          "prima_posizione": 101
+        }
+      ],
+      "primo_layer_con_differenze": 1,
+      "logit": [
+        {
+          "elementi": 248320,
+          "bit_diversi": 248319,
+          "max_abs": 1.063819408416748,
+          "l2_relativa": 0.12547476675932703,
+          "argmax": [
+            1144,
+            1144
+          ]
+        },
+        {
+          "elementi": 248320,
+          "bit_diversi": 248320,
+          "max_abs": 0.5992145538330078,
+          "l2_relativa": 0.051527999045686966,
+          "argmax": [
+            4087,
+            4087
+          ]
+        },
+        {
+          "elementi": 248320,
+          "bit_diversi": 248320,
+          "max_abs": 0.3090212941169739,
+          "l2_relativa": 0.026995075786237523,
+          "argmax": [
+            303,
+            303
+          ]
+        },
+        {
+          "elementi": 248320,
+          "bit_diversi": 248320,
+          "max_abs": 0.2531033158302307,
+          "l2_relativa": 0.019323980173978413,
+          "argmax": [
+            14382,
+            14382
+          ]
+        }
+      ],
+      "esito": "confrontato"
+    }
+  ],
+  "differenze_maschere_vs_A_iniziale": [
+    0,
+    0,
+    0,
+    5318,
+    5318,
+    5318
+  ],
+  "impronta_maschera_A_iniziale": "f238f1ec988d4929e4871ca1b703de29113f989794589a9254af0cc17f4d4030",
+  "token_prompt_identici": 101,
+  "prefisso_risposta_nativo": 80,
+  "risposta_nativa_identica": false,
+  "primo_input_decode_rotte": {
+    "layer_ordine_uguale": 37,
+    "layer_insieme_uguale": 44,
+    "prima_differenza_ordine": 20
+  },
+  "storico_A_vs_B_primo_input": {
+    "layer_ordine_uguale": 36,
+    "layer_insieme_uguale": 46,
+    "prima_differenza_ordine": 12
+  },
+  "storico_vs_fisso_stesso_shader": [
+    {
+      "layer_ordine_uguale": 34,
+      "layer_insieme_uguale": 43,
+      "prima_differenza_ordine": 12
+    },
+    {
+      "layer_ordine_uguale": 36,
+      "layer_insieme_uguale": 46,
+      "prima_differenza_ordine": 12
+    }
+  ],
+  "configurazione": {
+    "modello": "Qwen3.8-Flash-Next Unsloth UD-Q4_K_XL",
+    "revisione": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+    "gpu": "una MI50 RADV 26.3.2, M40 inattiva",
+    "KV": "FP16 interamente in RAM",
+    "contesto": 262144,
+    "MTP": "testa Q8_0, tre proposte, profondità per probabilità",
+    "pool_GiB": 72.5,
+    "posti_HBM": 7671,
+    "seme_processo": 42,
+    "temperatura": 1,
+    "top_p": 0.95,
+    "top_k": 20,
+    "base_sorgente": "ca87125078222de1a2172ce275fb32795665e2bd",
+    "commit_osservatore": "a83f2e1c974edca92fabb390f1bf1a971a66b293"
+  },
+  "metodo": "Stesso osservatore e shader originale su entrambi i bracci. Si riusa il braccio a mappa italiana di VK-ACQUA-PREFILL. Il solo nuovo braccio usa la mappa pubblica; entrambe le configurazioni partono da processo e cache di conversazione nuovi, con zero promozioni ed espulsioni. La richiesta e i suoi 101 token sono identici, come pure i quattro token in ingresso alla prima verifica.",
+  "esito_qualita": "Entrambe le risposte verificano 30 litri per bidone e 210 litri totali. Le sequenze hanno 80 token nativi iniziali in comune, poi divergono. I 623 e 302 token complessivi includono il ragionamento. Una risposta corretta per mappa non misura la fedeltà generale.",
+  "limiti": "Mappa iniziale e corrispondente collocazione determinano differenze numeriche in questa fixture. La prova non identifica il kernel o la scelta di accumulazione responsabili, né dimostra che la divergenza storica abbia una sola causa. Gli argmax coincidono nei sei vettori logit osservati. Le velocità non qualificano una configurazione di produzione."
+}
