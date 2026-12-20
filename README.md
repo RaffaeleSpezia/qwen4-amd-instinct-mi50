@@ -10,6 +10,8 @@ made it change the meaning of sentences, and how it was found.**
 
 🇮🇹 *Versione italiana: [LEGGIMI.md](LEGGIMI.md)*
 
+**Colibrì laboratory (Qwen3.8-Flash-Next):** [MI50 experimental log and optimization results](docs/colibri/README.md) (Italian, English abstract; separate from the Qwen4-35B-A3B benchmarks below).
+
 ---
 
 ## What happened, in one line
