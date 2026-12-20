@@ -334,3 +334,9 @@ Con lo shader originale, abbiamo cambiato soltanto la mappa iniziale, riutilizza
 A parità di token, gli ingressi al router del layer 0 coincidono. Al layer 1 compaiono le prime differenze durante il prefill. Lo scarto L2 relativo dei logit è 0,0563% dopo 99 token, 2,73% al termine dei 101 token del prompt e 12,55% sulla prima riga della verifica MTP. I sei argmax osservati coincidono. Sul primo token in ingresso al decode coincidono 37 ordini e 44 insiemi di esperti su 48; il primo ordine diverso è al layer 20.
 
 La mappa italiana misura 9,51 token/s visibili, la pubblica 9,45. Entrambe calcolano e verificano correttamente i 30 litri per bidone; producono rispettivamente 623 e 302 token nativi totali, con un prefisso identico di 80. La copertura HBM nel decode è 55,6% e 59,2%. Il confronto conferma che la mappa di residenza può cambiare il risultato numerico. Resta da isolare l’operatore responsabile. Entrambi i bracci restano esclusi come configurazioni di velocità. [Logit, attivazioni per layer e impronte](EVIDENZE-ACQUA-COLLOCAZIONE.json)
+
+## 20 dicembre, 22:40 CET · VK-ACQUA-OPERATORE
+
+Abbiamo isolato la prima riga del prompt acqua al layer 0 e l’esperto 136, che cambia residenza fra le due mappe. A input, pesi e numero di righe di questo esperto identici, basta passare da quattro a cinque righe per il solo esperto vicino (242) per cambiare 2.358 delle 2.560 componenti FP32 del primo esperto. Lo scarto relativo L2 è 3,36 × 10⁻⁷. Entrambe le uscite distano meno di 3,5 × 10⁻⁷ dall’oracolo CPU che accumula in double.
+
+Con lo stesso binario e il controllo del backend COLI_VK_XB_GEMV=0, le due uscite coincidono bit per bit fra loro e con il precedente braccio da cinque righe. È una dipendenza aritmetica riprodotta sul singolo operatore. Il legame con la divergenza dei logit dell’intero modello rimane da verificare. [Dati e impronte](EVIDENZE-ACQUA-OPERATORE.json) · [Fixture dell’operatore](patches/esperto-prefill.c)

@@ -1,0 +1,92 @@
+{
+  "id": "VK-ACQUA-OPERATORE",
+  "inizio": "2026-12-20T22:39:09.710337+01:00",
+  "esito": "misurato sul singolo esperto",
+  "ipotesi": "La scelta del kernel cambia il risultato dello stesso esperto quando un altro esperto nel suo sotto-batch passa da quattro a cinque righe.",
+  "layer": 0,
+  "esperto": 136,
+  "compagno": 242,
+  "righe": [
+    0,
+    0,
+    31,
+    49,
+    50,
+    71
+  ],
+  "top10_ricostruiti": [
+    136,
+    317,
+    77,
+    257,
+    175,
+    414,
+    2,
+    373,
+    242,
+    368
+  ],
+  "flag_RAM_esperto": [
+    1,
+    0
+  ],
+  "input_sha": "87a708f1f6633ea1762646b10368ef20f44c9382fc5416c51b4bfb1afd907cdd",
+  "pesi": {
+    "gate": "6bc1664462338db0c8a6e9c3d9dc4750b49baeaaf521ca66ee9d77bae6cf7558",
+    "up": "3dd705d64f3858a577dc74ad62ab55dd4167c019f16a3f74392b2baa05423ae4",
+    "down": "3aad56f429af65013feea7537ea95617f60923f717d7ee2e81e9e67636222ee5"
+  },
+  "binario": "339443df5935b6e69db8ebfc2950b0a54e456c1c3244b7ad186151effc43c7bf",
+  "exit_code": 0,
+  "fine": "2026-12-20T22:39:27.459468+01:00",
+  "confronto_gpu": {
+    "bit_diversi": 2358,
+    "max_abs": 4.76837158203125e-07,
+    "l2_relativa": 3.3645211717420993e-07
+  },
+  "oracolo_vs_quattro": {
+    "bit_diversi": 2429,
+    "max_abs": 3.5762786865234375e-07,
+    "l2_relativa": 3.4653425999610144e-07
+  },
+  "oracolo_vs_cinque": {
+    "bit_diversi": 2361,
+    "max_abs": 8.344650268554688e-07,
+    "l2_relativa": 3.438547466264432e-07
+  },
+  "sha256": {
+    "oracle.f32": "9ef66ee4a81af7ee32033388de73c008a125bdc719e6c755b576426c3c194851",
+    "compagno4.f32": "bfdf898491f11a6dc370af7cd8a51372b83f08f640ad0f86f9325301222e88f6",
+    "compagno5.f32": "4d132a2d838f634bd767f8b26953fe2146fd0d251f27cb88498498e8ac4e4755",
+    "gpu.log": "88082e5dab515794bffbef66dad5dbc163732c668b34ee3176e5a07e76fef80e",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "controllo_XB_GEMV_0": {
+    "fine": "2026-12-20T22:40:12.606240+01:00",
+    "confronto_gpu": {
+      "bit_diversi": 0,
+      "max_abs": 0.0,
+      "l2_relativa": 0.0
+    },
+    "oracolo_vs_quattro": {
+      "bit_diversi": 2361,
+      "max_abs": 8.344650268554688e-07,
+      "l2_relativa": 3.438547466264432e-07
+    },
+    "oracolo_vs_cinque": {
+      "bit_diversi": 2361,
+      "max_abs": 8.344650268554688e-07,
+      "l2_relativa": 3.438547466264432e-07
+    },
+    "sha256": {
+      "oracle.f32": "9ef66ee4a81af7ee32033388de73c008a125bdc719e6c755b576426c3c194851",
+      "compagno4.f32": "4d132a2d838f634bd767f8b26953fe2146fd0d251f27cb88498498e8ac4e4755",
+      "compagno5.f32": "4d132a2d838f634bd767f8b26953fe2146fd0d251f27cb88498498e8ac4e4755",
+      "gpu.log": "59aaf05e50632bd7e899e63c5120b8e3ee2f65cfea2215cb95737a859c6733b0"
+    }
+  },
+  "input_fonte": "Prima riga reale al layer 0 del prefill acqua; gli esperti 136 e 242 sono selezionati dal top-10 ricostruito dal router FP32 sullo stesso input. Le cinque righe del compagno provengono dallo stesso prompt. Si conserva identica la riga dell’esperto misurato.",
+  "configurazione": "MI50, RADV 26.3.2, GGUF Q4_K gate/up e Q5_1 down originali, attivazione SwiGLU, M40 inattiva. Oracolo: dequantizzazione GGUF e prodotti accumulati in double con arrotondamento FP32 dopo ogni matrice.",
+  "limiti": "Test di due esperti. Nel modello completo devono essere verificati sia il percorso effettivamente scelto sia gli effetti su errori a valle, tempi e fedeltà. Il punteggio di velocità su una risposta non è misurato.",
+  "sha_fixture": "80dcaafc1534f3a8036f847e95e728a53a82c3ac04be1d3e43f90f5eab79d97d"
+}
