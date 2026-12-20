@@ -136,3 +136,34 @@ Criterio di adozione: un guadagno end-to-end ripetibile, non soltanto un maggior
 - [Registro complessivo del laboratorio](README.md).
 - Rapporti sperimentali del 20/12/2026 e dettagli del predittore: fonte interna del laboratorio (non raw logs pubblici).
 - Il replay causale del 20 dicembre confronta sei politiche sui cinque prompt di riferimento e su due inediti. Il beneficio sulla velocità della risposta e il predittore contestuale lungo restano da verificare. [Risultati e limiti del replay](ricette/replay_m40/RISULTATI.md) · [Dati per prompt e hash delle catture](EVIDENZE-M40-REPLAY-AMMISSIONE.json)
+
+### M40-CALIBRAZIONE-INDIPENDENTE · 20 dicembre, 23:41 CET
+
+Con una MI50 al prefill stabile e la M40 in sola previsione sono state acquisite 108 finestre complete sui successivi 128 token confermati. Le 9 finestre della biblioteca, le 80 del CSV e le 19 della fermata appartengono a tre richieste separate dai cinque test e dai due inediti. Le finestre dello stesso turno si sovrappongono. Le bande usano il minimo e il massimo delle medie per prompt nei bin con dati sufficienti. Rimangono utilizzabili 16 bin su 19 per la classifica CPU e 17 per la rete. Questo è un intervallo empirico sui tre testi.
+
+Il confronto CPU con i 140 piani della Tesla ricostruisce tutti i 192 candidati registrati per ciascun piano, con scarto massimo degli score di 8,95 × 10⁻⁸. Il motore ha adottato 138 messaggi durante le quattro richieste, riscaldamento incluso. Le promozioni preventive sono zero. La rete impiega 12,36 ms mediani per piano sul worker asincrono. La ricostruzione delle mappe sulla CPU impiega 5,06 ms mediani offline. Il loro contributo alle attese del decode richiede la prova comparabile sul modello.
+
+| Calibrazione a caldo | Token nativi/s visibili | Prefill, s |
+|---|---:|---:|
+| Biblioteca | 14,31 | 5,59 |
+| CSV | 12,68 | 5,62 |
+| Fermata | 14,09 | 6,75 |
+
+La mediana è 14,09, il minimo 12,68, l’aggregata 13,19. Manca il braccio senza M40 sui medesimi tre prompt, quindi queste velocità descrivono solo la raccolta. La configurazione conserva i GGUF, il contesto 262.144, KV FP16 in RAM, MTP a profondità adattiva e 7.671 posti HBM. Nessuna lettura fisica del motore durante le richieste, zero incremento delle letture fisiche del worker nelle finestre campionate, zero swap del banco e nessun nuovo OOM o page-out. Gli undici servizi sono rimasti attivi nei 981 campioni.
+
+La risposta sulla biblioteca distingue correttamente prestito e prenotazione. Riproducendo il CSV con pandas 2.3.3, la riga bianca viene saltata: la media dopo la sostituzione dei mancanti è 6,0, mentre il modello dichiara 4,5. L’avviso autobus precisa un marciapiede e un cartello che la fonte non specifica. Le risposte integrali sono conservate nel banco. [Tracce, bande, misure e hash](EVIDENZE-M40-CALIBRAZIONE.json) · [Controesempi verificati](EVIDENZE-M40-CALIBRAZIONE-QUALITA.json)
+
+### M40-REPLAY-BANDE-INDIPENDENTI · Sette prompt di verifica
+
+Le bande dei tre prompt di calibrazione sono state congelate prima del replay. Il limite comune è di due copie per piano. La domanda di ogni frame, compresi i tentativi MTP successivamente scartati, è identica per tutte le politiche. L’ammissione simmetrica addebita al primo scambio anche il costo stimato di produrre il piano. I conteggi sul riuso delle vittime comprendono soltanto i casi per cui si osserva tutta la finestra.
+
+| Cinque prompt, ritardo di pubblicazione p50 | Copie preventive | Miss netti evitati | Vittime con nuovo miss entro 32 frame | Promozioni, MiB/token | Domanda logica alla RAM, MiB/token |
+|---|---:|---:|---:|---:|---:|
+| Controllo, promozioni ordinarie | 0 | 0 | — | 30,63 | 270,68 |
+| M40, ammissione attuale | 269 | 1.597 | 70/211 | 30,81 | 268,49 |
+| CPU, medie mobili e gate simmetrico | 206 | 900 | 66/178 | 30,89 | 269,29 |
+| M40, gate simmetrico | 118 | 741 | 18/108 | 30,73 | 269,53 |
+
+Il nuovo gate M40 riduce le copie preventive del 56% rispetto alla politica attuale. I byte di promozione risparmiati sono 0,08 MiB per token. La domanda logica di esperti letti dalla RAM aumenta di 1,04 MiB per token rispetto alla politica attuale. Il ritardo p50 è 12,63 ms. Portandolo al p95 storico di 240,76 ms, CPU e gate M40 evitano rispettivamente 294 e 329 miss sui cinque casi. Sui due inediti, al p50, evitano 117 e 130 miss con 32 copie ciascuno. I due gruppi e i due ritardi danno ordinamenti diversi.
+
+Il replay conserva le rotte e le risposte storiche. Queste misure di domanda e di promozione sono logiche, con capienze conservate per classe. La banda reale PCIe e l’effetto sui token/s e sulla qualità richiedono il confronto sul modello completo. Il controllo per ogni caso e ritardo riproduce i miss precedentemente archiviati. Mantenere il gate sperimentale. [Risultati completi](EVIDENZE-M40-REPLAY-BANDE.json) · [Ricetta del confronto](ricette/replay_m40/valuta-calibrazione.py)

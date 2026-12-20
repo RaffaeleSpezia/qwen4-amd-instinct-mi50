@@ -1,0 +1,22 @@
+{
+  "pandas": "2.3.3",
+  "dati_csv": "misura\n8\n\n0\n10\n",
+  "valori_letti": [
+    8,
+    0,
+    10
+  ],
+  "media": 6.0,
+  "media_dopo_fillna": 6.0,
+  "media_dopo_fillna_dichiarata": 4.5,
+  "esiti": {
+    "corpus-biblioteca": "Distingue prestito immediato e prenotazione, con esempio coerente.",
+    "corpus-dati": "Concetto e calcolo a mano corretti. Il CSV nel codice ha una riga bianca, saltata dal lettore predefinito. Il secondo output dichiarato è errato.",
+    "corpus-fermata": "Riporta deviazione in via Olmi e fermata presso il municipio. Specifica marciapiede di fronte all’ingresso e cartello con le linee senza riscontro nella richiesta."
+  },
+  "risposte_sha256": {
+    "corpus-biblioteca": "2aaa4b0a13f50b9343aee15dc8ca5cc19b6bb8fceab0ce9c8d61f2ea5992e8a8",
+    "corpus-dati": "0cfba5cc8b83f6c588906002fc1cf2a1d390e1142ab370c3cc610c7a5cfd8fe8",
+    "corpus-fermata": "8fddfa2e0fd10a27a91e8c430e4f07af6050aeb9973602d2867951b2c5ea9257"
+  }
+}
