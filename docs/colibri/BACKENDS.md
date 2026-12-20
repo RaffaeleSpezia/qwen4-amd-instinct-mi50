@@ -1,6 +1,6 @@
 # Colibrì su AMD Instinct MI50: Vulkan e ROCm/HIP
 
-**Stato: 20 dicembre 2026, 20:48 CET. Registro preliminare e specifica di riproducibilità.**
+**Stato: 20 dicembre 2026, 21:02 CET. Registro preliminare e specifica di riproducibilità.**
 
 Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; sono state isolate due fonti concrete di divergenza (attivazioni MoE e router), e le verifiche successive documentano 755 insiemi di esperti concordi su 768 sulla fixture del modello intero (HIP-07). Il pool compatto GTT ha permesso di completare due forward con la correzione delle attivazioni. Non è stato ancora validato un confronto di velocità a configurazione identica.
 
@@ -167,6 +167,24 @@ Con lo stesso pool, lo stesso scratch e una sola MI50, estendere la copia ai 43 
 Nel verbale della variante estesa manca la sala verde, presente nella fonte. Il controllo integrale lo rileva. Il caso è conservato insieme alle cinque risposte complete e all’esito negativo. Le sei chiamate alla funzione Python riescono. Durante tutte le richieste i contatori fisici di lettura del processo e dei dispositivi del banco restano a zero. Nei 1.082 campioni tutti gli undici servizi risultano attivi. Zero nuovi OOM e page-out.
 
 Sull’operatore Q4_K/Q5_1 isolato, con tre righe e quattro esperti assenti dalla HBM, l’estensione riduce il tempo mediano da 2,165 a 1,935 ms con le stesse uscite. I timestamp GPU di una sonda separata attribuiscono circa 1,10 ms alle copie, 0,238 ms a gate/up e 0,488 ms a down. Con lettura diretta dalla RAM gate/up impiega 1,263 ms e down 0,813 ms. Sono mediane di cinque lotti; il profilo riguarda una specifica distribuzione dei miss. Il vantaggio locale non si riproduce nella mediana delle risposte. La variante estesa è scartata. [Prove per prompt, controesempio e misure dei kernel](EVIDENZE-STAGING-MISTO.json)
+
+### Copie selettive di gate e up nei layer Q5_1
+
+Sui 43 layer con down Q5_1 questa variante sposta in HBM soltanto gate e up degli esperti richiesti. La MI50 legge down dal pool RAM. Sui cinque layer Q8 copia tutte e tre le matrici. Il confronto con la copia completa usa lo stesso eseguibile, 7.671 posti HBM e 152,34 MiB di scratch. Cambia solo lo shader che prepara i trasferimenti. Nel test isolato con quattro esperti assenti dalla HBM i descrittori scendono da 12 a 8 e i byte da 12.288.000 a 7.372.800. Le uscite coincidono bit per bit.
+
+| Risposta | Tre matrici, token/s visibili | Solo gate e up nei Q5_1, token/s visibili |
+|---|---:|---:|
+| Magazzino | 13,57 | 14,23 |
+| Divisione dell’acqua | 13,23 | 15,32 |
+| Funzione Python | 12,95 | 13,57 |
+| Richiamo | 14,93 | 14,68 |
+| Verbale | 13,02 | 13,75 |
+| **Mediana** | **13,23** | **14,23** |
+| Aggregata | 13,29 | 14,14 |
+
+Sul magazzino i 336 token generati coincidono, ragionamento compreso. Il tempo dei 140 intervalli visibili scende da 10,320 a 9,840 secondi. Negli altri quattro casi i testi differiscono. L’acqua supera i 15 token/s su 184 intervalli in 12,007 secondi. La funzione Python supera sei chiamate. Il verbale cita il voto unanime e il cambio di sede senza riscontro nella fonte. I sei turni, incluso il riscaldamento, registrano zero byte di letture fisiche. Nei 972 campioni tutti gli undici servizi risultano attivi, con zero swap del banco e nessun nuovo OOM o page-out.
+
+Nei 392 cicli MTP interamente compresi nel testo visibile, il motore verifica 1.046 posizioni ed emette 907 token in 64,419 secondi. A quelle stesse durate e con tutte le posizioni accettate, il quoziente teorico sarebbe 16,24 token/s. La velocità effettiva di questi cicli è 14,08 token/s. Una serie per configurazione. [Evidenze, impronte, tempi e limiti](EVIDENZE-STAGING-GATE-UP.json) · [Modifica dello shader sulla base mista](patches/gate-up-q51.diff)
 
 ## Pacchetto riproducibile da completare con gli artefatti originali
 

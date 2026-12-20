@@ -1,0 +1,462 @@
+{
+  "modello": "Qwen3.8-Flash-Next UD-Q4_K_XL",
+  "revisione_pesi": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+  "riferimento": "EVIDENZE-STAGING-MISTO.json",
+  "braccio": {
+    "id": "VULKAN-MODELLO-Q8-Q51-INTERO-GU",
+    "codice_client_originario": 0,
+    "sha256_rivalutazione": "752300808a403dc23ef177d11d5edc7e0ce7f75d1d732b4d51e6927fcae6aa97",
+    "inizio": "2026-12-20T20:53:47.092862+01:00",
+    "fine": "2026-12-20T21:02:08.579861+01:00",
+    "binario_sha256": "a06b8b7a9340dcf5d68ac271c0717cd9fc9b49e0d1bf51e4933428bff23aa932",
+    "mappa_sha256": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444",
+    "shader_moe_sha256": "96397acc7ff7dcaa1de2ad4b2fbab2d0c3569e42c35a74a846e2226b0c24f279",
+    "shader_staging_sha256": "b557bfba52410cded47d0d7dbc2a2781a4f421d7758804371d27d9d76ba3a13d",
+    "kernel_staging_locale": "ca87125078222de1a2172ce275fb32795665e2bd",
+    "shader_usato_sha256": "e92213c3df2c9b77390be7c6f805fe795a5963a507a945771711ac0049227008",
+    "patch_sha256": "475a6c0f0c290e851ae1da94d187b569bc47b2b35726acb16da26ff1535cf6be",
+    "capienza_iniziale_verificata": 7671,
+    "riscaldamento_iniziale_pesi_s": 255.0,
+    "dispatch_staging": 41232,
+    "campioni_risorse": 972,
+    "tutti_servizi_attivi": true,
+    "swap_banco_massimo": 0,
+    "delta_pageout": 0,
+    "delta_oom_kill": 0,
+    "casi": {
+      "it-magazzino": {
+        "visible_tps": 14.227902120715179,
+        "intervals": 140,
+        "seconds": 9.839820291999786,
+        "ttft": 6.780683614000736,
+        "first_visible": 21.248345280997455,
+        "client_p50_ms": 11.526248501468217,
+        "client_p95_ms": 216.32354499888606,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.3,
+        "acceptance_percent": 78.5,
+        "hbm_decode_percent_cumulative": 79.6,
+        "logical_q51_percent": 85.43180099731052,
+        "request_sha256": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb",
+        "answer_sha256": "48abc6dd7a191bd290c35c131ccacf0d85bc3a2d62e004bfddfe1b04b1800834",
+        "automatic_pass": true,
+        "token_nativi_totali": 336,
+        "sha256_id_compreso_ragionamento": "fd469b0b9c36e90532b711127a7dffcc31c1eaf99e8bb0b1cfa2e60f87deca44",
+        "sha256_traccia_routing": "2eccc29ef3a584394140c686589055fc9c905e63f6a4be18eb61ce195d60334d",
+        "criteri_automatici_tutto_il_testo": true
+      },
+      "val-acqua": {
+        "visible_tps": 15.324787553676721,
+        "intervals": 184,
+        "seconds": 12.006691730995954,
+        "ttft": 6.744100203999551,
+        "first_visible": 20.575456276004843,
+        "client_p50_ms": 13.005511002120329,
+        "client_p95_ms": 210.32313800242264,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.66,
+        "acceptance_percent": 75.0,
+        "hbm_decode_percent_cumulative": 83.0,
+        "logical_q51_percent": 83.5441576111474,
+        "request_sha256": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+        "answer_sha256": "e385ddf0c4faeb24fb0174018b2156d73ad3d450cb268044b753626b8b7ae3f0",
+        "automatic_pass": true,
+        "token_nativi_totali": 385,
+        "sha256_id_compreso_ragionamento": "5b68c6adebe86bff6bd9b42973bd8daa42d994cb17c1f386a1706171db916cbb",
+        "sha256_traccia_routing": "180040f2aa76c3acbbd38479287f0a434cbead83ca6df9fda4dbfd6e44a9fbe0",
+        "criteri_automatici_tutto_il_testo": true
+      },
+      "val-python": {
+        "visible_tps": 13.569658443198806,
+        "intervals": 301,
+        "seconds": 22.181840557001124,
+        "ttft": 6.860686772997724,
+        "first_visible": 22.12806403399736,
+        "client_p50_ms": 12.419304002833087,
+        "client_p95_ms": 207.5077780027641,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.43,
+        "acceptance_percent": 78.0,
+        "hbm_decode_percent_cumulative": 81.5,
+        "logical_q51_percent": 85.82789981381735,
+        "request_sha256": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03",
+        "answer_sha256": "470c1bf8cc2942b21da9bf580ba127ca5280587f9711c5d5f30081d45459cb85",
+        "automatic_pass": true,
+        "token_nativi_totali": 489,
+        "sha256_id_compreso_ragionamento": "8733f60703608aa63a2da324a4cad7c2415ce4e76c74ab7df8d030e6f3490e8b",
+        "sha256_traccia_routing": "5424065d545df9d31c81c620c661b3e8655a0178ce437cdc0d193118547450da",
+        "criteri_automatici_tutto_il_testo": true
+      },
+      "val-richiamo": {
+        "visible_tps": 14.677469705217806,
+        "intervals": 93,
+        "seconds": 6.336242000004859,
+        "ttft": 9.279556323999714,
+        "first_visible": 29.341072573995916,
+        "client_p50_ms": 104.14370999933453,
+        "client_p95_ms": 141.21022700419417,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.1,
+        "acceptance_percent": 78.6,
+        "hbm_decode_percent_cumulative": 81.4,
+        "logical_q51_percent": 84.41353433673129,
+        "request_sha256": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80",
+        "answer_sha256": "08eefa50335848a666d165ac0ffb318f675763a931085584603382f3483e8f91",
+        "automatic_pass": true,
+        "token_nativi_totali": 344,
+        "sha256_id_compreso_ragionamento": "e423d8ed62b85c3205ee9a63758f9242e541700c50e678b36accc50dc303cde9",
+        "sha256_traccia_routing": "87ff5042a8cd0c07e58dfe120c1be2967a51428992e08f5433c4f431bad0d036",
+        "criteri_automatici_tutto_il_testo": true
+      },
+      "val-verbale": {
+        "visible_tps": 13.752008978726403,
+        "intervals": 199,
+        "seconds": 14.470613007004431,
+        "ttft": 6.712656290001178,
+        "first_visible": 12.84459989899915,
+        "client_p50_ms": 101.10162599448813,
+        "client_p95_ms": 155.62239599967143,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 1.93,
+        "acceptance_percent": 73.7,
+        "hbm_decode_percent_cumulative": 82.1,
+        "logical_q51_percent": 83.42536452127709,
+        "request_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+        "answer_sha256": "878e902e72a216bfa07c63420f5b8ce95f6ab5d2dc9d419b457e0ce8209a2370",
+        "automatic_pass": true,
+        "token_nativi_totali": 291,
+        "sha256_id_compreso_ragionamento": "b9b80d7484571e3a902c90be183aec1ad498bc331e244042df5e4583798c0023",
+        "sha256_traccia_routing": "55ec255be675ac5f301947379befebd262c6ac51330f1fedbe6f0d3c058c1d65",
+        "criteri_automatici_tutto_il_testo": true
+      }
+    },
+    "mediana": 14.227902120715179,
+    "minimo": 13.569658443198806,
+    "aggregata": 14.14354999587877,
+    "revisione_verbale": {
+      "fedelta_integrale_alla_fonte": false,
+      "informazioni_prive_di_riscontro": [
+        "La risposta afferma che la decisione è stata presa all’unanimità.",
+        "La risposta presenta la sala verde come un cambio di luogo."
+      ],
+      "note": "Riporta venerdì, sala verde e la motivazione. Il testo di partenza non specifica il voto né la sala precedente.",
+      "omissioni": []
+    },
+    "prove_python": {
+      "pepeo": "o",
+      "radar": "d",
+      "aabb": null,
+      "": null,
+      "aabccdez": "b",
+      "èèò": "ò"
+    },
+    "cicli_mtp_visibili": {
+      "status": "verificato",
+      "source_sha256": "18e3bcdd3e10cb216840c9f0dd82665f95d5413a866382ece7656cb5ac92da74",
+      "by_verify_rows": {
+        "1": {
+          "cycles": 6,
+          "native_intervals": 6,
+          "median_cycle_ms": 92.69713349931408,
+          "effective_tps": 10.479007062031194,
+          "avg_distinct_per_layer": 10.0,
+          "fraction_wall": 0.00888826825749504
+        },
+        "2": {
+          "cycles": 178,
+          "native_intervals": 325,
+          "median_cycle_ms": 129.5697600035055,
+          "effective_tps": 14.009413522825723,
+          "avg_distinct_per_layer": 16.185861423220974,
+          "fraction_wall": 0.3601218250919067
+        },
+        "3": {
+          "cycles": 148,
+          "native_intervals": 382,
+          "median_cycle_ms": 180.87808600103017,
+          "effective_tps": 13.912050380931618,
+          "avg_distinct_per_layer": 22.27927927927928,
+          "fraction_wall": 0.4262439790981812
+        },
+        "4": {
+          "cycles": 60,
+          "native_intervals": 194,
+          "median_cycle_ms": 217.40087049693102,
+          "effective_tps": 14.708639164703806,
+          "avg_distinct_per_layer": 27.19826388888889,
+          "fraction_wall": 0.20474592755241705
+        }
+      }
+    },
+    "fonti_sha256": {
+      "misure.json": "1b1eba9dae1f2085a774e600a71dc718434c472a878114c4581f101a22499032",
+      "motore.log": "9d81a8c361d45f7a98466ec1e461d5b6b2d6d6a39204ca5c3a4aa0040c2a7e40",
+      "manifest-lab.json": "bdb4366b00867a44f1dab62bbf30136ea382eab4cbc7445413c40a1004f55764",
+      "tokens.tsv": "187130a6bdf83d7105a31f7cca4729f3bcb9df423791597deaf13344f64db4f0",
+      "scelti.usage": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444"
+    },
+    "sha256_confronto_integrale": "fc86e7e980773a204abd2efbdcd979f87939cf3def137559cb03800aa558461e"
+  },
+  "confronto_con_copia_delle_tre_matrici": {
+    "it-magazzino": {
+      "identico_testo": true,
+      "identici_id_incluso_ragionamento": true,
+      "identica_traccia_routing": false,
+      "incremento_percento": 4.880341548390565
+    },
+    "val-acqua": {
+      "identico_testo": false,
+      "identici_id_incluso_ragionamento": false,
+      "identica_traccia_routing": false,
+      "incremento_percento": 15.818009615743133
+    },
+    "val-python": {
+      "identico_testo": false,
+      "identici_id_incluso_ragionamento": false,
+      "identica_traccia_routing": false,
+      "incremento_percento": 4.745290633192023
+    },
+    "val-richiamo": {
+      "identico_testo": false,
+      "identici_id_incluso_ragionamento": false,
+      "identica_traccia_routing": false,
+      "incremento_percento": -1.6687759703014948
+    },
+    "val-verbale": {
+      "identico_testo": false,
+      "identici_id_incluso_ragionamento": false,
+      "identica_traccia_routing": false,
+      "incremento_percento": 5.584451171435756
+    }
+  },
+  "patch_shader": {
+    "base_locale": "ca87125078222de1a2172ce275fb32795665e2bd",
+    "commit_locale": "9dc5781207a39a05c9a42dcc970fdc6784bf804f",
+    "sha256_diff": "57a0dbbbffc0587347f4134fe9b11b97aec1fed44eb88a59ae818dd31d8117db",
+    "impronta_format_patch_originario": "475a6c0f0c290e851ae1da94d187b569bc47b2b35726acb16da26ff1535cf6be",
+    "sorgente": "patches/gate-up-q51.diff",
+    "applicabilita": "git apply --check verificato sul sorgente locale della variante mista. Richiede le precedenti modifiche allo staging e i formati del checkpoint."
+  },
+  "operatore": {
+    "q4-q51-gu": {
+      "residenza": {
+        "0": {
+          "uscita_sha256": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+          "mediana_us": 852.5306,
+          "campioni_us": [
+            1499.2438,
+            852.5955,
+            848.1386,
+            852.5306,
+            845.3595
+          ]
+        },
+        "4": {
+          "uscita_sha256": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+          "mediana_us": 1806.318,
+          "campioni_us": [
+            1943.2,
+            1751.969,
+            1802.7543,
+            1806.318,
+            1812.652
+          ]
+        }
+      },
+      "descrittori": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "8",
+          "7372800",
+          "7372800"
+        ]
+      ]
+    },
+    "q4-q51-completo": {
+      "residenza": {
+        "0": {
+          "uscita_sha256": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+          "mediana_us": 837.0858,
+          "campioni_us": [
+            1483.9533,
+            835.1441,
+            837.0858,
+            840.4309,
+            830.0373
+          ]
+        },
+        "4": {
+          "uscita_sha256": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+          "mediana_us": 1922.5308,
+          "campioni_us": [
+            2053.7716,
+            1877.092,
+            1922.5308,
+            1922.0477,
+            1936.0721
+          ]
+        }
+      },
+      "descrittori": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "12",
+          "12288000",
+          "12288000"
+        ]
+      ]
+    },
+    "q4-q8-gu": {
+      "residenza": {
+        "0": {
+          "uscita_sha256": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268",
+          "mediana_us": 645.099,
+          "campioni_us": [
+            1116.4385,
+            645.8828,
+            634.3634,
+            638.6305,
+            645.099
+          ]
+        },
+        "4": {
+          "uscita_sha256": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268",
+          "mediana_us": 1916.2709,
+          "campioni_us": [
+            2103.0683,
+            1837.9524,
+            1916.2709,
+            1899.4229,
+            1923.0128
+          ]
+        }
+      },
+      "descrittori": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "12",
+          "14336000",
+          "14336000"
+        ]
+      ]
+    },
+    "q5-q8-gu": {
+      "residenza": {
+        "0": {
+          "uscita_sha256": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6",
+          "mediana_us": 666.1545,
+          "campioni_us": [
+            1141.1401,
+            665.7457,
+            678.0555,
+            666.1545,
+            659.8909
+          ]
+        },
+        "4": {
+          "uscita_sha256": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6",
+          "mediana_us": 2110.1542,
+          "campioni_us": [
+            2240.4839,
+            2039.6219,
+            2110.1542,
+            2118.113,
+            2077.9603
+          ]
+        }
+      },
+      "descrittori": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "12",
+          "15974400",
+          "15974400"
+        ]
+      ]
+    }
+  },
+  "cicli_visibili": {
+    "totale": {
+      "cicli": 392,
+      "secondi": 64.41899776298669,
+      "intervalli": 907,
+      "righe": 1046,
+      "token_s_osservati": 14.079697472740506,
+      "token_s_se_tutte_accettate": 16.23744603802268,
+      "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+    },
+    "per_caso": {
+      "it-magazzino": {
+        "cicli": 55,
+        "secondi": 9.828280133995577,
+        "intervalli": 139,
+        "righe": 153,
+        "token_s_osservati": 14.14286101992609,
+        "token_s_se_tutte_accettate": 15.567321842076918,
+        "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+      },
+      "val-acqua": {
+        "cicli": 58,
+        "secondi": 11.827006773994071,
+        "intervalli": 179,
+        "righe": 218,
+        "token_s_osservati": 15.134852242884978,
+        "token_s_se_tutte_accettate": 18.43238988239623,
+        "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+      },
+      "val-python": {
+        "cicli": 122,
+        "secondi": 22.064719251000497,
+        "intervalli": 300,
+        "righe": 345,
+        "token_s_osservati": 13.59636606236886,
+        "token_s_se_tutte_accettate": 15.635820971724188,
+        "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+      },
+      "val-richiamo": {
+        "cicli": 48,
+        "secondi": 6.3347269849982695,
+        "intervalli": 92,
+        "righe": 99,
+        "token_s_osservati": 14.523119973105697,
+        "token_s_se_tutte_accettate": 15.628139971059392,
+        "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+      },
+      "val-verbale": {
+        "cicli": 109,
+        "secondi": 14.364264618998277,
+        "intervalli": 197,
+        "righe": 231,
+        "token_s_osservati": 13.714590006887398,
+        "token_s_se_tutte_accettate": 16.08157508421822,
+        "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+      }
+    }
+  },
+  "limiti": "Una serie per braccio. Il campionamento può produrre sequenze e lunghezze differenti. La capienza iniziale e la mappa di riscaldamento sono verificate; manca un digest della tabella dei singoli posti HBM alla prima richiesta. Il traffico logico per formato e le percentuali HBM non sono contatori di byte fisici sul PCIe.",
+  "nota_cicli": "La velocità con tutte le righe accettate è un calcolo a numero di righe e durate fissi. Le misure sui cicli interamente nel testo escludono quelli di confine."
+}
