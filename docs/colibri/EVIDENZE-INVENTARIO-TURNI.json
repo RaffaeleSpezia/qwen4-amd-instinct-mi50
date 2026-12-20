@@ -1,0 +1,724 @@
+{
+  "scope": "Inventory only. Anchors with enough subsequent committed decode rows; windows overlap. No accuracy, timing or physical transition inferred.",
+  "requests": 44,
+  "distinct_requests": 11,
+  "multi_turn": 0,
+  "arms": {
+    "A": {
+      "it-mele": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "c66c68d06367e655e655528d45031d95117792677fa4d267ef7094120c320119",
+        "sha256": "bdec8b8be2f53e277e7bd8db3ecf056109d266e8c77e5e1b54ab8b565e086348",
+        "decode_rows": 122,
+        "prefill_rows": 92,
+        "snapshots": 0,
+        "horizons_with_future": {
+          "8": 0,
+          "32": 0,
+          "128": 0,
+          "512": 0
+        }
+      },
+      "it-magazzino": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb",
+        "sha256": "641e9f8d175c8f67a3760d6f005fa007f16315ae0de680037725ecbdcf239854",
+        "decode_rows": 523,
+        "prefill_rows": 100,
+        "snapshots": 0,
+        "horizons_with_future": {
+          "8": 0,
+          "32": 0,
+          "128": 0,
+          "512": 0
+        }
+      },
+      "val-acqua": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+        "sha256": "0a4e4f3689650b807ccce2ff0b6377c94e8009b66b73c768ecd90be2e3ef16b7",
+        "decode_rows": 334,
+        "prefill_rows": 101,
+        "snapshots": 0,
+        "horizons_with_future": {
+          "8": 0,
+          "32": 0,
+          "128": 0,
+          "512": 0
+        }
+      },
+      "val-python": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03",
+        "sha256": "047b2f07bc262b5b3c301c77fc567f085f49afb4ba3c09aa5119ff129115cadb",
+        "decode_rows": 823,
+        "prefill_rows": 101,
+        "snapshots": 0,
+        "horizons_with_future": {
+          "8": 0,
+          "32": 0,
+          "128": 0,
+          "512": 0
+        }
+      },
+      "val-richiamo": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80",
+        "sha256": "656ce98f080e8cfd31ee20c54a02570a8948186762f1aa9ac29e2f7c72b9a450",
+        "decode_rows": 247,
+        "prefill_rows": 142,
+        "snapshots": 0,
+        "horizons_with_future": {
+          "8": 0,
+          "32": 0,
+          "128": 0,
+          "512": 0
+        }
+      },
+      "val-verbale": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+        "sha256": "58e96aea1cdbbd3425531128001d16b01e0b8c983b9e37459f325f6274fb114c",
+        "decode_rows": 259,
+        "prefill_rows": 102,
+        "snapshots": 0,
+        "horizons_with_future": {
+          "8": 0,
+          "32": 0,
+          "128": 0,
+          "512": 0
+        }
+      },
+      "nuovo-archivio": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "73e047f1a2f7d721e6de55d726414a9e8e4766f2805c0108c19b05a36d4445c0",
+        "sha256": "ed24e5a7b37f8298acb12b0862381b1652617d94024dc339c51169b4a250036a",
+        "decode_rows": 159,
+        "prefill_rows": 99,
+        "snapshots": 0,
+        "horizons_with_future": {
+          "8": 0,
+          "32": 0,
+          "128": 0,
+          "512": 0
+        }
+      },
+      "nuovo-battello": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "4f18b1b2b10039c2a60753059a9e6e5c1b80e75ed60a67f434cdadb60118549b",
+        "sha256": "f3a971723a1cb9bfa9c43ca372534ddcef3057670a63c574903867b842edd901",
+        "decode_rows": 172,
+        "prefill_rows": 106,
+        "snapshots": 0,
+        "horizons_with_future": {
+          "8": 0,
+          "32": 0,
+          "128": 0,
+          "512": 0
+        }
+      }
+    },
+    "B": {
+      "it-mele": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "c66c68d06367e655e655528d45031d95117792677fa4d267ef7094120c320119",
+        "sha256": "354e2a124fb9f9d10aa250db2b6bd7327da8eb055d42ed4c8618ce74a380841a",
+        "decode_rows": 122,
+        "prefill_rows": 92,
+        "snapshots": 8,
+        "horizons_with_future": {
+          "8": 8,
+          "32": 6,
+          "128": 0,
+          "512": 0
+        }
+      },
+      "it-magazzino": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb",
+        "sha256": "27121611a786957a0e25ea6fe43361406cd9cc9cfd183df3bc02a0d00dfb75a6",
+        "decode_rows": 523,
+        "prefill_rows": 100,
+        "snapshots": 33,
+        "horizons_with_future": {
+          "8": 33,
+          "32": 31,
+          "128": 25,
+          "512": 1
+        }
+      },
+      "val-acqua": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+        "sha256": "09d99ac1b86d3029bb689deb89c982890f719297bc9d10017aeea5ac36063c3a",
+        "decode_rows": 334,
+        "prefill_rows": 101,
+        "snapshots": 21,
+        "horizons_with_future": {
+          "8": 21,
+          "32": 19,
+          "128": 13,
+          "512": 0
+        }
+      },
+      "val-python": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03",
+        "sha256": "4a46666dcb21b6f22e6ec082b187e1047a3febe739079e922e00aad4ded119fc",
+        "decode_rows": 823,
+        "prefill_rows": 101,
+        "snapshots": 52,
+        "horizons_with_future": {
+          "8": 51,
+          "32": 50,
+          "128": 44,
+          "512": 20
+        }
+      },
+      "val-richiamo": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80",
+        "sha256": "736bfbda082e44f43119d414e69dcaa41dd106fae629d1b0b384eaf5e574d4d6",
+        "decode_rows": 247,
+        "prefill_rows": 142,
+        "snapshots": 16,
+        "horizons_with_future": {
+          "8": 15,
+          "32": 14,
+          "128": 8,
+          "512": 0
+        }
+      },
+      "val-verbale": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+        "sha256": "fd62240b9346ed72f5990adbd08b2013f0725b962266c5d88ec738d3eac59336",
+        "decode_rows": 259,
+        "prefill_rows": 102,
+        "snapshots": 17,
+        "horizons_with_future": {
+          "8": 16,
+          "32": 15,
+          "128": 9,
+          "512": 0
+        }
+      },
+      "nuovo-archivio": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "73e047f1a2f7d721e6de55d726414a9e8e4766f2805c0108c19b05a36d4445c0",
+        "sha256": "150debbcb02732ca8f0c6a494aa3da6827babd7705d716e4ce7242f96f3b4a6d",
+        "decode_rows": 159,
+        "prefill_rows": 99,
+        "snapshots": 10,
+        "horizons_with_future": {
+          "8": 10,
+          "32": 8,
+          "128": 2,
+          "512": 0
+        }
+      },
+      "nuovo-battello": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "4f18b1b2b10039c2a60753059a9e6e5c1b80e75ed60a67f434cdadb60118549b",
+        "sha256": "75612be8fe8c2519563a464966fe1916eb0e5017e454e3321b6ab619bbe7e9b3",
+        "decode_rows": 172,
+        "prefill_rows": 106,
+        "snapshots": 11,
+        "horizons_with_future": {
+          "8": 11,
+          "32": 9,
+          "128": 3,
+          "512": 0
+        }
+      }
+    },
+    "C": {
+      "it-mele": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "c66c68d06367e655e655528d45031d95117792677fa4d267ef7094120c320119",
+        "sha256": "afb2447c2bac95060e33d46bee81cb0b94d714e33339f396ae4318d3735f927a",
+        "decode_rows": 122,
+        "prefill_rows": 92,
+        "snapshots": 8,
+        "horizons_with_future": {
+          "8": 8,
+          "32": 6,
+          "128": 0,
+          "512": 0
+        }
+      },
+      "it-magazzino": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb",
+        "sha256": "1376386cb8d9a71724c3a811fa5cf79b26f0cca7a640c1632477d1d3d8b5b203",
+        "decode_rows": 523,
+        "prefill_rows": 100,
+        "snapshots": 33,
+        "horizons_with_future": {
+          "8": 33,
+          "32": 31,
+          "128": 25,
+          "512": 1
+        }
+      },
+      "val-acqua": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+        "sha256": "72d9fd7c663e8d43318cdc3cb8ab1aa3795f84e9ae029a0eaeb813383ebaeab2",
+        "decode_rows": 334,
+        "prefill_rows": 101,
+        "snapshots": 21,
+        "horizons_with_future": {
+          "8": 21,
+          "32": 19,
+          "128": 13,
+          "512": 0
+        }
+      },
+      "val-python": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03",
+        "sha256": "e3ef856739331d6bb4be80ab443f43d732d6f94faa6d8cbbf11ab460692ad117",
+        "decode_rows": 823,
+        "prefill_rows": 101,
+        "snapshots": 52,
+        "horizons_with_future": {
+          "8": 51,
+          "32": 50,
+          "128": 44,
+          "512": 20
+        }
+      },
+      "val-richiamo": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80",
+        "sha256": "58cd751c8ce6a72639d994c2554ecd3253f4731577b4e80afe16ccd73ea43fea",
+        "decode_rows": 247,
+        "prefill_rows": 142,
+        "snapshots": 16,
+        "horizons_with_future": {
+          "8": 15,
+          "32": 14,
+          "128": 8,
+          "512": 0
+        }
+      },
+      "val-verbale": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+        "sha256": "16f161b2760dd08f8e574938c6feb2409fe83d63720254c1f173fef5ced00020",
+        "decode_rows": 259,
+        "prefill_rows": 102,
+        "snapshots": 17,
+        "horizons_with_future": {
+          "8": 16,
+          "32": 15,
+          "128": 9,
+          "512": 0
+        }
+      },
+      "nuovo-archivio": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "73e047f1a2f7d721e6de55d726414a9e8e4766f2805c0108c19b05a36d4445c0",
+        "sha256": "6f0f39c8400ab358efc1861c2a2cc9c169a8a6bdf9f533eccf9bda6c6edac38e",
+        "decode_rows": 159,
+        "prefill_rows": 99,
+        "snapshots": 10,
+        "horizons_with_future": {
+          "8": 10,
+          "32": 8,
+          "128": 2,
+          "512": 0
+        }
+      },
+      "nuovo-battello": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "4f18b1b2b10039c2a60753059a9e6e5c1b80e75ed60a67f434cdadb60118549b",
+        "sha256": "7436bbb7f5d7307283057e71ad9b3f179929b72a15fd39cfb673bf4166b54122",
+        "decode_rows": 172,
+        "prefill_rows": 106,
+        "snapshots": 11,
+        "horizons_with_future": {
+          "8": 11,
+          "32": 9,
+          "128": 3,
+          "512": 0
+        }
+      }
+    },
+    "D": {
+      "it-mele": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "c66c68d06367e655e655528d45031d95117792677fa4d267ef7094120c320119",
+        "sha256": "0ea637494a5b712623040af37c965ba59f280fe6cf52f71c3b5c327f9dd3e6af",
+        "decode_rows": 122,
+        "prefill_rows": 92,
+        "snapshots": 8,
+        "horizons_with_future": {
+          "8": 8,
+          "32": 6,
+          "128": 0,
+          "512": 0
+        }
+      },
+      "it-magazzino": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb",
+        "sha256": "d17294b90ef995ef7287c77c22dae68f9cb23da92dd0f5630d1388f6e5239773",
+        "decode_rows": 523,
+        "prefill_rows": 100,
+        "snapshots": 33,
+        "horizons_with_future": {
+          "8": 33,
+          "32": 31,
+          "128": 25,
+          "512": 1
+        }
+      },
+      "val-acqua": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+        "sha256": "14bfa0c49367a490ed8304cd3b3a755ef39fada3332b687caa3e9dd78c0329a6",
+        "decode_rows": 334,
+        "prefill_rows": 101,
+        "snapshots": 21,
+        "horizons_with_future": {
+          "8": 21,
+          "32": 19,
+          "128": 13,
+          "512": 0
+        }
+      },
+      "val-python": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03",
+        "sha256": "aaf68379921979edf514eff179a55ea0158867479d45755ab2f8bc696e77dea1",
+        "decode_rows": 823,
+        "prefill_rows": 101,
+        "snapshots": 52,
+        "horizons_with_future": {
+          "8": 51,
+          "32": 50,
+          "128": 44,
+          "512": 20
+        }
+      },
+      "val-richiamo": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80",
+        "sha256": "9b419b277b770722f7c4d1a6794fbc5fc8c58923f2e80ca3f26880071a37cef1",
+        "decode_rows": 247,
+        "prefill_rows": 142,
+        "snapshots": 16,
+        "horizons_with_future": {
+          "8": 15,
+          "32": 14,
+          "128": 8,
+          "512": 0
+        }
+      },
+      "val-verbale": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+        "sha256": "eb9bfcabdcb0993827395e8bb032d22c3ce8fd11d4655affc50070e61f9c89a7",
+        "decode_rows": 259,
+        "prefill_rows": 102,
+        "snapshots": 17,
+        "horizons_with_future": {
+          "8": 16,
+          "32": 15,
+          "128": 9,
+          "512": 0
+        }
+      },
+      "nuovo-archivio": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "73e047f1a2f7d721e6de55d726414a9e8e4766f2805c0108c19b05a36d4445c0",
+        "sha256": "9223504bc219df11236323d165a70c425bed7ada04af9cfc26d4bfc2ae817e62",
+        "decode_rows": 159,
+        "prefill_rows": 99,
+        "snapshots": 10,
+        "horizons_with_future": {
+          "8": 10,
+          "32": 8,
+          "128": 2,
+          "512": 0
+        }
+      },
+      "nuovo-battello": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "4f18b1b2b10039c2a60753059a9e6e5c1b80e75ed60a67f434cdadb60118549b",
+        "sha256": "6c42627b8fe5fc17476c27bba1d1cde7c12beb0afaf5bfc3b2b8788e8e34cf1b",
+        "decode_rows": 172,
+        "prefill_rows": 106,
+        "snapshots": 11,
+        "horizons_with_future": {
+          "8": 11,
+          "32": 9,
+          "128": 3,
+          "512": 0
+        }
+      }
+    },
+    "E": {
+      "it-mele": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "c66c68d06367e655e655528d45031d95117792677fa4d267ef7094120c320119",
+        "sha256": "bdc2db18c7d39b3339266344a1865bf772acd674587a0c82dee79103761521e3",
+        "decode_rows": 122,
+        "prefill_rows": 92,
+        "snapshots": 8,
+        "horizons_with_future": {
+          "8": 8,
+          "32": 6,
+          "128": 0,
+          "512": 0
+        }
+      },
+      "it-magazzino": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb",
+        "sha256": "0589e509005f1453e08be47a72435c9308fe42f520488d42b4da1fa99de88771",
+        "decode_rows": 523,
+        "prefill_rows": 100,
+        "snapshots": 33,
+        "horizons_with_future": {
+          "8": 33,
+          "32": 31,
+          "128": 25,
+          "512": 1
+        }
+      },
+      "val-acqua": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+        "sha256": "184a212a642b1e32cd9af5277c892b60a6077b5b2412d0fb6363caf0514d62f3",
+        "decode_rows": 334,
+        "prefill_rows": 101,
+        "snapshots": 21,
+        "horizons_with_future": {
+          "8": 21,
+          "32": 19,
+          "128": 13,
+          "512": 0
+        }
+      },
+      "val-python": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03",
+        "sha256": "8c7f8f0276c344c70fc49588b80a3eb0274c94a7384f78823ee7dce1de66ee9b",
+        "decode_rows": 823,
+        "prefill_rows": 101,
+        "snapshots": 52,
+        "horizons_with_future": {
+          "8": 51,
+          "32": 50,
+          "128": 44,
+          "512": 20
+        }
+      },
+      "val-richiamo": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80",
+        "sha256": "535d2db1c86d749b6c0c95cb6ddb0d7fc9bbf7ad173dfae42c75616a569e6560",
+        "decode_rows": 247,
+        "prefill_rows": 142,
+        "snapshots": 16,
+        "horizons_with_future": {
+          "8": 15,
+          "32": 14,
+          "128": 8,
+          "512": 0
+        }
+      },
+      "val-verbale": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+        "sha256": "c8d47c2d1485bfd5af33084655e4f8eef64e1bb20883f3a41937261653b0e170",
+        "decode_rows": 259,
+        "prefill_rows": 102,
+        "snapshots": 17,
+        "horizons_with_future": {
+          "8": 16,
+          "32": 15,
+          "128": 9,
+          "512": 0
+        }
+      },
+      "nuovo-archivio": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "73e047f1a2f7d721e6de55d726414a9e8e4766f2805c0108c19b05a36d4445c0",
+        "sha256": "649bae9ff7673a4c59473fa639f349d9adae4385c6767e18c8687df2eb526e2f",
+        "decode_rows": 159,
+        "prefill_rows": 99,
+        "snapshots": 10,
+        "horizons_with_future": {
+          "8": 10,
+          "32": 8,
+          "128": 2,
+          "512": 0
+        }
+      },
+      "nuovo-battello": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "4f18b1b2b10039c2a60753059a9e6e5c1b80e75ed60a67f434cdadb60118549b",
+        "sha256": "e10c56460ffdb00f8edb4f173da0221fa9a34b826655c1db03cdb94818cfb932",
+        "decode_rows": 172,
+        "prefill_rows": 106,
+        "snapshots": 11,
+        "horizons_with_future": {
+          "8": 11,
+          "32": 9,
+          "128": 3,
+          "512": 0
+        }
+      }
+    },
+    "calibration": {
+      "it-mele": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "c66c68d06367e655e655528d45031d95117792677fa4d267ef7094120c320119",
+        "sha256": "28751993db9db999536d92922d588c963817c5ad38f57b1ea1cdb13c21b65128",
+        "decode_rows": 122,
+        "prefill_rows": 92,
+        "snapshots": 8,
+        "horizons_with_future": {
+          "8": 8,
+          "32": 6,
+          "128": 0,
+          "512": 0
+        }
+      },
+      "corpus-biblioteca": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "322f67cb0a852f0f0be35c9fbdb6d2dcfe2717789194d7b83bf0a8c13dcccde3",
+        "sha256": "caeb4dff1edd1ca64f8036de7226b438f5105b822a5bd91d28366c8290699b75",
+        "decode_rows": 257,
+        "prefill_rows": 78,
+        "snapshots": 17,
+        "horizons_with_future": {
+          "8": 16,
+          "32": 15,
+          "128": 9,
+          "512": 0
+        }
+      },
+      "corpus-dati": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "a78520e4c8c446ef05a0006b12b1e5d8f5b26b270c23141699070226bb7ecb3a",
+        "sha256": "647d26366f132289104ce25e8c49bde29432d5e23f31068c45398f37b6eeb3c6",
+        "decode_rows": 1406,
+        "prefill_rows": 82,
+        "snapshots": 88,
+        "horizons_with_future": {
+          "8": 88,
+          "32": 86,
+          "128": 80,
+          "512": 56
+        }
+      },
+      "corpus-fermata": {
+        "roles": [
+          "user"
+        ],
+        "request_sha256": "e48ef3455e94297aa54b4e6146a65d9142cda2a5ee00847c9521254c45362e99",
+        "sha256": "6198f3fc566c6ce7accedaa6c879f4169cfed92e88edc8794fe566cfe4550763",
+        "decode_rows": 416,
+        "prefill_rows": 88,
+        "snapshots": 27,
+        "horizons_with_future": {
+          "8": 26,
+          "32": 25,
+          "128": 19,
+          "512": 0
+        }
+      }
+    }
+  }
+}
