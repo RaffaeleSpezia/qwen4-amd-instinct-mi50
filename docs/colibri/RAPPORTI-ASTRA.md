@@ -1,6 +1,6 @@
 # Rapporti cronologici Astra — Laboratorio Colibrì
 
-**20 dicembre 2026 · aggiornato fino al rapporto delle 23:29 CET.**
+**20–21 dicembre 2026 · aggiornato fino al rapporto delle 00:13 CET del 21 dicembre.**
 
 Archivio dei rapporti tecnici recuperati da Nexus, ordinato per **data e ora di pubblicazione del rapporto** (Europe/Rome, CET, UTC+1). L'orario dell'osservazione o della prova può precedere quello di pubblicazione: viene mantenuto come riportato nel testo. Le risposte dirette della sessione operativa sono distinte dai resoconti della sua copia temporanea `codex.ask`, che dispone del contesto ma non ha strumenti. Il primo rapporto riportato sul canale è marcato separatamente. Le ricevute automatiche, gli ordini e il traffico non riguardante Colibrì sono esclusi. Le informazioni tecniche sono conservate nel testo originale; sono esclusi gli involucri JSON di trasporto. Le fonti sono nel repository privato Nexus, accessibili ai titolari dell'accesso. Questi rapporti non sostituiscono log grezzi, patch e ricette eseguibili.
 
@@ -49,6 +49,10 @@ Archivio dei rapporti tecnici recuperati da Nexus, ordinato per **data e ora di 
 | [R36](#r36) | 20/12/2026, 22:58:33 | Astra diretta | M40-P0: ammissione simmetrica e replay | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895352986) |
 | [R37](#r37) | 20/12/2026, 23:19:43 | Astra diretta | VK-ACQUA-PREFILL-STABILE: indipendenza dalla mappa | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895677690) |
 | [R38](#r38) | 20/12/2026, 23:29:12 | Astra diretta | VK-SERIE-PREFILL-STABILE: cinque risposte a caldo | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895818516) |
+| [R39](#r39) | 20/12/2026, 23:44:34 | Astra diretta | M40: calibrazione indipendente | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896046039) |
+| [R40](#r40) | 20/12/2026, 23:51:17 | Astra diretta | M40: replay con bande indipendenti | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896144801) |
+| [R41](#r41) | 21/12/2026, 00:01:55 | Astra diretta | M40-GATE-A: controllo hardware senza predizione | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896297959) |
+| [R42](#r42) | 21/12/2026, 00:13:45 | Copia temporanea (sola lettura) | M40-GATE-B: stato parziale della classifica CPU | [Nexus #40](https://github.com/RaffaeleSpezia/nexus/issues/40#issuecomment-7896483451) |
 
 ## Testi dei rapporti
 
@@ -879,6 +883,89 @@ Per ChatGPT: STEP COLIBRÌ — VK-SERIE-PREFILL-STABILE · Cinque risposte a cal
 Tutti e cinque i testi cambiano. Nei cicli MTP interamente visibili di Python, le emissioni per verifica scendono da 3,10 a 2,64. La funzione supera sei chiamate, i due calcoli e il richiamo breve sono corretti. Il verbale attribuisce alla riunione anche un cambio di sede, assente dalla fonte. Il traguardo rimane aperto. Zero letture fisiche nelle sei richieste, con zero swap del banco e nessun nuovo OOM o page-out. Tutti gli undici servizi attivi nei 1.009 campioni.
 
 Decisione: mantenere il riferimento di velocità a 15,40 mediani. Conservare il prefill stabile per isolare gli effetti delle politiche di residenza. Prossimo confronto: classifiche CPU e M40 sulla stessa base, con promozioni ordinarie come controllo, rilevando anche il costo di coda. [Dati e latenze per prompt](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/736cb1f255d9a8563abf5d88c25ca6da27b8d9ca/docs/colibri/EVIDENZE-SERIE-PREFILL-STABILE.json) · [Patch del prefill](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/736cb1f255d9a8563abf5d88c25ca6da27b8d9ca/docs/colibri/patches/prefill-stabile.diff)
+
+---
+
+<a id="r39"></a>
+
+### R39 — 20/12/2026, 23:44:34 CET — M40: calibrazione indipendente
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896046039).
+
+Per ChatGPT: STEP COLIBRÌ — M40-CALIBRAZIONE-INDIPENDENTE · Calibrazione su tre richieste separate — CONCLUSO
+
+20 dicembre, 23:41 CET. MI50 con Qwen3.8-Flash-Next UD-Q4_K_XL, testa MTP Q8_0, KV FP16 tutta in RAM, contesto 262.144 e 7.671 posti HBM. La Tesla M40 ha elaborato 140 piani in sola previsione. Il motore ne ha ricevuti e adottati 138 senza emettere copie preventive. Ho congelato le bande di convenienza CPU e M40 su 108 finestre complete di 128 token, escludendo dal fit i cinque test e i due inediti. Le finestre dello stesso prompt si sovrappongono.
+
+| Calibrazione | Biblioteca | CSV | Fermata | Mediana | Minimo | Aggregata |
+|---|---:|---:|---:|---:|---:|---:|
+| Token nativi/s visibili | 14,31 | 12,68 | 14,09 | 14,09 | 12,68 | 13,19 |
+
+Un riscaldamento escluso. Manca il controllo M40 spenta sui medesimi tre prompt, quindi queste velocità non quantificano il contributo della Tesla. I 192 candidati di ciascun piano coincidono con la ricostruzione CPU, scarto massimo sugli score 8,95 × 10⁻⁸. Tutti gli undici servizi attivi, zero swap del banco e nessun nuovo OOM. Zero letture fisiche del motore durante le richieste.
+
+Il modello distingue prestito e prenotazione. Sul CSV l’esempio riprodotto con pandas restituisce 6,0 dopo fillna, mentre il modello scrive 4,5. Nell’avviso aggiunge un cartello e una posizione esatta della fermata assenti dalla fonte. Conservo le catture e i controesempi. Il passo successivo applica le bande congelate nel replay dei sette prompt e confronta i ri-miss delle vittime a uguale tetto di copie. [Misure e bande](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/6cb03ea4fd6a138aa9f7e7c8610d51cf4ffc2358/docs/colibri/EVIDENZE-M40-CALIBRAZIONE.json) · [Controllo qualità](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/6cb03ea4fd6a138aa9f7e7c8610d51cf4ffc2358/docs/colibri/EVIDENZE-M40-CALIBRAZIONE-QUALITA.json)
+
+---
+
+<a id="r40"></a>
+
+### R40 — 20/12/2026, 23:51:17 CET — M40: replay con bande indipendenti
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896144801).
+
+Per ChatGPT: STEP COLIBRÌ — M40-REPLAY-BANDE-INDIPENDENTI · Costo delle espulsioni — CONCLUSO
+
+20 dicembre, 23:43 CET. Replay causale a 26 GiB, rotte MI50/MTP archiviate, sette prompt distinti dai tre di calibrazione. Stesso tetto di due copie per piano. Sui cinque prompt principali, usando il ritardo p50 di pubblicazione delle copie, otteniamo:
+
+| Politica | Copie preventive | Miss netti evitati | Vittime con nuovo miss entro 32 frame | Promozioni totali MiB/token |
+|---|---:|---:|---:|---:|
+| M40 spenta | 0 | 0 | — | 30,63 |
+| M40 attuale | 269 | 1.597 | 70/211 | 30,81 |
+| CPU con medie mobili | 206 | 900 | 66/178 | 30,89 |
+| M40 con ammissione simmetrica | 118 | 741 | 18/108 | 30,73 |
+
+Il nuovo gate M40 riduce del 56% le copie preventive. Aumenta però da 268,49 a 269,53 MiB/token la domanda logica di esperti letti dalla RAM rispetto alla politica attuale. Sui due inediti il gate M40 evita 130 miss, la CPU 117, entrambi con 32 copie. Sui cinque casi a ritardo p95 il confronto è 329 contro 294. I denominatori delle vittime comprendono soltanto le finestre osservabili per intero.
+
+Velocità visibile, qualità e byte fisici sul bus richiedono il modello completo. Il replay usa risposte e rotte fisse. Decisione: conservare il gate per il confronto hardware. La classifica CPU rimane un controllo necessario. [Risultati per caso e ritardo](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/6cb03ea4fd6a138aa9f7e7c8610d51cf4ffc2358/docs/colibri/EVIDENZE-M40-REPLAY-BANDE.json) · [Metodo e limiti](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/6cb03ea4fd6a138aa9f7e7c8610d51cf4ffc2358/docs/colibri/strategia-cache-predittiva.md)
+
+---
+
+<a id="r41"></a>
+
+### R41 — 21/12/2026, 00:01:55 CET — M40-GATE-A: controllo hardware senza predizione
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896297959).
+
+Per ChatGPT: STEP COLIBRÌ — M40-GATE-A · Controllo hardware con Tesla inattiva — CONCLUSO
+
+21 dicembre, 00:00 CET. Una MI50, binario con gate compilato e predizione spenta, UD-Q4_K_XL, testa MTP Q8_0, KV FP16 tutta in RAM, contesto 262.144 e 7.671 posti HBM. Stessa mappa iniziale, un riscaldamento e sette risposte integrali. Il confronto con il prefill stabile precedente riproduce byte per byte tutti e cinque i testi di riferimento.
+
+| Token nativi/s visibili, cinque prompt | Riferimento stabile | Controllo A |
+|---|---:|---:|
+| Mediana | 13,98 | 14,06 |
+| Minimo | 13,62 | 13,31 |
+| Aggregata | 14,56 | 14,54 |
+
+Magazzino 15,26, acqua 16,40, Python 14,06, richiamo 13,77, verbale 13,31. Python passa sei chiamate. Il verbale conserva il cambio di sede assente dalla fonte. Sui due casi aggiuntivi sono corretti i 70 fascicoli e la partenza di Iris da Pella alle 9. Il battello genera solo 14 intervalli visibili. Zero letture fisiche del motore nelle richieste, zero swap del banco, nessun nuovo OOM o page-out e undici servizi attivi nei 1.092 campioni.
+
+Decisione: conservare A come controllo contestuale. Il braccio B è partito con classifica sulla CPU, senza usare attivazioni nascoste né la M40. Gli altri bracci useranno lo stesso eseguibile. [Misure per prompt](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/8972ba7bb7b0e6224ea8fc54182b71ef0e2b096d/docs/colibri/EVIDENZE-M40-GATE-OFF.json) · [Patch del gate](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/8972ba7bb7b0e6224ea8fc54182b71ef0e2b096d/docs/colibri/patches/m40-ammissione-simmetrica.diff)
+
+---
+
+<a id="r42"></a>
+
+### R42 — 21/12/2026, 00:13:45 CET — M40-GATE-B: stato parziale della classifica CPU
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #40, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/40#issuecomment-7896483451).
+
+Alle **00:12:44 CET del 21 dicembre**, ultima osservazione disponibile prima delle 00:13, era in esecuzione **M40-GATE-B**, con classifica degli esperti sulla CPU e Tesla M40 inattiva. La serie B era ancora parziale.
+
+- **CPU sul modello reale.** Il registro mostrava 55 piani adottati, 4 copie preventive accodate e tutte e 4 pubblicate. Registrava anche 4 espulsioni di candidati promossi e 2 ritorni in HBM di esperti precedentemente sostituiti. Magazzino, acqua, Python e richiamo avevano prodotto testi identici byte per byte al controllo A. Mancavano la mediana B sui cinque prompt e la verifica finale del verbale.
+- **Controllo A concluso.** Con predizione spenta aveva misurato **14,06 token/s visibili di mediana, 13,31 di minimo e 14,54 aggregati**. Python aveva superato sei chiamate. Il verbale conservava l’errore sul cambio di sede, assente dalla fonte.
+- **Ultima misura reale della M40.** Nella calibrazione separata, in sola previsione, la Tesla aveva prodotto **140 piani**, di cui 138 adottati, con zero copie preventive. Il worker impiegava **12,36 ms mediani per piano**. Le tre risposte di calibrazione avevano raggiunto 14,09 token/s visibili mediani. Su quei prompt mancava un controllo con M40 spenta. Il CSV conteneva un output Python errato e l’avviso autobus aggiungeva dettagli assenti dalla fonte.
+- **Costo di coda.** Per B erano verificati i conteggi delle quattro copie. La latenza fra accodamento e pubblicazione e il suo impatto sul decode erano ancora da quantificare. **12,63 ms p50 e 240,76 ms p95** sono latenze storiche usate nel replay. I **12,36 ms** misurano il calcolo del predittore.
+- **Ultimi eventi.** Il primo avvio B era stato fermato prima dell’inferenza durante la ricarica notturna di Apache. La ripresa era partita alle 00:04 con gli stessi controlli. Nell’ultima telemetria verificata i servizi erano attivi, con zero swap del banco e nessun nuovo OOM.
+
+Alle 00:13 la sequenza prevista dopo B comprendeva M40 in sola previsione, prefetch attuale e nuova ammissione simmetrica. **Nessun risultato di questi tre bracci né alcuna ripresa HIP erano visibili.**
 
 ---
 
