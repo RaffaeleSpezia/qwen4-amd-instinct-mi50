@@ -1,12 +1,12 @@
 # Laboratorio Colibrì — MI50 / Supermicro
 
-**Registro sperimentale, stato al 20 dicembre 2026, ore 13:46 CET (rev. 0.4)**  
+**Registro sperimentale, stato al 20 dicembre 2026, ore 17:32 CET (rev. 0.5)**  
 Progetto Raffaele Spezia · sperimentazione di Astra (Codex sul server) · sintesi e revisione ChatGPT.  
 Upstream [JustVugg/colibri](https://github.com/JustVugg/colibri). Documento di lavoro **non ancora sottoposto al manutentore**.
 
 ## Abstract (English)
 
-On a single AMD Instinct MI50 (32 GiB), a dual-socket Ivy Bridge server and the same Qwen3.8-Flash-Next Unsloth UD-Q4_K_XL GGUF, the median visible-output decode rate across five prompts increased from **5.95 to 10.46 tokens/s** (+75.8%) through an Italian-workload expert residency profile, reuse of evicted expert buffers, Vulkan kernel geometry tuning and a larger VRAM expert cache. FP16 KV remains in host RAM; configured context is 262,144 tokens. The M40 was inactive in these five-prompt series. NUMA binding/first-touch did not improve median throughput on the tested setup; physical placement of driver-pinned pages is unverified. A prior M40 prefetch experiment was inconclusive; HIP/gfx906 is a prospective, not measured, port. Some meeting-summary outputs contain unsupported details, so task quality is not fully validated. These are reported local measurements, not independently replicated benchmarks. Raw logs, exact command lines, patches and hashes must be attached before an upstream submission.
+On a single AMD Instinct MI50 (32 GiB), a dual-socket Ivy Bridge server and the same Qwen3.8-Flash-Next Unsloth UD-Q4_K_XL GGUF, the median visible-output decode rate across five prompts increased from **5.95 to 10.46 tokens/s** (+75.8%) through an Italian-workload expert residency profile, reuse of evicted expert buffers, Vulkan kernel geometry tuning and a larger VRAM expert cache. FP16 KV remains in host RAM; configured context is 262,144 tokens. The M40 was inactive in these five-prompt series. NUMA binding/first-touch did not improve median throughput on the tested setup; physical placement of driver-pinned pages is unverified. A prior M40 prefetch experiment was inconclusive; HIP/gfx906 has now run the full model with MTP disabled on ROCm 6.3.3; numerical parity and a matched throughput comparison remain unvalidated. Some meeting-summary outputs contain unsupported details, so task quality is not fully validated. These are reported local measurements, not independently replicated benchmarks. Raw logs, exact command lines, patches and hashes must be attached before an upstream submission.
 
 ## 1. Obiettivo e criteri
 
@@ -180,6 +180,12 @@ Nel commit upstream indicato, `make -C c qwen38 HIP=1 HIP_ARCH=gfx906` è una co
 
 Riferimenti tecnici: [Makefile](https://github.com/JustVugg/colibri/blob/3f367b9bd0b426db1856948c0df94219e1b1a0b7/c/Makefile), [bd_dp4a](https://github.com/JustVugg/colibri/blob/3f367b9bd0b426db1856948c0df94219e1b1a0b7/c/cuda_bd.cuh), [LLVM AMDGPU](https://llvm.org/docs/AMDGPUUsage.html), [gfx906 ISA](https://releases.llvm.org/20.1.0/docs/AMDGPU/AMDGPUAsmGFX906.html), [ROCm 6.0](https://rocm.docs.amd.com/en/docs-6.0.0/about/release-notes.html). [S6, mandato HIP](#fonti-primarie).
 
+### HIP-01 — Esecuzione del modello completo su Vulkan e ROCm/HIP (20/12/2026, 17:32 CET)
+
+Il precedente HIP-00 è il piano storico di portabilità; ora entrambi i backend sono operativi localmente su MI50. HIP/gfx906 con ROCm 6.3.3 isolato ha eseguito tutti i 48 layer GPU, MTP off e KV FP16 in RAM. La diagnosi a modello completo, stessi token e contesto 262.144, ha registrato differenze relative L2 nei logit del 15,40% e 6,41% in due posizioni, pur con top-1 identico. Cache esperti diversa: Vulkan 25,67 GiB / 8.664 esperti; HIP 17,44 GiB / 5.953 esperti. Non è ancora un A/B prestazionale valido e non si può dichiarare superiorità di un backend. Controllo routing in corso.
+
+[Confronto, evidenze e specifica del pacchetto di riproducibilità per entrambi i backend](BACKENDS.md). Comandi esatti, patch, script, configurazioni, log grezzi e benchmark abbinati devono essere acquisiti dalle prove realmente eseguite.
+
 ### STRATA-00 — Documentazione soltanto, sospeso dal proprietario
 
 Possibilità di gfx906/ISA AVX emersa dallo studio del sorgente; nessuna installazione o inferenza sullo stesso GGUF verificata. Confronto esterno non controllato: [fork llama.cpp gfx906](https://github.com/atretador/gfx906-16gb-expert-pool) riferisce 18,80 cold / 20,40 warm con MI50 16 GB, AtomicChat AD-3.84bpw-IQ4_XS-M64, 128K, KV Q8_0, ROCm, spec off, due singole generazioni 700 token, hit pool 77,1%, 15,84 GiB VRAM picco. I pesi e la metrica sono diversi; non dimostra equivalenza qualitativa o superiorità a parità di modello. [Model card AtomicChat](https://huggingface.co/AtomicChat/Qwen3.8-Flash-Next-GGUF) riporta top-1 concordante con BF16 82,68%, PPL ratio 1,102 per il 3,84 bpw. [Strata 26,82 t/s](https://token.fyi/pair/flash-next-iq3s-strata-mi50) è una dichiarazione secondaria IQ3_S, 32 GB, DDR3, non confronto Q4. Non trarre conclusioni sulla qualità assoluta da questi numeri.
@@ -231,6 +237,8 @@ Rapporti di Astra e interrogazioni in sola lettura della copia temporanea tramit
 - S10 · [Nexus #23, 13:46 CET: esito completo Q5_1 e stato M40](https://github.com/RaffaeleSpezia/nexus/issues/23#issuecomment-7886956826).
 
 ## Approfondimenti e nuovi esperimenti
+
+- [Vulkan e ROCm/HIP: stato, confronto e riproducibilità](BACKENDS.md) — registro aggiornato e requisiti per ripetere tutte le prove su entrambi i backend.
 
 - [Strategia cache predittiva orientata al compito](strategia-cache-predittiva.md) — proposta del 20/12/2026 per la previsione su più orizzonti, profilazione dell'intero contesto, ammissione simmetrica degli esperti e protocollo di test CPU/M40. Ipotesi da implementare e misurare; non costituisce un nuovo risultato sperimentale.
 
