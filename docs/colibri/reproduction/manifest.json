@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "bundle_version": "0.1",
+  "status": "partial-integration",
+  "base_commit": "947d5ec6645340a8cd2e118ebe9a506714d0f3c7",
+  "checkpoint": "2026-12-20T19:28:00+01:00",
+  "upstream": {
+    "repository": "https://github.com/JustVugg/colibri",
+    "revision": "3f367b9bd0b426db1856948c0df94219e1b1a0b7",
+    "note": "Reported starting revision; exact local build commits and ordered patches pending export"
+  },
+  "model": {
+    "repository": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
+    "revision": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+    "quantization": "UD-Q4_K_XL",
+    "shards": 4,
+    "shard_sha256": null,
+    "tokenizer_sha256": null
+  },
+  "platform": {
+    "gpu": "AMD Instinct MI50 32 GiB",
+    "target": "gfx906",
+    "cpu": "dual Xeon E5-2620 v2; AVX-only",
+    "ram_gib": 168.85,
+    "vulkan": "RADV 26.3.2",
+    "hip": "ROCm 6.3.3 isolated",
+    "context_configured": 262144,
+    "kv": "FP16 host RAM"
+  },
+  "evidence": [
+    {
+      "path": "docs/colibri/README.md",
+      "git_blob_sha": "f21afe1aff1fc02388246c76db56fdeab8e0fae1",
+      "kind": "curated_report"
+    },
+    {
+      "path": "docs/colibri/BACKENDS.md",
+      "git_blob_sha": "7939acb1ee2293fa97f1f1f49610cc47418bb699",
+      "kind": "report_including_Astra_HIP_06"
+    },
+    {
+      "path": "docs/colibri/EXPERIMENTS.csv",
+      "git_blob_sha": "ab21a0e4f55213154b9f1164333ee565e3579005",
+      "kind": "derived_summary_not_raw_logs"
+    }
+  ],
+  "reported_original_hashes": [
+    {
+      "artifact": "Vulkan reference logit vector",
+      "sha256": "2936e910ef224d3d0735d0c1f3baddf0e00de275261e59b3c94aa28ec72ffe5c",
+      "status": "reported by Astra; file not imported"
+    },
+    {
+      "artifact": "HIP-TF-DENSE-FLOAT logit vector",
+      "sha256": "df624bb523ba79a8d16fcdfd10fcb8ede16532ad4a4379349f9ba8762d405a2b",
+      "status": "reported by Astra; file not imported"
+    }
+  ],
+  "original_manifest": "docs/colibri/reproduction/astra/ASTRA-MANIFEST.json",
+  "required_original_kinds": [
+    "source_or_patch_series",
+    "environment_manifest",
+    "model_hashes",
+    "vulkan_build",
+    "vulkan_run",
+    "hip_build",
+    "hip_run",
+    "test_fixtures",
+    "correctness_test",
+    "benchmark_test",
+    "raw_results",
+    "quality_checks"
+  ],
+  "limitations": [
+    "No original build/run recipes, patches or raw logs imported at this checkpoint",
+    "No clean checkout reproduction verified",
+    "No numerical equivalence or matched throughput comparison HIP/Vulkan",
+    "No upstream release or merge authorized"
+  ]
+}
