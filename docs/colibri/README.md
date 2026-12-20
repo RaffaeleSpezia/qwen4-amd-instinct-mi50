@@ -1,6 +1,6 @@
 # Laboratorio Colibrì — MI50 / Supermicro
 
-**Registro sperimentale, stato al 20 dicembre 2026, ore 13:13 CET (rev. 0.1)**  
+**Registro sperimentale, stato al 20 dicembre 2026, ore 13:36 CET (rev. 0.2)**  
 Progetto Raffaele Spezia · sperimentazione di Astra (Codex sul server) · sintesi e revisione ChatGPT.  
 Upstream [JustVugg/colibri](https://github.com/JustVugg/colibri). Documento di lavoro **non ancora sottoposto al manutentore**.
 
@@ -109,9 +109,41 @@ C supera 10 t/s in tutti i cinque prompt; A rimane il riferimento con mediana pi
 - Magazzino/acqua identici byte per byte tra A/B/C, richiamo corretto, sei test Python superati per configurazione. Verbale: A/B aggiungono informazioni sul voto; C deduce dettagli sulla disponibilità del pianista/sede precedente. **Qualità non pienamente validata.**
 - Conclusione: differenza locale/remota nel microbenchmark CPU reale, vantaggio end-to-end NUMA non dimostrato. [S7](#fonti-primarie).
 
-### C07 — Stato alle 13:12: riuso pesi tra righe speculative MTP
+### C07 — Riuso dei pesi gate/up fra righe speculative (MTP): serie conclusa
 
-Prova in corso, nessuna serie conclusiva. Non attribuire alcun incremento finché non disponibili misure e qualità.
+Aggiornamento dalla copia di Astra, 20/12/2026 ore 13:36 CET. Prova `mtp-righe`, shader `chain_moe.spv`. Stessa configurazione del precedente riferimento A (Q4_K_XL, 262.144, KV FP16 host, profilo italiano, geometria 16/2/32, M40 off). 
+
+| Prompt | A riferimento | Riuso MTP (`mtp-righe`) | Staging on-demand (`mtp-pci`, C08) |
+|---|---:|---:|---:|
+| Magazzino | 10,46 | 11,66 | 10,56 |
+| Acqua | 11,61 | 10,88 | 11,55 |
+| Python | 10,36 | 9,85 | 10,54 |
+| Richiamo | 10,59 | 10,28 | 10,64 |
+| Verbale | 9,96 | 9,89 | 9,90 |
+| **Mediana visibile tok/s** | **10,46** | **10,28** | **10,56** |
+
+Aggregato MTP 10,64→10,25; hit HBM 75,9→74,8% incluso warm-up. Sul magazzino le risposte hanno lunghezze differenti (118 vs 249 intervalli, non confronto a testo identico). I controlli automatici passano incluse sei chiamate Python, ma il verbale inventa il voto unanime come nel riferimento. Un controllo numerico software su CPU si è sovrapposto a parte della serie: possibile confondente. **Nessun guadagno mediano dimostrato; non adottare come default.**
+
+### C08 — Staging su richiesta degli esperti già selezionati dal router
+
+Prova `mtp-pci`, `COLI_FLASH_DECODE_STAGE`. Stesso budget VRAM, buffer 117,2 MiB, posti effettivi 6.570→6.531. Tabella sopra: mediana 10,46→10,56 (+0,96%), minimo 9,96→9,90; staging eseguito sul modello reale. Beneficio piccolo e non ancora robustamente replicato, fedeltà del nuovo verbale da verificare manualmente. C07 e C08 sono confronti contro A, non incrementi da sommare.
+
+### C09 — Ottimizzazione proiezione Q5_1 (`mtp-proiezione`)
+
+Microbenchmark MI50 a livello singolo, prima/dopo (microsecondi, meno è meglio):
+
+| Pesi | Righe | Prima µs | Dopo µs | Riduzione tempo |
+|---|---:|---:|---:|---:|
+| HBM | 1 | 596 | 392 | 34,2% |
+| HBM | 3 | 835 | 555 | 33,5% |
+| RAM/HBM misti | 1 | 1.364 | 1.205 | 11,7% |
+| RAM/HBM misti | 3 | 3.279 | 3.243 | 1,1% |
+
+Tutti i confronti numerici rispettano soglia L2 relativa 2×10⁻⁵. Inferenza completa in corso, nessuna nuova mediana attestata. Il guadagno microbenchmark non è un guadagno end-to-end. Nessun nuovo commit attestato.
+
+Aggiornamento M40-01: compilata integrazione sperimentale `pred-v4`, stati layer 16 e 32 ogni 16 token confermati. Nessun risultato ancora verificato per off / sole predizioni / prefetch.
+
+Fonte: [S8](#fonti-primarie).
 
 ### M40-00 — Esperimento storico preliminare, prima delle serie di riferimento
 
@@ -138,6 +170,8 @@ Possibilità di gfx906/ISA AVX emersa dallo studio del sorgente; nessuna install
 | C02 | Riuso buffer | 7,98 | +18,6% |
 | C03 | Geometria kernel | 9,88 | +23,8% |
 | C05 | +920 posti esperti in VRAM | 10,46 | +5,9% |
+
+C08 (staging): nuova mediana riportata **10,56** tok/s, +77,5% rispetto alla baseline, verifica qualitativa verbale e ripetizioni ancora da completare; A resta il riferimento consolidato.
 
 Da ~168,1 a ~95,6 ms/token visibile (reciproco delle mediane), +75,8% throughput globale; per 15 t/s occorrono ~66,7 ms/token, altri ~28,9 ms/token. Non assumere sommabilità dei guadagni. I dati dei singoli prompt e contatori non sono raw logs. Il trattamento NUMA non è aggiunto come incremento.
 
@@ -167,3 +201,5 @@ Rapporti di Astra e interrogazioni in sola lettura della copia temporanea tramit
 - S6 · [Nexus #18, 12:41 CET: portabilità HIP, qualità e limiti](https://github.com/RaffaeleSpezia/nexus/issues/18#issuecomment-7886036477).
 - S7 · [Nexus #19, 13:13 CET: cache 6.570, NUMA e stato MTP](https://github.com/RaffaeleSpezia/nexus/issues/19#issuecomment-7886478181).
 - Mandati [NUMA](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7885805628), [M40](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7885849711), [sospensione Strata](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7885889065), [HIP e catalogazione](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7886217772).
+
+- S8 · [Nexus #21, 13:36 CET: MTP, staging, microbenchmark proiezione Q5_1 e M40](https://github.com/RaffaeleSpezia/nexus/issues/21#issuecomment-7886806636); [rapporto diretto NUMA](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7886469074).
