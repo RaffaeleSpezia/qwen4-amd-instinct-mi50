@@ -1,0 +1,20 @@
+{
+  "cpu-gate": {
+    "modo": "cpu-gate",
+    "ancore": 17,
+    "piani_non_ridondanti": 4,
+    "coppie_idonee": 11,
+    "errore_massimo_tutti_gli_score": 0.0,
+    "input_sha256": "caeb4dff1edd1ca64f8036de7226b438f5105b822a5bd91d28366c8290699b75",
+    "score_sha256": "18fecb68ce231fc6467dcd32d22dc483623d1e6eb232eb83cf2540dccf0a2f5b"
+  },
+  "m40-gate": {
+    "modo": "m40-gate",
+    "ancore": 17,
+    "piani_non_ridondanti": 3,
+    "coppie_idonee": 2,
+    "errore_massimo_tutti_gli_score": 1.4901161193847656e-07,
+    "input_sha256": "caeb4dff1edd1ca64f8036de7226b438f5105b822a5bd91d28366c8290699b75",
+    "score_sha256": "18fecb68ce231fc6467dcd32d22dc483623d1e6eb232eb83cf2540dccf0a2f5b"
+  }
+}

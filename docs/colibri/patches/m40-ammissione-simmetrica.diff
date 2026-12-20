@@ -1,0 +1,153 @@
+diff --git a/c/lab_m40_features.h b/c/lab_m40_features.h
+index 1a95847..e9245ce 100644
+--- a/c/lab_m40_features.h
++++ b/c/lab_m40_features.h
+@@ -39,7 +39,8 @@ static void pm_begin(int np) {
+     free(pm_prompt);pm_prompt=NULL;
+     const char *mode=getenv("COLI_M40_SERIES");
+     if(!mode)return;
+-    pm_mode=!strcmp(mode,"prefetch")?2:!strcmp(mode,"shadow")?1:0;
++    pm_mode=!strcmp(mode,"prefetch")?2:!strcmp(mode,"shadow")?1:
++        !strcmp(mode,"cpu-gate")?3:!strcmp(mode,"m40-gate")?4:0;
+     ++pm_turn;pm_np=np;pm_last=-1;
+     if(!pm_all)pm_all=fopen("/pilot/access.bin","ab");
+     if(!pm_times)pm_times=fopen("/pilot/prefill.tsv","a");
+@@ -83,7 +84,7 @@ static void pm_routes(int layer,int pb,int n,int k,const int *ids,const uint32_t
+     }
+ }
+ static int pm_selected(int pb,int n){
+-    if(!pm_out||!pm_mode)return -1;
++    if(!pm_out || !pm_mode || pm_mode==3)return -1;
+     int pos=pm_np-1;
+     if(pos<pb)pos+=((pb-pos+15)/16)*16;
+     return pos<pb+n?pos:-1;
+@@ -103,10 +104,13 @@ static void pm_commit(int pos){
+     }
+     int t=pos+1-pm_np,request=pm_mode && t>=0 && !(t%16);
+     uint32_t h[2]={pos,request && pm_hidden_pos[0]==pos && pm_hidden_pos[1]==pos};
++    /* The CPU planner needs exact IDs and the placement mask only. */
++    if(request && pm_mode==3)h[1]=2;
+     fwrite(h,sizeof h,1,pm_out);fwrite(&r->start_ns,8,1,pm_out);fwrite(r->ids,sizeof r->ids,1,pm_out);
+     if(h[1]){
+         unsigned char mask[PM_BYTES];vkt_pm_snapshot(mask);
+-        fwrite(pm_hidden,sizeof pm_hidden,1,pm_out);fwrite(mask,sizeof mask,1,pm_out);
++        if(h[1]==1)fwrite(pm_hidden,sizeof pm_hidden,1,pm_out);
++        fwrite(mask,sizeof mask,1,pm_out);
+     }
+     if(t==0 && pm_times){fprintf(pm_times,"%d end %llu\n",pm_turn,(unsigned long long)pm_clock());fflush(pm_times);}
+     if(t>=0){fflush(pm_out);vkt_pm_position(t);}
+diff --git a/c/lab_m40_tier.inc b/c/lab_m40_tier.inc
+index bf1401b..2364348 100644
+--- a/c/lab_m40_tier.inc
++++ b/c/lab_m40_tier.inc
+@@ -1,12 +1,19 @@
+ /* Called only by the tier owner, outside in-flight work. The uploader remains
+  * the ordinary Colibri worker. No other thread changes placement or routes. */
+ #include <sys/socket.h>
++#include <math.h>
+ typedef struct {uint32_t id;float score;} PmPick;
+ typedef struct {uint32_t epoch, pos, n; PmPick picks[192];} PmPlan;
+ static PmPlan pm_plan;
+ static int pm_epoch,pm_action,pm_socket=-1,pm_pos,pm_cursor,pm_budget,pm_last_issue=-1,pm_issued;
+ static int pm_pending[48*512],pm_live[48*512],pm_displaced[48*512];
+ static FILE *pm_events;
++typedef struct { uint32_t candidate, victim; float benefit_us; } PmSwap;
++typedef struct { uint32_t epoch, pos, n; PmSwap swaps[48]; } PmSwapPlan;
++static PmSwapPlan pm_swaps;
++static int pm_swap_cursor;
++static uint64_t pm_last_swap_plan_ns, pm_swap_byte_budget;
++static uint64_t pm_gate_polls, pm_gate_busy, pm_gate_ns;
+ static void pm_event(char kind,int id,int related,uint64_t bytes){
+     if(pm_events)fprintf(pm_events,"%llu %d %d %c %d %d %llu\n",
+         (unsigned long long)flow_ns(),pm_epoch,pm_pos,kind,id,related,(unsigned long long)bytes);
+@@ -17,6 +24,8 @@ void vkt_pm_state(int turn,int mode,int sock){
+     pm_skipped_victims = 0;
+     pm_epoch=turn;pm_action=mode;pm_socket=sock;pm_pos=-1;pm_cursor=0;pm_budget=0;
+     pm_plan.n=0;pm_last_issue=-1;pm_issued=0;
++    pm_swaps.n=0;pm_swap_cursor=0;pm_last_swap_plan_ns=0;pm_swap_byte_budget=0;
++    pm_gate_polls=pm_gate_busy=pm_gate_ns=0;
+     if(!pm_events && mode)pm_events=fopen("/pilot/events.tsv","a");
+ }
+ void vkt_pm_position(int pos){pm_pos=pos;}
+@@ -41,8 +50,72 @@ static int pm_protected(int victim){
+     VSlot *v=T.s+victim;
+     return T.tick-v->last<=16 || v->up || v->down;
+ }
++/* Only the main tier owner changes residency. The uploader can take work as
++ * soon as the try-locked queue entry is committed. A changed pair is skipped:
++ * normal demand continues to use the exact host copy. */
++static int pm_submit_pair(PmSwap pair){
++    const unsigned n=(unsigned)T.main_layers*T.c.experts;
++    if(pair.candidate>=n || pair.victim>=n || pair.candidate==pair.victim ||
++       !isfinite(pair.benefit_us) || pair.benefit_us<=0.f)return 0;
++    int layer=pair.candidate/T.c.experts, other=pair.victim/T.c.experts;
++    VSlot *c=T.s+pair.candidate, *v=T.s+pair.victim;
++    if(!T.per_layer || form_of(layer)!=form_of(other) || vcls_of(layer)!=vcls_of(other) ||
++       c->state!=VS_RESIDENT || !c->host || !c->hex || c->up || c->down || c->dev ||
++       v->state!=VS_RESIDENT || v->host || !v->hex || !v->ex || v->ex==v->hex || v->dev ||
++       pm_protected((int)pair.victim) || pm_residency_held(&pm_residency,(int)pair.victim))return 0;
++    size_t bytes=room_bytes(T.lcls[layer]);
++    if(!bytes || bytes>pm_swap_byte_budget || T.upromos+4>=T.promote_rate)return 0;
++    /* No allocation for the placement journal while accepting an optional move. */
++    if(T.pend_all || T.npend>=T.cpend)return 0;
++    if(pthread_mutex_trylock(&T.mx)){pm_gate_busy++;return -1;}
++    if(T.stop || T.giving || T.qn+T.busy>=4 || T.qn>=VKT_QCAP){
++        pthread_mutex_unlock(&T.mx);pm_gate_busy++;return -1;
++    }
++    VQ entry={.layer=layer,.eid=(int)(pair.candidate%T.c.experts),.src=c->hex};
++    coli_vk_xb_expert_take_tensors(v->ex,entry.reuse);
++    lab_reuse_submitted++;
++    v->ex=v->hex;v->host=1;T.dres[0]--;T.dres[2]++;T.evictions++;T.up_victims++;
++    note_change((int)pair.victim);
++    /* Any stale candidate-list entry is filtered by peek_victim. */
++    c->up=1;T.queued++;T.dque[0]++;T.upromos++;
++    T.q[(T.qh+T.qn)%VKT_QCAP]=entry;T.qn++;
++    pthread_cond_signal(&T.cv);
++    pthread_mutex_unlock(&T.mx);
++    pm_record_evict((int)pair.victim);
++    pred_evict((int)pair.victim);
++    pm_pending[pair.candidate]=pm_displaced[pair.victim]=pm_epoch;
++    pm_event('Q',(int)pair.candidate,(int)pair.victim,bytes);
++    pm_swap_byte_budget-=bytes;
++    return 1;
++}
++
++static void pm_poll_pairs(void){
++    PmSwapPlan next;
++    for(int i=0;i<4;i++){
++        ssize_t got=recv(pm_socket,&next,sizeof next,MSG_DONTWAIT|MSG_TRUNC);
++        if(got<0)break;
++        if(got<12 || next.epoch!=(uint32_t)pm_epoch || next.n>48 ||
++           got!=(ssize_t)(12+sizeof(PmSwap)*next.n) || next.pos>(uint32_t)pm_pos ||
++           pm_pos-(int)next.pos>=32 || (pm_last_swap_plan_ns && next.pos<=pm_swaps.pos))continue;
++        uint64_t now=flow_ns();
++        double elapsed=pm_last_swap_plan_ns?(now-pm_last_swap_plan_ns)*1e-9:0.25;
++        pm_swap_byte_budget=(uint64_t)fmin(2.*3993600.,elapsed*(0.005*6.57*1073741824.));
++        pm_last_swap_plan_ns=now;pm_swaps=next;pm_swap_cursor=0;pm_budget=2;
++        pm_event('A',(int)next.pos,(int)next.n,0);
++    }
++    if(!pm_budget || pm_pos-(int)pm_swaps.pos>=32)return;
++    for(int n=0;n<16 && pm_budget && pm_swap_cursor<(int)pm_swaps.n;n++){
++        int r=pm_submit_pair(pm_swaps.swaps[pm_swap_cursor]);
++        if(r<0)break;
++        pm_swap_cursor++;pm_budget-=r;
++    }
++}
++
+ static void pm_poll(void){
+     if(!pm_action || pm_socket<0 || !T.on || !T.full || T.sync || T.inflight || T.ppart || pm_pos<0)return;
++    if(pm_action==3 || pm_action==4){
++        uint64_t start=flow_ns();pm_gate_polls++;pm_poll_pairs();pm_gate_ns+=flow_ns()-start;return;
++    }
+     PmPlan p;
+     for(int i=0;i<4;i++){
+         ssize_t got=recv(pm_socket,&p,sizeof p,MSG_DONTWAIT);
+@@ -86,6 +159,8 @@ static void pm_record_evict(int id){
+ 
+ void vkt_pm_flush(void){
+     if(pm_events)fflush(pm_events);
++    if(pm_action==3 || pm_action==4)fprintf(stderr,"[M40 gate] turn=%d polls=%llu busy=%llu poll_ns=%llu\n",
++        pm_epoch,(unsigned long long)pm_gate_polls,(unsigned long long)pm_gate_busy,(unsigned long long)pm_gate_ns);
+     if(pm_residency.frames) fprintf(stderr,
+         "[M40] turn %d: hold for %u frames, %llu queued, %llu with observed first demand, %llu held victims skipped at selection\n",
+         pm_epoch, pm_residency.frames, pm_residency.issued, pm_residency.first_uses, pm_skipped_victims);
