@@ -353,3 +353,22 @@ I due processi hanno 7.671 posti HBM congelati e scambiano 2.659 assegnazioni di
 | Pubblica | 9,45 | 8,87 | 299 |
 
 Una risposta completa per braccio, promozioni disattivate. Il controllo numerico giustifica conservare la modifica per una serie con promozioni ordinarie sul riferimento veloce. I contatori fisici indicano zero byte letti nelle richieste. Nessun nuovo OOM, page-out o riavvio degli undici servizi. [Misure per layer e impronte](EVIDENZE-ACQUA-PREFILL-STABILE.json) · [Patch isolata](patches/prefill-stabile.diff)
+
+### Prefill stabile con promozioni attive · cinque risposte a caldo
+
+Una MI50, stessi quattro shard UD-Q4_K_XL, testa MTP Q8_0, KV FP16 in RAM, contesto 262.144 e 7.671 posti HBM. Stesso ordine down Q5_1, mappa, sampler, seme e richieste. Ogni processo ha ricevuto un riscaldamento escluso e i cinque prompt completi. La variante applica la scelta stabile del kernel soltanto al prefill e ripristina la politica ordinaria per ogni decode.
+
+| Prompt | Riferimento | Prefill stabile |
+|---|---:|---:|
+| Magazzino | 15,44 | 15,25 |
+| Acqua | 16,00 | 16,39 |
+| Python | 15,40 | 13,98 |
+| Richiamo | 14,76 | 13,77 |
+| Verbale | 13,17 | 13,62 |
+| **Mediana** | **15,40** | **13,98** |
+| Minimo | 13,17 | 13,62 |
+| Aggregata | 14,91 | 14,56 |
+
+Token nativi/s fra primo e ultimo testo visibile. Tutte le cinque risposte cambiano fra i bracci. Sul prompt Python il nuovo testo ha 392 intervalli visibili contro 330. Nei soli cicli speculativi interamente compresi nel testo Python il rapporto fra emissioni e cicli scende da 329/106 (3,10) a 388/147 (2,64). Questo contribuisce alla differenza osservata. Non permette di attribuire l’intero calo a una regressione del kernel di decode.
+
+La funzione supera tutte e sei le chiamate. Il richiamo breve identifica reparto, responsabile e contrassegno. Il verbale attribuisce alla riunione anche un cambio di sede, assente dalla fonte. La variante supera 15 su due risposte. Il riferimento storico resta a tre su cinque. In 1.009 campioni della variante tutti gli undici servizi sono attivi, con zero swap del banco, zero nuovi OOM/page-out e zero byte fisici letti nelle sei richieste. Si conserva il prefill stabile come controllo numerico per prove che cambiano la residenza degli esperti. La qualificazione su cinque risposte corrette e il richiamo lungo rimangono aperti. [Misure, latenze e fedeltà](EVIDENZE-SERIE-PREFILL-STABILE.json) · [Patch del prefill](patches/prefill-stabile.diff)

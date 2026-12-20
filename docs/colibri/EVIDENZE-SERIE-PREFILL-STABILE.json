@@ -1,0 +1,631 @@
+{
+  "id": "VK-SERIE-PREFILL-STABILE",
+  "bracci": [
+    {
+      "esecuzione": "mtp-pool-diretto-q8-q51-intero-gu-probabilita-ordine-down",
+      "fine": "2026-12-20T21:48:45.075882+01:00",
+      "revisione": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+      "immagine": "sha256:5e98c65c677a9b1d238e29feb056702cb8bb8f619af046ab14359bb823bc9aec",
+      "modello": "unsloth/Qwen3.8-Flash-Next-GGUF",
+      "env_aritmetica": {
+        "COLI_Q38_VK_HOST_KV": "1",
+        "COLI_VK_KV_SPLIT": "0",
+        "COLI_VK_KV_DEVICE_ROWS": "0",
+        "COLI_VK_KV16": "1",
+        "COLI_VK_HYBRID": "0",
+        "Q38_MTP_DRAFTS": "3",
+        "COLI_FLASH_MOE_GEOMETRY": "16/2/32",
+        "COLI_VK_STAGE": "0",
+        "COLI_VK_TIER_GB": "26",
+        "Q38_LOCK_PLE_READ": "1",
+        "COLI_VK_CHAIN_ROWS": "512",
+        "Q38_PREFIX_DISK": "0",
+        "Q38_MTP_PSTEP": "1",
+        "COLI_VK_TIER_SYNC": "0",
+        "Q38_KV": "f16",
+        "Q38_MTP": "1",
+        "COLI_VK_SECOND_HBM_HEAP": "1",
+        "Q38_DIRECT": "1",
+        "Q38_RESIDENT_EXPERTS": "1",
+        "COLI_VK_TIER_HOST_GB": "77",
+        "COLI_FLASH_HEAT_WINDOW": "256",
+        "COLI_VK_GGUF_RAW": "1",
+        "COLI_Q38_VK_HOST_INDEX": "1",
+        "Q38_SAMPLE_TOP_K": "20",
+        "COLI_FLASH_DECODE_STAGE": "q8-q51",
+        "Q38_MAXT": "262144"
+      },
+      "mappa": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444",
+      "shader": "4871569522ee579b00fa38b194c5379860c84679f4fea0da731c5cd157466a4f",
+      "binario": "a06b8b7a9340dcf5d68ac271c0717cd9fc9b49e0d1bf51e4933428bff23aa932",
+      "mediana": 15.404654985730243,
+      "minimo": 13.165439014683104,
+      "aggregata": 14.90892852461135,
+      "cinque_sopra_15": 3,
+      "intervalli": 958,
+      "secondi_visibili": 64.25679742300417,
+      "casi": {
+        "it-magazzino": {
+          "misura": {
+            "case": "it-magazzino",
+            "correct": true,
+            "finish": "stop",
+            "visible_intervals": 195,
+            "visible_native_tokens": 196,
+            "clock_estimate_intervals": 194,
+            "native_bytes_verified": true,
+            "visible_s": 12.631434623996029,
+            "visible_tok_s": 15.437676384720154,
+            "all_decode_tok_s": 14.426485938562218,
+            "ttft_s": 6.682984072998806,
+            "first_visible_s": 30.442800666998664,
+            "prompt_tokens": 100,
+            "completion_tokens": 526
+          },
+          "hash_richiesta": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb",
+          "hash_risposta": "838fbb03a91f8fe2fd595c20077b04cc21e22dd7c1da7d2b122b4944314f90f0",
+          "hash_stream": "297fe4bfa8e6928666382c05255f5ccfcdac2bd6cc6c41c732163683a4f8224c",
+          "hash_tempi": "69fee564b53d3b8218a7bbf75d088155c1823b9a9dc390ccdfb7bf51854cc04c",
+          "hash_io": "3c18c89c0f6099519dfb747125f245d82cfed2fa806126217c3e9c836f7d0f21",
+          "latenza_HTTP_ms": {
+            "p50": 11.290984999504872,
+            "p95": 233.74494199379114,
+            "minimo": 0.13977700291434303,
+            "massimo": 286.3405349999084
+          },
+          "durata_totale_s": 43.103934743994614,
+          "tempo_risposta_corretta_s": 43.103934743994614
+        },
+        "val-acqua": {
+          "misura": {
+            "case": "val-acqua",
+            "correct": true,
+            "finish": "stop",
+            "visible_intervals": 152,
+            "visible_native_tokens": 153,
+            "clock_estimate_intervals": 151,
+            "native_bytes_verified": true,
+            "visible_s": 9.499117708000995,
+            "visible_tok_s": 16.001486103490663,
+            "all_decode_tok_s": 15.335167735138612,
+            "ttft_s": 6.783919426998182,
+            "first_visible_s": 19.343948356996407,
+            "prompt_tokens": 101,
+            "completion_tokens": 339
+          },
+          "hash_richiesta": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+          "hash_risposta": "89fd0bf5020d5b192dfc2650d030391ab192d4b4e589ac30c6d055c5a73e31e5",
+          "hash_stream": "d485f7117c2a84406456444f119814e5e9bf4560d09d6f7d5d5cbfd539e951ca",
+          "hash_tempi": "371256251956dc3e9b694d2665317ad1eb725ba811ccbe0d5de7683b55f1bb95",
+          "hash_io": "8551721fc120cfc7b91215e051f83bf0073a3fb19ecb81168e3877ae6e4223f3",
+          "latenza_HTTP_ms": {
+            "p50": 11.7586684973503,
+            "p95": 205.08642200002214,
+            "minimo": 0.17707399820210412,
+            "massimo": 255.7615990008344
+          },
+          "durata_totale_s": 28.849924383001053,
+          "tempo_risposta_corretta_s": 28.849924383001053
+        },
+        "val-python": {
+          "misura": {
+            "case": "val-python",
+            "correct": true,
+            "finish": "stop",
+            "visible_intervals": 330,
+            "visible_native_tokens": 331,
+            "clock_estimate_intervals": 330,
+            "native_bytes_verified": true,
+            "visible_s": 21.422096132999286,
+            "visible_tok_s": 15.404654985730243,
+            "all_decode_tok_s": 14.137774663117705,
+            "ttft_s": 7.045914713999082,
+            "first_visible_s": 26.597116381002706,
+            "prompt_tokens": 101,
+            "completion_tokens": 580
+          },
+          "hash_richiesta": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03",
+          "hash_risposta": "04e505b0195dad042c346788605356ddb2aaa779b4b1785abdd72796354af48a",
+          "hash_stream": "a3e0009df541a270e9a29c2a967e0ea674bb2d17a201631d2325a71f62030ef2",
+          "hash_tempi": "9d9bf961fd323128d9ee659a93aad768e36842d0efd22346ff51596d235d6725",
+          "hash_io": "468cd8570269246824c4ee50a6e40e9d9743ed910e061a77ab6f0fda51a58a81",
+          "latenza_HTTP_ms": {
+            "p50": 10.62590400033514,
+            "p95": 231.07806000189157,
+            "minimo": 0.08396700286539271,
+            "massimo": 269.950339999923
+          },
+          "durata_totale_s": 48.0302641399976,
+          "tempo_risposta_corretta_s": 48.0302641399976
+        },
+        "val-richiamo": {
+          "misura": {
+            "case": "val-richiamo",
+            "correct": true,
+            "finish": "stop",
+            "visible_intervals": 78,
+            "visible_native_tokens": 79,
+            "clock_estimate_intervals": 78,
+            "native_bytes_verified": true,
+            "visible_s": 5.28498976600531,
+            "visible_tok_s": 14.758779761830409,
+            "all_decode_tok_s": 13.92687444458777,
+            "ttft_s": 9.31625929800066,
+            "first_visible_s": 26.153627148996748,
+            "prompt_tokens": 142,
+            "completion_tokens": 309
+          },
+          "hash_richiesta": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80",
+          "hash_risposta": "ebacafa359e1ab26256b8752ac418d1e6b656eb98dbf11ac43dccfb897cec7f6",
+          "hash_stream": "262f48b91bc7229c5d377066a3b8d3b710a9cd99ad0a40153c25eb98f0e6d268",
+          "hash_tempi": "2f09ad640e386f71b0c2b5f5ce74eaab93fbe5dcc2274217b508d50f73deb1cf",
+          "hash_io": "6b92fabf3b6a25701046403d4d2b8e361a59b7993a12f41fc8ac86b747de2aa7",
+          "latenza_HTTP_ms": {
+            "p50": 60.76409650268033,
+            "p95": 171.6507660021307,
+            "minimo": 0.19507699471432716,
+            "massimo": 213.75106799678179
+          },
+          "durata_totale_s": 31.61083747899829,
+          "tempo_risposta_corretta_s": 31.61083747899829
+        },
+        "val-verbale": {
+          "misura": {
+            "case": "val-verbale",
+            "correct": true,
+            "finish": "stop",
+            "visible_intervals": 203,
+            "visible_native_tokens": 204,
+            "clock_estimate_intervals": 201,
+            "native_bytes_verified": true,
+            "visible_s": 15.419159192002553,
+            "visible_tok_s": 13.165439014683104,
+            "all_decode_tok_s": 13.500445922795938,
+            "ttft_s": 6.559274958999595,
+            "first_visible_s": 17.880293365997204,
+            "prompt_tokens": 102,
+            "completion_tokens": 362
+          },
+          "hash_richiesta": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+          "hash_risposta": "559cfa241411cd0c4d5a8a9ff94a4744f94385a20366be5324fa8c5639a5c268",
+          "hash_stream": "a20d7d98aec05e6edb44ba9e36a4c0c9b48982700405e77c94c6eb6c23e26c97",
+          "hash_tempi": "c29d206d438d5118010e26243c2c3f676bc9bd57747c2412a53a1915e8c0545a",
+          "hash_io": "38be15810dd61f583be0bbf70417105c0e207c626347d57c8671df034f8c6587",
+          "latenza_HTTP_ms": {
+            "p50": 14.68702499551,
+            "p95": 197.8890119935386,
+            "minimo": 0.15643699589418247,
+            "massimo": 309.0349030026118
+          },
+          "durata_totale_s": 33.32404547999613,
+          "tempo_risposta_corretta_s": null
+        }
+      },
+      "campioni_tutti_servizi_attivi": 1016,
+      "zero_letture_fisiche_sei_richieste": true,
+      "swap_banco_byte": 0,
+      "delta_oom": 0,
+      "delta_pageout": 0,
+      "spostamenti_contatore_per_turno": [
+        1120,
+        5934,
+        8651,
+        13884,
+        16975,
+        20071
+      ],
+      "sottogruppi_deviati": null,
+      "contesto": 262144,
+      "test_python": {
+        "passed": true,
+        "stdout": "",
+        "stderr": "",
+        "returncode": 0,
+        "cases": {
+          "pepeo": "o",
+          "radar": "d",
+          "aabb": null,
+          "": null,
+          "aabccdez": "b",
+          "èèò": "ò"
+        }
+      },
+      "fonti": {
+        "motore.log": "94ff14f66d32faede2f92fce8953e03579346e89afabf92ed531ba4bac6e4b8f",
+        "manifest-lab.json": "849add057beb64acefaa4e638976f5e9d9b708f70869e233089733565657573e",
+        "telemetria.csv": "04fd213e665c64f14456114aa5792f59f91f411daaf40aa91e4d3c1167667c57",
+        "misure.json": "62c02efcf8446cd985f4a8809cf69e26a90a74f7453a94bc45220764adaf3fc4",
+        "rotte.bin": "6253e0b4885adb4c529961a590cefb64c02f4ab9b3717fe50724524e82cf8320",
+        "tokens.tsv": "bebe80082a6bfac8ba8676baa1649a5153d1a300d65d9502729c1708bf904f36",
+        "risorse.json": "5fb094024148ec7cb2725297b8016ff2bd1653d865bb616451cdd2a34933fe6f"
+      },
+      "cicli_MTP_interamente_visibili": {
+        "totale": {
+          "cicli": 339,
+          "secondi": 63.57633283400355,
+          "intervalli": 940,
+          "righe": 1097,
+          "token_s_osservati": 14.785376225683226,
+          "token_s_se_tutte_accettate": 17.25484863784521,
+          "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+        },
+        "per_caso": {
+          "it-magazzino": {
+            "cicli": 56,
+            "secondi": 12.439841352999792,
+            "intervalli": 190,
+            "righe": 210,
+            "token_s_osservati": 15.273506679744163,
+            "token_s_se_tutte_accettate": 16.881244224980392,
+            "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+          },
+          "val-acqua": {
+            "cicli": 50,
+            "secondi": 9.292383851003251,
+            "intervalli": 147,
+            "righe": 169,
+            "token_s_osservati": 15.819406769784823,
+            "token_s_se_tutte_accettate": 18.18693703465058,
+            "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+          },
+          "val-python": {
+            "cicli": 106,
+            "secondi": 21.40186110200011,
+            "intervalli": 329,
+            "righe": 359,
+            "token_s_osservati": 15.372494870049096,
+            "token_s_se_tutte_accettate": 16.77424212263716,
+            "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+          },
+          "val-richiamo": {
+            "cicli": 38,
+            "secondi": 5.162695275997976,
+            "intervalli": 76,
+            "righe": 84,
+            "token_s_osservati": 14.72099280260325,
+            "token_s_se_tutte_accettate": 16.27057099235096,
+            "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+          },
+          "val-verbale": {
+            "cicli": 89,
+            "secondi": 15.27955125200242,
+            "intervalli": 198,
+            "righe": 275,
+            "token_s_osservati": 12.958495752553704,
+            "token_s_se_tutte_accettate": 17.9979107674357,
+            "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+          }
+        }
+      }
+    },
+    {
+      "esecuzione": "mtp-pool-diretto-q8-q51-intero-gu-probabilita-ordine-down-stabile",
+      "fine": "2026-12-20T23:26:45.640880+01:00",
+      "revisione": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+      "immagine": "sha256:5e98c65c677a9b1d238e29feb056702cb8bb8f619af046ab14359bb823bc9aec",
+      "modello": "unsloth/Qwen3.8-Flash-Next-GGUF",
+      "env_aritmetica": {
+        "COLI_Q38_VK_HOST_KV": "1",
+        "COLI_VK_KV_SPLIT": "0",
+        "COLI_VK_KV_DEVICE_ROWS": "0",
+        "COLI_VK_KV16": "1",
+        "Q38_PREFIX_DISK": "0",
+        "Q38_SAMPLE_TOP_K": "20",
+        "COLI_VK_GGUF_RAW": "1",
+        "Q38_MTP": "1",
+        "Q38_RESIDENT_EXPERTS": "1",
+        "COLI_VK_TIER_HOST_GB": "77",
+        "COLI_VK_CHAIN_ROWS": "512",
+        "COLI_VK_HYBRID": "0",
+        "Q38_KV": "f16",
+        "Q38_DIRECT": "1",
+        "Q38_LOCK_PLE_READ": "1",
+        "COLI_VK_STAGE": "0",
+        "COLI_Q38_VK_HOST_INDEX": "1",
+        "COLI_FLASH_HEAT_WINDOW": "256",
+        "COLI_VK_TIER_GB": "26",
+        "COLI_VK_TIER_SYNC": "0",
+        "COLI_VK_SECOND_HBM_HEAP": "1",
+        "COLI_FLASH_MOE_GEOMETRY": "16/2/32",
+        "Q38_MTP_PSTEP": "1",
+        "Q38_MTP_DRAFTS": "3",
+        "COLI_FLASH_DECODE_STAGE": "q8-q51",
+        "Q38_MAXT": "262144"
+      },
+      "mappa": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444",
+      "shader": "4871569522ee579b00fa38b194c5379860c84679f4fea0da731c5cd157466a4f",
+      "binario": "ca169960ef484f5117012509bd5ca7b43385d3987340cfb4eaea2c4f786a2df9",
+      "mediana": 13.984345825390815,
+      "minimo": 13.621042906358584,
+      "aggregata": 14.560249773331574,
+      "cinque_sopra_15": 2,
+      "intervalli": 1086,
+      "secondi_visibili": 74.58663257199805,
+      "casi": {
+        "it-magazzino": {
+          "misura": {
+            "case": "it-magazzino",
+            "correct": true,
+            "finish": "stop",
+            "visible_intervals": 288,
+            "visible_native_tokens": 289,
+            "clock_estimate_intervals": 288,
+            "native_bytes_verified": true,
+            "visible_s": 18.88317146400368,
+            "visible_tok_s": 15.25167531042146,
+            "all_decode_tok_s": 14.48368482345997,
+            "ttft_s": 6.873861407999357,
+            "first_visible_s": 24.04350103699835,
+            "prompt_tokens": 100,
+            "completion_tokens": 523
+          },
+          "hash_richiesta": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb",
+          "hash_risposta": "d339c4928d987c05bfe25590d2c1127d06c405458d829da465d7755f21ff1eee",
+          "hash_stream": "29e3992db0234af1ec621f06fe5cf39ba8fa6a663ce41af6cb95d7a0ccce951b",
+          "hash_tempi": "e8c4cb7bd179ca7711e24d7ebcad21676f1dbce542bb449595f2c632ae91fdc1",
+          "hash_io": "1d6ae71f3ec9d45930844c34034558b8d4cb251e206873e76cfe75c9d50c1785",
+          "latenza_HTTP_ms": {
+            "p50": 9.966853500372963,
+            "p95": 229.07814100472024,
+            "minimo": 0.11963499855482951,
+            "massimo": 270.81354699475924
+          },
+          "durata_totale_s": 42.934507256999495,
+          "tempo_risposta_corretta_s": 42.934507256999495
+        },
+        "val-acqua": {
+          "misura": {
+            "case": "val-acqua",
+            "correct": true,
+            "finish": "stop",
+            "visible_intervals": 167,
+            "visible_native_tokens": 168,
+            "clock_estimate_intervals": 166,
+            "native_bytes_verified": true,
+            "visible_s": 10.188236387999495,
+            "visible_tok_s": 16.391453205454255,
+            "all_decode_tok_s": 16.44343537699133,
+            "ttft_s": 6.829898204996425,
+            "first_visible_s": 16.911008032999234,
+            "prompt_tokens": 101,
+            "completion_tokens": 334
+          },
+          "hash_richiesta": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+          "hash_risposta": "144f468b1901fff296758528dc5d7c8df4a4a9c8047336facda56ca291ab150f",
+          "hash_stream": "13ab436852778b1db90b83fd52af8e74d928689d024762a37f146b01c0a4cf90",
+          "hash_tempi": "b58d84283c391e66a950e33062fd73b12e20e73985bf9eed778b940359f1960d",
+          "hash_io": "c56cf8908fa0ce12e0ead6f3280d8c2d21bc37321e80c0a776fdfc6dc4c1a929",
+          "latenza_HTTP_ms": {
+            "p50": 12.038141998345964,
+            "p95": 204.70417900651228,
+            "minimo": 0.11493299825815484,
+            "massimo": 227.70695600047475
+          },
+          "durata_totale_s": 27.110725095997623,
+          "tempo_risposta_corretta_s": 27.110725095997623
+        },
+        "val-python": {
+          "misura": {
+            "case": "val-python",
+            "correct": true,
+            "finish": "stop",
+            "visible_intervals": 392,
+            "visible_native_tokens": 393,
+            "clock_estimate_intervals": 391,
+            "native_bytes_verified": true,
+            "visible_s": 28.03134339600365,
+            "visible_tok_s": 13.984345825390815,
+            "all_decode_tok_s": 13.297085734933884,
+            "ttft_s": 6.985074231000908,
+            "first_visible_s": 40.78070242099784,
+            "prompt_tokens": 101,
+            "completion_tokens": 823
+          },
+          "hash_richiesta": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03",
+          "hash_risposta": "7ad65607f93e60c7554132c2daff776bb206917fa992ff2c7bef23404bfa3643",
+          "hash_stream": "d4ff1debf40b4e4ab08904e0068d37e60c095eb3a5abada9c2ba1c20a0188864",
+          "hash_tempi": "4180efb54bc5ec4a930414a5f33b88088402381bac25150f4528bed0f81ad598",
+          "hash_io": "f79251c06bdc67aaeecfe670e5ccfdabf377455e69663cbd1b0bf24e306f232e",
+          "latenza_HTTP_ms": {
+            "p50": 10.786039001686731,
+            "p95": 208.10587400046643,
+            "minimo": 0.1409539981978014,
+            "massimo": 301.9452810040093
+          },
+          "durata_totale_s": 68.82159323599626,
+          "tempo_risposta_corretta_s": 68.82159323599626
+        },
+        "val-richiamo": {
+          "misura": {
+            "case": "val-richiamo",
+            "correct": true,
+            "finish": "stop",
+            "visible_intervals": 81,
+            "visible_native_tokens": 82,
+            "clock_estimate_intervals": 81,
+            "native_bytes_verified": true,
+            "visible_s": 5.8841821609967155,
+            "visible_tok_s": 13.765719310477548,
+            "all_decode_tok_s": 13.805341826910125,
+            "ttft_s": 9.400214727997081,
+            "first_visible_s": 21.342114102000778,
+            "prompt_tokens": 142,
+            "completion_tokens": 247
+          },
+          "hash_richiesta": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80",
+          "hash_risposta": "b8cb200e7d83684cc2f986bb0dd86eb8f11ef88a36571462cb7b437f05e75c05",
+          "hash_stream": "f8414cd6b7c5c7ecde8d1054b81870192e33d5d5d44f82038812366fa2d60ba1",
+          "hash_tempi": "b385ed7bef8ae047cb7ef47814b9a32b35426ef63ddab5a26cbf60c1d3363c9f",
+          "hash_io": "41bafe97eaa688e3fbea94ecf65e00fa3e892d97483373274c02c71b122452f1",
+          "latenza_HTTP_ms": {
+            "p50": 12.728332003462128,
+            "p95": 213.6764629976824,
+            "minimo": 0.1225079977302812,
+            "massimo": 222.1478540013777
+          },
+          "durata_totale_s": 27.54987050699856,
+          "tempo_risposta_corretta_s": 27.54987050699856
+        },
+        "val-verbale": {
+          "misura": {
+            "case": "val-verbale",
+            "correct": true,
+            "finish": "stop",
+            "visible_intervals": 158,
+            "visible_native_tokens": 159,
+            "clock_estimate_intervals": 157,
+            "native_bytes_verified": true,
+            "visible_s": 11.599699162994511,
+            "visible_tok_s": 13.621042906358584,
+            "all_decode_tok_s": 14.393430054716912,
+            "ttft_s": 7.021989267996105,
+            "first_visible_s": 13.352618516000803,
+            "prompt_tokens": 102,
+            "completion_tokens": 259
+          },
+          "hash_richiesta": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+          "hash_risposta": "93b98a79f3221dc6e8abf1f90cffbc5ce9d6c42782e4c9ce1131eab66bbe0d09",
+          "hash_stream": "e0664dc207585efd4aa660f1012c0d016977ac0a10f89683b16ba4923a8abc05",
+          "hash_tempi": "dbb0ac5f506d4305fba7957ca317719fe673db5f887adec50e5e0f016175c864",
+          "hash_io": "b45a4baf53381e0a34ac3accf4eb9e1b5783abf82b58715c0659a37cea463adb",
+          "latenza_HTTP_ms": {
+            "p50": 11.311550002574222,
+            "p95": 198.65656899492024,
+            "minimo": 0.11810800060629845,
+            "massimo": 229.38681799860206
+          },
+          "durata_totale_s": 25.266681834000337,
+          "tempo_risposta_corretta_s": null
+        }
+      },
+      "campioni_tutti_servizi_attivi": 1009,
+      "zero_letture_fisiche_sei_richieste": true,
+      "swap_banco_byte": 0,
+      "delta_oom": 0,
+      "delta_pageout": 0,
+      "spostamenti_contatore_per_turno": [
+        1120,
+        5882,
+        8349,
+        15605,
+        18160,
+        20489
+      ],
+      "sottogruppi_deviati": [
+        14,
+        16,
+        13,
+        12,
+        13,
+        12
+      ],
+      "contesto": 262144,
+      "test_python": {
+        "passed": true,
+        "stdout": "",
+        "stderr": "",
+        "returncode": 0,
+        "cases": {
+          "pepeo": "o",
+          "radar": "d",
+          "aabb": null,
+          "": null,
+          "aabccdez": "b",
+          "èèò": "ò"
+        }
+      },
+      "fonti": {
+        "motore.log": "0c7ed676d7af057f45681d93389bb1efabdfbfc277fc720a0771f55162ddf8be",
+        "manifest-lab.json": "afb913bdf1475a8ace3191d596d6e95e22e64dc1b20eb737d676c31adff48971",
+        "telemetria.csv": "bae660fb34069f1cfeeec928603a752a484f9e4f573a714be3f7981b78511e7e",
+        "misure.json": "27f25a83041d4cb59e632c83779c573b3eeceef0f6947c14993f2ca092fd05b4",
+        "rotte.bin": "ae13fcf16ddf3839bfe62b2f7947c4b782f27e38a165dba024ff3998fb9a69ec",
+        "tokens.tsv": "35c56c0257b73434bdee06f8257017bd076bacf399d6b2d9cbdbb6576c7a957b",
+        "risorse.json": "d4df2885ccee3d2bb19043458b3e53a635cedfd37d00d9fe616050254f831730"
+      },
+      "cicli_MTP_interamente_visibili": {
+        "totale": {
+          "cicli": 392,
+          "secondi": 73.73350101901451,
+          "intervalli": 1068,
+          "righe": 1236,
+          "token_s_osservati": 14.48459635362469,
+          "token_s_se_tutte_accettate": 16.763072184531946,
+          "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+        },
+        "per_caso": {
+          "it-magazzino": {
+            "cicli": 95,
+            "secondi": 18.756900628999574,
+            "intervalli": 287,
+            "righe": 312,
+            "token_s_osservati": 15.301035372351256,
+            "token_s_se_tutte_accettate": 16.63387817482088,
+            "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+          },
+          "val-acqua": {
+            "cicli": 53,
+            "secondi": 9.992790296004387,
+            "intervalli": 162,
+            "righe": 190,
+            "token_s_osservati": 16.21168814728111,
+            "token_s_se_tutte_accettate": 19.01370832088525,
+            "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+          },
+          "val-python": {
+            "cicli": 147,
+            "secondi": 27.844045590005408,
+            "intervalli": 388,
+            "righe": 430,
+            "token_s_osservati": 13.934756669816409,
+            "token_s_se_tutte_accettate": 15.443158165002721,
+            "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+          },
+          "val-richiamo": {
+            "cicli": 30,
+            "secondi": 5.690108520000649,
+            "intervalli": 77,
+            "righe": 105,
+            "token_s_osservati": 13.532255093087612,
+            "token_s_se_tutte_accettate": 18.45307512693765,
+            "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+          },
+          "val-verbale": {
+            "cicli": 67,
+            "secondi": 11.449655984004494,
+            "intervalli": 154,
+            "righe": 199,
+            "token_s_osservati": 13.450185771095876,
+            "token_s_se_tutte_accettate": 17.380434860052464,
+            "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "testo_identico": {
+    "it-magazzino": false,
+    "val-acqua": false,
+    "val-python": false,
+    "val-richiamo": false,
+    "val-verbale": false
+  },
+  "SHA256_patch": "9da04895652dafcb64f33e7396355a08de7ca19aca7167d614cbcc130cf7bb1a",
+  "limiti": "Una serie per braccio, un riscaldamento escluso. TTFT include il prefill. Gli eventi successivi a fine ragionamento ricostruiscono i byte del testo visibile. Il giudizio automatico correct non verifica da solo la fedeltà della risposta alla fonte.",
+  "sha256_gguf": {
+    "Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf": "45792ae869072d8229384c51c7c73dd959e191505252b41dd71852d9746f5ce4",
+    "Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf": "acc44040f74d0e55fb89c3967056cce5dbda1bcc52e909c3ba6fc72b5e9c0858",
+    "mmproj-BF16.gguf": "2e788f8c511d8093c7b43cb87b2fd7e14228340318057f8fb20c86df2efe2355",
+    "mtp-Qwen3.8-Flash-Next-Q8_0.gguf": "58a47d6a216307e9b97172d5bfdc3436a8994b632f5e436b9bb6edf8951da8d1",
+    "Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf": "5de8b5dbf89409acc39468decafd4a4a95b13c29d88a14b0356107897829ec36",
+    "Qwen3.8-Flash-Next-UD-Q4_K_XL-00003-of-00004.gguf": "8c76e79d444b16a663d9c8db54e585ed3b1da13eebd2619c37b0c355da803c82"
+  },
+  "qualita_riletta": {
+    "it-magazzino": "278 pezzi, verifica aritmetica corretta.",
+    "val-acqua": "30 litri, 7 × 30 = 210.",
+    "val-python": "Sei chiamate al codice generato superate.",
+    "val-richiamo": "Restauro, Mara e Ginestra corretti. Prompt di 142 token con template.",
+    "val-verbale": "Errore di fedeltà. L’oggetto afferma una modifica della sede, mentre la fonte precisa soltanto il cambio di giorno e la sala verde. Il testo prospetta anche orari già stabiliti o da comunicare, non forniti nella fonte."
+  },
+  "decisione": "Il prefill stabile resta il controllo per confrontare la residenza degli esperti. Il confronto non giustifica adottarlo come predefinito per il solo rendimento. La soglia su cinque risposte corrette rimane aperta."
+}
