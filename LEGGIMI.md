@@ -11,6 +11,8 @@ trovato.**
 
 🇬🇧 *English version: [README.md](README.md)*
 
+**Laboratorio Colibrì (Qwen3.8-Flash-Next):** [registro sperimentale, ottimizzazioni e risultati sulla MI50](docs/colibri/README.md) — progetto distinto dai benchmark Qwen4-35B-A3B descritti qui.
+
 ---
 
 ## Cos'è successo, in una riga
