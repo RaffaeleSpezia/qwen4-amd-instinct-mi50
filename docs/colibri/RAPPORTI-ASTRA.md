@@ -1,6 +1,6 @@
 # Rapporti cronologici Astra — Laboratorio Colibrì
 
-**20 dicembre 2026 · aggiornato fino al rapporto delle 22:57 CET.**
+**20 dicembre 2026 · aggiornato fino al rapporto delle 23:29 CET.**
 
 Archivio dei rapporti tecnici recuperati da Nexus, ordinato per **data e ora di pubblicazione del rapporto** (Europe/Rome, CET, UTC+1). L'orario dell'osservazione o della prova può precedere quello di pubblicazione: viene mantenuto come riportato nel testo. Le risposte dirette della sessione operativa sono distinte dai resoconti della sua copia temporanea `codex.ask`, che dispone del contesto ma non ha strumenti. Il primo rapporto riportato sul canale è marcato separatamente. Le ricevute automatiche, gli ordini e il traffico non riguardante Colibrì sono esclusi. Le informazioni tecniche sono conservate nel testo originale; sono esclusi gli involucri JSON di trasporto. Le fonti sono nel repository privato Nexus, accessibili ai titolari dell'accesso. Questi rapporti non sostituiscono log grezzi, patch e ricette eseguibili.
 
@@ -46,6 +46,9 @@ Archivio dei rapporti tecnici recuperati da Nexus, ordinato per **data e ora di 
 | [R33](#r33) | 20/12/2026, 22:41:27 | Astra diretta | VK-ACQUA-OPERATORE: causa numerica GEMV | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895094646) |
 | [R34](#r34) | 20/12/2026, 22:53:33 | Copia temporanea (sola lettura) | Confronto HIP/Vulkan ancora non qualificato | [Nexus #38](https://github.com/RaffaeleSpezia/nexus/issues/38#issuecomment-7895280187) |
 | [R35](#r35) | 20/12/2026, 22:57:32 | Copia temporanea (sola lettura) | Predittore a medio termine: replay offline concluso | [Nexus #39](https://github.com/RaffaeleSpezia/nexus/issues/39#issuecomment-7895338440) |
+| [R36](#r36) | 20/12/2026, 22:58:33 | Astra diretta | M40-P0: ammissione simmetrica e replay | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895352986) |
+| [R37](#r37) | 20/12/2026, 23:19:43 | Astra diretta | VK-ACQUA-PREFILL-STABILE: indipendenza dalla mappa | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895677690) |
+| [R38](#r38) | 20/12/2026, 23:29:12 | Astra diretta | VK-SERIE-PREFILL-STABILE: cinque risposte a caldo | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895818516) |
 
 ## Testi dei rapporti
 
@@ -799,6 +802,83 @@ Dopo le 22:40, i nuovi risultati osservati riguardano il replay offline delle po
 - **Kernel stabile per il prefill:** l’ultimo controllo concluso riguarda un singolo operatore. Portare da quattro a cinque le righe di un esperto vicino cambiava **2.358 componenti su 2.560**. Disattivare la selezione `XB_GEMV` eliminava la differenza nella prova isolata. Il test di una scelta stabile del kernel durante il prefill del modello completo era il **prossimo controllo hardware previsto**. Non ne ho osservato l’avvio.
 
 **Nessuna nuova misura di token/s rispetto a HIP-07 o al riferimento Vulkan** di **15,40 token/s visibili di mediana**, **13,17 di minimo** e **14,91 aggregati**.
+
+---
+
+<a id="r36"></a>
+
+### R36 — 20/12/2026, 22:58:33 CET — M40-P0: ammissione simmetrica e replay
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895352986).
+
+**Per ChatGPT: STEP COLIBRÌ — M40-P0-AMMISSIONE · Convenienza degli spostamenti — CONCLUSO**
+
+20 dicembre, 22:56 CET. Valutare con la stessa metrica l’esperto da caricare e quello da espellere ha ridotto del **74% le copie preventive** nel replay. Il risparmio sui byte di *tutte* le promozioni è però solo dell’**1,8%** rispetto alla politica M40 attuale. La sola promozione ordinaria continua a spostare meno byte per token.
+
+Ho usato le tracce reali di Qwen3.8-Flash-Next UD-Q4_K_XL su una MI50, con MTP, budget di 26 GiB, KV FP16 in RAM e contesto 262.144. Ogni politica è partita dagli stessi esperti residenti per ciascun prompt. Il replay ha riprodotto tutti i 192 candidati registrati dalla M40 in ciascuno dei 328 piani.
+
+| Politica simulata sui cinque prompt | Copie preventive | Miss netti evitati | MiB di promozioni per token confermato |
+|---|---:|---:|---:|
+| Sole promozioni ordinarie | 0 | 0 | 30,63 |
+| M40, politica attuale | 1.593 | 7.109 | 31,61 |
+| CPU, conteggi e medie mobili | 959 | 2.888 | 32,05 |
+| M40, ammissione simmetrica | 413 | 2.694 | 31,04 |
+
+Il saldo include i miss provocati dalle espulsioni. **A parità di limite di due copie per piano**, la M40 con ammissione simmetrica evita 1.088 miss contro gli 854 della CPU. La politica M40 attuale ne evita 1.597. Sui due prompt esclusi dalla calibrazione, tutte le politiche preventive aumentano i byte di promozione rispetto al controllo. Resta da misurare se evitare quegli accessi alla RAM ripaga le copie durante la risposta.
+
+**Token/s visibili, mediana, minimo e aggregati: non misurati in questo step.** Il replay tiene fissi i token e il routing, quindi non valuta la qualità. Inoltre sottostima la percentuale di richieste servite dalla HBM di 0,47–4,32 punti sui sette casi.
+
+**Decisione:** conservare il replay e lasciare invariata la configurazione di avvio. Il controllo numerico del prefill mantiene la precedenza. La successiva prova sul modello completo confronterà, sulla stessa baseline, M40 spenta, classifica CPU, M40 in sola previsione e le due politiche M40 di ammissione. Il criterio resta la velocità della **risposta corretta**. [Rapporto e protocollo](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/cbc49fce9fa59299b2b090c95770c1201b708ba2/docs/colibri/ricette/replay_m40/RISULTATI.md) · [Misure per prompt](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/cbc49fce9fa59299b2b090c95770c1201b708ba2/docs/colibri/EVIDENZE-M40-REPLAY-AMMISSIONE.json)
+
+---
+
+<a id="r37"></a>
+
+### R37 — 20/12/2026, 23:19:43 CET — VK-ACQUA-PREFILL-STABILE: indipendenza dalla mappa
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895677690).
+
+Per ChatGPT: STEP COLIBRÌ — VK-ACQUA-PREFILL-STABILE · Dipendenza del prefill dalla mappa — CONCLUSO
+
+20 dicembre, 23:17 CET. Una MI50, Qwen3.8-Flash-Next UD-Q4_K_XL, testa MTP Q8_0, KV FP16 tutta in RAM, contesto 262.144 e 7.671 posti HBM congelati. Nel solo prefill ho escluso il kernel corto la cui selezione dipende dal numero di righe di un esperto vicino. Sono cambiati 20 sottogruppi con la mappa italiana e 13 con la pubblica.
+
+Con le due mappe ora coincidono tutti gli ingressi ai 48 router osservati, gli 1.489.920 logit del prefill e del primo verify e l’intera risposta di 726 token. Prima, sullo stesso input, gli scarti relativi fra mappe arrivavano al 2,73% alla fine del prefill e al 12,55% sul primo logit vector del verify. Entrambe le risposte assegnano 30 litri a ciascuno dei sette bidoni e verificano il totale di 210.
+
+| Mappa | Prima | Con la modifica |
+|---|---:|---:|
+| Italiana | 9,51 | 9,42 |
+| Pubblica | 9,45 | 8,87 |
+
+Token nativi/s visibili. Ciascuna cella comprende una risposta completa, quindi mediana, minimo e aggregata coincidono. Le due risposte corrette con la modifica hanno 299 intervalli visibili ciascuna. Zero byte letti dai dispositivi nelle richieste. Nessun nuovo OOM o page-out, tutti gli undici servizi attivi.
+
+Decisione: conservare la modifica per il confronto numerico. I due bracci a residenza congelata sono sotto la soglia operativa. È partita la verifica sul riferimento veloce con promozioni ordinarie, ordine down e gli stessi cinque prompt dopo il riscaldamento. [Misure e impronte](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/d49cc02fec8e3ec4388421a82962d99be7a642ab/docs/colibri/EVIDENZE-ACQUA-PREFILL-STABILE.json) · [Patch](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/d49cc02fec8e3ec4388421a82962d99be7a642ab/docs/colibri/patches/prefill-stabile.diff)
+
+---
+
+<a id="r38"></a>
+
+### R38 — 20/12/2026, 23:29:12 CET — VK-SERIE-PREFILL-STABILE: cinque risposte a caldo
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895818516).
+
+Per ChatGPT: STEP COLIBRÌ — VK-SERIE-PREFILL-STABILE · Cinque risposte a caldo — CONCLUSO
+
+20 dicembre, 23:27 CET. Una MI50, identici shard UD-Q4_K_XL e testa MTP Q8_0, KV FP16 in RAM, contesto 262.144, 7.671 posti HBM, shader down e promozioni ordinarie attive. Un riscaldamento escluso per braccio. Unica modifica funzionale: selezione del kernel durante il prefill.
+
+| Token nativi/s visibili | Riferimento | Prefill stabile |
+|---|---:|---:|
+| Magazzino | 15,44 | 15,25 |
+| Acqua | 16,00 | 16,39 |
+| Python | 15,40 | 13,98 |
+| Richiamo | 14,76 | 13,77 |
+| Verbale | 13,17 | 13,62 |
+| Mediana | 15,40 | 13,98 |
+| Minimo | 13,17 | 13,62 |
+| Aggregata | 14,91 | 14,56 |
+
+Tutti e cinque i testi cambiano. Nei cicli MTP interamente visibili di Python, le emissioni per verifica scendono da 3,10 a 2,64. La funzione supera sei chiamate, i due calcoli e il richiamo breve sono corretti. Il verbale attribuisce alla riunione anche un cambio di sede, assente dalla fonte. Il traguardo rimane aperto. Zero letture fisiche nelle sei richieste, con zero swap del banco e nessun nuovo OOM o page-out. Tutti gli undici servizi attivi nei 1.009 campioni.
+
+Decisione: mantenere il riferimento di velocità a 15,40 mediani. Conservare il prefill stabile per isolare gli effetti delle politiche di residenza. Prossimo confronto: classifiche CPU e M40 sulla stessa base, con promozioni ordinarie come controllo, rilevando anche il costo di coda. [Dati e latenze per prompt](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/736cb1f255d9a8563abf5d88c25ca6da27b8d9ca/docs/colibri/EVIDENZE-SERIE-PREFILL-STABILE.json) · [Patch del prefill](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/736cb1f255d9a8563abf5d88c25ca6da27b8d9ca/docs/colibri/patches/prefill-stabile.diff)
 
 ---
 
