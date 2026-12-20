@@ -1,12 +1,12 @@
 # Laboratorio Colibrì — MI50 / Supermicro
 
-**Registro sperimentale, stato al 20 dicembre 2026, ore 18:27 CET (rev. 0.7)**  
+**Registro sperimentale, stato al 20 dicembre 2026, ore 19:22 CET (rev. 0.8)**  
 Progetto Raffaele Spezia · sperimentazione di Astra (Codex sul server) · sintesi e revisione ChatGPT.  
 Upstream [JustVugg/colibri](https://github.com/JustVugg/colibri). Documento di lavoro **non ancora sottoposto al manutentore**.
 
 ## Abstract (English)
 
-On a single AMD Instinct MI50 (32 GiB), a dual-socket Ivy Bridge server and the same Qwen3.8-Flash-Next Unsloth UD-Q4_K_XL GGUF, the median visible-output decode rate across five prompts increased from **5.95 to 10.46 tokens/s** (+75.8%) through an Italian-workload expert residency profile, reuse of evicted expert buffers, Vulkan kernel geometry tuning and a larger VRAM expert cache. FP16 KV remains in host RAM; configured context is 262,144 tokens. The M40 was inactive in these five-prompt series. NUMA binding/first-touch did not improve median throughput on the tested setup; physical placement of driver-pinned pages is unverified. A prior M40 prefetch experiment was inconclusive; A later Vulkan series reached 12.09 visible tokens/s median (11.66 minimum). HIP/gfx906 has run the full model with MTP disabled on ROCm 6.3.3; an isolated FP32 activation correction sharply reduced a single-operator mismatch but increased latency. Full-model numerical parity and matched throughput remain unvalidated. Some meeting-summary outputs contain unsupported details, so task quality is not fully validated. These are reported local measurements, not independently replicated benchmarks. Raw logs, exact command lines, patches and hashes must be attached before an upstream submission.
+On a single AMD Instinct MI50 (32 GiB), a dual-socket Ivy Bridge server and the same Qwen3.8-Flash-Next Unsloth UD-Q4_K_XL GGUF, the median visible-output decode rate across five prompts increased from **5.95 to 10.46 tokens/s** (+75.8%) through an Italian-workload expert residency profile, reuse of evicted expert buffers, Vulkan kernel geometry tuning and a larger VRAM expert cache. FP16 KV remains in host RAM; configured context is 262,144 tokens. The M40 was inactive in these five-prompt series. NUMA binding/first-touch did not improve median throughput on the tested setup; physical placement of driver-pinned pages is unverified. M40 prefetch did not establish a robust benefit. Later Vulkan series reached 12.58 visible tokens/s median (11.41 minimum) with a 26-GiB budget and tuned MTP, while the best reported minimum was 11.66 in a separate series (12.09 median). HIP/gfx906 has run the full model with MTP disabled on ROCm 6.3.3; an isolated FP32 activation correction sharply reduced a single-operator mismatch but increased latency. A compact GTT pool removed the duplicate pinned storage of HBM-resident experts; two full-model forwards completed, but residual divergence and the discovery of INT8-quantized routers require further validation. Full-model numerical parity and matched throughput remain unvalidated. Some meeting-summary outputs contain unsupported details, so task quality is not fully validated. These are reported local measurements, not independently replicated benchmarks. Raw logs, exact command lines, patches and hashes must be attached before an upstream submission.
 
 ## 1. Obiettivo e criteri
 
@@ -24,12 +24,12 @@ On a single AMD Instinct MI50 (32 GiB), a dual-socket Ivy Bridge server and the 
 | RAM | 168,8 GiB circa (NUMA 0: 94,1; NUMA 1: 74,7) |
 | GPU principale | AMD Instinct MI50 32 GiB, gfx906, PCIe 3.0 ×16, nodo NUMA 0 |
 | GPU ausiliaria | Tesla M40 12 GB; inattiva nelle serie comparative principali |
-| Driver misurato | Vulkan RADV 26.3.2 |
+| Driver/runtime misurati | Vulkan RADV 26.3.2; HIP ROCm 6.3.3 in ambiente isolato, target gfx906 |
 | Colibrì | upstream [3f367b9bd0b426db1856948c0df94219e1b1a0b7](https://github.com/JustVugg/colibri/tree/3f367b9bd0b426db1856948c0df94219e1b1a0b7) + patch locali; commit delle patch ancora da acquisire |
 | Modello | Qwen3.8-Flash-Next (motore qwen38), [Unsloth GGUF](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF), revisione `f5d175de2cf7f720d45d6064019a81fcf056e986` |
 | Pesi | 4 shard UD-Q4_K_XL, testa MTP Q8_0, proiettore BF16; gate/up Q4_K e down Q5_1 in 43/48 layer; n-gram IQ4_NL |
-| Contesto e KV | 262.144 posizioni configurate, KV attiva FP16 interamente in RAM (6 GiB per 262.144 posizioni), indici QSA VRAM, uno slot; non equivale a test completo di riempimento del contesto |
-| Offload | 48/48 layer della catena densa sulla MI50; 24.576 esperti principali con copia nel pool host ~72,50 GiB. Nel turno profilato zero righe esperti calcolate sulla CPU; anche i miss vengono calcolati dalla GPU |
+| Contesto e KV | 262.144 posizioni configurate, KV attiva FP16 interamente in RAM (6 GiB per 262.144 posizioni), indici QSA inizialmente VRAM, successivamente in RAM in C10; uno slot; non equivale a test completo di riempimento del contesto |
+| Offload | 48/48 layer della catena densa sulla MI50; 24.576 esperti principali con copia nel pool host ~72,50 GiB nel riferimento storico; HIP-05: 18.623 nel pool GTT 54,36 GiB e 5.953 HBM. Nel turno profilato zero righe esperti calcolate sulla CPU; anche i miss vengono calcolati dalla GPU |
 | Metodo | Cinque prompt di verifica (magazzino, divisione acqua, Python, richiamo, verbale); corpus indipendente per profilare gli esperti; processo nuovo e warm-up escluso nelle serie NUMA |
 
 La revisione del checkpoint è quella riportata da Astra; SHA-256 dei singoli file, output di versione/driver, configurazioni e criteri di valutazione esatti sono allegati da recuperare, non inventati. [Fonte S1](#fonti-primarie).
@@ -168,11 +168,69 @@ Aggiornamento M40-01: compilata integrazione sperimentale `pred-v4`, stati layer
 
 Fonte: [S8](#fonti-primarie).
 
+### C10 — Indici QSA in RAM e aumento del budget esperti (20/12, checkpoint 15:36)
+
+La nuova ricetta Vulkan colloca gli indici QSA in RAM; non confondere questi indici con la KV attiva FP16, già in RAM. La misura del contributo isolato del trasferimento degli indici non è disponibile. Stesso modello, una MI50, contesto 262.144 e warm-up separato.
+
+| Configurazione | Mediana tok/s visibili | Minimo | Aggregata | Posti HBM | Attivazioni servite da HBM |
+|---|---:|---:|---:|---:|---:|
+| Budget 24 GiB, indici RAM, MTP standard | 11,67 | 10,81 | 11,43 | 6.697 | 78,51% |
+| Budget 26 GiB, stessa ricetta | 12,20 | 11,43 | 11,98 | 7.280 | 81,80% |
+
+Il budget 26 GiB aumenta la mediana del 4,54% rispetto alla ricetta 24 GiB. La maggiore residenza degli esperti riduce la necessità di accessi host. Il verbale a 26 GiB MTP standard contiene una decorrenza non supportata; non certificare fedeltà. Zero letture fisiche nelle richieste valutate. [S11](#fonti-primarie).
+
+### C11 — Regolazione della profondità MTP in base alla probabilità delle proposte (15:36)
+
+Con budget 26 GiB e indici QSA RAM, mediana 12,20 → 12,58 tok/s, aggregata 11,98 → 12,31; minimo 11,43 → 11,41. Incremento mediano 3,11%, minimo sostanzialmente invariato; richiamo 14,45 tok/s, Python più lento. Sei chiamate Python passano i controlli; testi differenti. Soglie e algoritmo esatti da acquisire dalle patch. Questa serie NON include il kernel C07 di riuso gate/up tra più righe: combinazione non misurata. [S11](#fonti-primarie).
+
+### C12 — Proiezioni Q8_0 e recupero memoria riservata al prefill (15:36–16:25)
+
+Microbenchmark Q8_0 dei cinque layer avviato; recupero memoria riservata al prefill in coda. Non disponibili esiti A/B verificati per queste due modifiche, né microbenchmark né modello completo. Una successiva configurazione raggiunge 7.722 posti HBM per gli esperti, ma non attribuire causalmente l'incremento a C12 senza commit e misura isolata. [S11, S13](#fonti-primarie).
+
+### C13 — Serie Vulkan successive: mediana e minimo non confluenti (17:24–17:50)
+
+La serie di riferimento con migliore minimo riportato raggiunge 12,09 tok/s mediani, 11,66 minimo e 12,12 aggregati sui cinque prompt. Una sola MI50, FP16 KV host, 262.144; M40 off. Il valore 12,58 di C11 resta il miglior risultato mediano dichiarato con sola MI50 fra queste serie, mentre 11,66 è il miglior minimo. Non fondere i due record in una sola ricetta; configurazione esatta, tabelle per prompt e repliche da acquisire. Nel verbale della serie 12,09 compare una decorrenza inventata. [S15–S17](#fonti-primarie).
+
+### C14 — Pubblicazione corretta degli scambi Vulkan (19:22)
+
+Prompt magazzino, stessa mappa/budget HBM, KV e MTP: 5,84 → 5,98 tok/s visibili. Variante scartata. Non confrontare questo braccio con la serie da 12,09 né attribuire beneficio generalizzato. Diff/simboli e motivazione esatta dello scarto da recuperare. [S20](#fonti-primarie).
+
 ### M40-00 — Esperimento storico preliminare, prima delle serie di riferimento
 
 Predizioni sul prompt: 2.037 anticipazioni e circa 5,95 GiB di pesi **RAM→MI50** (non M40→MI50). M40 predice, router effettivo sulla MI50 resta autoritativo. Interruzione dopo 33 token: EAGAIN nella tabella n-gram con accesso disco vietato. Prova di integrazione parziale, non prova del guadagno. Confronto storico magazzino 7,12→7,21 tok/s, un turno per configurazione con testi differenti; beneficio non dimostrato. Architettura/checkpoint del predittore e appartenenza a PILOT non attestati. [S4](#fonti-primarie).
 
-M40-01 (in coda): confrontare M40 off / sole predizioni log / predizioni + prefetch asincrono / eventuale controllo CPU. Miss evitabili coperti prima dell'uso, precisione/recall, anticipo ms, byte inutili, evizioni, latenza/PCIe, throughput e correttezza. Stessi pesi, cache, prompt, contesto. Evitare sincronizzazioni bloccanti e non presumere P2P cross-vendor.
+Piano storico M40-01 (all'epoca in coda): confrontare M40 off / sole predizioni log / predizioni + prefetch asincrono / eventuale controllo CPU. Miss evitabili coperti prima dell'uso, precisione/recall, anticipo ms, byte inutili, evizioni, latenza/PCIe, throughput e correttezza. Stessi pesi, cache, prompt, contesto. Evitare sincronizzazioni bloccanti e non presumere P2P cross-vendor.
+
+### M40-01 — Pred-v4: implementazione e primo confronto (checkpoint 15:41)
+
+La M40 mantiene nove mappe 48×512; chiave `layer*512+expert`. `Counts.add` aggiorna i conteggi cumulativi e a decadimento (emivite 64/512 righe; in risposta anche 32/8) sui dieci ID per layer e token confermato. `Counts.plan` usa le mappe, due vettori nascosti da 2.560 elementi e posizione; media delle due uscite di `rete.forward`, esclusione residenti e ranking globale dei primi 192. Piano ogni 16 token confermati, scartato oltre 32 token; orizzonte di addestramento non verificato. Le righe MTP non confermate non alimentano le statistiche.
+
+`pm_poll` riceve ID/punteggi in datagrammi non bloccanti; ammette fino a 32 copie/piano e due/posizione, se la coda lo permette. Frequenza candidato temporaneamente elevata a max(frequenza, round(score×1280)); `pick_victim` usa la normale politica di cache, senza previsione simmetrica della vittima. Gli esperti usati negli ultimi 16 tick e quelli in trasferimento sono protetti. Il worker M40 sincronizza CUDA per estrarre la classifica; il motore usa ricezione non bloccante/trylock. Il router reale resta autoritativo.
+
+| Braccio, 5 prompt | Mediana tok/s visibili |
+|---|---:|
+| M40 off | 10,13 |
+| Soli punteggi/log | 9,87 |
+| Predizione + prefetch | 9,83 |
+
+243/430 copie usate almeno una volta (56,5%). Protezione aggiuntiva fino alla prima domanda, max otto frame, implementata e testata nella logica; risultato completo non disponibile a questo checkpoint. [S12](#fonti-primarie).
+
+### M40-02 — Seconda serie (16:25–17:24), 7.722 posti HBM
+
+Stesso modello Q4, MTP Q8_0, KV FP16 RAM, contesto 262.144, warm-up escluso, cinque prompt. Quattro bracci; non confondere con M40-01.
+
+| Braccio | Mediana tok/s visibili | Minimo | Aggregata |
+|---|---:|---:|---:|
+| A · M40 off | 11,95 | 11,45 | 11,93 |
+| B · predizione/log senza trasferimenti | 12,97 | 12,16 | n/d |
+| C · prefetch ordinario | 12,45 | 11,02 | n/d |
+| D · prefetch protetto max otto frame | 12,16 | n/d | n/d |
+
+B non ha promosso esperti su indicazione del predittore, quindi il valore maggiore non prova un beneficio causale della previsione; servono repliche. C scende a 8,71 tok/s in prompt esterno e inventa un voto unanime nel verbale; A fedele in quella serie, B verifica incompleta. Test funzionali automatici insufficienti. C: 1.307 copie pubblicate, 4,15 GB; 715 usate (54,7%); mediana 543 ms da lettura piano ad accodamento, 16 ms da accodamento a pubblicazione. Il ritardo principale osservato precede la copia; nessun vantaggio robusto del prefetch, riferimento M40 off. D: minimi, effetto evizioni e qualità per prompt non ancora acquisiti. [S13–S17](#fonti-primarie).
+
+### M40-03 — Strategia predittiva futura (proposta)
+
+[Strategia orientata al compito](strategia-cache-predittiva.md): stimare distribuzioni su più orizzonti e confronto simmetrico tra candidato e vittima, preferire collocazioni persistenti e ridurre spostamenti non utili, router esatto. Non mescolare con le misure M40-01/02: non è una modifica validata. STR rimane progetto separato.
 
 ### HIP-00 — Analisi sorgente e piano (nessun benchmark ROCm Colibrì)
 
@@ -194,6 +252,14 @@ Rapporto diretto Astra: Vulkan, serie storica di cinque prompt, mediana 12,09 e 
 
 Il banco HIP aveva swap disabilitato: le scritture di 92,36 MiB erano di pagine esterne al banco. Cache file esperti 46,4 GiB; pool HIP precedente 71,73 GiB comprendente anche 5.953 esperti presenti in HBM. Rilascio mirato di copie file recuperabili: MemFree da 16,54 a 63,36 GiB senza nuovo swap; lettura diretta, ancora sospesa per pressione memoria 6,12%, zero page-out. In verifica pool limitato agli esperti assenti da HBM, test 64 MiB/socket riuscito. [Dati e limiti della diagnosi](BACKENDS.md#hip-03--diagnosi-pressione-ram-20122026-1827-cet).
 
+### HIP-04 — Tentativo pool compatto, ore 18:34–18:37
+
+Pool limitato agli esperti assenti da HBM: 5.953 HBM, 18.623 RAM, tetto 56 GiB. Cache seconde copie da 49.849.503.744 a 4.395.008 byte. All'ultima rilevazione di questa fase PSI full avg10 0,00%, pswpout invariato. L'allocatore NUMA si è in seguito fermato a 201/219 blocchi, 43,80 GiB locale, 6,22 GiB remoto; zero nuovi page-out/OOM. [Dettagli HIP-04](BACKENDS.md#hip-04--caricamento-con-pool-compatto-20122026-checkpoint-183709-cet), [S19–S20](#fonti-primarie).
+
+### HIP-05 — GTT, due forward e router FP32 (19:22)
+
+Il pool GTT ha allocato 219/219 blocchi, 54,36 GiB, 18.623 esperti RAM; 5.953 HBM. Allocazione 1,2 s, lettura pesi 77,2 s, zero nuovi page-out/OOM, PSI full massimo 2,90%. Placement fisico NUMA GTT non verificato. Due forward con patch attivazioni MoE FP32; scarti relativi logit 15,40%/6,41% → 11,82%/5,72% (cambiato anche il pool); top-1 coincide, ma coincidenza insiemi esperti 364/768. Primo disaccordo layer 0 posizione 1. Prefill 15 token con 1.687.552 byte di letture fisiche non attribuite; passo decode 146 ms senza letture; nessuna velocità visibile comparabile. Scoperto caricatore HIP che convertiva router F32 in INT8; nuovo binario conferma caricamento FP32 di tutti i 48 router, verifica numerica non conclusa. [Dettagli e limiti HIP-05](BACKENDS.md#hip-05--pool-gtt-completo-e-secondo-confondente-numerico-20122026-1922-cet), [S20](#fonti-primarie).
+
 ### STRATA-00 — Documentazione soltanto, sospeso dal proprietario
 
 Possibilità di gfx906/ISA AVX emersa dallo studio del sorgente; nessuna installazione o inferenza sullo stesso GGUF verificata. Confronto esterno non controllato: [fork llama.cpp gfx906](https://github.com/atretador/gfx906-16gb-expert-pool) riferisce 18,80 cold / 20,40 warm con MI50 16 GB, AtomicChat AD-3.84bpw-IQ4_XS-M64, 128K, KV Q8_0, ROCm, spec off, due singole generazioni 700 token, hit pool 77,1%, 15,84 GiB VRAM picco. I pesi e la metrica sono diversi; non dimostra equivalenza qualitativa o superiorità a parità di modello. [Model card AtomicChat](https://huggingface.co/AtomicChat/Qwen3.8-Flash-Next-GGUF) riporta top-1 concordante con BF16 82,68%, PPL ratio 1,102 per il 3,84 bpw. [Strata 26,82 t/s](https://token.fyi/pair/flash-next-iq3s-strata-mi50) è una dichiarazione secondaria IQ3_S, 32 GB, DDR3, non confronto Q4. Non trarre conclusioni sulla qualità assoluta da questi numeri.
@@ -208,7 +274,9 @@ Possibilità di gfx906/ISA AVX emersa dallo studio del sorgente; nessuna install
 | C03 | Geometria kernel | 9,88 | +23,8% |
 | C05 | +920 posti esperti in VRAM | 10,46 | +5,9% |
 
-C08 (staging): nuova mediana riportata **10,56** tok/s, +77,5% rispetto alla baseline, verifica qualitativa verbale e ripetizioni ancora da completare; A resta il riferimento consolidato.
+C08 (staging): mediana riportata **10,56** tok/s, +77,5% rispetto alla baseline, verifica qualitativa verbale e ripetizioni ancora da completare; A resta il riferimento consolidato.
+
+**Serie successive, distinte dalla sequenza controllata C00–C05:** 11,67 (24 GiB/indici RAM), 12,20 (26 GiB), 12,58 (MTP regolata; +111,4% rispetto al valore iniziale 5,95, confronto storico non A/B isolato). Il miglior minimo dichiarato in altra serie è 11,66 con mediana 12,09 (+103,2% rispetto al valore iniziale, confronto storico). Nessun valore HIP di token/s comparabile. Vedi [registro tabellare derivato](EXPERIMENTS.csv).
 
 Da ~168,1 a ~95,6 ms/token visibile (reciproco delle mediane), +75,8% throughput globale; per 15 t/s occorrono ~66,7 ms/token, altri ~28,9 ms/token. Non assumere sommabilità dei guadagni. I dati dei singoli prompt e contatori non sono raw logs. Il trattamento NUMA non è aggiunto come incremento.
 
@@ -244,7 +312,20 @@ Rapporti di Astra e interrogazioni in sola lettura della copia temporanea tramit
 - S9 · [Nexus #22, 13:39 CET: algoritmo del kernel Q5_1 e test numerici](https://github.com/RaffaeleSpezia/nexus/issues/22#issuecomment-7886843636).
 - S10 · [Nexus #23, 13:46 CET: esito completo Q5_1 e stato M40](https://github.com/RaffaeleSpezia/nexus/issues/23#issuecomment-7886956826).
 
+- S11 · [Nexus #27, 15:36: 24/26 GiB e regolazione MTP](https://github.com/RaffaeleSpezia/nexus/issues/27#issuecomment-7888572680).
+- S12 · [Nexus #28, 15:41: codice e misure predittore](https://github.com/RaffaeleSpezia/nexus/issues/28#issuecomment-7888646511).
+- S13 · [Nexus #29, 16:25: serie M40 A/B/C](https://github.com/RaffaeleSpezia/nexus/issues/29#issuecomment-7889339901).
+- S14 · [Nexus #30, 16:35: audit configurazione e build HIP fallita](https://github.com/RaffaeleSpezia/nexus/issues/30#issuecomment-7889482323).
+- S15 · [Nexus #31, 17:24: build HIP, microtest, M40 D](https://github.com/RaffaeleSpezia/nexus/issues/31#issuecomment-7890256225).
+- S16 · [Nexus #32, 17:32: logit e cache non comparabile](https://github.com/RaffaeleSpezia/nexus/issues/32#issuecomment-7890374147).
+- S17 · [Rapporto diretto Astra #14, 17:50](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7890640317).
+- S18 · [Nexus #33, 18:27: diagnosi swap e duplicazioni](https://github.com/RaffaeleSpezia/nexus/issues/33#issuecomment-7891206201).
+- S19 · [Nexus #34, 18:37: pool compatto in allocazione](https://github.com/RaffaeleSpezia/nexus/issues/34#issuecomment-7891365026).
+- S20 · [Nexus #35, 19:22: pool GTT e router FP32](https://github.com/RaffaeleSpezia/nexus/issues/35#issuecomment-7892057485).
+
 ## Approfondimenti e nuovi esperimenti
+
+- [Registro tabellare degli esperimenti (CSV)](EXPERIMENTS.csv) — dati derivati dai rapporti, non log grezzi; righe e unità esplicite, stato e fonte per misura.
 
 - [Vulkan e ROCm/HIP: stato, confronto e riproducibilità](BACKENDS.md) — registro aggiornato e requisiti per ripetere tutte le prove su entrambi i backend.
 
