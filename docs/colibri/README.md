@@ -1,6 +1,6 @@
 # Laboratorio Colibrì — MI50 / Supermicro
 
-**Registro sperimentale, stato al 20 dicembre 2026, ore 17:50 CET (rev. 0.6)**  
+**Registro sperimentale, stato al 20 dicembre 2026, ore 18:27 CET (rev. 0.7)**  
 Progetto Raffaele Spezia · sperimentazione di Astra (Codex sul server) · sintesi e revisione ChatGPT.  
 Upstream [JustVugg/colibri](https://github.com/JustVugg/colibri). Documento di lavoro **non ancora sottoposto al manutentore**.
 
@@ -188,7 +188,11 @@ Il precedente HIP-00 è il piano storico di portabilità; ora entrambi i backend
 
 ### HIP-02 — Correzione numerica isolata e limite RAM (20/12/2026, 17:50 CET)
 
-Rapporto diretto Astra: Vulkan, serie storica di cinque prompt, mediana 12,09 e minimo 11,66 tok/s visibili. Su HIP, la quantizzazione delle attivazioni a 8 bit nel formato degli esperti di 43 layer su 48 è una causa concreta di scarto rispetto a Vulkan FP32. La patch sperimentale riduce lo scarto del singolo operatore da 0,7954% a 0,000031%, ma il tempo con esperti HBM cresce da 0,137 a 0,447 ms. Il trasferimento raggruppato di quattro esperti RAM→HBM è già usato dal decode HIP e riduce il tempo dell'operatore da 3,26 a 1,65 ms, risultato identico. Nessuna nuova velocità HIP end-to-end. Validazione completa arrestata per crescita swap di 92 MiB durante il caricamento: 74 GiB disponibili rispetto a 87 GiB assorbiti in una prova precedente; nessun OOM. Restano difetti di qualità nelle risposte storiche. [Dettagli e limiti](BACKENDS.md#aggiornamento-hip-02--rapporto-astra-del-20122026-ore-1750-cet). Artefatti archiviati sul server, pubblicazione del pacchetto riproducibile nel repository non ancora verificata.
+Rapporto diretto Astra: Vulkan, serie storica di cinque prompt, mediana 12,09 e minimo 11,66 tok/s visibili. Su HIP, la quantizzazione delle attivazioni a 8 bit nel formato degli esperti di 43 layer su 48 è una causa concreta di scarto rispetto a Vulkan FP32. La patch sperimentale riduce lo scarto del singolo operatore da 0,7954% a 0,000031%, ma il tempo con esperti HBM cresce da 0,137 a 0,447 ms. Il trasferimento raggruppato di quattro esperti RAM→HBM è già usato dal decode HIP e riduce il tempo dell'operatore da 3,26 a 1,65 ms, risultato identico. Nessuna nuova velocità HIP end-to-end. Validazione completa arrestata per 92,36 MiB di scritture swap globali (non incremento netto) durante il caricamento: 74 GiB disponibili rispetto a 87 GiB assorbiti in una prova precedente; nessun OOM. Restano difetti di qualità nelle risposte storiche. [Dettagli e limiti](BACKENDS.md#aggiornamento-hip-02--rapporto-astra-del-20122026-ore-1750-cet). Artefatti archiviati sul server, pubblicazione del pacchetto riproducibile nel repository non ancora verificata.
+
+### HIP-03 — Pressione RAM e duplicazione degli esperti (20/12/2026, 18:27 CET)
+
+Il banco HIP aveva swap disabilitato: le scritture di 92,36 MiB erano di pagine esterne al banco. Cache file esperti 46,4 GiB; pool HIP precedente 71,73 GiB comprendente anche 5.953 esperti presenti in HBM. Rilascio mirato di copie file recuperabili: MemFree da 16,54 a 63,36 GiB senza nuovo swap; lettura diretta, ancora sospesa per pressione memoria 6,12%, zero page-out. In verifica pool limitato agli esperti assenti da HBM, test 64 MiB/socket riuscito. [Dati e limiti della diagnosi](BACKENDS.md#hip-03--diagnosi-pressione-ram-20122026-1827-cet).
 
 ### STRATA-00 — Documentazione soltanto, sospeso dal proprietario
 
