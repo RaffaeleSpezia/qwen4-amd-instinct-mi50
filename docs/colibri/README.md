@@ -1,12 +1,12 @@
 # Laboratorio Colibrì — MI50 / Supermicro
 
-**Registro sperimentale, stato al 20 dicembre 2026, ore 17:32 CET (rev. 0.5)**  
+**Registro sperimentale, stato al 20 dicembre 2026, ore 17:50 CET (rev. 0.6)**  
 Progetto Raffaele Spezia · sperimentazione di Astra (Codex sul server) · sintesi e revisione ChatGPT.  
 Upstream [JustVugg/colibri](https://github.com/JustVugg/colibri). Documento di lavoro **non ancora sottoposto al manutentore**.
 
 ## Abstract (English)
 
-On a single AMD Instinct MI50 (32 GiB), a dual-socket Ivy Bridge server and the same Qwen3.8-Flash-Next Unsloth UD-Q4_K_XL GGUF, the median visible-output decode rate across five prompts increased from **5.95 to 10.46 tokens/s** (+75.8%) through an Italian-workload expert residency profile, reuse of evicted expert buffers, Vulkan kernel geometry tuning and a larger VRAM expert cache. FP16 KV remains in host RAM; configured context is 262,144 tokens. The M40 was inactive in these five-prompt series. NUMA binding/first-touch did not improve median throughput on the tested setup; physical placement of driver-pinned pages is unverified. A prior M40 prefetch experiment was inconclusive; HIP/gfx906 has now run the full model with MTP disabled on ROCm 6.3.3; numerical parity and a matched throughput comparison remain unvalidated. Some meeting-summary outputs contain unsupported details, so task quality is not fully validated. These are reported local measurements, not independently replicated benchmarks. Raw logs, exact command lines, patches and hashes must be attached before an upstream submission.
+On a single AMD Instinct MI50 (32 GiB), a dual-socket Ivy Bridge server and the same Qwen3.8-Flash-Next Unsloth UD-Q4_K_XL GGUF, the median visible-output decode rate across five prompts increased from **5.95 to 10.46 tokens/s** (+75.8%) through an Italian-workload expert residency profile, reuse of evicted expert buffers, Vulkan kernel geometry tuning and a larger VRAM expert cache. FP16 KV remains in host RAM; configured context is 262,144 tokens. The M40 was inactive in these five-prompt series. NUMA binding/first-touch did not improve median throughput on the tested setup; physical placement of driver-pinned pages is unverified. A prior M40 prefetch experiment was inconclusive; A later Vulkan series reached 12.09 visible tokens/s median (11.66 minimum). HIP/gfx906 has run the full model with MTP disabled on ROCm 6.3.3; an isolated FP32 activation correction sharply reduced a single-operator mismatch but increased latency. Full-model numerical parity and matched throughput remain unvalidated. Some meeting-summary outputs contain unsupported details, so task quality is not fully validated. These are reported local measurements, not independently replicated benchmarks. Raw logs, exact command lines, patches and hashes must be attached before an upstream submission.
 
 ## 1. Obiettivo e criteri
 
@@ -185,6 +185,10 @@ Riferimenti tecnici: [Makefile](https://github.com/JustVugg/colibri/blob/3f367b9
 Il precedente HIP-00 è il piano storico di portabilità; ora entrambi i backend sono operativi localmente su MI50. HIP/gfx906 con ROCm 6.3.3 isolato ha eseguito tutti i 48 layer GPU, MTP off e KV FP16 in RAM. La diagnosi a modello completo, stessi token e contesto 262.144, ha registrato differenze relative L2 nei logit del 15,40% e 6,41% in due posizioni, pur con top-1 identico. Cache esperti diversa: Vulkan 25,67 GiB / 8.664 esperti; HIP 17,44 GiB / 5.953 esperti. Non è ancora un A/B prestazionale valido e non si può dichiarare superiorità di un backend. Controllo routing in corso.
 
 [Confronto, evidenze e specifica del pacchetto di riproducibilità per entrambi i backend](BACKENDS.md). Comandi esatti, patch, script, configurazioni, log grezzi e benchmark abbinati devono essere acquisiti dalle prove realmente eseguite.
+
+### HIP-02 — Correzione numerica isolata e limite RAM (20/12/2026, 17:50 CET)
+
+Rapporto diretto Astra: Vulkan, serie storica di cinque prompt, mediana 12,09 e minimo 11,66 tok/s visibili. Su HIP, la quantizzazione delle attivazioni a 8 bit nel formato degli esperti di 43 layer su 48 è una causa concreta di scarto rispetto a Vulkan FP32. La patch sperimentale riduce lo scarto del singolo operatore da 0,7954% a 0,000031%, ma il tempo con esperti HBM cresce da 0,137 a 0,447 ms. Il trasferimento raggruppato di quattro esperti RAM→HBM è già usato dal decode HIP e riduce il tempo dell'operatore da 3,26 a 1,65 ms, risultato identico. Nessuna nuova velocità HIP end-to-end. Validazione completa arrestata per crescita swap di 92 MiB durante il caricamento: 74 GiB disponibili rispetto a 87 GiB assorbiti in una prova precedente; nessun OOM. Restano difetti di qualità nelle risposte storiche. [Dettagli e limiti](BACKENDS.md#aggiornamento-hip-02--rapporto-astra-del-20122026-ore-1750-cet). Artefatti archiviati sul server, pubblicazione del pacchetto riproducibile nel repository non ancora verificata.
 
 ### STRATA-00 — Documentazione soltanto, sospeso dal proprietario
 
