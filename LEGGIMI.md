@@ -13,6 +13,9 @@ trovato.**
 
 **Laboratorio Colibrì (Qwen3.8-Flash-Next):** [registro sperimentale, ottimizzazioni e risultati sulla MI50](docs/colibri/README.md) — progetto distinto dai benchmark Qwen4-35B-A3B descritti qui.
 
+
+**S.T.R.O.N.Z.O. / STR:** [Specialista Temporaneo Reversibile, Orientato alle Necessità, Zero Oblio](docs/str/README.md) — nuovo progetto sperimentale, da avviare dopo aver concluso Colibrì; nessun risultato STR ancora disponibile.
+
 ---
 
 ## Cos'è successo, in una riga
