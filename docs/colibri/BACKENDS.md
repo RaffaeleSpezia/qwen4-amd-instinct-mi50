@@ -1,8 +1,8 @@
 # Colibrì su AMD Instinct MI50: Vulkan e ROCm/HIP
 
-**Stato: 20 dicembre 2026, 19:28 CET. Registro preliminare e specifica di riproducibilità.**
+**Stato: 20 dicembre 2026, 20:08 CET. Registro preliminare e specifica di riproducibilità.**
 
-Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; sono state isolate due fonti concrete di divergenza (attivazioni MoE e router), e le verifiche successive documentano 532 insiemi di esperti concordi su 768 sulla fixture del modello intero (HIP-06). Il pool compatto GTT ha permesso di completare due forward con la correzione delle attivazioni. Non è stato ancora validato un confronto di velocità a configurazione identica.
+Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; sono state isolate due fonti concrete di divergenza (attivazioni MoE e router), e le verifiche successive documentano 755 insiemi di esperti concordi su 768 sulla fixture del modello intero (HIP-07). Il pool compatto GTT ha permesso di completare due forward con la correzione delle attivazioni. Non è stato ancora validato un confronto di velocità a configurazione identica.
 
 ## Piattaforma
 
@@ -115,6 +115,31 @@ Nelle ultime due prove il contatore del processo registra zero byte di letture f
 
 Le misure provengono dai cataloghi di validazione dei tre esperimenti. Il vettore dei logit Vulkan di riferimento ha SHA-256 `2936e910ef224d3d0735d0c1f3baddf0e00de275261e59b3c94aa28ec72ffe5c`. Quello della terza prova HIP ha SHA-256 `df624bb523ba79a8d16fcdfd10fcb8ede16532ad4a4379349f9ba8762d405a2b`.
 
+## HIP-07 — Concordanza del prefill e prova degli ingressi condivisi in LDS (20 dicembre 2026, 20:08 CET)
+
+Gli osservatori HIP-TF-LAYER e VULKAN-TF-LAYER hanno riprodotto byte per byte i logit e le rotte della rispettiva build. Il ricalcolo CPU sui tensori reali (CPU-LAYER-REPLAY) localizza una differenza nel contributo degli esperti del layer 2, prima della prima attenzione QSA. Per il token in posizione 9 lo scarto relativo L2 di tale contributo sul backend HIP era 0,70035%.
+
+La patch sperimentale locale `1f29107` conserva le attivazioni FP32 nel prefill oltre otto righe nei cinque layer con down Q8_0. Nella fixture HIP-PREFILL-Q8-FIXTURE, su 15 righe, lo scarto rispetto all’oracolo è 1,85 × 10⁻⁷ per gate/up Q4_K e 1,59 × 10⁻⁷ per Q5_K. Entrambi i controlli dell’operatore su una riga restano identici bit per bit al controllo archiviato.
+
+| HIP rispetto allo stesso riferimento Vulkan, modello completo | HIP-06 | HIP-TF-PREFILL-Q8 |
+|---|---:|---:|
+| Prefill, insiemi top-10 identici (15 posizioni × 48 layer) | 499/720 | 720/720 |
+| Decode, insiemi top-10 identici (un token imposto × 48 layer) | 33/48 | 35/48 |
+| Scarto relativo L2 dei logit sull’ultima posizione del prefill | 8,818% | 1,183% |
+| Scarto relativo L2 dei logit al passo di decode | 4,359% | 3,339% |
+
+Nel modello completo torna l’esperto 6 alla posizione 9 del layer 3. Lo scarto del contributo MoE al layer 2 sulla stessa posizione scende a 0,0001435% rispetto al ricalcolo CPU. Il primo insieme divergente è al layer 14 del decode. Il token più probabile coincide nelle due posizioni misurate. Un solo prefisso, collocazioni iniziali degli esperti diverse fra backend, pesi originali, MTP e M40 spente, KV FP16 in RAM, contesto 262.144. Il processo registra zero byte di letture fisiche in entrambi i forward, senza OOM né incremento dei page-out globali.
+
+HIP-GU-LDS-FIXTURE misura separatamente l’uso della memoria condivisa del gruppo GPU (LDS) per le attivazioni FP32 del gate/up Q4_K, con dieci esperti Q4_K/Q5_1. La patch locale `c64295f` produce uscite identiche bit per bit. Tempi GPU mediani del solo operatore MoE su cinque lotti per braccio:
+
+| Righe e collocazione | Controllo, µs | LDS, µs |
+|---|---:|---:|
+| Una riga, dieci esperti in HBM | 449,9 | 429,5 |
+| Una riga, quattro esperti copiati dalla RAM | 1.656,5 | 1.611,5 |
+| Tre righe, quattro esperti copiati dalla RAM | 2.504,3 | 2.396,4 |
+
+Nei due casi misti la sonda verifica quattro trasferimenti distinti per 12.288.000 byte. Sul caso tutto HBM i tempi dei lotti dei due bracci si sovrappongono. La velocità HIP durante una risposta completa rimane da misurare, dopo la verifica delle divergenze residue. I manifest locali conservano comandi e impronte della fixture e dei risultati. SHA-256 dei logit HIP-TF-PREFILL-Q8: `9d3d00494391ab157820478119eced06465a8f4a9ceecf04b3c8f6869ae4f66a`.
+
 ## Pacchetto riproducibile da completare con gli artefatti originali
 
 Struttura proposta (i file elencati non sono ancora attestati come presenti):
@@ -172,4 +197,4 @@ Checkpoint sperimentali Astra del 20/12/2026, ore 16:35, 17:24, 17:32, 17:50, 18
 
 ## English summary
 
-Both Vulkan/RADV and ROCm/HIP gfx906 builds of Colibrì have run on the AMD Instinct MI50; HIP executed all 48 model layers with MTP disabled. Runtime support is established locally, but numerical parity and a matched performance comparison are not. Diagnostic logits differ despite matching top-1 tokens; effective expert-cache sizes also differ. A preliminary FP32-activation correction reduced single-operator mismatch from 0.7954% to 0.000031%, but increased operator latency from 0.137 to 0.447 ms; an initial full-model validation was halted during loading due to host swap writes. Subsequent targeted page-cache reclaim and a compact 54.36-GiB GTT expert pool allowed two full-model forwards without new page-outs or OOM. Residual logit differences (11.82% and 5.72%) and only 364/768 matching expert selections prompted discovery of router INT8 conversion. Keeping all 48 router matrices in FP32 and the 12 index matrices at their original precision raised agreement to 413/768 expert sets. Enabling the dense float path in the same build raised agreement to 532/768, with relative logit errors of 8.82% and 4.36% on the two forced positions. No speed winner can be reported yet. The required reproducibility bundle includes pinned source revisions, ordered patches, tested build/run scripts for both backends, isolated HIP environment, model checksums, full configs, public test fixtures, raw logs, comparison scripts, and bilingual instructions. Matched correctness-first benchmarks and backend-specific optimized benchmarks must be kept separate. The proposed bundle above is a specification, not a claim that those artifacts already exist.
+Both Vulkan/RADV and ROCm/HIP gfx906 builds of Colibrì have run on the AMD Instinct MI50; HIP executed all 48 model layers with MTP disabled. Runtime support is established locally, but numerical parity and a matched performance comparison are not. Diagnostic logits differ despite matching top-1 tokens; effective expert-cache sizes also differ. A preliminary FP32-activation correction reduced single-operator mismatch from 0.7954% to 0.000031%, but increased operator latency from 0.137 to 0.447 ms; an initial full-model validation was halted during loading due to host swap writes. Subsequent targeted page-cache reclaim and a compact 54.36-GiB GTT expert pool allowed two full-model forwards without new page-outs or OOM. Residual logit differences (11.82% and 5.72%) and only 364/768 matching expert selections prompted discovery of router INT8 conversion. Keeping all 48 router matrices in FP32 and the 12 index matrices at their original precision raised agreement to 413/768 expert sets. Enabling the dense float path in the same build raised agreement to 532/768, with relative logit errors of 8.82% and 4.36% on the two forced positions. Keeping the unrounded expert activations for mixed Q8-down prompt blocks raised agreement to 720/720 prefill and 35/48 forced-decode expert sets on that fixture. Relative logit errors were 1.183% and 3.339%. A separate LDS microbenchmark preserved all output bits on three operator shapes. End-to-end visible HIP throughput remains unmeasured. The required reproducibility bundle includes pinned source revisions, ordered patches, tested build/run scripts for both backends, isolated HIP environment, model checksums, full configs, public test fixtures, raw logs, comparison scripts, and bilingual instructions. Matched correctness-first benchmarks and backend-specific optimized benchmarks must be kept separate. The proposed bundle above is a specification, not a claim that those artifacts already exist.
