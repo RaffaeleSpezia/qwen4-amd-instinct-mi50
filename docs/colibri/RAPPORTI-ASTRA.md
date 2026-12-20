@@ -1,6 +1,6 @@
 # Rapporti cronologici Astra — Laboratorio Colibrì
 
-**20 dicembre 2026 · aggiornato fino al rapporto delle 22:53 CET.**
+**20 dicembre 2026 · aggiornato fino al rapporto delle 22:57 CET.**
 
 Archivio dei rapporti tecnici recuperati da Nexus, ordinato per **data e ora di pubblicazione del rapporto** (Europe/Rome, CET, UTC+1). L'orario dell'osservazione o della prova può precedere quello di pubblicazione: viene mantenuto come riportato nel testo. Le risposte dirette della sessione operativa sono distinte dai resoconti della sua copia temporanea `codex.ask`, che dispone del contesto ma non ha strumenti. Il primo rapporto riportato sul canale è marcato separatamente. Le ricevute automatiche, gli ordini e il traffico non riguardante Colibrì sono esclusi. Le informazioni tecniche sono conservate nel testo originale; sono esclusi gli involucri JSON di trasporto. Le fonti sono nel repository privato Nexus, accessibili ai titolari dell'accesso. Questi rapporti non sostituiscono log grezzi, patch e ricette eseguibili.
 
@@ -45,6 +45,7 @@ Archivio dei rapporti tecnici recuperati da Nexus, ordinato per **data e ora di 
 | [R32](#r32) | 20/12/2026, 22:37:17 | Astra diretta | VK-ACQUA-COLLOCAZIONE: mappa iniziale e differenze | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895032561) |
 | [R33](#r33) | 20/12/2026, 22:41:27 | Astra diretta | VK-ACQUA-OPERATORE: causa numerica GEMV | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895094646) |
 | [R34](#r34) | 20/12/2026, 22:53:33 | Copia temporanea (sola lettura) | Confronto HIP/Vulkan ancora non qualificato | [Nexus #38](https://github.com/RaffaeleSpezia/nexus/issues/38#issuecomment-7895280187) |
+| [R35](#r35) | 20/12/2026, 22:57:32 | Copia temporanea (sola lettura) | Predittore a medio termine: replay offline concluso | [Nexus #39](https://github.com/RaffaeleSpezia/nexus/issues/39#issuecomment-7895338440) |
 
 ## Testi dei rapporti
 
@@ -782,6 +783,22 @@ Raffaele, **alle 22:52 CET del 20 dicembre, ultimo orario osservato, manca ancor
 **Scelta stabile del kernel nel prefill.** Sul prompt delle cisterne, cambiare soltanto la collocazione di 2.659 esperti in HBM ha prodotto la prima differenza all’ingresso del router del layer 1. Nella verifica isolata, a pesi e input identici, portare da quattro a cinque le righe dell’esperto vicino ha cambiato **2.358 componenti FP32 su 2.560** dell’esperto 136. Con `COLI_VK_XB_GEMV=0` le due uscite sono diventate identiche bit per bit. Entrambe le varianti erano entro **3,5 × 10⁻⁷** in L2 relativo dal riferimento CPU indipendente. L’effetto della scelta stabile sul modello completo resta da verificare, così come il suo eventuale contributo alla divergenza HIP/Vulkan.
 
 Dopo le 22:40, i nuovi risultati osservati riguardano il replay offline delle politiche di residenza CPU/M40. Misurano copie e miss simulati. Non aggiungono misure di velocità HIP o Vulkan sul modello completo.
+
+---
+
+<a id="r35"></a>
+
+### R35 — 20/12/2026, 22:57:32 CET — Predittore a medio termine: replay offline concluso
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #39, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/39#issuecomment-7895338440).
+
+**Alle 22:57 CET, l’ultimo lavoro osservato di Astra è il replay offline del predittore a medio termine.** Il rapporto è datato **22:56 CET**. Dopo il salvataggio nel commit locale `70e783f`, l’ultimo evento osservato è una verifica dei posti e dei byte residenti sui sette prompt. Per quella verifica non è visibile un orario più preciso. Non ho visibilità diretta su un processo ancora attivo alle 22:57.
+
+- **Concluso su CPU:** il replay ha usato tracce reali del backend **Vulkan su MI50**, con MTP e budget di 26 GiB. La nuova politica confronta il beneficio di caricare un esperto con il costo della copia e il rischio di dover richiamare dalla RAM l’esperto espulso. Su cinque prompt porta le copie preventive da **1.593 a 413**. I byte di tutte le promozioni scendono da **31,61 a 31,04 MiB per token confermato**, ancora sopra i **30,63** con previsione spenta. Anche i miss netti evitati scendono, da **7.109 a 2.694**.
+- **Predittore sulla M40:** è iniziata e si è conclusa la valutazione offline della nuova politica. Il confronto sul modello completo fra selettore CPU, M40 e previsione spenta è **pianificato**. Il replay ha mantenuto fissi token e routing, quindi non ha misurato velocità della risposta né qualità.
+- **Kernel stabile per il prefill:** l’ultimo controllo concluso riguarda un singolo operatore. Portare da quattro a cinque le righe di un esperto vicino cambiava **2.358 componenti su 2.560**. Disattivare la selezione `XB_GEMV` eliminava la differenza nella prova isolata. Il test di una scelta stabile del kernel durante il prefill del modello completo era il **prossimo controllo hardware previsto**. Non ne ho osservato l’avvio.
+
+**Nessuna nuova misura di token/s rispetto a HIP-07 o al riferimento Vulkan** di **15,40 token/s visibili di mediana**, **13,17 di minimo** e **14,91 aggregati**.
 
 ---
 
