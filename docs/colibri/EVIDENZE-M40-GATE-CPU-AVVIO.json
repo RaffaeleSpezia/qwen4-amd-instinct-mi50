@@ -1,0 +1,29 @@
+{
+  "inizio": "2026-12-21T00:00:38.692114+01:00",
+  "fine": "2026-12-21T00:03:03.206697+01:00",
+  "binario": "5570cc706f48c65a968a224bc516a8e8b14a6d978fd0d3f3318c5f35c01ee6e1",
+  "mappa": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444",
+  "client_exit": 1,
+  "servizi_finali": true,
+  "arresto_protezione": {
+    "t": 52337.770145096,
+    "disponibile": 66726584320,
+    "psi": 0.0,
+    "pswpout": 87094,
+    "oom_kill": 0,
+    "servizi": false,
+    "swap_banco": 0
+  },
+  "finale": {
+    "t": 52344.049511092,
+    "disponibile": 74408939520,
+    "psi": 0.0,
+    "pswpout": 87094,
+    "oom_kill": 0
+  },
+  "id": "M40-GATE-B-AVVIO",
+  "richieste_inviate": 0,
+  "piani_emessi": 0,
+  "journal": "00:02:56 CET logrotate avviato e Apache in reloading; 00:02:57 ricarica e rotazione completate. Tutti gli 11 servizi risultano attivi dopo il tentativo.",
+  "ripresa": "Directory separata, stesso binario e controlli, nessuna modifica ai servizi."
+}

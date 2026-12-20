@@ -10,6 +10,7 @@ import struct
 import subprocess as sp
 import sys
 import numpy as np
+from cartelle import label_for
 
 root=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(root/'ricette/replay_m40'))
@@ -80,7 +81,7 @@ def movements(raw,tr,frames):
                 osservazioni_vittime=dict(fresh),coda_a_pubblicazione_ms=spread(latencies) if latencies else None)
 
 def analyze(mode):
-    label='mtp-pool-diretto-q8-q51-intero-gu-probabilita-ordine-down-stabile-gate-'+mode
+    label=label_for(mode)
     raw=root.parent/'A'/label
     pilot=root/('VULKAN-MODELLO-'+label.removeprefix('mtp-pool-diretto-').upper())
     run=load(pilot/'esperimento.json');names=load(raw/'serie.json')['cases']
@@ -142,7 +143,7 @@ def analyze(mode):
                         attivazioni=requests,miss_attivazioni=misses,HBM_pct=100*(1-misses/requests),miss_distinti_frame=sum(len(f['miss']) for f in fs),
                         byte_logici_letti_da_esperti_RAM=sum(int(SIZES[list(f['miss'])].sum()) for f in fs if f['miss'])),trasferimenti=dict(**counts,**totals))
     names5=names[1:6];new=names[6:]
-    out=dict(modo=mode,ora=run['fine'],binario=run['binario'],mappa=run['mappa'],kernel_down=run['shader'],kernel_gu=run['shader_gu'],
+    out=dict(modo=mode,esecuzione=label,ora=run['fine'],binario=run['binario'],mappa=run['mappa'],kernel_down=run['shader'],kernel_gu=run['shader_gu'],
              contesto=health['context_tokens'],cinque=summarize([rows[n] for n in names5]),inediti=summarize([rows[n] for n in new]),casi=rows,
              campioni_servizi_ok=len(samples),nessun_nuovo_OOM_o_pageout=True,swap_banco_B=0,
              test_python=load(raw/'val-python/verifica-python.json'),fonti={f:sha(raw/f) for f in ('motore.log','access.bin','m40.csv','prefill.tsv','risorse.json','manifest-lab.json','misure.json')})

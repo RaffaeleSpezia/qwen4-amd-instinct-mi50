@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 import subprocess as sp
 import sys
+from cartelle import label_for
 
 root=Path(__file__).resolve().parents[2]
-base='mtp-pool-diretto-q8-q51-intero-gu-probabilita-ordine-down-stabile-gate-'
 order=['off','cpu-gate','shadow','prefetch','m40-gate']
 here=Path(__file__).parent
 controls=('binario','mappa','kernel_gu','kernel_down','contesto')
@@ -14,7 +14,7 @@ with (root/'VULKAN-M40-GATE-BUILD/serie.lock').open('a') as lock:
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     baseline=None
     for mode in order:
-        folder=root.parent/'A'/(base+mode)
+        folder=root.parent/'A'/label_for(mode)
         if mode!='off' and not folder.exists():
             sp.run([sys.executable,here/'braccio.py',mode],check=True)
         if not (folder/'serie.json').is_file():

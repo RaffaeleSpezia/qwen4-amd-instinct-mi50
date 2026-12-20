@@ -9,6 +9,8 @@ import sys
 import threading
 import time
 
+from cartelle import label_for
+
 root=Path(__file__).resolve().parents[2]
 lab=root.parent
 legacy_path=lab/'esperimenti/m40-residenza/serie.py'
@@ -17,7 +19,7 @@ legacy=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(legacy)
 mode=sys.argv[1]
 assert mode in ('off','cpu-gate','shadow','prefetch','m40-gate')
-label='mtp-pool-diretto-q8-q51-intero-gu-probabilita-ordine-down-stabile-gate-'+mode
+label=label_for(mode)
 saved=lab/'A'/label
 assert not saved.exists() and legacy.gpu_free()
 assert not sp.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader']).strip()
@@ -42,7 +44,7 @@ with (ram/'worker.log').open('x') as log:
                 time.sleep(.2)
         monitor=threading.Thread(target=legacy.monitor,args=(label,ram,worker,stop)); monitor.start()
         sp.run([sys.executable,root/'ricette/pool-esclusivo.py','--stage','q8-q51','--pool-intero','--solo-gu',
-                '--profondita-probabilita','--scarta-sotto-dieci','--ordine-down','--prefill-stabile','--gate-m40',mode,'--traccia-gate',ram],check=True)
+                '--profondita-probabilita','--scarta-sotto-dieci','--ordine-down','--prefill-stabile','--gate-m40',mode,'--traccia-gate',ram,*(['--ripresa-gate'] if label.endswith('-r1') else [])],check=True)
     finally:
         stop.set()
         if monitor:monitor.join()

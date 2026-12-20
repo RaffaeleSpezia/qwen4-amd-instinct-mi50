@@ -1,0 +1,352 @@
+{
+  "contro": "off",
+  "braccio": "cpu-gate",
+  "cinque": {
+    "braccio_velocita": {
+      "mediana": 14.17842688541104,
+      "minimo": 13.440007221859009,
+      "massimo": 16.391340994626415,
+      "aggregata": 14.583943830572627,
+      "sopra_15": 2
+    },
+    "controllo_velocita": {
+      "mediana": 14.064748857586988,
+      "minimo": 13.308900278038692,
+      "massimo": 16.402208665587647,
+      "aggregata": 14.542100488393485,
+      "sopra_15": 2
+    },
+    "domande_identiche": 2,
+    "testi_identici": 5,
+    "miss_distinti_netti_evitati": null,
+    "piani_calcolati": 139,
+    "messaggi_ricevuti": 62,
+    "accodate": 4,
+    "pubblicate": 4,
+    "byte_pubblicati": 14336000,
+    "pronte_al_primo_uso": 4,
+    "vittime_nuovo_miss_entro_frame": {
+      "1": [
+        0,
+        4
+      ],
+      "4": [
+        0,
+        4
+      ],
+      "8": [
+        0,
+        4
+      ],
+      "16": [
+        0,
+        4
+      ],
+      "32": [
+        0,
+        4
+      ]
+    },
+    "MiB_promozioni_per_token_controllo": 26.668032936870993,
+    "MiB_staging_per_token_controllo": 31.118170173833487,
+    "HBM_percento_controllo": 80.72638014686598,
+    "MiB_promozioni_per_token_braccio": 26.51344922232388,
+    "MiB_staging_per_token_braccio": 31.146276303751147,
+    "HBM_percento_braccio": 80.7273983418871
+  },
+  "inediti": {
+    "braccio_velocita": {
+      "mediana": 16.594660409572278,
+      "minimo": 13.820840656978199,
+      "massimo": 19.368480162166357,
+      "aggregata": 14.48069401201319,
+      "sopra_15": 1
+    },
+    "controllo_velocita": {
+      "mediana": 16.556333911578818,
+      "minimo": 13.930220047863626,
+      "massimo": 19.182447775294012,
+      "aggregata": 14.564651926683952,
+      "sopra_15": 1
+    },
+    "domande_identiche": 2,
+    "testi_identici": 2,
+    "miss_distinti_netti_evitati": 54,
+    "piani_calcolati": 21,
+    "messaggi_ricevuti": 20,
+    "accodate": 10,
+    "pubblicate": 10,
+    "byte_pubblicati": 35840000,
+    "pronte_al_primo_uso": 10,
+    "vittime_nuovo_miss_entro_frame": {
+      "1": [
+        0,
+        10
+      ],
+      "4": [
+        0,
+        10
+      ],
+      "8": [
+        0,
+        10
+      ],
+      "16": [
+        1,
+        8
+      ],
+      "32": [
+        2,
+        4
+      ]
+    },
+    "MiB_promozioni_per_token_controllo": 28.36882175226591,
+    "MiB_staging_per_token_controllo": 71.64906344410875,
+    "HBM_percento_controllo": 75.58266488413548,
+    "MiB_promozioni_per_token_braccio": 28.554441087613263,
+    "MiB_staging_per_token_braccio": 71.58719033232629,
+    "HBM_percento_braccio": 75.60327540106952
+  },
+  "casi": {
+    "it-mele": {
+      "domanda_controllo": "c2d750e5ebadc74ed9cbe38f7f08ffb32962e3d214fe63958d2f8abffb6337a9",
+      "domanda_braccio": "c2d750e5ebadc74ed9cbe38f7f08ffb32962e3d214fe63958d2f8abffb6337a9",
+      "rotte_ordinate_integrali_identiche": true,
+      "insiemi_decode_controllo": "69ad019ba7e869036eec608983cfb449dd6b1201ef746da80616b651d5a973c9",
+      "insiemi_decode_braccio": "69ad019ba7e869036eec608983cfb449dd6b1201ef746da80616b651d5a973c9",
+      "domanda_identica": true,
+      "miss_distinti_netti_evitati": 0,
+      "prefissi": {
+        "prefisso_nativo": 122,
+        "token_controllo": 122,
+        "token_braccio": 122,
+        "testi_visibili_uguali": true,
+        "prefill": {
+          "posizioni": 92,
+          "gruppi": 4416,
+          "rank_identico": 4416,
+          "insieme_identico": 4416,
+          "prima_differenza_riga_layer": null
+        },
+        "decode": {
+          "posizioni": 122,
+          "gruppi": 5856,
+          "rank_identico": 5856,
+          "insieme_identico": 5856,
+          "prima_differenza_riga_layer": null
+        }
+      },
+      "testo_identico": true
+    },
+    "it-magazzino": {
+      "domanda_controllo": "9b746bf81dde0a3add6e7c464ae49d6f099542591526cfe8ac8f20560279754c",
+      "domanda_braccio": "29d1da27988ec5d7c60e2d8e83e28f2f1502314dd6060e39bfdc245892085065",
+      "rotte_ordinate_integrali_identiche": false,
+      "insiemi_decode_controllo": "645e566a8d8a3020972793a575750426ea19b6655ef5efa385b615b784c7983a",
+      "insiemi_decode_braccio": "e6d46f562c4c083866f971739b419b6a45baca4df05879519bc6e63270b8f766",
+      "domanda_identica": false,
+      "miss_distinti_netti_evitati": null,
+      "prefissi": {
+        "prefisso_nativo": 523,
+        "token_controllo": 523,
+        "token_braccio": 523,
+        "testi_visibili_uguali": true,
+        "prefill": {
+          "posizioni": 100,
+          "gruppi": 4800,
+          "rank_identico": 4800,
+          "insieme_identico": 4800,
+          "prima_differenza_riga_layer": null
+        },
+        "decode": {
+          "posizioni": 523,
+          "gruppi": 25104,
+          "rank_identico": 25104,
+          "insieme_identico": 25104,
+          "prima_differenza_riga_layer": null
+        }
+      },
+      "testo_identico": true
+    },
+    "val-acqua": {
+      "domanda_controllo": "33142df05ba8ce82243b68904d9e0f164c05cc171249adbf0b664ff8ab2f0367",
+      "domanda_braccio": "33142df05ba8ce82243b68904d9e0f164c05cc171249adbf0b664ff8ab2f0367",
+      "rotte_ordinate_integrali_identiche": true,
+      "insiemi_decode_controllo": "8eb495d805434d0bf4153488b739de295bde1bbf2ea72b3ceeb54dd5dc3579ae",
+      "insiemi_decode_braccio": "8eb495d805434d0bf4153488b739de295bde1bbf2ea72b3ceeb54dd5dc3579ae",
+      "domanda_identica": true,
+      "miss_distinti_netti_evitati": 45,
+      "prefissi": {
+        "prefisso_nativo": 334,
+        "token_controllo": 334,
+        "token_braccio": 334,
+        "testi_visibili_uguali": true,
+        "prefill": {
+          "posizioni": 101,
+          "gruppi": 4848,
+          "rank_identico": 4848,
+          "insieme_identico": 4848,
+          "prima_differenza_riga_layer": null
+        },
+        "decode": {
+          "posizioni": 334,
+          "gruppi": 16032,
+          "rank_identico": 16032,
+          "insieme_identico": 16032,
+          "prima_differenza_riga_layer": null
+        }
+      },
+      "testo_identico": true
+    },
+    "val-python": {
+      "domanda_controllo": "bbf92c2e8e3577e37adbd7ccf842ad70ed88407b15d89b8760d142ccfc0a5282",
+      "domanda_braccio": "f4dc13b586860fe0c880f6363d82f3483885800738fe7a472ffca2fa28e47506",
+      "rotte_ordinate_integrali_identiche": false,
+      "insiemi_decode_controllo": "d9e8a7f09ed50f2ded9a4e1c111d0a9455280c27410650443bae223c10ba3977",
+      "insiemi_decode_braccio": "17138e83dd7234117096cf2211a3aa995a945391a86c35dac945b666ede0edcb",
+      "domanda_identica": false,
+      "miss_distinti_netti_evitati": null,
+      "prefissi": {
+        "prefisso_nativo": 823,
+        "token_controllo": 823,
+        "token_braccio": 823,
+        "testi_visibili_uguali": true,
+        "prefill": {
+          "posizioni": 101,
+          "gruppi": 4848,
+          "rank_identico": 4848,
+          "insieme_identico": 4848,
+          "prima_differenza_riga_layer": null
+        },
+        "decode": {
+          "posizioni": 823,
+          "gruppi": 39504,
+          "rank_identico": 39504,
+          "insieme_identico": 39504,
+          "prima_differenza_riga_layer": null
+        }
+      },
+      "testo_identico": true
+    },
+    "val-richiamo": {
+      "domanda_controllo": "3b707121203d03f730592482d10c704dd229ff671432788ed7e6d30a628b02aa",
+      "domanda_braccio": "3b707121203d03f730592482d10c704dd229ff671432788ed7e6d30a628b02aa",
+      "rotte_ordinate_integrali_identiche": true,
+      "insiemi_decode_controllo": "85dfb1ac6051e8316af67c43af4e136122e00b610dcc99015ed3de7cf2088645",
+      "insiemi_decode_braccio": "85dfb1ac6051e8316af67c43af4e136122e00b610dcc99015ed3de7cf2088645",
+      "domanda_identica": true,
+      "miss_distinti_netti_evitati": 22,
+      "prefissi": {
+        "prefisso_nativo": 247,
+        "token_controllo": 247,
+        "token_braccio": 247,
+        "testi_visibili_uguali": true,
+        "prefill": {
+          "posizioni": 142,
+          "gruppi": 6816,
+          "rank_identico": 6816,
+          "insieme_identico": 6816,
+          "prima_differenza_riga_layer": null
+        },
+        "decode": {
+          "posizioni": 247,
+          "gruppi": 11856,
+          "rank_identico": 11856,
+          "insieme_identico": 11856,
+          "prima_differenza_riga_layer": null
+        }
+      },
+      "testo_identico": true
+    },
+    "val-verbale": {
+      "domanda_controllo": "93ba9ff1debec808b3029ce80cf37ebc363f3c46761ac4de063f52afde3561e4",
+      "domanda_braccio": "a6c2b2b00619328fe2894170f345a31e5d02689470bb8e2f4dbee5ebfc4e4b2c",
+      "rotte_ordinate_integrali_identiche": false,
+      "insiemi_decode_controllo": "49a28b3424dbe241a5fd116d305f130f1d2edc007e7055e7a0f172378a6d3430",
+      "insiemi_decode_braccio": "2450305b39a1cb240d938c26b67178b09700baf5e0484620360e5e2cfa4ed51c",
+      "domanda_identica": false,
+      "miss_distinti_netti_evitati": null,
+      "prefissi": {
+        "prefisso_nativo": 259,
+        "token_controllo": 259,
+        "token_braccio": 259,
+        "testi_visibili_uguali": true,
+        "prefill": {
+          "posizioni": 102,
+          "gruppi": 4896,
+          "rank_identico": 4896,
+          "insieme_identico": 4896,
+          "prima_differenza_riga_layer": null
+        },
+        "decode": {
+          "posizioni": 259,
+          "gruppi": 12432,
+          "rank_identico": 12432,
+          "insieme_identico": 12432,
+          "prima_differenza_riga_layer": null
+        }
+      },
+      "testo_identico": true
+    },
+    "nuovo-archivio": {
+      "domanda_controllo": "0102c50d05699f9b4dc854d9c382ea7efd94f1ed914af37d81ef421e15bce09b",
+      "domanda_braccio": "0102c50d05699f9b4dc854d9c382ea7efd94f1ed914af37d81ef421e15bce09b",
+      "rotte_ordinate_integrali_identiche": true,
+      "insiemi_decode_controllo": "3c517ae024d17110080a6c822fd3b02a3995971a77289f6cc68bca13e3364976",
+      "insiemi_decode_braccio": "3c517ae024d17110080a6c822fd3b02a3995971a77289f6cc68bca13e3364976",
+      "domanda_identica": true,
+      "miss_distinti_netti_evitati": -53,
+      "prefissi": {
+        "prefisso_nativo": 159,
+        "token_controllo": 159,
+        "token_braccio": 159,
+        "testi_visibili_uguali": true,
+        "prefill": {
+          "posizioni": 99,
+          "gruppi": 4752,
+          "rank_identico": 4752,
+          "insieme_identico": 4752,
+          "prima_differenza_riga_layer": null
+        },
+        "decode": {
+          "posizioni": 159,
+          "gruppi": 7632,
+          "rank_identico": 7632,
+          "insieme_identico": 7632,
+          "prima_differenza_riga_layer": null
+        }
+      },
+      "testo_identico": true
+    },
+    "nuovo-battello": {
+      "domanda_controllo": "b845b4817883d470e950d5bf716f7ae69f310b06dc1c89bc19f4e2d2582eb9a5",
+      "domanda_braccio": "b845b4817883d470e950d5bf716f7ae69f310b06dc1c89bc19f4e2d2582eb9a5",
+      "rotte_ordinate_integrali_identiche": true,
+      "insiemi_decode_controllo": "22d7394b9560c302cdf8d58e68e90a6b06bef6246ebd6b84114dcf7b6c3abe18",
+      "insiemi_decode_braccio": "22d7394b9560c302cdf8d58e68e90a6b06bef6246ebd6b84114dcf7b6c3abe18",
+      "domanda_identica": true,
+      "miss_distinti_netti_evitati": 107,
+      "prefissi": {
+        "prefisso_nativo": 172,
+        "token_controllo": 172,
+        "token_braccio": 172,
+        "testi_visibili_uguali": true,
+        "prefill": {
+          "posizioni": 106,
+          "gruppi": 5088,
+          "rank_identico": 5088,
+          "insieme_identico": 5088,
+          "prima_differenza_riga_layer": null
+        },
+        "decode": {
+          "posizioni": 172,
+          "gruppi": 8256,
+          "rank_identico": 8256,
+          "insieme_identico": 8256,
+          "prima_differenza_riga_layer": null
+        }
+      },
+      "testo_identico": true
+    }
+  }
+}
