@@ -1,6 +1,6 @@
 # Colibrì su AMD Instinct MI50: Vulkan e ROCm/HIP
 
-**Stato: 20 dicembre 2026, 18:27 CET. Registro preliminare e specifica di riproducibilità.**
+**Stato: 20 dicembre 2026, 18:37 CET. Registro preliminare e specifica di riproducibilità.**
 
 Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; una causa concreta è stata isolata su un operatore, ma la relativa correzione non è ancora verificata sul modello intero. Non è stato ancora validato un confronto di velocità a configurazione identica.
 
@@ -67,6 +67,10 @@ Snapshot successivo a banco fermo (GiB): MemTotal 168,85; MemAvailable 95,94; Me
 Duplicazione dati verificata: 46,4 GiB di pagine degli esperti nella cache file; il precedente pool HIP fissava 71,73 GiB includendo anche 5.953 esperti presenti in HBM. Il rilascio mirato delle copie file recuperabili del laboratorio ha aumentato MemFree da 16,54 a 63,36 GiB senza nuovo swap. Lettura diretta al caricamento: nuova sospensione per PSI memory full 6,12%, zero page-out. Tutti gli undici servizi e Astra attivi. Proposta in verifica: limitare il pool HIP agli esperti assenti da HBM, verificando collocazione NUMA; microtest 64 MiB/socket riuscito, prova intera ancora da eseguire. Non attribuire tutto il delta di RAM a una sola causa senza snapshot sincronizzato.
 
 Fonte: checkpoint di sola lettura della sessione Astra del 20/12/2026 alle 18:27 CET. Nessuna nuova velocità end-to-end con HIP.
+
+## HIP-04 — Caricamento con pool compatto (20/12/2026, checkpoint 18:37:09 CET)
+
+Avvio prova modello completo con patch FP32 e pool dei soli esperti assenti da HBM alle 18:34. Motore ancora in allocazione al checkpoint: 5.953 posti HBM (budget dichiarato dal motore 17,44 GB), 18.623 esperti RAM attesi, tetto pool 56 GiB. Conteggio byte definitivo e verifica residenza 24.576 esperti ancora mancanti. Cache file delle seconde copie esperti: 49.849.503.744 → 4.395.008 byte dopo rilascio mirato; registro allocazioni NUMA riporta blocchi da 267.264.000 byte sul nodo richiesto (locale e remoto). Memoria fisicamente libera locale 10.147.741.696 byte, remota 4.211.036.160 byte. PSI memoria full avg10 0,00%, pswpout globale invariato a 87.092 pagine dall'avvio. Snapshot parziale: non certifica stabilità del pool completo o equivalenza dei logit. Nessun forward terminato e nessun dato di throughput HIP/Vulkan comparabile. Commit locali, binari con impronte, log, ricette e patch risultano sul server; non verificato il pacchetto completo remoto. Fonte: checkpoint di sola lettura Astra delle 18:37 CET.
 
 ## Pacchetto riproducibile da completare con gli artefatti originali
 
