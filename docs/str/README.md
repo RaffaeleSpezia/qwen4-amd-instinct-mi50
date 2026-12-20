@@ -1,6 +1,10 @@
-# STR — Specialista Temporaneo Reversibile
+# S.T.R.O.N.Z.O.
+
+**Specialista Temporaneo Reversibile, Orientato alle Necessità, Zero Oblio**
 
 **Progetto sperimentale di Raffaele Spezia · 20 dicembre 2026 · stato: pianificato, non avviato.**
+
+Nella documentazione tecnica e nei percorsi del repository usiamo anche la sigla breve **STR**.
 
 ## Idea fondante
 
