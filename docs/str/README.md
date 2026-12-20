@@ -1,5 +1,9 @@
 # S.T.R.O.N.Z.O.
 
+![Grande Casco dal film Balle spaziali: fan art originale al computer del laboratorio](grande-casco.png)
+
+*Copertina: omaggio ironico generato per il progetto, ispirato a Grande Casco (Dark Helmet) di Balle spaziali (Spaceballs); immagine non ufficiale, nessuna affiliazione con il film. I diritti sul personaggio appartengono ai rispettivi titolari; non si rivendicano diritti sul personaggio.*
+
 **Specialista Temporaneo Reversibile, Orientato alle Necessità, Zero Oblio**
 
 **Progetto sperimentale di Raffaele Spezia · 20 dicembre 2026 · stato: pianificato, non avviato.**
