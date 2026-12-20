@@ -1,0 +1,597 @@
+{
+  "modello": "Qwen3.8-Flash-Next UD-Q4_K_XL",
+  "revisione_pesi": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+  "riferimento": "EVIDENZE-STAGING-Q8.json",
+  "braccio_Q8_Q51": {
+    "id": "VULKAN-MODELLO-Q8-Q51-INTERO",
+    "codice_client_originario": 1,
+    "sha256_rivalutazione": "e5feae63b18d5b1124eb66d313d32c21319d8d2f8b6a59918fd60cbac75ecf60",
+    "inizio": "2026-12-20T20:35:46.323721+01:00",
+    "fine": "2026-12-20T20:45:04.883940+01:00",
+    "binario_sha256": "a06b8b7a9340dcf5d68ac271c0717cd9fc9b49e0d1bf51e4933428bff23aa932",
+    "mappa_sha256": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444",
+    "shader_moe_sha256": "96397acc7ff7dcaa1de2ad4b2fbab2d0c3569e42c35a74a846e2226b0c24f279",
+    "shader_staging_sha256": "b557bfba52410cded47d0d7dbc2a2781a4f421d7758804371d27d9d76ba3a13d",
+    "kernel_staging_locale": "ca87125078222de1a2172ce275fb32795665e2bd",
+    "shader_usato_sha256": "e194f417738dd346c0d73e2316f7796248f68cca3b262a91ecf2bdc0c5ac5d47",
+    "patch_sha256": "b649bbcc9e404c09fd2fb089a8b1c9388b6d35c2cb8c79ea7a08ce662808504b",
+    "capienza_iniziale_verificata": 7671,
+    "riscaldamento_iniziale_pesi_s": 255.8,
+    "dispatch_staging": 53088,
+    "campioni_risorse": 1082,
+    "tutti_servizi_attivi": true,
+    "swap_banco_massimo": 0,
+    "delta_pageout": 0,
+    "delta_oom_kill": 0,
+    "casi": {
+      "it-magazzino": {
+        "visible_tps": 13.565842664757714,
+        "intervals": 140,
+        "seconds": 10.320037129997218,
+        "ttft": 6.850206116003392,
+        "first_visible": 21.871241916000145,
+        "client_p50_ms": 9.825395500229206,
+        "client_p95_ms": 225.42152899404755,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.3,
+        "acceptance_percent": 79.5,
+        "hbm_decode_percent_cumulative": 79.8,
+        "logical_q51_percent": 85.34423846662834,
+        "request_sha256": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb",
+        "answer_sha256": "48abc6dd7a191bd290c35c131ccacf0d85bc3a2d62e004bfddfe1b04b1800834",
+        "automatic_pass": true,
+        "token_nativi_totali": 336,
+        "sha256_id_compreso_ragionamento": "fd469b0b9c36e90532b711127a7dffcc31c1eaf99e8bb0b1cfa2e60f87deca44",
+        "sha256_traccia_routing": "f30f335fc4e1bffdaea3eea01a670cf09b94007bc7ca34598b635bc91ce0ccf5",
+        "criteri_automatici_tutto_il_testo": true
+      },
+      "val-acqua": {
+        "visible_tps": 13.231782867380259,
+        "intervals": 278,
+        "seconds": 21.01001828599692,
+        "ttft": 6.732286612997996,
+        "first_visible": 45.35701364400302,
+        "client_p50_ms": 11.981156501860823,
+        "client_p95_ms": 259.43639000615804,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.26,
+        "acceptance_percent": 72.5,
+        "hbm_decode_percent_cumulative": 84.1,
+        "logical_q51_percent": 84.00065978550099,
+        "request_sha256": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+        "answer_sha256": "83b4d9e500347e8bdac35af3e2c6125d96ba786543c1a2f078631e49bf7540ce",
+        "automatic_pass": true,
+        "token_nativi_totali": 774,
+        "sha256_id_compreso_ragionamento": "d2c6f7d7d56305a22f37c2c432247bedd23e12559a29e829cd25bd792e64c818",
+        "sha256_traccia_routing": "1c4782e1e4d3fb7d10952d121334886af51db0fffab41cf92f7e28406762561b",
+        "criteri_automatici_tutto_il_testo": true
+      },
+      "val-python": {
+        "visible_tps": 12.954910298276273,
+        "intervals": 418,
+        "seconds": 32.265757954002765,
+        "ttft": 7.290901391999796,
+        "first_visible": 38.14609258600103,
+        "client_p50_ms": 11.023279497749172,
+        "client_p95_ms": 233.8658399967244,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.3,
+        "acceptance_percent": 81.6,
+        "hbm_decode_percent_cumulative": 81.9,
+        "logical_q51_percent": 85.71637295357685,
+        "request_sha256": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03",
+        "answer_sha256": "8f5f67a5445791a77992143e91170924cd5cbc369f3ca0534aa956a4558faaa2",
+        "automatic_pass": true,
+        "token_nativi_totali": 771,
+        "sha256_id_compreso_ragionamento": "57c52a4ae7dfc019a789082c0eee68053f7b806d4606db137e5e0da40f48308a",
+        "sha256_traccia_routing": "ea1b6fada761c75a69bf41036737f989a45c257d94d28e9c9cf6a543e07e92fb",
+        "criteri_automatici_tutto_il_testo": true
+      },
+      "val-richiamo": {
+        "visible_tps": 14.926560561053162,
+        "intervals": 107,
+        "seconds": 7.168429697005195,
+        "ttft": 9.507973629006301,
+        "first_visible": 27.2252435670016,
+        "client_p50_ms": 11.543958993570413,
+        "client_p95_ms": 188.89922700327588,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.28,
+        "acceptance_percent": 69.6,
+        "hbm_decode_percent_cumulative": 82.2,
+        "logical_q51_percent": 85.13745889903372,
+        "request_sha256": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80",
+        "answer_sha256": "c168027b14bdcefcf13424855eca4b0c98c64110fc60b74e8a14bdb775a0f9f9",
+        "automatic_pass": true,
+        "token_nativi_totali": 313,
+        "sha256_id_compreso_ragionamento": "aa284d0193426e62a5d65a88b7bebea952ba7de1a582c1e7bbedc3d90bccf77c",
+        "sha256_traccia_routing": "b8e986bc6e7e875ca0097bfef378f350dbdd710e61888df64d0b6475859e05d1",
+        "criteri_automatici_tutto_il_testo": true
+      },
+      "val-verbale": {
+        "visible_tps": 13.024653560397345,
+        "intervals": 141,
+        "seconds": 10.825623832999554,
+        "ttft": 7.372297715002787,
+        "first_visible": 13.567176734002715,
+        "client_p50_ms": 11.56340099987574,
+        "client_p95_ms": 206.4386319980258,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.39,
+        "acceptance_percent": 70.4,
+        "hbm_decode_percent_cumulative": 82.5,
+        "logical_q51_percent": 83.08711034173476,
+        "request_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+        "answer_sha256": "384d4bac112bc0c429a653c53c9047145dc58fc3143be49d2fcd2544960a5db2",
+        "automatic_pass": false,
+        "token_nativi_totali": 229,
+        "sha256_id_compreso_ragionamento": "d23c116d3b20c4ad5cce6b88604e700f17a3d57e918eb23f9e885c7225c24b6a",
+        "sha256_traccia_routing": "2bb4671f469e95b143c0ff0bfde96402deae26fb3e275a27fb52a257779286b9",
+        "criteri_automatici_tutto_il_testo": false
+      }
+    },
+    "mediana": 13.231782867380259,
+    "minimo": 12.954910298276273,
+    "aggregata": 13.285963578400912,
+    "revisione_verbale": {
+      "fedelta_integrale_alla_fonte": false,
+      "informazioni_prive_di_riscontro": [],
+      "note": "Riporta correttamente il passaggio da martedì a venerdì e la partecipazione del pianista. Omette la sala verde.",
+      "omissioni": [
+        "Manca la sala verde, esplicitamente richiesta dalla fonte."
+      ]
+    },
+    "prove_python": {
+      "pepeo": "o",
+      "radar": "d",
+      "aabb": null,
+      "": null,
+      "aabccdez": "b",
+      "èèò": "ò"
+    },
+    "cicli_mtp_visibili": {
+      "status": "verificato",
+      "source_sha256": "18e3bcdd3e10cb216840c9f0dd82665f95d5413a866382ece7656cb5ac92da74",
+      "by_verify_rows": {
+        "1": {
+          "cycles": 8,
+          "native_intervals": 8,
+          "median_cycle_ms": 100.5427519994555,
+          "effective_tps": 9.018298719885784,
+          "avg_distinct_per_layer": 10.0,
+          "fraction_wall": 0.010963293432236607
+        },
+        "2": {
+          "cycles": 126,
+          "native_intervals": 243,
+          "median_cycle_ms": 146.9402224975056,
+          "effective_tps": 12.9710557877225,
+          "avg_distinct_per_layer": 16.344576719576718,
+          "fraction_wall": 0.2315296494434077
+        },
+        "3": {
+          "cycles": 185,
+          "native_intervals": 473,
+          "median_cycle_ms": 187.87263899866957,
+          "effective_tps": 13.353565590278459,
+          "avg_distinct_per_layer": 22.166554054054053,
+          "fraction_wall": 0.43776351677645337
+        },
+        "4": {
+          "cycles": 105,
+          "native_intervals": 347,
+          "median_cycle_ms": 244.4668630050728,
+          "effective_tps": 13.41230322091835,
+          "avg_distinct_per_layer": 27.72797619047619,
+          "fraction_wall": 0.3197435403479023
+        }
+      }
+    },
+    "fonti_sha256": {
+      "misure.json": "96541b0a029c65fac27e4fc70b3df584481ee2dfda887b4786c48ec6ad6b1a36",
+      "motore.log": "010a69d191f6219bcdde7bd820c1ed9bc299ff399aca482ff74b21b27aff35b1",
+      "manifest-lab.json": "54705f840204c5f9a0d72c12efa3adf3f665875757014d9b5f5ad61a4f79b29d",
+      "tokens.tsv": "388813b4725d3ea52335d117e6c4e67c643d466e43b275c00d55ee2fa9d550af",
+      "scelti.usage": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444"
+    },
+    "sha256_confronto_integrale": "b46d616e3dbac4ab6f8e99ed34a7ec69e7ed979404153bc4e9e81500ce276b32"
+  },
+  "appaiati_con_Q8": {
+    "it-magazzino": {
+      "identico_testo": true,
+      "identici_id_incluso_ragionamento": true,
+      "identica_traccia_routing": false,
+      "incremento_percento": -2.107994644367772
+    },
+    "val-acqua": {
+      "identico_testo": false,
+      "identici_id_incluso_ragionamento": false,
+      "identica_traccia_routing": false,
+      "incremento_percento": -1.946501360605546
+    },
+    "val-python": {
+      "identico_testo": false,
+      "identici_id_incluso_ragionamento": false,
+      "identica_traccia_routing": false,
+      "incremento_percento": -1.7982786586335453
+    },
+    "val-richiamo": {
+      "identico_testo": false,
+      "identici_id_incluso_ragionamento": false,
+      "identica_traccia_routing": false,
+      "incremento_percento": 10.050246781411065
+    },
+    "val-verbale": {
+      "identico_testo": false,
+      "identici_id_incluso_ragionamento": false,
+      "identica_traccia_routing": false,
+      "incremento_percento": -9.817415647215032
+    }
+  },
+  "limiti": "Una serie per braccio. Il campionamento può produrre sequenze e lunghezze differenti. La capienza iniziale e la mappa di riscaldamento sono verificate; manca un digest della tabella dei singoli posti HBM alla prima richiesta. Il traffico logico per formato e le percentuali HBM non sono contatori di byte fisici sul PCIe.",
+  "microbenchmark": {
+    "q4-q51-q8": {
+      "residenza": {
+        "0": {
+          "uscita_sha256": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+          "mediana_us": 836.1389,
+          "campioni_us": [
+            1505.668,
+            855.4476,
+            772.6114,
+            836.1389,
+            825.07
+          ]
+        },
+        "4": {
+          "uscita_sha256": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+          "mediana_us": 2164.5551,
+          "campioni_us": [
+            2299.9364,
+            2173.0561,
+            2137.7269,
+            2164.5551,
+            2136.4949
+          ]
+        }
+      },
+      "descrittori": []
+    },
+    "q4-q51-q8-q51": {
+      "residenza": {
+        "0": {
+          "uscita_sha256": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+          "mediana_us": 839.9509,
+          "campioni_us": [
+            1500.9592,
+            839.9509,
+            841.7471,
+            836.653,
+            832.3997
+          ]
+        },
+        "4": {
+          "uscita_sha256": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+          "mediana_us": 1934.7258,
+          "campioni_us": [
+            2056.943,
+            1888.4202,
+            1934.0236,
+            1946.1884,
+            1934.7258
+          ]
+        }
+      },
+      "descrittori": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "12",
+          "12288000",
+          "12288000"
+        ]
+      ]
+    },
+    "q4-q8-q8-q51": {
+      "residenza": {
+        "0": {
+          "uscita_sha256": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268",
+          "mediana_us": 638.6192,
+          "campioni_us": [
+            1117.9865,
+            642.21,
+            632.5489,
+            631.5028,
+            638.6192
+          ]
+        },
+        "4": {
+          "uscita_sha256": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268",
+          "mediana_us": 1844.557,
+          "campioni_us": [
+            2026.6326,
+            1789.0592,
+            1833.7143,
+            1847.5722,
+            1844.557
+          ]
+        }
+      },
+      "descrittori": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "12",
+          "14336000",
+          "14336000"
+        ]
+      ]
+    },
+    "q5-q8-q8-q51": {
+      "residenza": {
+        "0": {
+          "uscita_sha256": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6",
+          "mediana_us": 660.9834,
+          "campioni_us": [
+            1144.2793,
+            657.806,
+            656.0597,
+            660.9834,
+            661.7859
+          ]
+        },
+        "4": {
+          "uscita_sha256": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6",
+          "mediana_us": 2113.2915,
+          "campioni_us": [
+            2235.4805,
+            2057.0671,
+            2091.6201,
+            2113.2915,
+            2121.3821
+          ]
+        }
+      },
+      "descrittori": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "12",
+          "15974400",
+          "15974400"
+        ]
+      ]
+    }
+  },
+  "profilo_tempi_gpu_us_per_chiamata": {
+    "q4-q51-q8": {
+      "0": [
+        {
+          "round": 0,
+          "totale_us": 1350.0,
+          "fasi_us": {
+            "expert gate-up layers down Q5_1": 437.5,
+            "expert down Q5_1": 900.0,
+            "expert rank sum": 25.0
+          }
+        },
+        {
+          "round": 1,
+          "totale_us": 750.0,
+          "fasi_us": {
+            "expert gate-up layers down Q5_1": 250.0,
+            "expert down Q5_1": 487.5,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 2,
+          "totale_us": 737.5,
+          "fasi_us": {
+            "expert gate-up layers down Q5_1": 237.5,
+            "expert down Q5_1": 487.5,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 3,
+          "totale_us": 750.0,
+          "fasi_us": {
+            "expert gate-up layers down Q5_1": 237.5,
+            "expert down Q5_1": 487.5,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 4,
+          "totale_us": 737.5,
+          "fasi_us": {
+            "expert gate-up layers down Q5_1": 237.5,
+            "expert down Q5_1": 487.5,
+            "expert rank sum": 12.5
+          }
+        }
+      ],
+      "4": [
+        {
+          "round": 0,
+          "totale_us": 2150.0,
+          "fasi_us": {
+            "expert gate-up layers down Q5_1": 1275.0,
+            "expert down Q5_1": 875.0,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 1,
+          "totale_us": 2087.5,
+          "fasi_us": {
+            "expert gate-up layers down Q5_1": 1262.5,
+            "expert down Q5_1": 812.5,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 2,
+          "totale_us": 2075.0,
+          "fasi_us": {
+            "expert gate-up layers down Q5_1": 1262.5,
+            "expert down Q5_1": 800.0,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 3,
+          "totale_us": 2075.0,
+          "fasi_us": {
+            "expert gate-up layers down Q5_1": 1250.0,
+            "expert down Q5_1": 812.5,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 4,
+          "totale_us": 2062.5,
+          "fasi_us": {
+            "expert gate-up layers down Q5_1": 1237.5,
+            "expert down Q5_1": 800.0,
+            "expert rank sum": 12.5
+          }
+        }
+      ]
+    },
+    "q4-q51-q8-q51": {
+      "0": [
+        {
+          "round": 0,
+          "totale_us": 1375.0,
+          "fasi_us": {
+            "copy": 0.0,
+            "route": 12.5,
+            "expert gate-up layers down Q5_1": 450.0,
+            "expert down Q5_1": 887.5,
+            "expert rank sum": 25.0
+          }
+        },
+        {
+          "round": 1,
+          "totale_us": 750.0,
+          "fasi_us": {
+            "copy": 0.0,
+            "route": 12.5,
+            "expert gate-up layers down Q5_1": 237.5,
+            "expert down Q5_1": 487.5,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 2,
+          "totale_us": 750.0,
+          "fasi_us": {
+            "copy": 0.0,
+            "route": 12.5,
+            "expert gate-up layers down Q5_1": 237.5,
+            "expert down Q5_1": 487.5,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 3,
+          "totale_us": 750.0,
+          "fasi_us": {
+            "copy": 0.0,
+            "route": 12.5,
+            "expert gate-up layers down Q5_1": 237.5,
+            "expert down Q5_1": 487.5,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 4,
+          "totale_us": 750.0,
+          "fasi_us": {
+            "copy": 0.0,
+            "route": 12.5,
+            "expert gate-up layers down Q5_1": 237.5,
+            "expert down Q5_1": 487.5,
+            "expert rank sum": 12.5
+          }
+        }
+      ],
+      "4": [
+        {
+          "round": 0,
+          "totale_us": 1962.5,
+          "fasi_us": {
+            "copy": 1100.0,
+            "route": 12.5,
+            "expert gate-up layers down Q5_1": 287.5,
+            "expert down Q5_1": 550.0,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 1,
+          "totale_us": 1850.0,
+          "fasi_us": {
+            "copy": 1100.0,
+            "route": 12.5,
+            "expert gate-up layers down Q5_1": 237.5,
+            "expert down Q5_1": 487.5,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 2,
+          "totale_us": 1837.5,
+          "fasi_us": {
+            "copy": 1087.5,
+            "route": 12.5,
+            "expert gate-up layers down Q5_1": 237.5,
+            "expert down Q5_1": 487.5,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 3,
+          "totale_us": 1850.0,
+          "fasi_us": {
+            "copy": 1100.0,
+            "route": 12.5,
+            "expert gate-up layers down Q5_1": 237.5,
+            "expert down Q5_1": 487.5,
+            "expert rank sum": 12.5
+          }
+        },
+        {
+          "round": 4,
+          "totale_us": 1837.5,
+          "fasi_us": {
+            "copy": 1100.0,
+            "route": 12.5,
+            "expert gate-up layers down Q5_1": 237.5,
+            "expert down Q5_1": 487.5,
+            "expert rank sum": 12.5
+          }
+        }
+      ]
+    }
+  },
+  "profilo_limiti": "Tre righe, otto chiamate per lotto e cinque lotti per residenza. Timestamp sul dispositivo dopo ogni operatore. I tempi delle fasi sovrapposte possono essere attribuiti in modo diseguale; non sommare mediane di fasi diverse. La sonda legge gli intervalli stampati dal motore a risoluzione di 0,1 ms per lotto.",
+  "sha256_profilo": "9d3d405d630a7368d12c0b6cd8b693437994473cda64c919371a4257855271dc"
+}

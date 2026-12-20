@@ -1,6 +1,6 @@
 # Colibrì su AMD Instinct MI50: Vulkan e ROCm/HIP
 
-**Stato: 20 dicembre 2026, 20:08 CET. Registro preliminare e specifica di riproducibilità.**
+**Stato: 20 dicembre 2026, 20:48 CET. Registro preliminare e specifica di riproducibilità.**
 
 Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; sono state isolate due fonti concrete di divergenza (attivazioni MoE e router), e le verifiche successive documentano 755 insiemi di esperti concordi su 768 sulla fixture del modello intero (HIP-07). Il pool compatto GTT ha permesso di completare due forward con la correzione delle attivazioni. Non è stato ancora validato un confronto di velocità a configurazione identica.
 
@@ -159,6 +159,14 @@ Sul magazzino coincidono tutti i 336 token generati, ragionamento compreso. Gli 
 Il validatore del banco aveva cercato le parole richieste soltanto negli ultimi 600 caratteri del verbale di controllo. La rivalutazione degli stessi stream completi supera i controlli funzionali in entrambi i bracci. La revisione rispetto alla fonte rileva un’aggiunta in entrambi i verbali: la sala verde viene definita «nuovo luogo», mentre la fonte precisa soltanto la sala. Conservati il giudizio automatico originario e le due revisioni. Le due funzioni Python superano sei chiamate ciascuna.
 
 Una serie per braccio, in sequenza. La capienza iniziale e l’impronta della mappa coincidono. La velocità di 15 token/s sostenuti con qualità verificata resta da dimostrare. Le misure per prompt includono intervalli, secondi, TTFT, latenze p50/p95, accettazione MTP e impronte degli input e dei risultati. [Evidenze delle due serie e limiti](EVIDENZE-STAGING-Q8.json)
+
+### Estensione ai 43 layer con down Q5_1 (20:48 CET)
+
+Con lo stesso pool, lo stesso scratch e una sola MI50, estendere la copia ai 43 layer rimanenti porta la mediana da **13,56 a 13,23 token/s visibili**. Il minimo scende da 13,19 a 12,95. La velocità diminuisce su quattro prompt. Sul richiamo aumenta da 13,56 a 14,93. Sul magazzino entrambi i bracci generano gli stessi 336 token, inclusi quelli di ragionamento; i 140 intervalli visibili richiedono 10,102 s con i soli Q8 e 10,320 s con l’estensione. Le tracce interne del routing differiscono.
+
+Nel verbale della variante estesa manca la sala verde, presente nella fonte. Il controllo integrale lo rileva. Il caso è conservato insieme alle cinque risposte complete e all’esito negativo. Le sei chiamate alla funzione Python riescono. Durante tutte le richieste i contatori fisici di lettura del processo e dei dispositivi del banco restano a zero. Nei 1.082 campioni tutti gli undici servizi risultano attivi. Zero nuovi OOM e page-out.
+
+Sull’operatore Q4_K/Q5_1 isolato, con tre righe e quattro esperti assenti dalla HBM, l’estensione riduce il tempo mediano da 2,165 a 1,935 ms con le stesse uscite. I timestamp GPU di una sonda separata attribuiscono circa 1,10 ms alle copie, 0,238 ms a gate/up e 0,488 ms a down. Con lettura diretta dalla RAM gate/up impiega 1,263 ms e down 0,813 ms. Sono mediane di cinque lotti; il profilo riguarda una specifica distribuzione dei miss. Il vantaggio locale non si riproduce nella mediana delle risposte. La variante estesa è scartata. [Prove per prompt, controesempio e misure dei kernel](EVIDENZE-STAGING-MISTO.json)
 
 ## Pacchetto riproducibile da completare con gli artefatti originali
 
