@@ -1,6 +1,6 @@
 # Colibrì su AMD Instinct MI50: Vulkan e ROCm/HIP
 
-**Stato: 20 dicembre 2026, 21:51 CET. Registro preliminare e specifica di riproducibilità.**
+**Stato: 20 dicembre 2026, 22:06 CET. Registro preliminare e specifica di riproducibilità.**
 
 Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; sono state isolate due fonti concrete di divergenza (attivazioni MoE e router), e le verifiche successive documentano 755 insiemi di esperti concordi su 768 sulla fixture del modello intero (HIP-07). Il pool compatto GTT ha permesso di completare due forward con la correzione delle attivazioni. Non è stato ancora validato un confronto di velocità a configurazione identica.
 
@@ -234,9 +234,31 @@ Sul magazzino coincidono tutti i 526 token generati, ragionamento incluso. Gli s
 
 Il processo e i dispositivi del banco registrano zero byte letti nelle sei richieste, incluso il riscaldamento. Nei 1.016 campioni tutti gli undici servizi risultano attivi, con zero swap del banco e nessun nuovo OOM o page-out. Nel controllo finale Astra è attiva e la MI50 è libera. M40 inattiva nella serie. Il risultato resta sperimentale.
 
+### Seme effettivo e selezioni degli esperti
+
+Il gateway Qwen38 riceve `seed=42` nel corpo della richiesta. Il registro del backend disattiva l’inoltro di quel campo. L’eseguibile inizializza il generatore con `SEED=42` all’avvio del processo. Dopo una risposta di lunghezza diversa, anche la posizione nella sequenza dei numeri casuali può differire. Il confronto sui cinque prompt misura il servizio completo. [Verifica sul codice del gateway e sui token ricevuti](EVIDENZE-SEME-E-ROTTE.json)
+
+Sul magazzino i due bracci generano gli stessi 526 token. Escludendo le proposte speculative non emesse, coincidono tutti i dieci ID degli esperti, nello stesso ordine, per 25.200 combinazioni di posizione e layer. Sull’acqua il prefisso comune è di 64 token, ma su 3.072 combinazioni coincidono soltanto 2.332 insiemi di esperti. La prima differenza nell’ordine compare al layer 12 sulla prima posizione di decode. Il fenomeno precede la prima differenza nel testo. Dopo il magazzino i contatori cumulativi indicano 5.900 e 5.934 promozioni nei due bracci. La distribuzione effettiva dei pesi al prefill e i logit per layer restano da confrontare per attribuire la causa.
+
 ### Riuso delle copie gate/up fra verifiche
 
-Una cache sperimentale di 604,7 MiB conserva otto coppie gate/up per ciascuno dei 43 layer Q5_1. La fixture sul dispositivo esercita una collisione fra esperti. Alla prima lettura copia 7.372.800 byte. Ripetendo la stessa rotta scende a 1.843.200 byte. Al cambio delle sorgenti di due esperti copia 5.529.600 byte e verifica tutte le uscite bit per bit anche dopo il ripristino. Sul singolo operatore la mediana con quattro esperti RAM passa da 1,934 a 1,562 ms. Un replay statico sulle rotte visibili storiche, addebitando i 604,7 MiB al medesimo budget HBM, stima dal 5,5% al 16,9% di payload di copia in meno e dall’1,9% al 4,2% di utilizzi in più del down Q5_1 in RAM. La misura del modello completo serve a quantificare il saldo fra questi effetti. [Fixture e replay](EVIDENZE-RIUSO-GATE-UP.json)
+Una cache sperimentale di 604,7 MiB conserva otto coppie gate/up per ciascuno dei 43 layer Q5_1. La fixture sul dispositivo esercita una collisione fra esperti. Alla prima lettura copia 7.372.800 byte. Ripetendo la stessa rotta scende a 1.843.200 byte. Al cambio delle sorgenti di due esperti copia 5.529.600 byte e verifica tutte le uscite bit per bit anche dopo il ripristino. Sul singolo operatore la mediana con quattro esperti RAM passa da 1,934 a 1,562 ms. Un replay statico sulle rotte visibili storiche, addebitando i 604,7 MiB al medesimo budget HBM, stima dal 5,5% al 16,9% di payload di copia in meno e dall’1,9% al 4,2% di utilizzi in più del down Q5_1 in RAM. Il confronto sul modello completo riportato sotto misura il saldo fra questi effetti. [Fixture e replay](EVIDENZE-RIUSO-GATE-UP.json)
+
+### Cache gate/up sul modello completo
+
+Con lo stesso shader down e la stessa politica MTP, la cache aggiuntiva porta la capienza del tier principale da 7.671 a 7.470 esperti. Il confronto include il costo di questa riduzione. [Misure complete della cache](EVIDENZE-CACHE-GU-MODELLO.json) · [Patch sperimentale](patches/cache-gate-up.diff)
+
+| Risposta | Ordine down, token/s visibili | Con cache aggiuntiva, token/s visibili |
+|---|---:|---:|
+| Magazzino | 15,44 | 15,79 |
+| Divisione dell’acqua | 16,00 | 16,13 |
+| Funzione Python | 15,40 | 14,22 |
+| Richiamo | 14,76 | 14,69 |
+| Verbale | 13,17 | 13,69 |
+| **Mediana** | **15,40** | **14,69** |
+| Aggregata | 14,91 | 14,75 |
+
+La cache migliora il prompt più lento e peggiora la mediana. Con la cache, tutte le risposte arrivano alla fine naturale e il codice supera sei chiamate. Il verbale attribuisce al coro un voto unanime e un cambio di sede. Nessun testo completo coincide fra questi due bracci. I contatori fisici del processo e dei dispositivi indicano zero byte letti nelle sei richieste, con zero swap del banco, zero nuovi OOM/page-out e tutti i servizi attivi nei 979 campioni. La cache rimane sperimentale. Il riferimento di velocità conserva l’ordine down e 7.671 posti. La fedeltà della configurazione e il traguardo di cinque risposte sopra soglia rimangono aperti.
 
 ## Pacchetto riproducibile da completare con gli artefatti originali
 

@@ -1,0 +1,129 @@
+{
+  "seme": {
+    "serie": [
+      "mtp-pool-diretto-q8-q51-intero-gu-probabilita",
+      "mtp-pool-diretto-q8-q51-intero-gu-probabilita-ordine-down"
+    ],
+    "seed_in_richiesta": 42,
+    "seed_ambiente_motore": 42,
+    "seed_per_richiesta_supportato": false,
+    "valore_per_motore": null,
+    "fonte": {
+      "family_registry.py": "97e81a7e1febef1d9c5a0a9b29ef15deb6f13e4b91466312d1dc8a9ef64fab9e",
+      "openai_server.py": "783726cf80e5881fc4697995ffcf3b69fe78ed1c75244d7db991553293122baf",
+      "qwen38.c": "e9639b59f9efe9ba2c21b9647c3070f24c1d3032e03a72b92a5420ae3e494526"
+    },
+    "casi": {
+      "it-mele": {
+        "token_controllo": 122,
+        "token_candidato": 122,
+        "prefisso_comune_nativo": 122,
+        "identici": true
+      },
+      "it-magazzino": {
+        "token_controllo": 526,
+        "token_candidato": 526,
+        "prefisso_comune_nativo": 526,
+        "identici": true
+      },
+      "val-acqua": {
+        "token_controllo": 581,
+        "token_candidato": 339,
+        "prefisso_comune_nativo": 64,
+        "identici": false
+      },
+      "val-python": {
+        "token_controllo": 551,
+        "token_candidato": 580,
+        "prefisso_comune_nativo": 62,
+        "identici": false
+      },
+      "val-richiamo": {
+        "token_controllo": 296,
+        "token_candidato": 309,
+        "prefisso_comune_nativo": 4,
+        "identici": false
+      },
+      "val-verbale": {
+        "token_controllo": 315,
+        "token_candidato": 362,
+        "prefisso_comune_nativo": 8,
+        "identici": false
+      }
+    },
+    "conclusione": "Il motore inizializza il generatore al lancio. La richiesta contiene seed ma il gateway Qwen38 non lo inoltra. Le sequenze possono divergere e consumare numeri casuali in quantità diverse, anche con lo stesso ordine dei prompt. La prova misura il servizio completo. Non isola il tempo del kernel a parità di sequenza in tutti i casi."
+  },
+  "selezioni": {
+    "serie": [
+      "mtp-pool-diretto-q8-q51-intero-gu-probabilita",
+      "mtp-pool-diretto-q8-q51-intero-gu-probabilita-ordine-down"
+    ],
+    "casi": {
+      "it-mele": {
+        "posizioni": 121,
+        "gruppi": 5808,
+        "rank_identico": 5808,
+        "set_identico": 5808,
+        "prima_differenza_rank": null
+      },
+      "it-magazzino": {
+        "posizioni": 525,
+        "gruppi": 25200,
+        "rank_identico": 25200,
+        "set_identico": 25200,
+        "prima_differenza_rank": null
+      },
+      "val-acqua": {
+        "posizioni": 64,
+        "gruppi": 3072,
+        "rank_identico": 1321,
+        "set_identico": 2332,
+        "prima_differenza_rank": {
+          "posizione_token_input": 1,
+          "layer": 12
+        }
+      },
+      "val-python": {
+        "posizioni": 62,
+        "gruppi": 2976,
+        "rank_identico": 1188,
+        "set_identico": 2162,
+        "prima_differenza_rank": {
+          "posizione_token_input": 1,
+          "layer": 8
+        }
+      },
+      "val-richiamo": {
+        "posizioni": 4,
+        "gruppi": 192,
+        "rank_identico": 125,
+        "set_identico": 173,
+        "prima_differenza_rank": {
+          "posizione_token_input": 1,
+          "layer": 13
+        }
+      },
+      "val-verbale": {
+        "posizioni": 8,
+        "gruppi": 384,
+        "rank_identico": 205,
+        "set_identico": 338,
+        "prima_differenza_rank": {
+          "posizione_token_input": 1,
+          "layer": 3
+        }
+      }
+    },
+    "metodo": "Per ogni forward, dopo il token iniziale da prefill, si conservano le prime n righe dei 48 layer del tronco, dove n è il numero di token nativi successivi emessi nello stesso burst. L’allineamento deve coincidere con soglie inter-burst di 20, 40 e 65 ms. Si confrontano solo posizioni con la stessa storia di input e si esclude il forward finale di solo EOS. Confronti degli ID nell’ordine restituito e come insiemi, senza equiparare gli ID ai pesi di routing o ai logit.",
+    "fonti": {
+      "mtp-pool-diretto-q8-q51-intero-gu-probabilita": {
+        "rotte.bin": "29f45dcf9badf8406e4e2ecaba578837fd7a6d334b6af2862f48736e67d83dd8",
+        "tokens.tsv": "93a7ef4a4f569ba84ac4d86de132ca2f7bd51d4da27b19bc58b2375b2a09f5b2"
+      },
+      "mtp-pool-diretto-q8-q51-intero-gu-probabilita-ordine-down": {
+        "rotte.bin": "6253e0b4885adb4c529961a590cefb64c02f4ab9b3717fe50724524e82cf8320",
+        "tokens.tsv": "bebe80082a6bfac8ba8676baa1649a5153d1a300d65d9502729c1708bf904f36"
+      }
+    }
+  }
+}
