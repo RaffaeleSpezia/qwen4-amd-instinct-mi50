@@ -1,6 +1,6 @@
 # Colibrì su AMD Instinct MI50: Vulkan e ROCm/HIP
 
-**Stato: 20 dicembre 2026, 21:02 CET. Registro preliminare e specifica di riproducibilità.**
+**Stato: 20 dicembre 2026, 21:18 CET. Registro preliminare e specifica di riproducibilità.**
 
 Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; sono state isolate due fonti concrete di divergenza (attivazioni MoE e router), e le verifiche successive documentano 755 insiemi di esperti concordi su 768 sulla fixture del modello intero (HIP-07). Il pool compatto GTT ha permesso di completare due forward con la correzione delle attivazioni. Non è stato ancora validato un confronto di velocità a configurazione identica.
 
@@ -185,6 +185,30 @@ Sui 43 layer con down Q5_1 questa variante sposta in HBM soltanto gate e up degl
 Sul magazzino i 336 token generati coincidono, ragionamento compreso. Il tempo dei 140 intervalli visibili scende da 10,320 a 9,840 secondi. Negli altri quattro casi i testi differiscono. L’acqua supera i 15 token/s su 184 intervalli in 12,007 secondi. La funzione Python supera sei chiamate. Il verbale cita il voto unanime e il cambio di sede senza riscontro nella fonte. I sei turni, incluso il riscaldamento, registrano zero byte di letture fisiche. Nei 972 campioni tutti gli undici servizi risultano attivi, con zero swap del banco e nessun nuovo OOM o page-out.
 
 Nei 392 cicli MTP interamente compresi nel testo visibile, il motore verifica 1.046 posizioni ed emette 907 token in 64,419 secondi. A quelle stesse durate e con tutte le posizioni accettate, il quoziente teorico sarebbe 16,24 token/s. La velocità effettiva di questi cicli è 14,08 token/s. Una serie per configurazione. [Evidenze, impronte, tempi e limiti](EVIDENZE-STAGING-GATE-UP.json) · [Modifica dello shader sulla base mista](patches/gate-up-q51.diff)
+
+### Scelta della profondità MTP sulla probabilità delle proposte
+
+Il processo di controllo usava la profondità automatica. La variante usa `Q38_MTP_DRAFTS=3` e `Q38_MTP_PSTEP=1`, verificati nel processo del motore. Pesatura, router, verifica dei token, configurazione di memoria, eseguibile e shader sono quelli della serie gate/up. Le cinque richieste hanno le stesse impronte. I cinque testi prodotti differiscono tra le due serie.
+
+| Risposta | Profondità automatica, token/s visibili | Profondità per probabilità, token/s visibili |
+|---|---:|---:|
+| Magazzino | 14,23 | 15,14 |
+| Divisione dell’acqua | 15,32 | 14,74 |
+| Funzione Python | 13,57 | 14,10 |
+| Richiamo | 14,68 | 14,72 |
+| Verbale | 13,75 | 13,18 |
+| **Mediana** | **14,23** | **14,72** |
+| Aggregata | 14,14 | 14,25 |
+
+La variante guadagna il 3,45% sulla mediana e lo 0,78% sull’aggregata. Il minimo scende a 13,18 token/s. La mediana del tempo dalla richiesta al primo testo visibile cresce da 21,25 a 29,59 secondi. Comprende prefill e ragionamento e le risposte hanno lunghezze differenti. Magazzino conclude con 278 pezzi e la funzione Python supera tutte e sei le chiamate. Il verbale attribuisce nuovamente al coro una decisione unanime e aggiunge un giudizio sul ruolo del pianista privo di riscontro. Una serie per politica. Il prompt di richiamo contiene 142 token compreso il template. Il contesto configurato è 262.144 e il richiamo lungo resta da qualificare.
+
+I contatori del processo e dei dispositivi del banco indicano zero byte letti nelle sei richieste di ciascuna serie, compreso il riscaldamento. Tutti gli undici servizi risultano attivi nei 1.038 campioni della variante, con zero swap del banco e nessun nuovo OOM o page-out. Le 332 verifiche MTP interamente comprese nei tratti visibili emettono 949 token su 1.097 posizioni in 67,139 secondi. Il rapporto misurato è 14,13 token/s su questa finestra. Rimane aperto l’obiettivo di 15 su tutti e cinque i casi con fedeltà alla fonte. [Dati A/B e controlli](EVIDENZE-PROFONDITA-MTP.json)
+
+**Riproduzione dei due shader.** Da una directory temporanea vuota, la base della variante mista e la modifica gate/up ricostruiscono entrambi i moduli SPIR-V con gli stessi byte dei benchmark. Con shaderc v2026.4, `bash docs/colibri/patches/verifica-shader.sh` verifica i due SHA-256. La prova copre il componente di pianificazione delle copie. Il runner completo richiede anche le patch precedenti. [Script verificato](patches/verifica-shader.sh) · [Base dello shader misto](patches/base-shader-misto.diff)
+
+### Griglia Vulkan delle copie gate/up · prova isolata
+
+Per tre righe e dieci esperti per riga, compattare i descrittori Q5_1 riduce da 450 a 240 i gruppi di lavoro lanciati per il trasferimento. Con quattro esperti assenti dalla HBM, entrambe le versioni copiano 7.372.800 byte. Le mediane del singolo operatore sono 1,744 ms per il controllo e 1,747 ms per la griglia compatta, su cinque lotti per condizione. Con tutti gli esperti in HBM sono 0,850 e 0,846 ms. Le uscite coincidono bit per bit nei tre formati verificati. Il risparmio di gruppi non ha migliorato il caso con quattro trasferimenti. Questa variante rimane un risultato di laboratorio. Il registro conserva anche un avvio fallito e il primo controllo incompleto dei descrittori. [Patch isolata](patches/griglia-gate-up.diff) · [Dati e limiti](EVIDENZE-PROFONDITA-MTP.json)
 
 ## Pacchetto riproducibile da completare con gli artefatti originali
 

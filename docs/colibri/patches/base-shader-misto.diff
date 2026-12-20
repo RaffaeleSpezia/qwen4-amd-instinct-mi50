@@ -1,0 +1,44 @@
+diff --git a/c/shaders/chain_flash_q8_stage.comp b/c/shaders/chain_flash_q8_stage.comp
+new file mode 100644
+index 0000000..e6ce835
+--- /dev/null
++++ b/c/shaders/chain_flash_q8_stage.comp
+@@ -0,0 +1,38 @@
++#version 450
++// One group per actual routed pair. Duplicate pairs use the first pair's copy.
++layout(local_size_x=32) in;
++layout(binding=0,std430) readonly buffer Ids { int ids[]; };
++layout(binding=1,std430) readonly buffer Source { uint src[]; };
++layout(binding=2,std430) writeonly buffer Table { uint chosen[]; };
++layout(binding=3,std430) writeonly buffer Regions { uvec4 regions[]; };
++layout(push_constant) uniform Push { int pairs,K,i_off,i_row,t_off,E; uint arena_lo,arena_hi,gate_words,down_words; } p;
++
++int expert(int j){ return ids[p.i_off+(j/p.K)*p.i_row+j%p.K]; }
++void main(){
++    int j=int(gl_WorkGroupID.x), e=expert(j);
++    uint lane=gl_LocalInvocationID.x;
++    bool owner=e>=0 && e<p.E;
++    for(int h=0;h<j && owner;h++) if(expert(h)==e)owner=false;
++    uint safe=uint(clamp(e,0,p.E-1)),base=32u*(uint(p.t_off)+safe);
++    bool fetch=owner && src[base+18u]!=0u && src[base+21u]==1u &&
++#ifdef COLI_FLASH_STAGE_MIXED
++        src[base+12u]==(p.gate_words==281600u ? 113u : 112u) &&
++        src[base+15u]==(p.down_words==435200u ? 108u : 107u) &&
++#else
++        (src[base+12u]==112u || src[base+12u]==113u) && src[base+15u]==108u &&
++#endif
++        src[base+13u]*640u==p.gate_words && src[base+16u]*2560u==p.down_words;
++    uint start=uint(j)*(2u*p.gate_words+p.down_words);
++    if(lane<3u){
++        uint off=start+lane*p.gate_words, words=lane==2u?p.down_words:p.gate_words;
++        regions[uint(j)*3u+lane]=fetch?uvec4(src[base+4u*lane],src[base+4u*lane+1u],off,words):uvec4(0u);
++    }
++    if(!owner)return;
++    uint val=src[base+lane];
++    if(fetch && lane<12u){
++        uint off=(start+(lane/4u)*p.gate_words)*4u,lo=p.arena_lo+off;
++        val=(lane&1u)==0u?lo:p.arena_hi+uint(lo<p.arena_lo);
++    }
++    if(fetch && lane==21u)val=0u; // staged addresses now refer to HBM
++    chosen[safe*32u+lane]=val;
++}

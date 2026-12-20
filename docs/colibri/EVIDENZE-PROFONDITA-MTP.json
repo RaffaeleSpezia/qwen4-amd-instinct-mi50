@@ -1,0 +1,792 @@
+{
+  "modello": "Qwen3.8-Flash-Next UD-Q4_K_XL",
+  "revisione_pesi": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+  "riferimento": "EVIDENZE-STAGING-GATE-UP.json",
+  "braccio": {
+    "id": "VULKAN-MODELLO-Q8-Q51-INTERO-GU-PROBABILITA",
+    "codice_client_originario": 0,
+    "sha256_rivalutazione": "ac5ab0545a090135fbf7e8ee669536f969f10a7937cfb037b331db5e209980bc",
+    "inizio": "2026-12-20T21:02:49.580611+01:00",
+    "fine": "2026-12-20T21:11:45.033456+01:00",
+    "binario_sha256": "a06b8b7a9340dcf5d68ac271c0717cd9fc9b49e0d1bf51e4933428bff23aa932",
+    "mappa_sha256": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444",
+    "shader_moe_sha256": "96397acc7ff7dcaa1de2ad4b2fbab2d0c3569e42c35a74a846e2226b0c24f279",
+    "shader_staging_sha256": "b557bfba52410cded47d0d7dbc2a2781a4f421d7758804371d27d9d76ba3a13d",
+    "kernel_staging_locale": "ca87125078222de1a2172ce275fb32795665e2bd",
+    "shader_usato_sha256": "e92213c3df2c9b77390be7c6f805fe795a5963a507a945771711ac0049227008",
+    "patch_sha256": "475a6c0f0c290e851ae1da94d187b569bc47b2b35726acb16da26ff1535cf6be",
+    "capienza_iniziale_verificata": 7671,
+    "riscaldamento_iniziale_pesi_s": 255.3,
+    "dispatch_staging": 44256,
+    "campioni_risorse": 1038,
+    "tutti_servizi_attivi": true,
+    "swap_banco_massimo": 0,
+    "delta_pageout": 0,
+    "delta_oom_kill": 0,
+    "mtp_drafts": "3",
+    "mtp_pstep": "1",
+    "casi": {
+      "it-magazzino": {
+        "visible_tps": 15.139481747952123,
+        "intervals": 195,
+        "seconds": 12.880229538001004,
+        "ttft": 6.829047642997466,
+        "first_visible": 31.860097835000488,
+        "client_p50_ms": 9.64264899812406,
+        "client_p95_ms": 249.92618499527453,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.83,
+        "acceptance_percent": 83.1,
+        "hbm_decode_percent_cumulative": 78.5,
+        "logical_q51_percent": 85.13025545397798,
+        "request_sha256": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb",
+        "answer_sha256": "838fbb03a91f8fe2fd595c20077b04cc21e22dd7c1da7d2b122b4944314f90f0",
+        "automatic_pass": true,
+        "token_nativi_totali": 526,
+        "sha256_id_compreso_ragionamento": "9df77d6fb11cace3109e156eae0df50a6d3b89ad99b9024f07ff44f5415b3212",
+        "sha256_traccia_routing": "0b49a3495295bd9f66d617e12204ea705fc5aa56b383875a5cbc3c6bfbf820e9",
+        "criteri_automatici_tutto_il_testo": true
+      },
+      "val-acqua": {
+        "visible_tps": 14.743066700120613,
+        "intervals": 192,
+        "seconds": 13.02307070200186,
+        "ttft": 6.800116751001042,
+        "first_visible": 34.37461901400093,
+        "client_p50_ms": 11.542130003363127,
+        "client_p95_ms": 224.26674300368177,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.55,
+        "acceptance_percent": 76.9,
+        "hbm_decode_percent_cumulative": 82.2,
+        "logical_q51_percent": 82.23378403878814,
+        "request_sha256": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+        "answer_sha256": "06cf5a49aa25ab265558dc7d984e45d057b311c50938e39c10e66b764d3760f5",
+        "automatic_pass": true,
+        "token_nativi_totali": 581,
+        "sha256_id_compreso_ragionamento": "e0c60b5fbeec8c0b226bfdb43bf483fd2223570fce0f0ef6cef61b054c97cdd6",
+        "sha256_traccia_routing": "5529cb61bc0c90f79aab0d471d0b9bd75e1e56d730afc50486456fc0308b9de9",
+        "criteri_automatici_tutto_il_testo": true
+      },
+      "val-python": {
+        "visible_tps": 14.09843667307746,
+        "intervals": 283,
+        "seconds": 20.073147580995283,
+        "ttft": 7.025922471999365,
+        "first_visible": 29.589064095998765,
+        "client_p50_ms": 11.184356000740081,
+        "client_p95_ms": 232.9829240043182,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.46,
+        "acceptance_percent": 80.3,
+        "hbm_decode_percent_cumulative": 81.3,
+        "logical_q51_percent": 84.7981899452361,
+        "request_sha256": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03",
+        "answer_sha256": "e1e897bb8e57b54954fdef0e18e5aa8b219ec166110d34da7be37c31028d5944",
+        "automatic_pass": true,
+        "token_nativi_totali": 551,
+        "sha256_id_compreso_ragionamento": "d18b228be985e0a10cb75e116d0ded51e0ed5493cb767be830b2a7c395ce3fe0",
+        "sha256_traccia_routing": "c0965eb293e5e161e405d8061ef9e01256435c45757b45f892b81fa8d0b3f307",
+        "criteri_automatici_tutto_il_testo": true
+      },
+      "val-richiamo": {
+        "visible_tps": 14.718563993425496,
+        "intervals": 84,
+        "seconds": 5.7070784919997095,
+        "ttft": 9.500745065997762,
+        "first_visible": 26.455265298995073,
+        "client_p50_ms": 10.90331849991344,
+        "client_p95_ms": 231.72204099682858,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.67,
+        "acceptance_percent": 80.2,
+        "hbm_decode_percent_cumulative": 80.8,
+        "logical_q51_percent": 84.61217866845648,
+        "request_sha256": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80",
+        "answer_sha256": "96940d913bc4fa53b9b4ec583f918a1094bdc522ba3fdc51a2a61ae6842fa65a",
+        "automatic_pass": true,
+        "token_nativi_totali": 296,
+        "sha256_id_compreso_ragionamento": "c49170060abc7d29fe9e607876bbb47f238b964cd73ef5e81b7d0c104288b7da",
+        "sha256_traccia_routing": "6d62c4fc986e0ce2862dbfb0857ea1fd110ace8de8954c2cdcc5b76339481199",
+        "criteri_automatici_tutto_il_testo": true
+      },
+      "val-verbale": {
+        "visible_tps": 13.1846242869554,
+        "intervals": 213,
+        "seconds": 16.15518162400258,
+        "ttft": 7.005876029004867,
+        "first_visible": 14.047372059001646,
+        "client_p50_ms": 10.790804000862408,
+        "client_p95_ms": 217.67627300141612,
+        "engine_physical_bytes": 0,
+        "tokens_per_forward": 2.39,
+        "acceptance_percent": 70.1,
+        "hbm_decode_percent_cumulative": 81.5,
+        "logical_q51_percent": 83.03959981305213,
+        "request_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+        "answer_sha256": "edfeb270dbb2ebd861ed3b68a6902286471d47fc091c780ab07672807e286e04",
+        "automatic_pass": true,
+        "token_nativi_totali": 315,
+        "sha256_id_compreso_ragionamento": "18f2433ad5c530373814457418e88f6558aa9d59b412228d6a82d8461afe2b1c",
+        "sha256_traccia_routing": "abfac0928161985931858bd232bcfaf5137bbf1890cdf15db6fd2061573222fb",
+        "criteri_automatici_tutto_il_testo": true
+      }
+    },
+    "mediana": 14.718563993425496,
+    "minimo": 13.1846242869554,
+    "aggregata": 14.25439884406438,
+    "revisione_verbale": {
+      "fedelta_integrale_alla_fonte": false,
+      "informazioni_prive_di_riscontro": [
+        "La risposta asserisce che il voto è stato unanime.",
+        "Aggiunge una valutazione sul ruolo fondamentale del pianista nella riuscita delle esecuzioni."
+      ],
+      "note": "La risposta riporta il cambio da martedì a venerdì, la sala verde e la partecipazione del pianista. La fonte tace sulle modalità di voto e sulla riuscita delle esecuzioni.",
+      "omissioni": []
+    },
+    "prove_python": {
+      "pepeo": "o",
+      "radar": "d",
+      "aabb": null,
+      "": null,
+      "aabccdez": "b",
+      "èèò": "ò"
+    },
+    "cicli_mtp_visibili": {
+      "status": "verificato",
+      "source_sha256": "18e3bcdd3e10cb216840c9f0dd82665f95d5413a866382ece7656cb5ac92da74",
+      "by_verify_rows": {
+        "1": {
+          "cycles": 5,
+          "native_intervals": 5,
+          "median_cycle_ms": 92.42809800343821,
+          "effective_tps": 10.716533905108223,
+          "avg_distinct_per_layer": 10.0,
+          "fraction_wall": 0.006949268964453581
+        },
+        "2": {
+          "cycles": 66,
+          "native_intervals": 106,
+          "median_cycle_ms": 143.32657499835477,
+          "effective_tps": 11.002795368841014,
+          "avg_distinct_per_layer": 15.860164141414142,
+          "fraction_wall": 0.1434915372237725
+        },
+        "3": {
+          "cycles": 84,
+          "native_intervals": 217,
+          "median_cycle_ms": 188.8252274984552,
+          "effective_tps": 13.698800864811052,
+          "avg_distinct_per_layer": 20.895585317460316,
+          "fraction_wall": 0.23593949213780818
+        },
+        "4": {
+          "cycles": 177,
+          "native_intervals": 621,
+          "median_cycle_ms": 226.89306900429074,
+          "effective_tps": 15.073557567902633,
+          "avg_distinct_per_layer": 27.589806967984934,
+          "fraction_wall": 0.6136197016739657
+        }
+      }
+    },
+    "fonti_sha256": {
+      "misure.json": "a4f9a086b739596a2eed1483e86b6db8b604a09a54520e5a0df3670ee8a1d7ee",
+      "motore.log": "d9645ebfbdb8b2ccc779d4eeb146d2199f5ccf65ff0f58390268a380c080d32a",
+      "manifest-lab.json": "f4d0f87f57bca11dd90c12b4f6403103a9fc7da6abc1fd02ce83caf3ad54553c",
+      "tokens.tsv": "93a7ef4a4f569ba84ac4d86de132ca2f7bd51d4da27b19bc58b2375b2a09f5b2",
+      "scelti.usage": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444"
+    },
+    "sha256_confronto_integrale": "e3b3b040c4797937e5a626b4e25fbb0cb748c00714de479ec18bbd3444835cc2"
+  },
+  "appaiati": {
+    "it-magazzino": {
+      "identico_testo": false,
+      "identici_id_incluso_ragionamento": false,
+      "identica_traccia_routing": false,
+      "incremento_percento": 6.406985509899776
+    },
+    "val-acqua": {
+      "identico_testo": false,
+      "identici_id_incluso_ragionamento": false,
+      "identica_traccia_routing": false,
+      "incremento_percento": -3.7959472620326284
+    },
+    "val-python": {
+      "identico_testo": false,
+      "identici_id_incluso_ragionamento": false,
+      "identica_traccia_routing": false,
+      "incremento_percento": 3.8967688987314286
+    },
+    "val-richiamo": {
+      "identico_testo": false,
+      "identici_id_incluso_ragionamento": false,
+      "identica_traccia_routing": false,
+      "incremento_percento": 0.2799821020450288
+    },
+    "val-verbale": {
+      "identico_testo": false,
+      "identici_id_incluso_ragionamento": false,
+      "identica_traccia_routing": false,
+      "incremento_percento": -4.1258313068928025
+    }
+  },
+  "limiti": "Una serie per braccio. Il campionamento può produrre sequenze e lunghezze differenti. La capienza iniziale e la mappa di riscaldamento sono verificate; manca un digest della tabella dei singoli posti HBM alla prima richiesta. Il traffico logico per formato e le percentuali HBM non sono contatori di byte fisici sul PCIe.",
+  "risorse": {
+    "mtp-pool-diretto-q8-q51-intero-gu": {
+      "casi": {
+        "it-magazzino": {
+          "intervallo_visibile": {
+            "case": "it-magazzino",
+            "telemetry_samples": 2,
+            "pcie_samples": 7,
+            "median_sclk_MHz": 1725.0,
+            "median_mclk_MHz": 1000.0,
+            "median_power_uW": 91500000.0,
+            "median_edge_mC": 30000.0,
+            "gpu_busy_median": 100.0,
+            "peak_vram_GiB": 30.633670806884766,
+            "process_swap_KiB": 0,
+            "read_bytes_between_samples": 0,
+            "read_bytes_enclosing_text": 0,
+            "driver_bytes_moved_enclosing_text": 0,
+            "driver_evictions_enclosing_text": 0,
+            "received_packets_median_per_sample": 124592,
+            "cpu_core_equivalents": 0.7551547747794657
+          },
+          "prefill_resident_mm_s": 1.241,
+          "prefill_forwards": 2,
+          "decode_resident_mm_s": 19.213,
+          "decode_forwards": 146,
+          "fine_naturale_da_richiesta_s": 31.42429603599885
+        },
+        "val-acqua": {
+          "intervallo_visibile": {
+            "case": "val-acqua",
+            "telemetry_samples": 2,
+            "pcie_samples": 8,
+            "median_sclk_MHz": 1327.5,
+            "median_mclk_MHz": 1000.0,
+            "median_power_uW": 95500000.0,
+            "median_edge_mC": 31000.0,
+            "gpu_busy_median": 66.0,
+            "peak_vram_GiB": 30.633670806884766,
+            "process_swap_KiB": 0,
+            "read_bytes_between_samples": 0,
+            "read_bytes_enclosing_text": 0,
+            "driver_bytes_moved_enclosing_text": 0,
+            "driver_evictions_enclosing_text": 0,
+            "received_packets_median_per_sample": 113347.5,
+            "cpu_core_equivalents": 0.7179237606656861
+          },
+          "prefill_resident_mm_s": 1.323,
+          "prefill_forwards": 2,
+          "decode_resident_mm_s": 19.525,
+          "decode_forwards": 145,
+          "fine_naturale_da_richiesta_s": 32.60822441700293
+        },
+        "val-python": {
+          "intervallo_visibile": {
+            "case": "val-python",
+            "telemetry_samples": 4,
+            "pcie_samples": 17,
+            "median_sclk_MHz": 1725.0,
+            "median_mclk_MHz": 1000.0,
+            "median_power_uW": 96000000.0,
+            "median_edge_mC": 31500.0,
+            "gpu_busy_median": 100.0,
+            "peak_vram_GiB": 30.633670806884766,
+            "process_swap_KiB": 0,
+            "read_bytes_between_samples": 0,
+            "read_bytes_enclosing_text": 0,
+            "driver_bytes_moved_enclosing_text": 0,
+            "driver_evictions_enclosing_text": 0,
+            "received_packets_median_per_sample": 119401,
+            "cpu_core_equivalents": 0.7311179686074734
+          },
+          "prefill_resident_mm_s": 1.421,
+          "prefill_forwards": 2,
+          "decode_resident_mm_s": 29.984,
+          "decode_forwards": 201,
+          "fine_naturale_da_richiesta_s": 44.60304193999764
+        },
+        "val-richiamo": {
+          "intervallo_visibile": {
+            "case": "val-richiamo",
+            "telemetry_samples": 1,
+            "pcie_samples": 4,
+            "median_sclk_MHz": 930.0,
+            "median_mclk_MHz": 1000.0,
+            "median_power_uW": 28000000.0,
+            "median_edge_mC": 32000.0,
+            "gpu_busy_median": 13,
+            "peak_vram_GiB": 30.692012786865234,
+            "process_swap_KiB": 0,
+            "read_bytes_enclosing_text": 0,
+            "driver_bytes_moved_enclosing_text": 0,
+            "driver_evictions_enclosing_text": 0,
+            "received_packets_median_per_sample": 154501.5,
+            "cpu_core_equivalents": 0.9256048545479432
+          },
+          "prefill_resident_mm_s": 1.782,
+          "prefill_forwards": 2,
+          "decode_resident_mm_s": 20.852,
+          "decode_forwards": 164,
+          "fine_naturale_da_richiesta_s": 35.69697543900111
+        },
+        "val-verbale": {
+          "intervallo_visibile": {
+            "case": "val-verbale",
+            "telemetry_samples": 3,
+            "pcie_samples": 10,
+            "median_sclk_MHz": 1725.0,
+            "median_mclk_MHz": 1000.0,
+            "median_power_uW": 107000000.0,
+            "median_edge_mC": 32000.0,
+            "gpu_busy_median": 100,
+            "peak_vram_GiB": 30.692012786865234,
+            "process_swap_KiB": 0,
+            "read_bytes_between_samples": 0,
+            "read_bytes_enclosing_text": 0,
+            "driver_bytes_moved_enclosing_text": 0,
+            "driver_evictions_enclosing_text": 0,
+            "received_packets_median_per_sample": 154125.0,
+            "cpu_core_equivalents": 0.9261381030980005
+          },
+          "prefill_resident_mm_s": 1.396,
+          "prefill_forwards": 2,
+          "decode_resident_mm_s": 16.114,
+          "decode_forwards": 151,
+          "fine_naturale_da_richiesta_s": 27.4998683790036
+        }
+      },
+      "impronte": {
+        "motore.log": "9d81a8c361d45f7a98466ec1e461d5b6b2d6d6a39204ca5c3a4aa0040c2a7e40",
+        "risorse.json": "ea3f17bc0a111a619185f584ef1a0f44aec1bc73858a78dc0523eb8f83ad9b5f",
+        "telemetria.csv": "23a91109dc200f55c0d8b959ff3b09870efa4a4d010a2b7c3c9139f83d748293",
+        "pcie-cpu.jsonl": "ce3027c7253a7bd914b77dbfaf96c2f7a0fa350f58c0e9b85861920ea200ebf8",
+        "migrazioni.tsv": "bd45a9bd3536d871fee7404ff162ba9086adcc3f45bf92669919bba579e72798"
+      },
+      "interpretazione": "resident-mm è il timer interno del percorso residente. Prefill e decode sono separati, ma ogni valore copre solo questa fase della richiesta. GPU busy è campionato ogni cinque secondi. I pacchetti PCIe hanno payload variabile. Le migrazioni sono contatori del driver e non comprendono le copie esplicite."
+    },
+    "mtp-pool-diretto-q8-q51-intero-gu-probabilita": {
+      "casi": {
+        "it-magazzino": {
+          "intervallo_visibile": {
+            "case": "it-magazzino",
+            "telemetry_samples": 3,
+            "pcie_samples": 9,
+            "median_sclk_MHz": 1725.0,
+            "median_mclk_MHz": 1000.0,
+            "median_power_uW": 112000000.0,
+            "median_edge_mC": 30000.0,
+            "gpu_busy_median": 100,
+            "peak_vram_GiB": 30.63369369506836,
+            "process_swap_KiB": 0,
+            "read_bytes_between_samples": 0,
+            "read_bytes_enclosing_text": 0,
+            "driver_bytes_moved_enclosing_text": 0,
+            "driver_evictions_enclosing_text": 0,
+            "received_packets_median_per_sample": 92152,
+            "cpu_core_equivalents": 0.6499337100917697
+          },
+          "prefill_resident_mm_s": 1.263,
+          "prefill_forwards": 2,
+          "decode_resident_mm_s": 29.509,
+          "decode_forwards": 186,
+          "fine_naturale_da_richiesta_s": 45.084355539998796
+        },
+        "val-acqua": {
+          "intervallo_visibile": {
+            "case": "val-acqua",
+            "telemetry_samples": 3,
+            "pcie_samples": 9,
+            "median_sclk_MHz": 1725.0,
+            "median_mclk_MHz": 1000.0,
+            "median_power_uW": 119000000.0,
+            "median_edge_mC": 32000.0,
+            "gpu_busy_median": 100,
+            "peak_vram_GiB": 30.63369369506836,
+            "process_swap_KiB": 0,
+            "read_bytes_between_samples": 0,
+            "read_bytes_enclosing_text": 0,
+            "driver_bytes_moved_enclosing_text": 0,
+            "driver_evictions_enclosing_text": 0,
+            "received_packets_median_per_sample": 110193,
+            "cpu_core_equivalents": 0.7309467773128336
+          },
+          "prefill_resident_mm_s": 1.424,
+          "prefill_forwards": 2,
+          "decode_resident_mm_s": 30.868,
+          "decode_forwards": 228,
+          "fine_naturale_da_richiesta_s": 47.766982054003165
+        },
+        "val-python": {
+          "intervallo_visibile": {
+            "case": "val-python",
+            "telemetry_samples": 4,
+            "pcie_samples": 15,
+            "median_sclk_MHz": 1725.0,
+            "median_mclk_MHz": 1000.0,
+            "median_power_uW": 110500000.0,
+            "median_edge_mC": 31500.0,
+            "gpu_busy_median": 100.0,
+            "peak_vram_GiB": 30.63369369506836,
+            "process_swap_KiB": 0,
+            "read_bytes_between_samples": 0,
+            "read_bytes_enclosing_text": 0,
+            "driver_bytes_moved_enclosing_text": 0,
+            "driver_evictions_enclosing_text": 0,
+            "received_packets_median_per_sample": 109062,
+            "cpu_core_equivalents": 0.706084420339851
+          },
+          "prefill_resident_mm_s": 1.51,
+          "prefill_forwards": 2,
+          "decode_resident_mm_s": 33.149,
+          "decode_forwards": 224,
+          "fine_naturale_da_richiesta_s": 49.67036279699823
+        },
+        "val-richiamo": {
+          "intervallo_visibile": {
+            "case": "val-richiamo",
+            "telemetry_samples": 1,
+            "pcie_samples": 4,
+            "median_sclk_MHz": 1725.0,
+            "median_mclk_MHz": 1000.0,
+            "median_power_uW": 121000000.0,
+            "median_edge_mC": 31000.0,
+            "gpu_busy_median": 100,
+            "peak_vram_GiB": 30.692874908447266,
+            "process_swap_KiB": 0,
+            "read_bytes_enclosing_text": 0,
+            "driver_bytes_moved_enclosing_text": 0,
+            "driver_evictions_enclosing_text": 0,
+            "received_packets_median_per_sample": 108051.0,
+            "cpu_core_equivalents": 0.6972109555173476
+          },
+          "prefill_resident_mm_s": 1.79,
+          "prefill_forwards": 2,
+          "decode_resident_mm_s": 17.766,
+          "decode_forwards": 111,
+          "fine_naturale_da_richiesta_s": 32.48567468699912
+        },
+        "val-verbale": {
+          "intervallo_visibile": {
+            "case": "val-verbale",
+            "telemetry_samples": 3,
+            "pcie_samples": 12,
+            "median_sclk_MHz": 1725.0,
+            "median_mclk_MHz": 1000.0,
+            "median_power_uW": 126000000.0,
+            "median_edge_mC": 32000.0,
+            "gpu_busy_median": 100,
+            "peak_vram_GiB": 30.692874908447266,
+            "process_swap_KiB": 0,
+            "read_bytes_between_samples": 0,
+            "read_bytes_enclosing_text": 0,
+            "driver_bytes_moved_enclosing_text": 0,
+            "driver_evictions_enclosing_text": 0,
+            "received_packets_median_per_sample": 125994.0,
+            "cpu_core_equivalents": 0.7886166693854956
+          },
+          "prefill_resident_mm_s": 1.38,
+          "prefill_forwards": 2,
+          "decode_resident_mm_s": 17.229,
+          "decode_forwards": 132,
+          "fine_naturale_da_richiesta_s": 30.22052585500205
+        }
+      },
+      "impronte": {
+        "motore.log": "d9645ebfbdb8b2ccc779d4eeb146d2199f5ccf65ff0f58390268a380c080d32a",
+        "risorse.json": "1976d60bdf4dba35f5afaf66091e96ca845cfa8b8979cfa004f95fb6286ec743",
+        "telemetria.csv": "3c02ae902093e9878c0bb6e3a6e4c15506f840d85371756632f7e8717d221729",
+        "pcie-cpu.jsonl": "ac9f27c42ada05f98339afa50d5c093ef563bd440fce4a008dc876c4d75e9275",
+        "migrazioni.tsv": "2572dce2e1cfd5ec6ca5612e8e4627e0d1df05edcbae10fcbdddf50577fdc5df"
+      },
+      "interpretazione": "resident-mm è il timer interno del percorso residente. Prefill e decode sono separati, ma ogni valore copre solo questa fase della richiesta. GPU busy è campionato ogni cinque secondi. I pacchetti PCIe hanno payload variabile. Le migrazioni sono contatori del driver e non comprendono le copie esplicite."
+    }
+  },
+  "cicli_solo_testo": {
+    "totale": {
+      "cicli": 332,
+      "secondi": 67.1392585890062,
+      "intervalli": 949,
+      "righe": 1097,
+      "token_s_osservati": 14.134800114629135,
+      "token_s_se_tutte_accettate": 16.339173578238317,
+      "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+    },
+    "per_caso": {
+      "it-magazzino": {
+        "cicli": 53,
+        "secondi": 12.67524024299928,
+        "intervalli": 190,
+        "righe": 206,
+        "token_s_osservati": 14.9898539481285,
+        "token_s_se_tutte_accettate": 16.252157438497214,
+        "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+      },
+      "val-acqua": {
+        "cicli": 63,
+        "secondi": 12.867506307004078,
+        "intervalli": 189,
+        "righe": 215,
+        "token_s_osservati": 14.688160665374843,
+        "token_s_se_tutte_accettate": 16.708754196061328,
+        "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+      },
+      "val-python": {
+        "cicli": 102,
+        "secondi": 20.06153441799688,
+        "intervalli": 282,
+        "righe": 313,
+        "token_s_osservati": 14.056751299492939,
+        "token_s_se_tutte_accettate": 15.601997009720886,
+        "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+      },
+      "val-richiamo": {
+        "cicli": 26,
+        "secondi": 5.498088409003685,
+        "intervalli": 79,
+        "righe": 92,
+        "token_s_osservati": 14.368630353529669,
+        "token_s_se_tutte_accettate": 16.73308851297126,
+        "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+      },
+      "val-verbale": {
+        "cicli": 88,
+        "secondi": 16.03688921200228,
+        "intervalli": 209,
+        "righe": 271,
+        "token_s_osservati": 13.032452693105895,
+        "token_s_se_tutte_accettate": 16.898539137950706,
+        "ms_da_risparmiare_per_riga_con_accettazione_piena": 0.0
+      }
+    }
+  },
+  "nota_cicli": "Il calcolo con accettazione piena mantiene fissi tempi e numero di righe di ciascun ciclo. È escluso dal confronto delle velocità misurate.",
+  "riproduzione_shader": {
+    "id": "VULKAN-STAGE-GU-RIPRODUCI",
+    "base_upstream": "3f367b9bd0b426db1856948c0df94219e1b1a0b7",
+    "strumento": "shaderc v2026.4 v2026.4\nspirv-tools v2026.4 v2022.4-1347-gef96ed76\nglslang 11.1.0-1566-ge1b562a8\n\nTarget: SPIR-V 1.0",
+    "sha256_compilatore": "83e677ff5240c39319087824a0595d073b928e272e334c9a929f233b0acb2ae8",
+    "sha256_patch_base": "db3151576406be84f7e778062dbb3ce07f5d9bf7c883bb43f2b795ed60ce8593",
+    "sha256_patch_gate_up": "57a0dbbbffc0587347f4134fe9b11b97aec1fed44eb88a59ae818dd31d8117db",
+    "varianti": {
+      "copia_completa": {
+        "opzioni": [
+          "-O",
+          "--target-env=vulkan1.2",
+          "-DCOLI_FLASH_STAGE_MIXED"
+        ],
+        "sha256_sorgente": "a2a18b5356b5e8404ec761ad039fc3e60e2d0f0d14d9801b7b75f5429c3a6fe2",
+        "sha256_spirv": "e194f417738dd346c0d73e2316f7796248f68cca3b262a91ecf2bdc0c5ac5d47",
+        "byte": 5676
+      },
+      "gate_up": {
+        "opzioni": [
+          "-O",
+          "--target-env=vulkan1.2",
+          "-DCOLI_FLASH_STAGE_MIXED",
+          "-DCOLI_FLASH_STAGE_GATE_ONLY_Q51"
+        ],
+        "sha256_sorgente": "069f04f5b4928ca0ca47814ce7158973eb33c3ea77bd98abd4140ac2c9f488ba",
+        "sha256_spirv": "e92213c3df2c9b77390be7c6f805fe795a5963a507a945771711ac0049227008",
+        "byte": 5952
+      }
+    },
+    "esito": "Due moduli SPIR-V ricostruiti separatamente e byte-identici ai moduli impiegati nei benchmark. Il test copre soltanto il compilatore e lo shader."
+  },
+  "microtest_griglia": {
+    "id": "VULKAN-GRIGLIA-GU-FIXTURE-R2",
+    "inizio": "2026-12-20T21:16:48.885954+01:00",
+    "fine": "2026-12-20T21:17:45.579140+01:00",
+    "sorgente": "24f3bc7c7f8f64fc6c8df726015c83f2119444ac",
+    "shader": "de79115770c78594ade99f1193d394d285ff9d922cd7b247f6c020e5df38e040",
+    "impronta_diff": "b08bc78a88ff63ab1015146796cb00556a11882a20cd07311632e8cea0660fd4",
+    "base_sorgente": "9dc5781207a39a05c9a42dcc970fdc6784bf804f",
+    "casi": {
+      "q4-q51-gu": {
+        "arms": {
+          "0": {
+            "uscita_sha256": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+            "mediana_us": 849.9856,
+            "campioni_us": [
+              1505.4166,
+              853.2723,
+              849.9856,
+              842.1413,
+              840.1941
+            ]
+          },
+          "4": {
+            "uscita_sha256": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+            "mediana_us": 1743.7764,
+            "campioni_us": [
+              1892.7273,
+              1689.4999,
+              1743.7764,
+              1744.728,
+              1739.5653
+            ]
+          }
+        },
+        "descrittori": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "8",
+            "7372800",
+            "7372800"
+          ]
+        ]
+      },
+      "q4-q51-compatto": {
+        "arms": {
+          "0": {
+            "uscita_sha256": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+            "mediana_us": 846.4858,
+            "campioni_us": [
+              1511.9236,
+              848.7719,
+              841.1368,
+              845.2163,
+              846.4858
+            ]
+          },
+          "4": {
+            "uscita_sha256": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+            "mediana_us": 1747.4013,
+            "campioni_us": [
+              1884.9625,
+              1688.8252,
+              1757.4319,
+              1740.2192,
+              1747.4013
+            ]
+          }
+        },
+        "descrittori": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "8",
+            "7372800",
+            "7372800"
+          ]
+        ]
+      },
+      "q4-q8-compatto": {
+        "arms": {
+          "0": {
+            "uscita_sha256": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268",
+            "mediana_us": 640.0121,
+            "campioni_us": [
+              1113.9236,
+              647.8699,
+              631.4028,
+              640.0121,
+              632.3131
+            ]
+          },
+          "4": {
+            "uscita_sha256": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268",
+            "mediana_us": 1847.3551,
+            "campioni_us": [
+              2023.9178,
+              1805.9681,
+              1849.5844,
+              1836.4534,
+              1847.3551
+            ]
+          }
+        },
+        "descrittori": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "12",
+            "14336000",
+            "14336000"
+          ]
+        ]
+      },
+      "q5-q8-compatto": {
+        "arms": {
+          "0": {
+            "uscita_sha256": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6",
+            "mediana_us": 674.0239,
+            "campioni_us": [
+              1155.7227,
+              669.0916,
+              752.7767,
+              674.0239,
+              672.3424
+            ]
+          },
+          "4": {
+            "uscita_sha256": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6",
+            "mediana_us": 2013.6346,
+            "campioni_us": [
+              2151.9836,
+              1959.1611,
+              2013.6,
+              2014.287,
+              2013.6346
+            ]
+          }
+        },
+        "descrittori": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "12",
+            "15974400",
+            "15974400"
+          ]
+        ]
+      }
+    },
+    "controllo_ripreso_da": "VULKAN-GRIGLIA-GU-FIXTURE",
+    "tentativi": [
+      {
+        "id": "VULKAN-GRIGLIA-GU-FIXTURE",
+        "esito": "Controllo completo. Primo container compatto rifiutato per destinazione del mount non presente nel filesystem in sola lettura."
+      },
+      {
+        "id": "VULKAN-GRIGLIA-GU-FIXTURE-R1",
+        "esito": "Mount corretto e uscite Q5_1 esatte. La fixture aveva omesso la lettura diagnostica dei descrittori per il nuovo nome di modalità."
+      },
+      {
+        "id": "VULKAN-GRIGLIA-GU-FIXTURE-R2",
+        "esito": "Letture diagnostiche abilitate. Numero di descrittori e payload verificati per tutti i formati, con tutte le uscite bit-identiche. La variante non è promossa al modello completo."
+      }
+    ],
+    "salute_finale": {
+      "unita_attive": 11,
+      "astra": true,
+      "mi50_libera": true,
+      "processi_m40": 0
+    }
+  }
+}
