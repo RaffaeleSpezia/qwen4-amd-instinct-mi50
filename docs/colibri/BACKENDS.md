@@ -1,6 +1,6 @@
 # Colibrì su AMD Instinct MI50: Vulkan e ROCm/HIP
 
-**Stato: 20 dicembre 2026, 18:37 CET. Registro preliminare e specifica di riproducibilità.**
+**Stato: 20 dicembre 2026, 19:22 CET. Registro preliminare e specifica di riproducibilità.**
 
 Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; una causa concreta è stata isolata su un operatore, ma la relativa correzione non è ancora verificata sul modello intero. Non è stato ancora validato un confronto di velocità a configurazione identica.
 
@@ -71,6 +71,23 @@ Fonte: checkpoint di sola lettura della sessione Astra del 20/12/2026 alle 18:27
 ## HIP-04 — Caricamento con pool compatto (20/12/2026, checkpoint 18:37:09 CET)
 
 Avvio prova modello completo con patch FP32 e pool dei soli esperti assenti da HBM alle 18:34. Motore ancora in allocazione al checkpoint: 5.953 posti HBM (budget dichiarato dal motore 17,44 GB), 18.623 esperti RAM attesi, tetto pool 56 GiB. Conteggio byte definitivo e verifica residenza 24.576 esperti ancora mancanti. Cache file delle seconde copie esperti: 49.849.503.744 → 4.395.008 byte dopo rilascio mirato; registro allocazioni NUMA riporta blocchi da 267.264.000 byte sul nodo richiesto (locale e remoto). Memoria fisicamente libera locale 10.147.741.696 byte, remota 4.211.036.160 byte. PSI memoria full avg10 0,00%, pswpout globale invariato a 87.092 pagine dall'avvio. Snapshot parziale: non certifica stabilità del pool completo o equivalenza dei logit. Nessun forward terminato e nessun dato di throughput HIP/Vulkan comparabile. Commit locali, binari con impronte, log, ricette e patch risultano sul server; non verificato il pacchetto completo remoto. Fonte: checkpoint di sola lettura Astra delle 18:37 CET.
+
+## HIP-05 — Pool GTT completo e secondo confondente numerico (20/12/2026, 19:22 CET)
+
+Il precedente allocatore NUMA si fermava a 201/219 blocchi, con 43,80 GiB sul socket MI50 e 6,22 GiB sul remoto, zero nuovi page-out/OOM e PSI full avg10 0 durante quel tentativo. La variante GTT ha completato 219/219 blocchi: 54,36 GiB per 18.623 esperti RAM e 5.953 in HBM. Allocazione 1,2 s, caricamento 77,2 s. Zero nuovi page-out/OOM, PSI full massimo 2,90%. Collocazione NUMA del pool GTT non verificata.
+
+Due forward sul modello completo, correzione FP32 nel MoE dei 43 layer, MTP off, KV FP16 in RAM, contesto 262.144; tutti i 48 layer GPU MI50. Prefill di 15 token: 1.687.552 byte di letture fisiche non attribuite; singolo passo decode 146 ms, zero letture fisiche. Non convertire il singolo passo in una misura di throughput visibile.
+
+| Logit rispetto a Vulkan | HIP precedente | HIP FP32 MoE + nuovo pool |
+|---|---:|---:|
+| Scarto relativo, posizione 15 | 15,40% | 11,82% |
+| Scarto relativo, posizione 16 | 6,41% | 5,72% |
+
+Due argmax coincidenti, ma 364/768 selezioni degli esperti coincidono come insieme; prima divergenza layer 0, posizione 1. È cambiato anche il pool, quindi non attribuire l'intera variazione alla singola patch. Ulteriore confondente individuato: caricatore HIP converte router F32 in INT8; nuovo binario conferma caricamento FP32 di tutti i 48 router, esito numerico ancora in corso. Non c'è ancora A/B HIP/Vulkan di throughput a parità di qualità.
+
+Esperimento separato Vulkan, prompt magazzino: pubblicazione corretta degli scambi, stessa mappa/budget HBM, KV e MTP, 5,84 → 5,98 tok/s visibili; variante scartata. Riferimento storico su cinque prompt 12,09 mediana, 11,66 minimo. Dati non confrontabili con il passo HIP.
+
+Commit locali, patch isolate, ricette, impronte, comandi, log grezzi, vettori logit e tracce routing archiviati secondo il checkpoint di sola lettura del 20/12/2026 alle 19:22 CET. Verifica del pacchetto remoto e replica indipendente ancora non stabilite.
 
 ## Pacchetto riproducibile da completare con gli artefatti originali
 
