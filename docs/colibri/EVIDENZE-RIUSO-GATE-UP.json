@@ -1,0 +1,446 @@
+{
+  "prova_dispositivo": {
+    "id": "VULKAN-CACHE-GU-FIXTURE",
+    "inizio": "2026-12-20T21:50:38.311087+01:00",
+    "patch_sha256": "805ca3c162fb3788a8c82cbef2e2596d8b849fff18f725ce5497fd9c4bd68eb5",
+    "exit_code": 0,
+    "fasi": [
+      {
+        "fase": 0,
+        "miss": 1,
+        "parti": 2,
+        "byte": 1843200
+      },
+      {
+        "fase": 1,
+        "miss": 3,
+        "parti": 6,
+        "byte": 5529600
+      },
+      {
+        "fase": 2,
+        "miss": 3,
+        "parti": 6,
+        "byte": 5529600
+      }
+    ],
+    "bracci": {
+      "0": {
+        "us": [
+          1829.6797,
+          1072.514,
+          1069.0024,
+          1074.3277,
+          2026.0836
+        ],
+        "mediana_us": 1074.3277,
+        "uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+      },
+      "4": {
+        "us": [
+          1597.23,
+          1506.1821,
+          1562.0265,
+          1545.741,
+          2120.6931
+        ],
+        "mediana_us": 1562.0265,
+        "uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+      }
+    },
+    "esito": "verificato su un layer con collisione, cambio di due sorgenti e ripristino",
+    "fine": "2026-12-20T21:50:57.291829+01:00"
+  },
+  "modello_virtuale_budget_costante": {
+    "serie": "mtp-pool-diretto-q8-q51-intero-gu-probabilita",
+    "mappa_sha256": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444",
+    "traccia_sha256": "29f45dcf9badf8406e4e2ecaba578837fd7a6d334b6af2862f48736e67d83dd8",
+    "budget_esperti_byte": 24042393600,
+    "bracci": {
+      "0": {
+        "n": 0,
+        "reserve": 0,
+        "slack": 0,
+        "cases": {
+          "it-magazzino": {
+            "verifiche": 53,
+            "byte_copia": 74272972800,
+            "usi_down_q51_ram": 42495,
+            "hit_cache_gu": 0,
+            "delta_copie_percento": 0.0,
+            "delta_usi_down_percento": 0.0
+          },
+          "val-acqua": {
+            "verifiche": 63,
+            "byte_copia": 72847974400,
+            "usi_down_q51_ram": 42776,
+            "hit_cache_gu": 0,
+            "delta_copie_percento": 0.0,
+            "delta_usi_down_percento": 0.0
+          },
+          "val-python": {
+            "verifiche": 102,
+            "byte_copia": 76534579200,
+            "usi_down_q51_ram": 43887,
+            "hit_cache_gu": 0,
+            "delta_copie_percento": 0.0,
+            "delta_usi_down_percento": 0.0
+          },
+          "val-richiamo": {
+            "verifiche": 26,
+            "byte_copia": 21131161600,
+            "usi_down_q51_ram": 11998,
+            "hit_cache_gu": 0,
+            "delta_copie_percento": 0.0,
+            "delta_usi_down_percento": 0.0
+          },
+          "val-verbale": {
+            "verifiche": 88,
+            "byte_copia": 60197376000,
+            "usi_down_q51_ram": 37883,
+            "hit_cache_gu": 0,
+            "delta_copie_percento": 0.0,
+            "delta_usi_down_percento": 0.0
+          }
+        },
+        "posti_interi": 7671
+      },
+      "4": {
+        "n": 4,
+        "reserve": 317030400,
+        "slack": 1638400,
+        "cases": {
+          "it-magazzino": {
+            "verifiche": 53,
+            "byte_copia": 72405811200,
+            "usi_down_q51_ram": 42966,
+            "hit_cache_gu": 1382,
+            "delta_copie_percento": -2.5139179564386605,
+            "delta_usi_down_percento": 1.1083656900811922
+          },
+          "val-acqua": {
+            "verifiche": 63,
+            "byte_copia": 70149632000,
+            "usi_down_q51_ram": 43252,
+            "hit_cache_gu": 1854,
+            "delta_copie_percento": -3.704073342085956,
+            "delta_usi_down_percento": 1.112773517860477
+          },
+          "val-python": {
+            "verifiche": 102,
+            "byte_copia": 72406118400,
+            "usi_down_q51_ram": 44326,
+            "hit_cache_gu": 2715,
+            "delta_copie_percento": -5.394242502087209,
+            "delta_usi_down_percento": 1.0002962152801498
+          },
+          "val-richiamo": {
+            "verifiche": 26,
+            "byte_copia": 20376678400,
+            "usi_down_q51_ram": 12243,
+            "hit_cache_gu": 610,
+            "delta_copie_percento": -3.5704766935292342,
+            "delta_usi_down_percento": 2.0420070011668567
+          },
+          "val-verbale": {
+            "verifiche": 88,
+            "byte_copia": 54447923200,
+            "usi_down_q51_ram": 38412,
+            "hit_cache_gu": 3623,
+            "delta_copie_percento": -9.551002355983096,
+            "delta_usi_down_percento": 1.3964047197951635
+          }
+        },
+        "posti_interi": 7570
+      },
+      "8": {
+        "n": 8,
+        "reserve": 634060800,
+        "slack": 614400,
+        "cases": {
+          "it-magazzino": {
+            "verifiche": 53,
+            "byte_copia": 70177689600,
+            "usi_down_q51_ram": 43340,
+            "hit_cache_gu": 3016,
+            "delta_copie_percento": -5.513826962369817,
+            "delta_usi_down_percento": 1.9884692316743058
+          },
+          "val-acqua": {
+            "verifiche": 63,
+            "byte_copia": 66997657600,
+            "usi_down_q51_ram": 43609,
+            "hit_cache_gu": 4026,
+            "delta_copie_percento": -8.030857203903253,
+            "delta_usi_down_percento": 1.9473536562558458
+          },
+          "val-python": {
+            "verifiche": 102,
+            "byte_copia": 69411020800,
+            "usi_down_q51_ram": 45012,
+            "hit_cache_gu": 5134,
+            "delta_copie_percento": -9.307633849249674,
+            "delta_usi_down_percento": 2.5634014628477697
+          },
+          "val-richiamo": {
+            "verifiche": 26,
+            "byte_copia": 19579187200,
+            "usi_down_q51_ram": 12501,
+            "hit_cache_gu": 1279,
+            "delta_copie_percento": -7.344482188806889,
+            "delta_usi_down_percento": 4.192365394232378
+          },
+          "val-verbale": {
+            "verifiche": 88,
+            "byte_copia": 50012672000,
+            "usi_down_q51_ram": 38939,
+            "hit_cache_gu": 6575,
+            "delta_copie_percento": -16.918850416337083,
+            "delta_usi_down_percento": 2.7875300266610337
+          }
+        },
+        "posti_interi": 7470
+      }
+    },
+    "limiti": "Replay statico sulla mappa di calibrazione. Tutte le verifiche scaldano la cache, i soli frame interamente visibili vengono conteggiati. I byte sono payload logici. Le letture down restano in RAM negli esperti Q5_1 fuori HBM. Promozioni dinamiche, allineamento e frammentazione del driver assenti. Nessuna previsione di token/s."
+  },
+  "tracce_archiviate_ram": {
+    "serie": "mtp-m40-off-residenza",
+    "access_sha256": "9abf4bdde5680f59acb6161538124830269f3e39ace4b9007ce11b5bf692c9cd",
+    "byte_residenza_aggiuntiva": {
+      "1": 79257600,
+      "2": 158515200,
+      "4": 317030400,
+      "8": 634060800
+    },
+    "costo_controlimite": "Conteggio deduplicato degli esperti Q5_1 in RAM osservati prima della richiesta. Cache addizionale di sole gate/up, svuotata fra richieste. LRU per rango oppure mappa diretta ID modulo capienza che ammette il primo esperto RAM distinto di ogni slot nel blocco. Nessuna espulsione dalla cache HBM principale simulata. I risparmi sono conteggi di copie potenziali, senza previsioni della latenza.",
+    "ambito": "Tutto il decode con verifiche fino a quattro righe, inclusi i token di ragionamento. Il runner M40-off residenza archiviato ha una diversa gestione della HBM. I due casi nuovo- sono esterni. Il replay non richiede GPU.",
+    "casi": {
+      "it-mele": {
+        "copies": 14312,
+        "frames": 1978,
+        "hits": {
+          "1": 359,
+          "2": 714,
+          "4": 1463,
+          "8": 2649
+        },
+        "hit_mappa_diretta": {
+          "1": 154,
+          "2": 369,
+          "4": 884,
+          "8": 1795
+        },
+        "copie_evitabili_percento": {
+          "1": 2.508384572386808,
+          "2": 4.9888205701509225,
+          "4": 10.222191168250419,
+          "8": 18.508943543879262
+        },
+        "copie_evitabili_mappa_diretta_percento": {
+          "1": 1.0760201229737283,
+          "2": 2.578256008943544,
+          "4": 6.176634991615428,
+          "8": 12.541922861934042
+        }
+      },
+      "it-magazzino": {
+        "copies": 26513,
+        "frames": 5805,
+        "hits": {
+          "1": 839,
+          "2": 1655,
+          "4": 2850,
+          "8": 4507
+        },
+        "hit_mappa_diretta": {
+          "1": 270,
+          "2": 726,
+          "4": 1623,
+          "8": 3032
+        },
+        "copie_evitabili_percento": {
+          "1": 3.1644853468109986,
+          "2": 6.242220797344699,
+          "4": 10.749443669143439,
+          "8": 16.999207935729643
+        },
+        "copie_evitabili_mappa_diretta_percento": {
+          "1": 1.0183683476030627,
+          "2": 2.738279334666013,
+          "4": 6.1215252894806325,
+          "8": 11.435899370120318
+        }
+      },
+      "val-acqua": {
+        "copies": 42785,
+        "frames": 12814,
+        "hits": {
+          "1": 1509,
+          "2": 2873,
+          "4": 4887,
+          "8": 7559
+        },
+        "hit_mappa_diretta": {
+          "1": 705,
+          "2": 1596,
+          "4": 3190,
+          "8": 5571
+        },
+        "copie_evitabili_percento": {
+          "1": 3.526937010634568,
+          "2": 6.714970199836391,
+          "4": 11.42222741615052,
+          "8": 17.667406801449108
+        },
+        "copie_evitabili_mappa_diretta_percento": {
+          "1": 1.647773752483347,
+          "2": 3.7302793034942154,
+          "4": 7.4558840715203925,
+          "8": 13.02091854621947
+        }
+      },
+      "val-python": {
+        "copies": 57925,
+        "frames": 13158,
+        "hits": {
+          "1": 2323,
+          "2": 4529,
+          "4": 7968,
+          "8": 12644
+        },
+        "hit_mappa_diretta": {
+          "1": 940,
+          "2": 2313,
+          "4": 4913,
+          "8": 9000
+        },
+        "copie_evitabili_percento": {
+          "1": 4.010358221838584,
+          "2": 7.818731117824774,
+          "4": 13.755718601640051,
+          "8": 21.828226154510144
+        },
+        "copie_evitabili_mappa_diretta_percento": {
+          "1": 1.6227880880448857,
+          "2": 3.993094518774277,
+          "4": 8.481657315494173,
+          "8": 15.537332757876564
+        }
+      },
+      "val-richiamo": {
+        "copies": 26237,
+        "frames": 5762,
+        "hits": {
+          "1": 910,
+          "2": 1809,
+          "4": 3217,
+          "8": 5230
+        },
+        "hit_mappa_diretta": {
+          "1": 375,
+          "2": 879,
+          "4": 1919,
+          "8": 3564
+        },
+        "copie_evitabili_percento": {
+          "1": 3.46838434272211,
+          "2": 6.894843160422305,
+          "4": 12.261310363227503,
+          "8": 19.93368144223806
+        },
+        "copie_evitabili_mappa_diretta_percento": {
+          "1": 1.4292792621107595,
+          "2": 3.3502305903876204,
+          "4": 7.314098410641461,
+          "8": 13.58387010710066
+        }
+      },
+      "val-verbale": {
+        "copies": 20532,
+        "frames": 9632,
+        "hits": {
+          "1": 1124,
+          "2": 2020,
+          "4": 3362,
+          "8": 4777
+        },
+        "hit_mappa_diretta": {
+          "1": 736,
+          "2": 1430,
+          "4": 2327,
+          "8": 3689
+        },
+        "copie_evitabili_percento": {
+          "1": 5.474381453341126,
+          "2": 9.838301188388856,
+          "4": 16.37443989869472,
+          "8": 23.266121176699787
+        },
+        "copie_evitabili_mappa_diretta_percento": {
+          "1": 3.584648353789207,
+          "2": 6.964737969998052,
+          "4": 11.333528151178648,
+          "8": 17.967075784141826
+        }
+      },
+      "nuovo-archivio": {
+        "copies": 19260,
+        "frames": 4343,
+        "hits": {
+          "1": 597,
+          "2": 1123,
+          "4": 2053,
+          "8": 3521
+        },
+        "hit_mappa_diretta": {
+          "1": 202,
+          "2": 559,
+          "4": 1266,
+          "8": 2431
+        },
+        "copie_evitabili_percento": {
+          "1": 3.0996884735202492,
+          "2": 5.83073727933541,
+          "4": 10.659397715472481,
+          "8": 18.28141225337487
+        },
+        "copie_evitabili_mappa_diretta_percento": {
+          "1": 1.0488058151609554,
+          "2": 2.902388369678089,
+          "4": 6.573208722741433,
+          "8": 12.622014537902388
+        }
+      },
+      "nuovo-battello": {
+        "copies": 8698,
+        "frames": 1849,
+        "hits": {
+          "1": 276,
+          "2": 529,
+          "4": 909,
+          "8": 1458
+        },
+        "hit_mappa_diretta": {
+          "1": 79,
+          "2": 218,
+          "4": 485,
+          "8": 959
+        },
+        "copie_evitabili_percento": {
+          "1": 3.173143251322143,
+          "2": 6.081857898367441,
+          "4": 10.45067831685445,
+          "8": 16.762474131984366
+        },
+        "copie_evitabili_mappa_diretta_percento": {
+          "1": 0.9082547712117728,
+          "2": 2.506323292710968,
+          "4": 5.575994481489998,
+          "8": 11.025523108760634
+        }
+      }
+    }
+  },
+  "riferimento_tempi": "VULKAN-DOWN-RIPETUTI-FIXTURE/gate-up. La fixture usa quattro esperti RAM con rotta ripetuta; nel modello completo gli ID e la posizione cambiano."
+}

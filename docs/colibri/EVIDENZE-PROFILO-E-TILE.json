@@ -1,0 +1,1192 @@
+{
+  "profilo": {
+    "id": "VULKAN-MODELLO-Q8-Q51-INTERO-GU-PROBABILITA-PROFILO-R1",
+    "braccio_confronto": "VULKAN-MODELLO-Q8-Q51-INTERO-GU-PROBABILITA",
+    "profilo": "Timestamp Vulkan in finestre aperte dopo il primo token nativo visibile. Il riscaldamento è separato. Il tempo GPU per operatore è attribuito tra timestamp adiacenti nella coda di compute. Non sommare tempi GPU e wall. Le forme dense dettagliano categorie già conteggiate.",
+    "casi": {
+      "it-mele": {
+        "primo_token_nativo": 90,
+        "ultimo_token_nativo": 122,
+        "intervalli": 32,
+        "include_passaggio_finale": true,
+        "finestra_strumentata_ms": 2469.6635239961324,
+        "totale_gpu_ms": 2268.2,
+        "operatori": {
+          "GEMV other": {
+            "ms": 548.0,
+            "operazioni": 7515,
+            "quota_percento": 24.16012697293008
+          },
+          "tiled GEMM": {
+            "ms": 5.6,
+            "operazioni": 9,
+            "quota_percento": 0.24689180848249714
+          },
+          "norm": {
+            "ms": 9.5,
+            "operazioni": 1413,
+            "quota_percento": 0.4188343179613791
+          },
+          "rope": {
+            "ms": 0.7,
+            "operazioni": 405,
+            "quota_percento": 0.030861476060312143
+          },
+          "attention": {
+            "ms": 93.3,
+            "operazioni": 135,
+            "quota_percento": 4.113393880610176
+          },
+          "dn conv": {
+            "ms": 6.3,
+            "operazioni": 900,
+            "quota_percento": 0.2777532845428093
+          },
+          "dn recurrence": {
+            "ms": 37.2,
+            "operazioni": 900,
+            "quota_percento": 1.6400670134908741
+          },
+          "element-wise": {
+            "ms": 20.3,
+            "operazioni": 4959,
+            "quota_percento": 0.8949828057490522
+          },
+          "qsa": {
+            "ms": 1.6,
+            "operazioni": 387,
+            "quota_percento": 0.0705405167092849
+          },
+          "ple": {
+            "ms": 0.8,
+            "operazioni": 34,
+            "quota_percento": 0.03527025835464245
+          },
+          "copy": {
+            "ms": 5.5,
+            "operazioni": 1921,
+            "quota_percento": 0.24248302618816686
+          },
+          "route": {
+            "ms": 0.1,
+            "operazioni": 459,
+            "quota_percento": 0.004408782294330307
+          },
+          "expert gate-up layers down Q5_1": {
+            "ms": 119.2,
+            "operazioni": 387,
+            "quota_percento": 5.255268494841725
+          },
+          "expert gate-up other": {
+            "ms": 17.8,
+            "operazioni": 72,
+            "quota_percento": 0.7847632483907945
+          },
+          "expert down Q5_1": {
+            "ms": 588.7,
+            "operazioni": 387,
+            "quota_percento": 25.954501366722518
+          },
+          "expert down other": {
+            "ms": 32.8,
+            "operazioni": 72,
+            "quota_percento": 1.4460805925403404
+          },
+          "expert rank sum": {
+            "ms": 5.7,
+            "operazioni": 459,
+            "quota_percento": 0.2513005907768275
+          },
+          "expert copy planning": {
+            "ms": 4.3,
+            "operazioni": 432,
+            "quota_percento": 0.18957763865620317
+          },
+          "expert fetch Q5_1 layers": {
+            "ms": 610.6,
+            "operazioni": 387,
+            "quota_percento": 26.92002468918085
+          },
+          "expert fetch Q8 layers": {
+            "ms": 160.2,
+            "operazioni": 45,
+            "quota_percento": 7.06286923551715
+          }
+        },
+        "forme_dense": [
+          {
+            "formato": 108,
+            "righe": 1,
+            "uscite": 248320,
+            "ingressi": 2560,
+            "ms": 112.8,
+            "operazioni": 27
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 320,
+            "ingressi": 10240,
+            "ms": 93.0,
+            "operazioni": 697
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 10240,
+            "ingressi": 2560,
+            "ms": 57.4,
+            "operazioni": 259
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 2560,
+            "ingressi": 6144,
+            "ms": 35.7,
+            "operazioni": 342
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 248320,
+            "ingressi": 2560,
+            "ms": 27.8,
+            "operazioni": 7
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 12288,
+            "ingressi": 2560,
+            "ms": 24.5,
+            "operazioni": 90
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 10240,
+            "ingressi": 320,
+            "ms": 22.1,
+            "operazioni": 697
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 320,
+            "ingressi": 10240,
+            "ms": 22.0,
+            "operazioni": 200
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 10240,
+            "ingressi": 2560,
+            "ms": 19.8,
+            "operazioni": 74
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 6144,
+            "ingressi": 2560,
+            "ms": 16.1,
+            "operazioni": 252
+          },
+          {
+            "formato": 10,
+            "righe": 4,
+            "uscite": 512,
+            "ingressi": 2560,
+            "ms": 13.5,
+            "operazioni": 342
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 640,
+            "ingressi": 2560,
+            "ms": 11.0,
+            "operazioni": 684
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 2560,
+            "ingressi": 6144,
+            "ms": 10.1,
+            "operazioni": 98
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 2560,
+            "ingressi": 640,
+            "ms": 7.9,
+            "operazioni": 342
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 248320,
+            "ingressi": 2560,
+            "ms": 7.8,
+            "operazioni": 2
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 12288,
+            "ingressi": 2560,
+            "ms": 6.7,
+            "operazioni": 26
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 10240,
+            "ingressi": 320,
+            "ms": 6.3,
+            "operazioni": 200
+          },
+          {
+            "formato": 108,
+            "righe": 1,
+            "uscite": 12288,
+            "ingressi": 2560,
+            "ms": 6.2,
+            "operazioni": 18
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 4,
+            "ingressi": 10240,
+            "ms": 4.4,
+            "operazioni": 12
+          },
+          {
+            "formato": 10,
+            "righe": 4,
+            "uscite": 4,
+            "ingressi": 10240,
+            "ms": 4.2,
+            "operazioni": 672
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 640,
+            "ingressi": 2560,
+            "ms": 4.1,
+            "operazioni": 196
+          },
+          {
+            "formato": 108,
+            "righe": 16,
+            "uscite": 2560,
+            "ingressi": 2560,
+            "ms": 3.8,
+            "operazioni": 6
+          },
+          {
+            "formato": 10,
+            "righe": 3,
+            "uscite": 512,
+            "ingressi": 2560,
+            "ms": 3.7,
+            "operazioni": 98
+          },
+          {
+            "formato": 10,
+            "righe": 4,
+            "uscite": 48,
+            "ingressi": 2560,
+            "ms": 3.7,
+            "operazioni": 504
+          }
+        ],
+        "tok_s_visibili_strumentati": 12.96943536495177,
+        "zero_letture_fisiche": true,
+        "sha256_risposta": "81d89b887effd6497df38ed1d46cf5ff599e011a07b0e33c79d209f1422d4511",
+        "giudizio_funzionale": true
+      },
+      "val-python": {
+        "primo_token_nativo": 229,
+        "ultimo_token_nativo": 277,
+        "intervalli": 48,
+        "include_passaggio_finale": false,
+        "finestra_strumentata_ms": 3321.7013760004193,
+        "totale_gpu_ms": 3042.7,
+        "operatori": {
+          "GEMV other": {
+            "ms": 885.3,
+            "operazioni": 13880,
+            "quota_percento": 29.09586880073619
+          },
+          "tiled GEMM": {
+            "ms": 11.3,
+            "operazioni": 14,
+            "quota_percento": 0.3713806816314458
+          },
+          "norm": {
+            "ms": 19.3,
+            "operazioni": 2548,
+            "quota_percento": 0.6343050580076905
+          },
+          "rope": {
+            "ms": 1.2,
+            "operazioni": 720,
+            "quota_percento": 0.03943865645643672
+          },
+          "attention": {
+            "ms": 278.0,
+            "operazioni": 240,
+            "quota_percento": 9.136622079074506
+          },
+          "dn conv": {
+            "ms": 7.4,
+            "operazioni": 1224,
+            "quota_percento": 0.24320504814802643
+          },
+          "dn recurrence": {
+            "ms": 49.9,
+            "operazioni": 1224,
+            "quota_percento": 1.6399907976468269
+          },
+          "element-wise": {
+            "ms": 36.6,
+            "operazioni": 9140,
+            "quota_percento": 1.20287902192132
+          },
+          "qsa": {
+            "ms": 3.3,
+            "operazioni": 651,
+            "quota_percento": 0.10845630525520097
+          },
+          "ple": {
+            "ms": 1.2,
+            "operazioni": 51,
+            "quota_percento": 0.03943865645643672
+          },
+          "copy": {
+            "ms": 10.6,
+            "operazioni": 3063,
+            "quota_percento": 0.34837479869852434
+          },
+          "route": {
+            "ms": 0.1,
+            "operazioni": 852,
+            "quota_percento": 0.00328655470470306
+          },
+          "expert gate-up layers down Q5_1": {
+            "ms": 177.3,
+            "operazioni": 731,
+            "quota_percento": 5.827061491438525
+          },
+          "expert gate-up other": {
+            "ms": 23.8,
+            "operazioni": 121,
+            "quota_percento": 0.7822000197193283
+          },
+          "expert down Q5_1": {
+            "ms": 661.4,
+            "operazioni": 731,
+            "quota_percento": 21.73727281690604
+          },
+          "expert down other": {
+            "ms": 45.8,
+            "operazioni": 121,
+            "quota_percento": 1.5052420547540015
+          },
+          "expert rank sum": {
+            "ms": 10.6,
+            "operazioni": 852,
+            "quota_percento": 0.34837479869852434
+          },
+          "expert copy planning": {
+            "ms": 7.8,
+            "operazioni": 816,
+            "quota_percento": 0.2563512669668387
+          },
+          "expert fetch Q5_1 layers": {
+            "ms": 635.6,
+            "operazioni": 731,
+            "quota_percento": 20.88934170309265
+          },
+          "expert fetch Q8 layers": {
+            "ms": 176.3,
+            "operazioni": 85,
+            "quota_percento": 5.794195944391495
+          }
+        },
+        "forme_dense": [
+          {
+            "formato": 108,
+            "righe": 1,
+            "uscite": 248320,
+            "ingressi": 2560,
+            "ms": 149.5,
+            "operazioni": 36
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 320,
+            "ingressi": 10240,
+            "ms": 73.4,
+            "operazioni": 699
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 10240,
+            "ingressi": 2560,
+            "ms": 66.2,
+            "operazioni": 259
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 320,
+            "ingressi": 10240,
+            "ms": 63.4,
+            "operazioni": 497
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 10240,
+            "ingressi": 2560,
+            "ms": 40.7,
+            "operazioni": 185
+          },
+          {
+            "formato": 108,
+            "righe": 2,
+            "uscite": 10240,
+            "ingressi": 2560,
+            "ms": 37.4,
+            "operazioni": 148
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 2560,
+            "ingressi": 6144,
+            "ms": 33.0,
+            "operazioni": 343
+          },
+          {
+            "formato": 108,
+            "righe": 2,
+            "uscite": 320,
+            "ingressi": 10240,
+            "ms": 28.7,
+            "operazioni": 397
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 248320,
+            "ingressi": 2560,
+            "ms": 27.5,
+            "operazioni": 7
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 12288,
+            "ingressi": 2560,
+            "ms": 24.2,
+            "operazioni": 91
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 2560,
+            "ingressi": 6144,
+            "ms": 24.2,
+            "operazioni": 244
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 10240,
+            "ingressi": 320,
+            "ms": 21.2,
+            "operazioni": 699
+          },
+          {
+            "formato": 108,
+            "righe": 2,
+            "uscite": 2560,
+            "ingressi": 6144,
+            "ms": 20.7,
+            "operazioni": 195
+          },
+          {
+            "formato": 108,
+            "righe": 2,
+            "uscite": 248320,
+            "ingressi": 2560,
+            "ms": 15.5,
+            "operazioni": 4
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 10240,
+            "ingressi": 320,
+            "ms": 15.1,
+            "operazioni": 497
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 640,
+            "ingressi": 2560,
+            "ms": 12.9,
+            "operazioni": 686
+          },
+          {
+            "formato": 108,
+            "righe": 2,
+            "uscite": 12288,
+            "ingressi": 2560,
+            "ms": 12.7,
+            "operazioni": 51
+          },
+          {
+            "formato": 108,
+            "righe": 2,
+            "uscite": 10240,
+            "ingressi": 320,
+            "ms": 11.9,
+            "operazioni": 397
+          },
+          {
+            "formato": 10,
+            "righe": 3,
+            "uscite": 512,
+            "ingressi": 2560,
+            "ms": 11.5,
+            "operazioni": 343
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 6144,
+            "ingressi": 2560,
+            "ms": 11.3,
+            "operazioni": 180
+          },
+          {
+            "formato": 108,
+            "righe": 1,
+            "uscite": 12288,
+            "ingressi": 2560,
+            "ms": 10.6,
+            "operazioni": 34
+          },
+          {
+            "formato": 108,
+            "righe": 1,
+            "uscite": 10240,
+            "ingressi": 2560,
+            "ms": 10.0,
+            "operazioni": 37
+          },
+          {
+            "formato": 10,
+            "righe": 4,
+            "uscite": 512,
+            "ingressi": 2560,
+            "ms": 9.4,
+            "operazioni": 244
+          },
+          {
+            "formato": 108,
+            "righe": 1,
+            "uscite": 2560,
+            "ingressi": 6144,
+            "ms": 8.1,
+            "operazioni": 70
+          }
+        ],
+        "tok_s_visibili_strumentati": 14.355520300852355,
+        "zero_letture_fisiche": true,
+        "sha256_risposta": "303592b82e6a366fe47185dbcdfb19ef8c2e92a52bcb02e8dc7e3297d59976b6",
+        "giudizio_funzionale": true
+      },
+      "registro-coro-fonte": {
+        "primo_token_nativo": 175,
+        "ultimo_token_nativo": 223,
+        "intervalli": 48,
+        "include_passaggio_finale": false,
+        "finestra_strumentata_ms": 4395.9068749973085,
+        "totale_gpu_ms": 4138.3,
+        "operatori": {
+          "GEMV other": {
+            "ms": 805.0,
+            "operazioni": 12271,
+            "quota_percento": 19.452432158132567
+          },
+          "tiled GEMM": {
+            "ms": 13.0,
+            "operazioni": 14,
+            "quota_percento": 0.3141386559698427
+          },
+          "norm": {
+            "ms": 17.4,
+            "operazioni": 2258,
+            "quota_percento": 0.42046250875963553
+          },
+          "rope": {
+            "ms": 1.1,
+            "operazioni": 639,
+            "quota_percento": 0.02658096319744823
+          },
+          "attention": {
+            "ms": 247.7,
+            "operazioni": 213,
+            "quota_percento": 5.985549621825387
+          },
+          "dn conv": {
+            "ms": 8.0,
+            "operazioni": 1188,
+            "quota_percento": 0.19331609598144164
+          },
+          "dn recurrence": {
+            "ms": 50.2,
+            "operazioni": 1188,
+            "quota_percento": 1.2130585022835463
+          },
+          "element-wise": {
+            "ms": 34.7,
+            "operazioni": 8083,
+            "quota_percento": 0.8385085663195032
+          },
+          "qsa": {
+            "ms": 3.1,
+            "operazioni": 584,
+            "quota_percento": 0.07490998719280864
+          },
+          "ple": {
+            "ms": 1.1,
+            "operazioni": 48,
+            "quota_percento": 0.02658096319744823
+          },
+          "copy": {
+            "ms": 8.6,
+            "operazioni": 2844,
+            "quota_percento": 0.20781480318004977
+          },
+          "route": {
+            "ms": 0.1,
+            "operazioni": 753,
+            "quota_percento": 0.0024164511997680207
+          },
+          "expert gate-up layers down Q5_1": {
+            "ms": 171.8,
+            "operazioni": 645,
+            "quota_percento": 4.151463161201459
+          },
+          "expert gate-up other": {
+            "ms": 25.5,
+            "operazioni": 108,
+            "quota_percento": 0.6161950559408452
+          },
+          "expert down Q5_1": {
+            "ms": 1102.8,
+            "operazioni": 645,
+            "quota_percento": 26.648623831041732
+          },
+          "expert down other": {
+            "ms": 45.0,
+            "operazioni": 108,
+            "quota_percento": 1.0874030398956092
+          },
+          "expert rank sum": {
+            "ms": 9.5,
+            "operazioni": 753,
+            "quota_percento": 0.22956286397796197
+          },
+          "expert copy planning": {
+            "ms": 6.7,
+            "operazioni": 720,
+            "quota_percento": 0.1619022303844574
+          },
+          "expert fetch Q5_1 layers": {
+            "ms": 1319.3,
+            "operazioni": 645,
+            "quota_percento": 31.880240678539497
+          },
+          "expert fetch Q8 layers": {
+            "ms": 267.6,
+            "operazioni": 75,
+            "quota_percento": 6.466423410579224
+          }
+        },
+        "forme_dense": [
+          {
+            "formato": 108,
+            "righe": 1,
+            "uscite": 248320,
+            "ingressi": 2560,
+            "ms": 129.6,
+            "operazioni": 32
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 320,
+            "ingressi": 10240,
+            "ms": 79.3,
+            "operazioni": 599
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 320,
+            "ingressi": 10240,
+            "ms": 62.8,
+            "operazioni": 600
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 10240,
+            "ingressi": 2560,
+            "ms": 56.4,
+            "operazioni": 222
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 10240,
+            "ingressi": 2560,
+            "ms": 49.3,
+            "operazioni": 222
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 2560,
+            "ingressi": 6144,
+            "ms": 30.0,
+            "operazioni": 294
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 2560,
+            "ingressi": 6144,
+            "ms": 28.4,
+            "operazioni": 294
+          },
+          {
+            "formato": 108,
+            "righe": 2,
+            "uscite": 10240,
+            "ingressi": 2560,
+            "ms": 27.8,
+            "operazioni": 111
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 248320,
+            "ingressi": 2560,
+            "ms": 23.7,
+            "operazioni": 6
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 248320,
+            "ingressi": 2560,
+            "ms": 23.4,
+            "operazioni": 6
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 12288,
+            "ingressi": 2560,
+            "ms": 22.1,
+            "operazioni": 78
+          },
+          {
+            "formato": 108,
+            "righe": 2,
+            "uscite": 320,
+            "ingressi": 10240,
+            "ms": 21.1,
+            "operazioni": 297
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 12288,
+            "ingressi": 2560,
+            "ms": 20.6,
+            "operazioni": 78
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 10240,
+            "ingressi": 320,
+            "ms": 19.5,
+            "operazioni": 599
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 10240,
+            "ingressi": 320,
+            "ms": 19.2,
+            "operazioni": 600
+          },
+          {
+            "formato": 108,
+            "righe": 2,
+            "uscite": 2560,
+            "ingressi": 6144,
+            "ms": 15.6,
+            "operazioni": 146
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 6144,
+            "ingressi": 2560,
+            "ms": 13.6,
+            "operazioni": 216
+          },
+          {
+            "formato": 10,
+            "righe": 4,
+            "uscite": 512,
+            "ingressi": 2560,
+            "ms": 11.9,
+            "operazioni": 294
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 640,
+            "ingressi": 2560,
+            "ms": 11.8,
+            "operazioni": 588
+          },
+          {
+            "formato": 10,
+            "righe": 3,
+            "uscite": 512,
+            "ingressi": 2560,
+            "ms": 10.1,
+            "operazioni": 294
+          },
+          {
+            "formato": 108,
+            "righe": 2,
+            "uscite": 10240,
+            "ingressi": 320,
+            "ms": 9.6,
+            "operazioni": 297
+          },
+          {
+            "formato": 108,
+            "righe": 4,
+            "uscite": 640,
+            "ingressi": 2560,
+            "ms": 9.6,
+            "operazioni": 588
+          },
+          {
+            "formato": 108,
+            "righe": 2,
+            "uscite": 12288,
+            "ingressi": 2560,
+            "ms": 9.3,
+            "operazioni": 38
+          },
+          {
+            "formato": 108,
+            "righe": 3,
+            "uscite": 6144,
+            "ingressi": 2560,
+            "ms": 7.2,
+            "operazioni": 216
+          }
+        ],
+        "tok_s_visibili_strumentati": 11.14118898884902,
+        "zero_letture_fisiche": true,
+        "sha256_risposta": "5026203b92da8912fa3fab182fc8ac51b2e027167e40503488babbdb370c6ae8",
+        "giudizio_funzionale": true,
+        "json_corretto": true,
+        "atteso": {
+          "giorno_prima": "martedì",
+          "giorno_dopo": "venerdì",
+          "sala": "verde",
+          "motivo": "pianista",
+          "voto": null,
+          "decorrenza": null
+        },
+        "risposta": "\n\n{\n  \"giorno_prima\": \"martedì\",\n  \"giorno_dopo\": \"venerdì\",\n  \"sala\": \"verde\",\n  \"motivo\": \"pianista\",\n  \"voto\": null,\n  \"decorrenza\": null\n}",
+        "sha256_verificatore": "db0da57395b79a3fdef9b697515a01f59099ee53f38e1b3eba15a6ccf0431836"
+      }
+    },
+    "patch": "43f730d7a6de261cbe4dd1296d5644f3761d6a45cac35d5419092bef0302493c",
+    "binario": "a6b541c699f7cf537d368c27ebc961f36378c35a27933b8dc9d8d08a83ebcc67",
+    "sorgenti": {
+      "tokens.tsv": "d2585b6e1b937168589c11fc423a000825b343cb14e75a17d2e0c343351b805e",
+      "motore.log": "752d9bd48778661905e61630fd52e164aab44dfc411cbaf56fec6795b87717d3",
+      "manifest-lab.json": "4bd48d0bf3611451f7bf62e6e7450c0e822ca28c7817e9309344bd27de439d67",
+      "misure.json": "9c906aeba3214948f2b87beb1bdfbf841f78e4e558fe443f3438e3fe9e8ab27d"
+    }
+  },
+  "operatori": {
+    "VULKAN-DOWN-RIPETUTI-FIXTURE": {
+      "inizio": "2026-12-20T21:28:48.391334+01:00",
+      "fine": "2026-12-20T21:29:27.725672+01:00",
+      "ipotesi": "Con acceso ripetuto a un esperto RAM nello stesso blocco di verifica, copiare down una sola volta consente un riuso in HBM.",
+      "sorgente": "fe700baaa89bbc991ae78cabf95efba45c2beb25",
+      "patch_sha256": "0cfc4891985ab5d69c5dc25dd6e8a629c232922dd8dac2f8dda51102392c6768",
+      "bracci": {
+        "gate-up": {
+          "shader_sha256": "e92213c3df2c9b77390be7c6f805fe795a5963a507a945771711ac0049227008",
+          "rc": 0,
+          "dati": {
+            "0": {
+              "parti": 0,
+              "byte": 0,
+              "us": [
+                1841.4073,
+                1083.9554,
+                1069.4819,
+                1068.3574,
+                1077.1837
+              ],
+              "mediana_us": 1077.1837,
+              "sha256_uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+            },
+            "4": {
+              "parti": 8,
+              "byte": 7372800,
+              "us": [
+                1940.153,
+                1871.4804,
+                1933.6494,
+                1932.8835,
+                2094.0276
+              ],
+              "mediana_us": 1933.6494,
+              "sha256_uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+            }
+          }
+        },
+        "down-ripetuto": {
+          "shader_sha256": "98a7970b75694e535fd544dc4d52f0c0a80e3a83d399b1df7a06798526d4b08c",
+          "rc": 0,
+          "dati": {
+            "0": {
+              "parti": 0,
+              "byte": 0,
+              "us": [
+                1825.1104,
+                1084.1554,
+                1084.2761,
+                1084.2583,
+                1080.0621
+              ],
+              "mediana_us": 1084.2583,
+              "sha256_uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+            },
+            "4": {
+              "parti": 10,
+              "byte": 9830400,
+              "us": [
+                2147.1903,
+                2058.0588,
+                2106.217,
+                2098.8211,
+                2122.8116
+              ],
+              "mediana_us": 2106.217,
+              "sha256_uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+            }
+          }
+        }
+      },
+      "esito": "uscite e trasferimenti verificati"
+    },
+    "VULKAN-ORDINE-DOWN-FIXTURE": {
+      "inizio": "2026-12-20T21:36:18.288304+01:00",
+      "fine": "2026-12-20T21:36:56.195983+01:00",
+      "ipotesi": "Alternare due tile di output per esperto riduce la distanza di riuso dei pesi down Q5_1 tra righe. I prodotti e le riduzioni per singola uscita mantengono lo stesso ordine.",
+      "sorgente": "ba341e010ebc5fbcff158f8e7ac252c440663a49",
+      "patch_sha256": "6affa33b3af630f4babb4b4573f6559ab44b528ac0a9a8db88f153b1698db30c",
+      "bracci": {
+        "distribuito": {
+          "shader_moe": "96397acc7ff7dcaa1de2ad4b2fbab2d0c3569e42c35a74a846e2226b0c24f279",
+          "dati": {
+            "0": {
+              "parti": 0,
+              "byte": 0,
+              "us": [
+                1841.4073,
+                1083.9554,
+                1069.4819,
+                1068.3574,
+                1077.1837
+              ],
+              "mediana_us": 1077.1837,
+              "sha256_uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+            },
+            "4": {
+              "parti": 8,
+              "byte": 7372800,
+              "us": [
+                1940.153,
+                1871.4804,
+                1933.6494,
+                1932.8835,
+                2094.0276
+              ],
+              "mediana_us": 1933.6494,
+              "sha256_uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+            }
+          }
+        },
+        "ricompilato": {
+          "shader_moe": "bccd2cbb234a687c433b86960eb2cc5214c97f06fd4f78bd7175a74dd25f403f",
+          "exit_code": 0,
+          "dati": {
+            "0": {
+              "us": [
+                1828.3355,
+                1078.7731,
+                1076.43,
+                1234.9958,
+                1105.2427
+              ],
+              "mediana_us": 1105.2427,
+              "sha256_uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+            },
+            "4": {
+              "us": [
+                2104.4311,
+                2030.4934,
+                2081.3607,
+                2083.8115,
+                2144.415
+              ],
+              "mediana_us": 2083.8115,
+              "sha256_uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+            }
+          }
+        },
+        "tile-down": {
+          "shader_moe": "4871569522ee579b00fa38b194c5379860c84679f4fea0da731c5cd157466a4f",
+          "exit_code": 0,
+          "dati": {
+            "0": {
+              "us": [
+                1848.7914,
+                1085.1327,
+                1073.2991,
+                1072.8696,
+                1082.2181
+              ],
+              "mediana_us": 1082.2181,
+              "sha256_uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+            },
+            "4": {
+              "us": [
+                1770.8316,
+                1673.4034,
+                1721.0566,
+                1718.96,
+                2831.1184
+              ],
+              "mediana_us": 1721.0566,
+              "sha256_uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+            }
+          }
+        }
+      },
+      "esito": "uscite bit-identiche e misure appaiate"
+    }
+  },
+  "verifica_tre_formati": {
+    "q4-q51": {
+      "atteso": {
+        "0": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+        "4": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f"
+      },
+      "osservato": {
+        "0": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+        "4": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f"
+      }
+    },
+    "q4-q8": {
+      "atteso": {
+        "0": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268",
+        "4": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268"
+      },
+      "osservato": {
+        "0": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268",
+        "4": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268"
+      }
+    },
+    "q5-q8": {
+      "atteso": {
+        "0": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6",
+        "4": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6"
+      },
+      "osservato": {
+        "0": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6",
+        "4": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6"
+      }
+    }
+  },
+  "calibrazione": {
+    "layer": 6,
+    "posizione": 130,
+    "frequenze_esperti_RAM": {
+      "412": 1,
+      "441": 2,
+      "416": 2,
+      "389": 1
+    },
+    "impronte_tensori": {
+      "gate": {
+        "blob_sha256": "91b04ce56d271a444ddf6e7dcd6540e2544e2f36658bbcf3ce519e3930bc497b",
+        "shard_sha256": "45792ae869072d8229384c51c7c73dd959e191505252b41dd71852d9746f5ce4"
+      },
+      "up": {
+        "blob_sha256": "47696a43292ff026590b8942465319240fefc00a14e407f45de159662a4e2b08",
+        "shard_sha256": "45792ae869072d8229384c51c7c73dd959e191505252b41dd71852d9746f5ce4"
+      },
+      "down": {
+        "blob_sha256": "96c54313584545da66c4b682485d28d1c31bc0f818696edb582c7de2c225ce34",
+        "shard_sha256": "45792ae869072d8229384c51c7c73dd959e191505252b41dd71852d9746f5ce4"
+      }
+    },
+    "origine": "Prima finestra del warm-up escluso con quattro righe, quattro esperti RAM distinti e almeno uno ripetuto. I dati della valutazione non intervengono nella scelta."
+  },
+  "riproduzione": {
+    "base_upstream": "3f367b9bd0b426db1856948c0df94219e1b1a0b7",
+    "opzioni": [
+      "--target-env=vulkan1.2",
+      "-DCOLI_FLASH_TILE_DOWN_ORDER"
+    ],
+    "modulo": "4871569522ee579b00fa38b194c5379860c84679f4fea0da731c5cd157466a4f",
+    "sha256_ricetta": "15585d4f9b99f5b141b60f7cbd632886d1417608e79e37dc9ca68f83c8a1d79c"
+  },
+  "limiti": "Una sola finestra per ciascun prompt profilato. I tempi strumentati del dispositivo misurano il lavoro nella coda di compute. Le mediane del singolo operatore usano cinque lotti ed esperti di un riscaldamento separato. La serie sul modello intero misura la velocità al client."
+}

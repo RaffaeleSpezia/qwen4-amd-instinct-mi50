@@ -1,0 +1,29 @@
+diff --git a/c/shaders/chain_moe.comp b/c/shaders/chain_moe.comp
+index 8e75dcb..7fb876d 100644
+--- a/c/shaders/chain_moe.comp
++++ b/c/shaders/chain_moe.comp
+@@ -412,6 +412,24 @@ void main() {
+     }
+     int O = p.mode == 0 ? p.I : p.D, n = p.mode == 0 ? p.D : p.I;
+     int nt = (O + rpw - 1) / rpw, j = wg / nt, t = wg - j * nt;
++#if defined(COLI_FLASH_TILE_ORDER) || defined(COLI_FLASH_TILE_DOWN_ORDER)
++    // Interleave two output tiles per route. Each pass writes to the original
++    // row for its (token, expert) pair and keeps the original lane reduction.
++#ifdef COLI_FLASH_TILE_DOWN_ORDER
++    bool interleave = p.mode == 1 && rpw == 32;
++#else
++    bool interleave = p.mode == 0 && rpw == 16;
++#endif
++    if (interleave && BD != 0 && BTG == 13 && BTD == 8 &&
++        p.D == 2560 && p.I == 640 && p.K == 10 &&
++        p.S >= 2 && p.S <= 4) {
++        int span = 2 * p.S * p.K;
++        int tile_pair = wg / span, within = wg - tile_pair * span;
++        j = within >> 1;
++        t = 2 * tile_pair + (within & 1);
++        if (t >= nt) return;
++    }
++#endif
+     if (j >= p.S * p.K) return;                         // uniform: the workgroup's pair
+     int s = j / p.K, k = j - s * p.K;
+     int e = ids[p.i_off + s * p.i_row + k];

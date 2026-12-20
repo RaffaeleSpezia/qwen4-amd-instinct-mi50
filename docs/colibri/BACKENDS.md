@@ -1,6 +1,6 @@
 # Colibrì su AMD Instinct MI50: Vulkan e ROCm/HIP
 
-**Stato: 20 dicembre 2026, 21:18 CET. Registro preliminare e specifica di riproducibilità.**
+**Stato: 20 dicembre 2026, 21:51 CET. Registro preliminare e specifica di riproducibilità.**
 
 Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; sono state isolate due fonti concrete di divergenza (attivazioni MoE e router), e le verifiche successive documentano 755 insiemi di esperti concordi su 768 sulla fixture del modello intero (HIP-07). Il pool compatto GTT ha permesso di completare due forward con la correzione delle attivazioni. Non è stato ancora validato un confronto di velocità a configurazione identica.
 
@@ -209,6 +209,34 @@ I contatori del processo e dei dispositivi del banco indicano zero byte letti ne
 ### Griglia Vulkan delle copie gate/up · prova isolata
 
 Per tre righe e dieci esperti per riga, compattare i descrittori Q5_1 riduce da 450 a 240 i gruppi di lavoro lanciati per il trasferimento. Con quattro esperti assenti dalla HBM, entrambe le versioni copiano 7.372.800 byte. Le mediane del singolo operatore sono 1,744 ms per il controllo e 1,747 ms per la griglia compatta, su cinque lotti per condizione. Con tutti gli esperti in HBM sono 0,850 e 0,846 ms. Le uscite coincidono bit per bit nei tre formati verificati. Il risparmio di gruppi non ha migliorato il caso con quattro trasferimenti. Questa variante rimane un risultato di laboratorio. Il registro conserva anche un avvio fallito e il primo controllo incompleto dei descrittori. [Patch isolata](patches/griglia-gate-up.diff) · [Dati e limiti](EVIDENZE-PROFONDITA-MTP.json)
+
+### Tempo GPU durante la risposta e ordine di calcolo degli esperti
+
+La sonda Vulkan apre una finestra dopo il primo token nativo visibile. Su Python, 48 intervalli occupano 3,32 secondi a parete e 3,04 secondi di lavoro attribuito sulla coda GPU. Le copie degli esperti assorbono il 26,7% del tempo GPU, le proiezioni dense il 29,1% e la proiezione finale degli esperti Q5_1 il 21,7%. Sul JSON di verifica della fonte le stesse quote sono 38,4%, 19,5% e 26,6%. Entrambe le risposte arrivano alla fine naturale. La funzione supera sei chiamate e il JSON restituisce i sei campi attesi, inclusi i valori nulli per voto e decorrenza. I tempi delle finestre strumentate e quelli del benchmark di velocità sono rilevati in processi separati. [Dati e impronte delle tracce](EVIDENZE-PROFILO-E-TILE.json)
+
+Le prove isolate usano i pesi originali e una sequenza di quattro righe presa dal riscaldamento. Quattro esperti sono in RAM, due dei quali compaiono due volte. Copiare anche la proiezione finale dei due esperti ripetuti porta il traffico da 7.372.800 a 9.830.400 byte e il tempo mediano dell’operatore da 1,934 a 2,106 ms. Questa variante è scartata. Alternare invece due blocchi di uscite fra gli esperti, mantenendo prodotti, riduzioni e volumi di copia, misura 1,721 ms contro 1,934 del modulo distribuito e 2,084 del controllo ricompilato. Con tutti gli esperti in HBM i tre tempi sono 1,082, 1,077 e 1,105 ms. Il quinto lotto del candidato con quattro esperti in RAM misura 2,831 ms. Le uscite coincidono bit per bit fra i moduli su otto casi complessivi, inclusi i due formati con down Q8. La ricostruzione dalla revisione upstream in una directory vuota riproduce entrambe le impronte. [Patch Vulkan](patches/ordine-down.diff) · [Verifica della compilazione](patches/verifica-shader-down.sh)
+
+### Ordine delle uscite sul modello intero
+
+Con MTP a profondità scelta dalla probabilità, una sola MI50 e KV FP16 tutta in RAM, il nuovo ordine di calcolo supera 15 token/s visibili su tre risposte complete. Il minimo resta a 13,17. Ogni colonna comprende gli stessi cinque prompt dopo un riscaldamento escluso, con contesto 262.144 e identiche richieste. [Misure per prompt, hash e latenze](EVIDENZE-ORDINE-DOWN.json)
+
+| Risposta | Controllo, token/s visibili | Nuovo ordine, token/s visibili |
+|---|---:|---:|
+| Magazzino | 15,14 | 15,44 |
+| Divisione dell’acqua | 14,74 | 16,00 |
+| Funzione Python | 14,10 | 15,40 |
+| Richiamo | 14,72 | 14,76 |
+| Verbale | 13,18 | 13,17 |
+| **Mediana** | **14,72** | **15,40** |
+| Aggregata | 14,25 | 14,91 |
+
+Sul magazzino coincidono tutti i 526 token generati, ragionamento incluso. Gli stessi 195 intervalli di testo visibile passano da 12,880 a 12,631 secondi. Le tracce interne del routing differiscono. Negli altri quattro casi cambiano le sequenze generate. Python supera le sei chiamate previste. Il nuovo verbale indica correttamente i giorni, la sala verde e il pianista, ma attribuisce alla riunione anche un cambio di sede e una garanzia di migliore qualità. Il precedente verbale aveva introdotto un voto unanime. La verifica del richiamo lungo resta aperta.
+
+Il processo e i dispositivi del banco registrano zero byte letti nelle sei richieste, incluso il riscaldamento. Nei 1.016 campioni tutti gli undici servizi risultano attivi, con zero swap del banco e nessun nuovo OOM o page-out. Nel controllo finale Astra è attiva e la MI50 è libera. M40 inattiva nella serie. Il risultato resta sperimentale.
+
+### Riuso delle copie gate/up fra verifiche
+
+Una cache sperimentale di 604,7 MiB conserva otto coppie gate/up per ciascuno dei 43 layer Q5_1. La fixture sul dispositivo esercita una collisione fra esperti. Alla prima lettura copia 7.372.800 byte. Ripetendo la stessa rotta scende a 1.843.200 byte. Al cambio delle sorgenti di due esperti copia 5.529.600 byte e verifica tutte le uscite bit per bit anche dopo il ripristino. Sul singolo operatore la mediana con quattro esperti RAM passa da 1,934 a 1,562 ms. Un replay statico sulle rotte visibili storiche, addebitando i 604,7 MiB al medesimo budget HBM, stima dal 5,5% al 16,9% di payload di copia in meno e dall’1,9% al 4,2% di utilizzi in più del down Q5_1 in RAM. La misura del modello completo serve a quantificare il saldo fra questi effetti. [Fixture e replay](EVIDENZE-RIUSO-GATE-UP.json)
 
 ## Pacchetto riproducibile da completare con gli artefatti originali
 
