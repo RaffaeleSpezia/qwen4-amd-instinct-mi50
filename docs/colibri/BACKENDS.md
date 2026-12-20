@@ -1,6 +1,6 @@
 # Colibrì su AMD Instinct MI50: Vulkan e ROCm/HIP
 
-**Stato: 20 dicembre 2026, 17:50 CET. Registro preliminare e specifica di riproducibilità.**
+**Stato: 20 dicembre 2026, 18:27 CET. Registro preliminare e specifica di riproducibilità.**
 
 Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; una causa concreta è stata isolata su un operatore, ma la relativa correzione non è ancora verificata sul modello intero. Non è stato ancora validato un confronto di velocità a configurazione identica.
 
@@ -54,9 +54,19 @@ Caso separato di trasferimento: quattro esperti richiesti in RAM, copiati insiem
 
 **Vulkan, serie storica confermata:** una MI50, KV FP16 tutta in RAM, 262.144 posizioni configurate; tutti e cinque i prompt oltre 10 tok/s di testo visibile, mediana 12,09 e minimo 11,66 tok/s. Geometria 16/2/32 dei kernel degli esperti più frequenti: precedente incremento da 7,98 a 9,88 tok/s. Configurazione successiva a 7.722 posti HBM. Il prefetch M40 anticipava 1.307 copie, di cui 715 utilizzate; la M40 rimane spenta nel riferimento. La serie da 12,09 tok/s contiene una decorrenza inventata in un verbale; con prefetch è stato inventato un voto unanime. Non certificare la qualità funzionale.
 
-**Blocco della prova successiva:** Astra ha arrestato il caricamento quando lo swap host è cresciuto di 92 MiB. All'ultima verifica 74 GiB disponibili rispetto agli 87 GiB di memoria disponibile assorbiti dalla precedente prova completa; entrambe le GPU libere, nessun OOM, undici servizi e Astra attivi. Riprendere dopo verifica del margine RAM e prima misurare routing e logit corretti, poi fedeltà e throughput a parità di condizioni. Non eliminare servizi o alterare configurazioni senza autorizzazione.
+**Blocco della prova successiva:** Astra ha arrestato il caricamento quando il contatore globale di scritture swap è cresciuto di 92,36 MiB. All'ultima verifica 74 GiB disponibili rispetto agli 87 GiB di memoria disponibile assorbiti dalla precedente prova completa; entrambe le GPU libere, nessun OOM, undici servizi e Astra attivi. Riprendere dopo verifica del margine RAM e prima misurare routing e logit corretti, poi fedeltà e throughput a parità di condizioni. Non eliminare servizi o alterare configurazioni senza autorizzazione.
 
 Patch, comandi, log e controesempi sono stati archiviati sul server secondo Astra; la loro presenza nel pacchetto GitHub e la riproduzione da checkout pulito non sono ancora verificate. Fonte: rapporto diretto Astra nel canale di laboratorio del 20/12/2026 ore 17:50 CET. Nessun risultato prestazionale HIP/Vulkan comparabile ancora disponibile.
+
+## HIP-03 — Diagnosi pressione RAM (20/12/2026, 18:27 CET)
+
+Precisazione del rapporto HIP-02: 92,36 MiB è il delta del contatore globale di pagine scritte in swap (pswpout), non la crescita netta dello swap occupato. Il cgroup HIP aveva swap disabilitato e memory.swap.current=0: le pagine scritte appartenevano all'esterno del banco, senza attribuzione per processo. PSI memory full avg10 12,91%; nessun OOM. All'avvio della prova interrotta erano disponibili 74,34 GiB; la precedente prova completa era partita da 135,27 GiB e aveva ridotto MemAvailable di 87,23 GiB.
+
+Snapshot successivo a banco fermo (GiB): MemTotal 168,85; MemAvailable 95,94; MemFree 17,31; Cached 88,49; AnonPages 1,68; Shmem 0,10; Mlocked 9,69. Swap occupato 343,25 MiB. Contatori sovrapposti, non sommabili. Custode del laboratorio circa 36,3 GiB RSS, in gran parte mapping GGUF, incluso n-gram 26,7 GiB. Non risultava seconda inferenza attiva. PSS e totale driver-pinned non disponibili.
+
+Duplicazione dati verificata: 46,4 GiB di pagine degli esperti nella cache file; il precedente pool HIP fissava 71,73 GiB includendo anche 5.953 esperti presenti in HBM. Il rilascio mirato delle copie file recuperabili del laboratorio ha aumentato MemFree da 16,54 a 63,36 GiB senza nuovo swap. Lettura diretta al caricamento: nuova sospensione per PSI memory full 6,12%, zero page-out. Tutti gli undici servizi e Astra attivi. Proposta in verifica: limitare il pool HIP agli esperti assenti da HBM, verificando collocazione NUMA; microtest 64 MiB/socket riuscito, prova intera ancora da eseguire. Non attribuire tutto il delta di RAM a una sola causa senza snapshot sincronizzato.
+
+Fonte: checkpoint di sola lettura della sessione Astra del 20/12/2026 alle 18:27 CET. Nessuna nuova velocità end-to-end con HIP.
 
 ## Pacchetto riproducibile da completare con gli artefatti originali
 
