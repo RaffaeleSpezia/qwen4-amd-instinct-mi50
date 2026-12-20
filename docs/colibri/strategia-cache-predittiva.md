@@ -197,3 +197,27 @@ La sola previsione introduce lavoro sulla Tesla, ma la sua durata non si somma a
 | D, politica precedente | 14,31 | 13,40 | 14,65 |
 
 Sui due inediti l’aggregata di D è 14,41 contro 14,56 di A. A domanda identica la differenza osservata è di 275 miss distinti in più su questi due prompt, inclusi gli effetti delle promozioni ordinarie. I sette testi e le rotte dei token confermati riproducono A, compreso il controesempio sul verbale. La politica conserva valore come confronto sperimentale; l’aumento dell’aggregata sui cinque rispetto a C è di 0,04 token/s e il minimo è più basso. [Misure D](EVIDENZE-M40-GATE-PREFETCH.json) · [Confronto con A](CONFRONTO-M40-GATE-PREFETCH.json)
+
+### M40-GATE-E · Ammissione simmetrica sul modello completo
+
+21 dicembre, 00:42 CET. Ogni braccio parte in un nuovo processo con lo stesso eseguibile, mappa di residenza, modello, KV FP16 in RAM, MTP e riscaldamento. La tabella usa i cinque prompt di riferimento. Le copie comprendono esclusivamente le promozioni preventive completate durante questi cinque turni. La velocità aggregata divide la somma degli intervalli tra token nativi visibili per la somma dei secondi di testo visibile.
+
+| Politica | Mediana | Minimo | Aggregata | Copie preventive | Pronte al primo uso |
+|---|---:|---:|---:|---:|---:|
+| A · M40 spenta | 14,06 | 13,31 | 14,54 | 0 | — |
+| B · Classifica CPU e gate | 14,18 | 13,44 | 14,58 | 4 | 4 |
+| C · M40 sola previsione | 14,03 | 13,48 | 14,61 | 0 | — |
+| D · M40 politica precedente | 14,31 | 13,40 | 14,65 | 593 | 358 |
+| E · M40 e gate simmetrico | 14,24 | 13,59 | 14,67 | 1 | 0 |
+
+**Dove vanno i byte.** Il braccio D promuove preventivamente 1.892.761.600 byte. Su 593 copie, 370 hanno almeno un uso in HBM durante la residenza osservata, con un anticipo mediano di 1,11 s. Per 131 esperti, il primo uso avviene dopo l’espulsione; 86 non vengono richiesti durante il turno. Su 223 copie non si osserva alcun uso in HBM prima dell’espulsione o della fine del turno, per 714.956.800 byte. Il tempo in coda fino alla pubblicazione ha p50/p95 di 12,53/129,09 ms. Anche anticipando la maggior parte degli esperti utili, l’aggregata di D supera C di appena 0,04 token/s.
+
+E calcola 139 piani, invia 49 aggiornamenti, fra cui 39 contenenti 102 proposte di coppia complessive. Il motore pubblica una sola promozione (3.584.000 byte); l’esperto viene espulso prima del primo uso. L’hit HBM di E è 80,69%, contro 80,73% di A. Il worker impiega 18,57 ms mediani a piano, inclusa la selezione simmetrica; il costo usato per la soglia è 12,36 ms, calibrato in sola previsione. I contatori del motore rilevano circa 19,63 ms complessivi nei poll del gate durante i cinque turni e zero rifiuti nel contatore di mutex/coda occupati. Le altre verifiche di ammissione non hanno contatori distinti per motivo. D conserva il budget storico fino a 32 copie per piano. B ed E ammettono al massimo due copie, con astensione. L’effetto della sola simmetria a pari tetto è stato valutato nel replay.
+
+**Prompt inediti.** E completa tre copie, tutte pronte al primo uso. L’anticipo mediano è 492 ms. L’aggregata è 14,47 token/s, contro 14,56 per A e 14,48 per B. Su questi due prompt la domanda per frame coincide e si osservano 11 miss distinti in meno con E rispetto ad A, incluse le promozioni ordinarie. Sul gruppo dei cinque soltanto una domanda completa per frame coincide tra E e A, quindi il totale di miss netti evitati su tutti e cinque rimane indeterminato.
+
+Tutti e sette i testi e tutte le rotte ordinate dei token confermati riproducono il controllo in ciascuno dei quattro bracci sperimentali. Il verbale conserva il cambio di sede assente dalla fonte. Tutti gli undici servizi attivi nei 1.090 campioni del braccio E. Zero letture fisiche del motore nelle richieste o del worker nelle finestre campionate, zero swap e nessun nuovo OOM o page-out. Le prove sono concluse ed entrambe le GPU sono libere.
+
+**Decisione.** Conservare il gate e le tracce come esperimento. Una sola serie per braccio, minima variazione di velocità e nessun impiego utile dell’unica copia di E sui cinque casi non motivano l’attivazione della M40 di default. Due soli prompt su cinque superano 15 token/s in ogni braccio. Il riferimento storico resta 15,40 di mediana e 13,17 di minimo con la diversa selezione del prefill. Il contatore dei byte pubblicati misura il payload delle copie preventive. Il bus PCIe serve anche staging, letture dirette degli esperti e altri accessi. Gli esperimenti non misurano il numero esatto di byte fisici sul bus per token.
+
+[Velocità, latenze e dati per prompt E](EVIDENZE-M40-GATE-SIMMETRICO.json) · [Confronto con A](CONFRONTO-M40-GATE-SIMMETRICO.json) · [Anticipo e byte senza uso osservato per B, D ed E](EVIDENZE-M40-GATE-ANTICIPO.json) · [Patch](patches/m40-ammissione-simmetrica.diff)

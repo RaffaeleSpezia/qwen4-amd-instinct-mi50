@@ -1,0 +1,113 @@
+{
+  "cpu-gate": {
+    "gruppi": {
+      "cinque": {
+        "contatori": {
+          "pronto": 4
+        },
+        "copie_pubblicate": 4,
+        "con_uso_osservato": 4,
+        "anticipo_ms_p50_p95": [
+          2097.4389659999997,
+          5125.967258399999
+        ],
+        "coda_alla_pubblicazione_ms_p50_p95": [
+          128.729536,
+          154.82646244999998
+        ]
+      },
+      "inediti": {
+        "contatori": {
+          "pronto": 10
+        },
+        "copie_pubblicate": 10,
+        "con_uso_osservato": 10,
+        "anticipo_ms_p50_p95": [
+          361.354338,
+          1892.7406457499987
+        ],
+        "coda_alla_pubblicazione_ms_p50_p95": [
+          120.481687,
+          139.70806665
+        ]
+      }
+    },
+    "sha256_dettaglio_per_copia": "5a401dbf97d6898acd93b10dab1b8cd30d9647dc93874bfb48b2367b1d57798a"
+  },
+  "prefetch": {
+    "gruppi": {
+      "cinque": {
+        "contatori": {
+          "pronto": 358,
+          "domanda_prima_pubblicazione": 18,
+          "espulso_prima_domanda": 131,
+          "byte_senza_uso_HBM_osservato": 714956800,
+          "nessuna_domanda_nel_turno": 86
+        },
+        "copie_pubblicate": 593,
+        "con_uso_osservato": 370,
+        "anticipo_ms_p50_p95": [
+          1107.0727809999998,
+          7633.623661000004
+        ],
+        "coda_alla_pubblicazione_ms_p50_p95": [
+          12.525626,
+          129.09103939999997
+        ]
+      },
+      "inediti": {
+        "contatori": {
+          "pronto": 43,
+          "domanda_prima_pubblicazione": 2,
+          "nessuna_domanda_nel_turno": 10,
+          "byte_senza_uso_HBM_osservato": 45568000,
+          "espulso_prima_domanda": 4
+        },
+        "copie_pubblicate": 59,
+        "con_uso_osservato": 45,
+        "anticipo_ms_p50_p95": [
+          398.951019,
+          2587.4508188
+        ],
+        "coda_alla_pubblicazione_ms_p50_p95": [
+          11.474403,
+          104.74637039999993
+        ]
+      }
+    },
+    "sha256_dettaglio_per_copia": "dee0ecc31c7cb9b9706990a23f1f683a76680ab7c384e3384bae0b24db11f813"
+  },
+  "m40-gate": {
+    "gruppi": {
+      "cinque": {
+        "contatori": {
+          "espulso_prima_domanda": 1,
+          "byte_senza_uso_HBM_osservato": 3584000
+        },
+        "copie_pubblicate": 1,
+        "con_uso_osservato": 0,
+        "anticipo_ms_p50_p95": null,
+        "coda_alla_pubblicazione_ms_p50_p95": [
+          156.502924,
+          156.502924
+        ]
+      },
+      "inediti": {
+        "contatori": {
+          "pronto": 3
+        },
+        "copie_pubblicate": 3,
+        "con_uso_osservato": 3,
+        "anticipo_ms_p50_p95": [
+          491.941379,
+          931.1048758999999
+        ],
+        "coda_alla_pubblicazione_ms_p50_p95": [
+          8.539878,
+          96.6606888
+        ]
+      }
+    },
+    "sha256_dettaglio_per_copia": "6a0358774942426a263098121f24ec91b7faafc15013f65782365d55b78385f2"
+  }
+}
