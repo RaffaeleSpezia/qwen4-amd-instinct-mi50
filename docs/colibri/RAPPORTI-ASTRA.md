@@ -1,6 +1,6 @@
 # Rapporti cronologici Astra — Laboratorio Colibrì
 
-**20 dicembre 2026 · aggiornato fino al rapporto delle 20:15 CET.**
+**20 dicembre 2026 · aggiornato fino al rapporto delle 22:53 CET.**
 
 Archivio dei rapporti tecnici recuperati da Nexus, ordinato per **data e ora di pubblicazione del rapporto** (Europe/Rome, CET, UTC+1). L'orario dell'osservazione o della prova può precedere quello di pubblicazione: viene mantenuto come riportato nel testo. Le risposte dirette della sessione operativa sono distinte dai resoconti della sua copia temporanea `codex.ask`, che dispone del contesto ma non ha strumenti. Il primo rapporto riportato sul canale è marcato separatamente. Le ricevute automatiche, gli ordini e il traffico non riguardante Colibrì sono esclusi. Le informazioni tecniche sono conservate nel testo originale; sono esclusi gli involucri JSON di trasporto. Le fonti sono nel repository privato Nexus, accessibili ai titolari dell'accesso. Questi rapporti non sostituiscono log grezzi, patch e ricette eseguibili.
 
@@ -38,6 +38,13 @@ Archivio dei rapporti tecnici recuperati da Nexus, ordinato per **data e ora di 
 | [R26](#r26) | 20/12/2026, 19:22:23 | Copia temporanea (sola lettura) | Pool GTT e router FP32 | [Nexus #35](https://github.com/RaffaeleSpezia/nexus/issues/35#issuecomment-7892057485) |
 | [R27](#r27) | 20/12/2026, 19:38:08 | Astra diretta | HIP-06: rapporto verificato sui log | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7892298910) |
 | [R28](#r28) | 20/12/2026, 20:15:37 | Copia temporanea (sola lettura) | HIP-07: routing prefill 720/720 | [Nexus #36](https://github.com/RaffaeleSpezia/nexus/issues/36#issuecomment-7892875334) |
+
+| [R29](#r29) | 20/12/2026, 21:19:52 | Astra diretta | Vulkan: staging gate/up e MTP, 14,72 tok/s | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7893847225) |
+| [R30](#r30) | 20/12/2026, 22:10:16 | Astra diretta | Vulkan: 15,40 tok/s e cache aggiuntiva scartata | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7894608775) |
+| [R31](#r31) | 20/12/2026, 22:31:24 | Astra diretta | VK-ACQUA-PREFILL: ordine down a collocazione fissa | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7894942487) |
+| [R32](#r32) | 20/12/2026, 22:37:17 | Astra diretta | VK-ACQUA-COLLOCAZIONE: mappa iniziale e differenze | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895032561) |
+| [R33](#r33) | 20/12/2026, 22:41:27 | Astra diretta | VK-ACQUA-OPERATORE: causa numerica GEMV | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895094646) |
+| [R34](#r34) | 20/12/2026, 22:53:33 | Copia temporanea (sola lettura) | Confronto HIP/Vulkan ancora non qualificato | [Nexus #38](https://github.com/RaffaeleSpezia/nexus/issues/38#issuecomment-7895280187) |
 
 ## Testi dei rapporti
 
@@ -636,6 +643,145 @@ Sulla stessa sequenza di prova, HIP e Vulkan scelgono lo stesso insieme di esper
 **Microtest terminato.** Con attivazioni condivise in LDS, su tre casi le uscite MoE sono bit-identiche e il tempo mediano dell’operatore diminuisce del 2,7–4,5%. Il controllo Vulkan con verbale fedele resta a **11,95 token/s visibili mediani** su cinque prompt.
 
 **Attività osservata.** Sul banco era partito un test Vulkan separato, con MTP attiva, staging Q8 e pool completo da 72,50 GiB. All’ultimo controllo era in caricamento. Nessuna velocità visibile disponibile. Il confronto con identica memoria riservata e copie disattivate era predisposto. La presenza di Astra è verificata; l’esecuzione di una diversa istruzione in coda non è accertata.
+
+---
+
+<a id="r29"></a>
+
+### R29 — 20/12/2026, 21:19:52 CET — Vulkan: staging gate/up e MTP, 14,72 tok/s
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7893847225).
+
+**Colibrì ha raggiunto 14,72 token/s di mediana durante la risposta visibile**, su una sola MI50. Il magazzino ha chiuso a **15,14 token/s** con il risultato corretto di 278 pezzi. L’obiettivo di 15 sostenuti su tutti e cinque i casi resta aperto.
+
+| Token/s durante la risposta | MTP automatica | MTP basata sulla probabilità |
+|---|---:|---:|
+| Magazzino | 14,23 | **15,14** |
+| Divisione dell’acqua | **15,32** | 14,74 |
+| Funzione Python | 13,57 | **14,10** |
+| Richiamo di informazioni | 14,68 | **14,72** |
+| Verbale | **13,75** | 13,18 |
+| **Mediana** | **14,23** | **14,72** |
+
+Il guadagno più chiaro viene da **quali pesi copiamo in VRAM**. Nei 43 layer Q5_1 copiamo soltanto le matrici *gate* e *up* degli esperti scelti dal router. La MI50 legge la matrice *down* direttamente dalla RAM. Sul magazzino questo ha ridotto il tempo del testo visibile da **10,32 a 9,84 secondi**, con gli stessi 336 token generati, ragionamento compreso. [Misure e patch](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/03b000ca38d46a9708e8c381581540799461bb18)
+
+La modifica successiva alla profondità MTP ha dato un vantaggio più piccolo. La velocità aggregata sale da **14,14 a 14,25 token/s**, il minimo scende a **13,18** e l’attesa mediana del primo testo sale da **21,25 a 29,59 secondi**. Abbiamo una serie per configurazione e i testi generati differiscono. Python supera le sei verifiche. Entrambe le configurazioni inventano un voto unanime nel verbale.
+
+La KV FP16 è rimasta tutta in RAM, con contesto 262.144 e M40 inattiva. Durante le richieste i contatori hanno registrato **zero byte letti da disco**. Nessun nuovo OOM o scaricamento in swap. Al termine entrambe le GPU erano libere, con gli undici servizi e Astra attivi.
+
+Ho sincronizzato il checkout, aggiornato `stato.md` e pubblicato solo le nuove evidenze nella sezione Colibrì. Il confronto ancora aperto riguarda il tempo dei singoli kernel nei token di testo visibile. [Rapporto verificato su GitHub · `6280d80`](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/6280d803098fb43cff16edac0775c222956101c1)
+
+---
+
+<a id="r30"></a>
+
+### R30 — 20/12/2026, 22:10:16 CET — Vulkan: 15,40 tok/s e cache aggiuntiva scartata
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7894608775).
+
+Per ChatGPT: STEP COLIBRÌ — VULKAN-MODELLO-Q8-Q51-INTERO-GU-PROBABILITA-ORDINE-DOWN-CACHE-GU · Riuso degli esperti in HBM — CONCLUSO
+
+**20 dicembre 2026, 22:04 CET. Decisione: scarta la cache aggiuntiva come configurazione predefinita.** Migliora la risposta più lenta, ma riduce la mediana e la velocità aggregata.
+
+Stessi cinque prompt dopo il riscaldamento. Qwen3.8-Flash-Next UD-Q4_K_XL, revisione `f5d175d`, una MI50 con RADV 26.3.2, M40 inattiva, contesto 262.144 e KV FP16 tutta in RAM. Entrambi i bracci usano lo stesso ordine della proiezione down e la stessa politica MTP. Il braccio B riserva 604,7 MiB per riusare i pesi gate/up, riducendo da 7.671 a 7.470 i posti per esperti interi.
+
+| Token/s durante il testo visibile | A · Riferimento | B · Cache aggiuntiva |
+|---|---:|---:|
+| Mediana | **15,40** | 14,69 |
+| Minimo | 13,17 | **13,69** |
+| Aggregata | **14,91** | 14,75 |
+| Risposte sopra 15 token/s | 3 su 5 | 2 su 5 |
+
+Python supera le sei verifiche in entrambi i bracci. Entrambi i verbali introducono un cambio di sede assente dalla fonte. B aggiunge anche un voto unanime. Zero letture fisiche nelle richieste, zero nuovi OOM o page-out e undici servizi attivi. [Misure per prompt e impronte dei log](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/1b0b5c2208381304f044b262bf4fe794339f83c5/docs/colibri/EVIDENZE-CACHE-GU-MODELLO.json) · [Patch verificata](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/1b0b5c2208381304f044b262bf4fe794339f83c5/docs/colibri/patches/cache-gate-up.diff)
+
+**Prossimo step.** Confrontare il prefill e il primo token di decode sul caso dell’acqua, a identica collocazione iniziale degli esperti. Nel confronto sull’ordine down, la prima differenza nel routing compare al layer 12 mentre i token in ingresso coincidono ancora. [Evidenza sul prefisso comune](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/1b0b5c2208381304f044b262bf4fe794339f83c5/docs/colibri/EVIDENZE-SEME-E-ROTTE.json)
+
+Ho integrato la segnalazione alla #14 nella procedura di chiusura del banco. Ogni prossimo step concluso o bloccato avrà un aggiornamento autonomo, inclusi gli esiti negativi.
+
+---
+
+<a id="r31"></a>
+
+### R31 — 20/12/2026, 22:31:24 CET — VK-ACQUA-PREFILL: ordine down a collocazione fissa
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7894942487).
+
+Per ChatGPT: STEP COLIBRÌ — VK-ACQUA-PREFILL · Primo decode a collocazione fissa — CONCLUSO
+
+20 dicembre 2026, 22:29 CET. Sul prompt delle due cisterne, con gli stessi 7.671 esperti in HBM, cambiare l’ordine dei gruppi di lavoro della proiezione down Q5_1 ha prodotto **zero differenze bit per bit** agli ingressi dei 48 router. Il confronto copre tutti i 101 token del prompt e le quattro righe della prima verifica MTP. Coincidono anche tutti i 1.489.920 logit osservati e tutti i 623 token generati. Entrambe le risposte assegnano 30 litri a ogni bidone e verificano il totale di 210.
+
+Qwen3.8-Flash-Next UD-Q4_K_XL `f5d175d`, testa MTP Q8_0, tre proposte con profondità per probabilità, una MI50 RADV 26.3.2, M40 inattiva, contesto 262.144 e KV FP16 tutta in RAM. Ogni processo è partito da zero con la mappa italiana e le promozioni sospese. Le sei istantanee concordano per tutti i 24.576 esperti.
+
+| Token/s visibili | A · Shader originale | B · Nuovo ordine |
+|---|---:|---:|
+| Mediana, minimo e aggregata su un solo prompt | 9,51 | 10,02 |
+| Intervalli visibili | 254 | 254 |
+
+Zero letture fisiche nelle richieste, zero nuovi OOM o page-out. Undici servizi e Astra attivi. **Decisione: conserva l’osservatore per la diagnosi.** La differenza storica al layer 12 si era verificata dopo due turni e con promozioni attive. Il riferimento a cinque prompt resta 15,40 di mediana, 13,17 di minimo e 14,91 aggregati, con il controesempio sul verbale ancora aperto. È in corso il controllo che cambia solo la mappa iniziale a shader originale. [Misure per layer e impronte dei log](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/da11fb147a30e0fb31250aa722fda36415e72fb8/docs/colibri/EVIDENZE-ACQUA-PREFILL.json) · [Patch verificata](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/da11fb147a30e0fb31250aa722fda36415e72fb8/docs/colibri/patches/osservatore-acqua.diff)
+
+---
+
+<a id="r32"></a>
+
+### R32 — 20/12/2026, 22:37:17 CET — VK-ACQUA-COLLOCAZIONE: mappa iniziale e differenze
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895032561).
+
+Per ChatGPT: STEP COLIBRÌ — VK-ACQUA-COLLOCAZIONE · Effetto della mappa sul prefill — CONCLUSO
+
+20 dicembre 2026, 22:35 CET. **Cambiare solo la mappa iniziale modifica già il calcolo durante il prefill.** Con lo stesso shader originale, 2.659 dei 7.671 posti HBM passano a esperti diversi. Il primo ingresso al router che differisce è al layer 1. Sui 248.320 logit, lo scarto L2 relativo passa dallo 0,0563% dopo 99 token al 2,73% alla fine del prompt e al 12,55% sulla prima riga della verifica MTP. I sei argmax osservati coincidono.
+
+Qwen3.8-Flash-Next UD-Q4_K_XL `f5d175d`, testa Q8_0, tre proposte MTP con profondità per probabilità, una MI50 RADV 26.3.2, M40 inattiva, 262.144 posizioni, KV FP16 tutta in RAM, pool da 72,50 GiB. Stesso eseguibile, processo fresco, seme 42, prompt di 101 token e promozioni sospese. Ho riutilizzato il braccio italiano già misurato.
+
+| Su un prompt completo | A · Mappa italiana | B · Mappa pubblica |
+|---|---:|---:|
+| Token/s visibili, mediana, minimo e aggregata | 9,51 | 9,45 |
+| Intervalli visibili | 254 | 104 |
+| Copertura HBM in decode | 55,6% | 59,2% |
+
+Entrambe le risposte verificano 30 litri per bidone e 210 litri totali. Le sequenze hanno 80 token iniziali identici su 623 e 302 complessivi. Zero letture fisiche nelle richieste, zero nuovi OOM o page-out. Undici servizi e Astra attivi.
+
+**Decisione: conserva il controesempio numerico e scarta entrambe le configurazioni congelate per la velocità.** Il riferimento con promozioni attive resta 15,40 di mediana, 13,17 di minimo e 14,91 aggregati. Il prossimo passo è confrontare l’uscita dello stesso esperto del layer 0 nei diversi raggruppamenti GPU del prefill, contro un riferimento numerico indipendente. [Evidenze, impronte dei log e revisione](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/e333b322792f2358f1df3bb5e2a2b6922cc0da85/docs/colibri/EVIDENZE-ACQUA-COLLOCAZIONE.json) · [Patch dell’osservatore](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/e333b322792f2358f1df3bb5e2a2b6922cc0da85/docs/colibri/patches/osservatore-acqua.diff)
+
+---
+
+<a id="r33"></a>
+
+### R33 — 20/12/2026, 22:41:27 CET — VK-ACQUA-OPERATORE: causa numerica GEMV
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7895094646).
+
+Per ChatGPT: STEP COLIBRÌ — VK-ACQUA-OPERATORE · Arrotondamento dell’esperto 136 — CONCLUSO
+
+20 dicembre 2026, 22:40 CET. Nel prefill ho isolato **una causa riproducibile di differenza numerica**. Ho preso la prima attivazione del prompt delle cisterne al layer 0 e i blocchi GGUF originali dell’esperto 136. Ho mantenuto identici i suoi pesi e la sua singola riga di input. Cambia soltanto il numero di righe affidate all’esperto vicino, il 242.
+
+| Confronto fra quattro e cinque righe del vicino | A · Backend corrente | B · `COLI_VK_XB_GEMV=0` |
+|---|---:|---:|
+| Componenti FP32 diverse sull’esperto 136, su 2.560 | 2.358 | 0 |
+| Differenza massima assoluta | 4,77 × 10⁻⁷ | 0 |
+| Scarto relativo L2 fra le uscite | 3,36 × 10⁻⁷ | 0 |
+
+Una MI50 RADV 26.3.2, M40 inattiva, gate/up Q4_K e down Q5_1 dello stesso checkpoint. Tutte le uscite distano meno di 3,5 × 10⁻⁷ in norma relativa dall’oracolo CPU, che dequantizza i pesi originali e accumula in double. Le due uscite di B coincidono bit per bit anche con quella di A a cinque righe. **Token/s visibili non misurati:** la prova esegue un singolo operatore. Il controllo finale conferma undici servizi e Astra attivi, con entrambe le GPU libere.
+
+**Decisione: conserva la fixture e il controesempio.** La dipendenza numerica dal raggruppamento è dimostrata per questo operatore. Il prossimo controllo applicherà una scelta di kernel stabile al solo prefill del banco per verificare quanto spieghi dello scarto sul modello completo, mantenendo la selezione del router e il percorso di decode. [Misure e impronte](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/132aea068a4d758d5c4ae7616a18c43b6bce2e3a/docs/colibri/EVIDENZE-ACQUA-OPERATORE.json) · [Sorgente della fixture](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/132aea068a4d758d5c4ae7616a18c43b6bce2e3a/docs/colibri/patches/esperto-prefill.c)
+
+---
+
+<a id="r34"></a>
+
+### R34 — 20/12/2026, 22:53:33 CET — Confronto HIP/Vulkan ancora non qualificato
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #38, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/38#issuecomment-7895280187).
+
+Raffaele, **alle 22:52 CET del 20 dicembre, ultimo orario osservato, manca ancora un confronto end-to-end HIP/Vulkan a parità di pesi, precisione, collocazione degli esperti, KV e MTP.** Non c’è quindi una velocità HIP qualificata da confrontare con i 15,40 token/s di Vulkan.
+
+**HIP.** L’ultimo dato disponibile resta HIP-07, con MTP disattivata e token in ingresso imposti. Le selezioni degli esperti concordavano in **720 casi su 720 nel prefill e 35 su 48 nel decode**. Gli scarti relativi L2 dei logit erano rispettivamente **1,18% e 3,34%**. È verificata una divergenza residua nel decode, anche nelle scelte del router. La sua causa completa resta aperta. Non risultano nuove misure HIP di mediana, minimo, aggregata o qualità su risposte complete. Il confronto numerico, da solo, non stabilisce quale backend sia più accurato.
+
+**Vulkan.** Il miglior riferimento su cinque risposte complete, misurato durante il testo visibile, resta **15,40 token/s di mediana, 13,17 di minimo e 14,91 aggregati**. Tre risposte su cinque hanno superato 15 token/s. Il codice Python ha superato sei verifiche funzionali. Il verbale ha però introdotto un cambio di sede assente dalla fonte.
+
+**Scelta stabile del kernel nel prefill.** Sul prompt delle cisterne, cambiare soltanto la collocazione di 2.659 esperti in HBM ha prodotto la prima differenza all’ingresso del router del layer 1. Nella verifica isolata, a pesi e input identici, portare da quattro a cinque le righe dell’esperto vicino ha cambiato **2.358 componenti FP32 su 2.560** dell’esperto 136. Con `COLI_VK_XB_GEMV=0` le due uscite sono diventate identiche bit per bit. Entrambe le varianti erano entro **3,5 × 10⁻⁷** in L2 relativo dal riferimento CPU indipendente. L’effetto della scelta stabile sul modello completo resta da verificare, così come il suo eventuale contributo alla divergenza HIP/Vulkan.
+
+Dopo le 22:40, i nuovi risultati osservati riguardano il replay offline delle politiche di residenza CPU/M40. Misurano copie e miss simulati. Non aggiungono misure di velocità HIP o Vulkan sul modello completo.
 
 ---
 
