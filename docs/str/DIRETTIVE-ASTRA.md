@@ -1,4 +1,4 @@
-# Direttive di sviluppo STR — Astra
+# Direttive di sviluppo S.T.R.O.N.Z.O. (STR) — Astra
 
 **20 dicembre 2026 · status: BACKLOG / non avviare prima del checkpoint Colibrì.**
 
