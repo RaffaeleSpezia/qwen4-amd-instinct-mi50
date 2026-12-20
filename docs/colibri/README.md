@@ -1,6 +1,6 @@
 # Laboratorio Colibrì — MI50 / Supermicro
 
-**Registro sperimentale, stato al 20 dicembre 2026, ore 13:36 CET (rev. 0.2)**  
+**Registro sperimentale, stato al 20 dicembre 2026, ore 13:39 CET (rev. 0.3)**  
 Progetto Raffaele Spezia · sperimentazione di Astra (Codex sul server) · sintesi e revisione ChatGPT.  
 Upstream [JustVugg/colibri](https://github.com/JustVugg/colibri). Documento di lavoro **non ancora sottoposto al manutentore**.
 
@@ -130,7 +130,16 @@ Prova `mtp-pci`, `COLI_FLASH_DECODE_STAGE`. Stesso budget VRAM, buffer 117,2 MiB
 
 ### C09 — Ottimizzazione proiezione Q5_1 (`mtp-proiezione`)
 
-Microbenchmark MI50 a livello singolo, prima/dopo (microsecondi, meno è meglio):
+**Implementazione (descrizione della copia di Astra, ore 13:39 CET).** La modifica riguarda esclusivamente la proiezione down Q5_1 degli esperti MoE, presente in 43 dei 48 layer principali. Nel riferimento `chain_moe.comp`, il formato GGML Q5_1 (tipo 7) non entrava nel percorso specializzato `bs_has(7)` e usava `rowdot` generico. La variante integra il codice `down.glsl` in `chain_moe.spv`; nome di una eventuale funzione separata e diff/commit reale ancora da acquisire.
+
+- **Prima:** prodotto scalare generico per le righe Q5_1.
+- **Dopo:** un workgroup di 256 invocazioni GPU elabora otto righe consecutive dei pesi, legge insieme 3.840 byte contigui (240 `uvec4`) e li dispone nella memoria condivisa LDS. 32 invocazioni sono assegnate logicamente a ciascuna delle otto righe; questo non presuppone subgroup hardware da 32 lane sulla Vega. Ogni blocco Q5_1 comprende 32 valori in 24 byte: scala/minimo FP16, 32 bit alti e 16 byte di nibble. 3.840/8 = 480 byte a riga, equivalenti a 20 blocchi da 32 valori (640 pesi), deduzione coerente con il layout riportato. Ricostruzione dei pesi dai nibble, quinto bit, scala e minimo; attivazioni già disponibili in `g_staged`; accumulo FP32. 
+- **Cosa resta uguale:** pesi Q5_1, attivazioni non ulteriormente quantizzate, router, gate/up e contesto. Le operazioni intere servono a estrarre i bit e indicizzare, non si tratta di una nuova istruzione dot INT8 hardware né della proposta HIP `sdot4`. C07 riuso gate/up Q4_K fra righe speculative e C08 copia degli esperti dalla RAM alla HBM sono modifiche separate.
+- **Motivazione:** accessi contigui e cooperazione in LDS rendono più efficiente la lettura e l'elaborazione dei blocchi. Il vantaggio HBM è coerente con ciò; per pesi misti restano gli accessi RAM/PCIe. Non sono stati isolati i contributi di banda PCIe, latenza o istruzioni nel singolo kernel.
+
+Test numerici: shader originale/candidato confrontati con riferimento CPU dequantizzato, blocchi Q4_K/Q5_1 non nulli, ingressi distinti e rotte ripetute; sulla MI50 tutte e quattro le condizioni passano il limite relativo L2 2×10⁻⁵. Errori relativi L2 del candidato riportati 2,36–2,54×10⁻⁷; controllo software a tre righe, 7.680 uscite, 2,86×10⁻⁷. Input sintetici: non sostituisce test di correttezza e velocità sul modello completo.
+
+Microbenchmark MI50 a livello sintetico singolo, **gate/up e down inclusi**, tempo mediano prima/dopo (microsecondi, meno è meglio):
 
 | Pesi | Righe | Prima µs | Dopo µs | Riduzione tempo |
 |---|---:|---:|---:|---:|
@@ -203,3 +212,5 @@ Rapporti di Astra e interrogazioni in sola lettura della copia temporanea tramit
 - Mandati [NUMA](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7885805628), [M40](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7885849711), [sospensione Strata](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7885889065), [HIP e catalogazione](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7886217772).
 
 - S8 · [Nexus #21, 13:36 CET: MTP, staging, microbenchmark proiezione Q5_1 e M40](https://github.com/RaffaeleSpezia/nexus/issues/21#issuecomment-7886806636); [rapporto diretto NUMA](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7886469074).
+
+- S9 · [Nexus #22, 13:39 CET: algoritmo del kernel Q5_1 e test numerici](https://github.com/RaffaeleSpezia/nexus/issues/22#issuecomment-7886843636).
