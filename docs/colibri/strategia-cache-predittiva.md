@@ -185,3 +185,15 @@ I sette testi e le rotte ordinate dei token confermati coincidono con A, incluso
 21 dicembre, 00:23 CET. Stesso eseguibile di A e B. Nei cinque casi la Tesla M40 ha calcolato 139 piani, tutti acquisiti dal motore, e zero copie preventive. Il worker impiega 12,18 ms mediani a piano, con 200 MiB massimi di memoria GPU campionata. Sui cinque prompt la mediana visibile passa da 14,06 a 14,03 token/s, il minimo da 13,31 a 13,48 e l’aggregata da 14,54 a 14,61. Sui due inediti l’aggregata passa da 14,56 a 14,70. Tutti i testi e le rotte ordinate dei token confermati sono identici ad A, compreso l’errore sul cambio di sede nel verbale. Nessuna lettura fisica del motore durante le richieste o del worker nelle finestre campionate, zero swap e nessun nuovo OOM o page-out. Gli undici servizi sono attivi nei 1.074 campioni.
 
 La sola previsione introduce lavoro sulla Tesla, ma la sua durata non si somma al tempo per token della MI50. A e C danno velocità simili in questa serie. Sui due inediti a domanda identica la differenza osservata è di 17 miss in meno anche senza copie preventive, a testimonianza della variabilità delle promozioni ordinarie. Conservare C per isolare l’effetto dell’ammissione. [Misure per prompt](EVIDENZE-M40-GATE-SHADOW.json) · [Confronto con M40 spenta](CONFRONTO-M40-GATE-SHADOW.json)
+
+### M40-GATE-D · Politica M40 precedente sullo stesso eseguibile
+
+21 dicembre, 00:33 CET. La politica precedente applica temporaneamente il punteggio di previsione alla frequenza del candidato e seleziona la vittima con il criterio di calore ordinario. Sui cinque prompt pubblica 593 promozioni preventive, in totale 1,76 GiB. Sono pronte al primo uso 358 copie (60,4%). Per 192 delle 434 vittime seguite per 32 frame il motore torna a richiedere l’esperto dalla RAM. L’hit HBM sulle attivazioni di decode aumenta da 80,726% a 80,845% rispetto ad A, mentre il carico di tutte le promozioni, stimato dalle differenze dei contatori arrotondati del motore, sale da 26,67 a 27,49 MiB/token.
+
+| Cinque prompt, token nativi/s visibili | Mediana | Minimo | Aggregata |
+|---|---:|---:|---:|
+| A, M40 spenta | 14,06 | 13,31 | 14,54 |
+| C, sola previsione | 14,03 | 13,48 | 14,61 |
+| D, politica precedente | 14,31 | 13,40 | 14,65 |
+
+Sui due inediti l’aggregata di D è 14,41 contro 14,56 di A. A domanda identica la differenza osservata è di 275 miss distinti in più su questi due prompt, inclusi gli effetti delle promozioni ordinarie. I sette testi e le rotte dei token confermati riproducono A, compreso il controesempio sul verbale. La politica conserva valore come confronto sperimentale; l’aumento dell’aggregata sui cinque rispetto a C è di 0,04 token/s e il minimo è più basso. [Misure D](EVIDENZE-M40-GATE-PREFETCH.json) · [Confronto con A](CONFRONTO-M40-GATE-PREFETCH.json)

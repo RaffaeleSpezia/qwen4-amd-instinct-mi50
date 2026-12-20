@@ -1,0 +1,658 @@
+{
+  "modo": "prefetch",
+  "esecuzione": "mtp-pool-diretto-q8-q51-intero-gu-probabilita-ordine-down-stabile-gate-prefetch",
+  "ora": "2026-12-21T00:33:09.131454+01:00",
+  "binario": "5570cc706f48c65a968a224bc516a8e8b14a6d978fd0d3f3318c5f35c01ee6e1",
+  "mappa": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444",
+  "kernel_down": "4871569522ee579b00fa38b194c5379860c84679f4fea0da731c5cd157466a4f",
+  "kernel_gu": "e92213c3df2c9b77390be7c6f805fe795a5963a507a945771711ac0049227008",
+  "contesto": 262144,
+  "cinque": {
+    "mediana": 14.314785273847226,
+    "minimo": 13.397186469859093,
+    "massimo": 16.344175734029594,
+    "aggregata": 14.646802505547885,
+    "sopra_15": 2
+  },
+  "inediti": {
+    "mediana": 16.378573793129554,
+    "minimo": 13.777659323915543,
+    "massimo": 18.97948826234357,
+    "aggregata": 14.405796060196431,
+    "sopra_15": 1
+  },
+  "casi": {
+    "it-mele": {
+      "piani": {
+        "previsioni": 8,
+        "messaggi_inviati": 8,
+        "tempo_worker_ms": {
+          "mediana": 12.376992999999999,
+          "minimo": 12.234086999999999,
+          "massimo": 24.696597
+        },
+        "gate_motore": null,
+        "worker_delta_letture_fisiche_B": 0,
+        "memoria_M40_MiB_massima": 200
+      },
+      "misura": {
+        "case": "it-mele",
+        "correct": true,
+        "finish": "stop",
+        "visible_intervals": 32,
+        "visible_native_tokens": 33,
+        "clock_estimate_intervals": 32,
+        "native_bytes_verified": true,
+        "visible_s": 2.4607989249998354,
+        "visible_tok_s": 13.003906851106146,
+        "all_decode_tok_s": 13.689861127664722,
+        "ttft_s": 14.51574309499847,
+        "first_visible_s": 20.893239317003463,
+        "prompt_tokens": 92,
+        "completion_tokens": 122
+      },
+      "richiesta_sha256": "c66c68d06367e655e655528d45031d95117792677fa4d267ef7094120c320119",
+      "risposta_sha256": "81d89b887effd6497df38ed1d46cf5ff599e011a07b0e33c79d209f1422d4511",
+      "stream_sha256": "58f79459a75f130c1fa3ff6141b8abb47e1af7ac7163b4e0a114ea4799dc5529",
+      "prefill_s": 14.502234916,
+      "durata_totale_s": 23.37998397499905,
+      "http_ms": null,
+      "collocazione": {
+        "attivazioni": 63840,
+        "miss_attivazioni": 20545,
+        "HBM_pct": 67.81798245614034,
+        "miss_distinti_frame": 16254,
+        "byte_logici_letti_da_esperti_RAM": 50946969600
+      },
+      "trasferimenti": {
+        "eventi": {
+          "A": 8
+        },
+        "byte_pubblicati": 0,
+        "copie_pronte_al_primo_uso": 0,
+        "byte_logici_non_pronti_al_primo_uso_o_non_usati_nel_turno": 0,
+        "osservazioni_vittime": {},
+        "coda_a_pubblicazione_ms": null
+      }
+    },
+    "it-magazzino": {
+      "piani": {
+        "previsioni": 33,
+        "messaggi_inviati": 33,
+        "tempo_worker_ms": {
+          "mediana": 12.271816999999999,
+          "minimo": 12.026088,
+          "massimo": 19.911455999999998
+        },
+        "gate_motore": null,
+        "worker_delta_letture_fisiche_B": 0,
+        "memoria_M40_MiB_massima": 200
+      },
+      "misura": {
+        "case": "it-magazzino",
+        "correct": true,
+        "finish": "stop",
+        "visible_intervals": 288,
+        "visible_native_tokens": 289,
+        "clock_estimate_intervals": 288,
+        "native_bytes_verified": true,
+        "visible_s": 18.877770964994852,
+        "visible_tok_s": 15.256038466301975,
+        "all_decode_tok_s": 14.486036458779777,
+        "ttft_s": 6.634845688000496,
+        "first_visible_s": 23.806491326002288,
+        "prompt_tokens": 100,
+        "completion_tokens": 523
+      },
+      "richiesta_sha256": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb",
+      "risposta_sha256": "d339c4928d987c05bfe25590d2c1127d06c405458d829da465d7755f21ff1eee",
+      "stream_sha256": "fadcd52e94854cd8f4a49c78805eac645441ecd38d1730ba8c11fc36a0cb1bbb",
+      "prefill_s": 6.621665478000001,
+      "durata_totale_s": 42.69362588399963,
+      "http_ms": {
+        "p50": 10.458021497470327,
+        "p95": 227.83900899958098,
+        "minimo": 0.12776800576830283,
+        "massimo": 274.404310999671
+      },
+      "collocazione": {
+        "attivazioni": 282240,
+        "miss_attivazioni": 54416,
+        "HBM_pct": 80.71995464852608,
+        "miss_distinti_frame": 47096,
+        "byte_logici_letti_da_esperti_RAM": 148488294400
+      },
+      "trasferimenti": {
+        "eventi": {
+          "A": 33,
+          "Q": 193,
+          "P": 193,
+          "E": 67,
+          "R": 47
+        },
+        "byte_pubblicati": 619212800,
+        "copie_pronte_al_primo_uso": 126,
+        "byte_logici_non_pronti_al_primo_uso_o_non_usati_nel_turno": 214835200,
+        "osservazioni_vittime": {
+          "osservabili_1": 193,
+          "ri_miss_1": 7,
+          "osservabili_4": 193,
+          "ri_miss_4": 17,
+          "osservabili_8": 191,
+          "ri_miss_8": 24,
+          "osservabili_16": 183,
+          "ri_miss_16": 42,
+          "osservabili_32": 157,
+          "ri_miss_32": 58
+        },
+        "coda_a_pubblicazione_ms": {
+          "mediana": 11.715321,
+          "minimo": 0.721679,
+          "massimo": 136.136537
+        },
+        "promozioni_GiB_arrotondati": 14.030000000000001,
+        "staging_GiB_arrotondati": 11.14
+      }
+    },
+    "val-acqua": {
+      "piani": {
+        "previsioni": 21,
+        "messaggi_inviati": 21,
+        "tempo_worker_ms": {
+          "mediana": 12.374322,
+          "minimo": 11.950633,
+          "massimo": 17.313402999999997
+        },
+        "gate_motore": null,
+        "worker_delta_letture_fisiche_B": 0,
+        "memoria_M40_MiB_massima": 200
+      },
+      "misura": {
+        "case": "val-acqua",
+        "correct": true,
+        "finish": "stop",
+        "visible_intervals": 167,
+        "visible_native_tokens": 168,
+        "clock_estimate_intervals": 166,
+        "native_bytes_verified": true,
+        "visible_s": 10.217707073003112,
+        "visible_tok_s": 16.344175734029594,
+        "all_decode_tok_s": 16.435788396478948,
+        "ttft_s": 7.006585552000615,
+        "first_visible_s": 17.06596108499798,
+        "prompt_tokens": 101,
+        "completion_tokens": 334
+      },
+      "richiesta_sha256": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+      "risposta_sha256": "144f468b1901fff296758528dc5d7c8df4a4a9c8047336facda56ca291ab150f",
+      "stream_sha256": "e3fde8d8a2b0b3f5c15910799922da5354610ebad3f8338ea823a4b135e61aab",
+      "prefill_s": 6.988439079000001,
+      "durata_totale_s": 27.293643023003824,
+      "http_ms": {
+        "p50": 12.414283999532927,
+        "p95": 204.16134400147712,
+        "minimo": 0.11275099677732214,
+        "massimo": 229.39405399665702
+      },
+      "collocazione": {
+        "attivazioni": 182880,
+        "miss_attivazioni": 26276,
+        "HBM_pct": 85.6321084864392,
+        "miss_distinti_frame": 23239,
+        "byte_logici_letti_da_esperti_RAM": 73490227200
+      },
+      "trasferimenti": {
+        "eventi": {
+          "R": 73,
+          "A": 21,
+          "E": 58,
+          "Q": 77,
+          "P": 77
+        },
+        "byte_pubblicati": 244121600,
+        "copie_pronte_al_primo_uso": 39,
+        "byte_logici_non_pronti_al_primo_uso_o_non_usati_nel_turno": 119808000,
+        "osservazioni_vittime": {
+          "osservabili_1": 77,
+          "ri_miss_1": 2,
+          "osservabili_4": 71,
+          "ri_miss_4": 10,
+          "osservabili_8": 71,
+          "ri_miss_8": 17,
+          "osservabili_16": 63,
+          "ri_miss_16": 26,
+          "osservabili_32": 56,
+          "ri_miss_32": 36
+        },
+        "coda_a_pubblicazione_ms": {
+          "mediana": 10.747451,
+          "minimo": 8.460027,
+          "massimo": 167.584454
+        },
+        "promozioni_GiB_arrotondati": 7.409999999999997,
+        "staging_GiB_arrotondati": 12.520000000000003
+      }
+    },
+    "val-python": {
+      "piani": {
+        "previsioni": 52,
+        "messaggi_inviati": 52,
+        "tempo_worker_ms": {
+          "mediana": 12.240677999999999,
+          "minimo": 11.959843000000001,
+          "massimo": 17.185097000000003
+        },
+        "gate_motore": null,
+        "worker_delta_letture_fisiche_B": 0,
+        "memoria_M40_MiB_massima": 200
+      },
+      "misura": {
+        "case": "val-python",
+        "correct": true,
+        "finish": "stop",
+        "visible_intervals": 392,
+        "visible_native_tokens": 393,
+        "clock_estimate_intervals": 391,
+        "native_bytes_verified": true,
+        "visible_s": 27.38427384699753,
+        "visible_tok_s": 14.314785273847226,
+        "all_decode_tok_s": 13.413348271542814,
+        "ttft_s": 6.89429774099699,
+        "first_visible_s": 40.805445682002755,
+        "prompt_tokens": 101,
+        "completion_tokens": 823
+      },
+      "richiesta_sha256": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03",
+      "risposta_sha256": "7ad65607f93e60c7554132c2daff776bb206917fa992ff2c7bef23404bfa3643",
+      "stream_sha256": "38a50d1bdac02c997075f0fa6b531a99012af2d451f5a6f393c9dc6c96441614",
+      "prefill_s": 6.875597488,
+      "durata_totale_s": 68.19803195900022,
+      "http_ms": {
+        "p50": 10.917430998233613,
+        "p95": 243.6300699991989,
+        "minimo": 0.1140000022132881,
+        "massimo": 298.82189800264314
+      },
+      "collocazione": {
+        "attivazioni": 462240,
+        "miss_attivazioni": 94089,
+        "HBM_pct": 79.64498961578401,
+        "miss_distinti_frame": 79365,
+        "byte_logici_letti_da_esperti_RAM": 250224537600
+      },
+      "trasferimenti": {
+        "eventi": {
+          "R": 171,
+          "A": 52,
+          "E": 214,
+          "Q": 208,
+          "P": 208
+        },
+        "byte_pubblicati": 668467200,
+        "copie_pronte_al_primo_uso": 128,
+        "byte_logici_non_pronti_al_primo_uso_o_non_usati_nel_turno": 261529600,
+        "osservazioni_vittime": {
+          "osservabili_1": 208,
+          "ri_miss_1": 5,
+          "osservabili_4": 206,
+          "ri_miss_4": 21,
+          "osservabili_8": 200,
+          "ri_miss_8": 34,
+          "osservabili_16": 194,
+          "ri_miss_16": 57,
+          "osservabili_32": 182,
+          "ri_miss_32": 86
+        },
+        "coda_a_pubblicazione_ms": {
+          "mediana": 12.6614215,
+          "minimo": 8.2029,
+          "massimo": 194.935923
+        },
+        "promozioni_GiB_arrotondati": 21.89,
+        "staging_GiB_arrotondati": 13.32
+      }
+    },
+    "val-richiamo": {
+      "piani": {
+        "previsioni": 16,
+        "messaggi_inviati": 16,
+        "tempo_worker_ms": {
+          "mediana": 12.1883865,
+          "minimo": 12.056122,
+          "massimo": 17.713064
+        },
+        "gate_motore": null,
+        "worker_delta_letture_fisiche_B": 0,
+        "memoria_M40_MiB_massima": 200
+      },
+      "misura": {
+        "case": "val-richiamo",
+        "correct": true,
+        "finish": "stop",
+        "visible_intervals": 81,
+        "visible_native_tokens": 82,
+        "clock_estimate_intervals": 81,
+        "native_bytes_verified": true,
+        "visible_s": 5.8726029509998625,
+        "visible_tok_s": 13.792861645143068,
+        "all_decode_tok_s": 13.752793863720306,
+        "ttft_s": 9.320360723999329,
+        "first_visible_s": 21.34184660000028,
+        "prompt_tokens": 142,
+        "completion_tokens": 247
+      },
+      "richiesta_sha256": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80",
+      "risposta_sha256": "b8cb200e7d83684cc2f986bb0dd86eb8f11ef88a36571462cb7b437f05e75c05",
+      "stream_sha256": "740b1e754d1da57d8a038bf74f3ab600cd89ea41ae762ba84faeaf35d1756e17",
+      "prefill_s": 9.306896966,
+      "durata_totale_s": 27.535906667995732,
+      "http_ms": {
+        "p50": 11.42555400292622,
+        "p95": 211.73558900045464,
+        "minimo": 0.1357139990432188,
+        "massimo": 221.7050340041169
+      },
+      "collocazione": {
+        "attivazioni": 139680,
+        "miss_attivazioni": 34476,
+        "HBM_pct": 75.31786941580756,
+        "miss_distinti_frame": 28012,
+        "byte_logici_letti_da_esperti_RAM": 88165683200
+      },
+      "trasferimenti": {
+        "eventi": {
+          "R": 52,
+          "A": 16,
+          "E": 65,
+          "Q": 21,
+          "P": 21
+        },
+        "byte_pubblicati": 66048000,
+        "copie_pronte_al_primo_uso": 16,
+        "byte_logici_non_pronti_al_primo_uso_o_non_usati_nel_turno": 15360000,
+        "osservazioni_vittime": {
+          "osservabili_1": 21,
+          "ri_miss_1": 0,
+          "osservabili_4": 21,
+          "ri_miss_4": 1,
+          "osservabili_8": 17,
+          "ri_miss_8": 3,
+          "osservabili_16": 10,
+          "ri_miss_16": 0,
+          "osservabili_32": 2,
+          "ri_miss_32": 1
+        },
+        "coda_a_pubblicazione_ms": {
+          "mediana": 13.550867,
+          "minimo": 4.743295,
+          "massimo": 110.188764
+        },
+        "promozioni_GiB_arrotondati": 7.47999999999999,
+        "staging_GiB_arrotondati": 17.240000000000002
+      }
+    },
+    "val-verbale": {
+      "piani": {
+        "previsioni": 17,
+        "messaggi_inviati": 17,
+        "tempo_worker_ms": {
+          "mediana": 12.268988,
+          "minimo": 11.940287,
+          "massimo": 16.766098000000003
+        },
+        "gate_motore": null,
+        "worker_delta_letture_fisiche_B": 0,
+        "memoria_M40_MiB_massima": 200
+      },
+      "misura": {
+        "case": "val-verbale",
+        "correct": true,
+        "finish": "stop",
+        "visible_intervals": 158,
+        "visible_native_tokens": 159,
+        "clock_estimate_intervals": 157,
+        "native_bytes_verified": true,
+        "visible_s": 11.793521002000489,
+        "visible_tok_s": 13.397186469859093,
+        "all_decode_tok_s": 14.142510766716272,
+        "ttft_s": 6.657228408999799,
+        "first_visible_s": 13.113601335004205,
+        "prompt_tokens": 102,
+        "completion_tokens": 259
+      },
+      "richiesta_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+      "risposta_sha256": "93b98a79f3221dc6e8abf1f90cffbc5ce9d6c42782e4c9ce1131eab66bbe0d09",
+      "stream_sha256": "90240510bed3c2d24a3986cf541539378754a310e39becec2d2fc24d72b982af",
+      "prefill_s": 6.646754828000001,
+      "durata_totale_s": 25.223523418004334,
+      "http_ms": {
+        "p50": 11.828145001345547,
+        "p95": 200.0485730022774,
+        "minimo": 0.1256219984497875,
+        "massimo": 220.83559400198283
+      },
+      "collocazione": {
+        "attivazioni": 153600,
+        "miss_attivazioni": 24553,
+        "HBM_pct": 84.01497395833333,
+        "miss_distinti_frame": 20467,
+        "byte_logici_letti_da_esperti_RAM": 64634572800
+      },
+      "trasferimenti": {
+        "eventi": {
+          "R": 63,
+          "E": 75,
+          "A": 17,
+          "Q": 94,
+          "P": 94
+        },
+        "byte_pubblicati": 294912000,
+        "copie_pronte_al_primo_uso": 49,
+        "byte_logici_non_pronti_al_primo_uso_o_non_usati_nel_turno": 142336000,
+        "osservazioni_vittime": {
+          "osservabili_1": 94,
+          "ri_miss_1": 1,
+          "osservabili_4": 88,
+          "ri_miss_4": 3,
+          "osservabili_8": 80,
+          "ri_miss_8": 5,
+          "osservabili_16": 65,
+          "ri_miss_16": 8,
+          "osservabili_32": 37,
+          "ri_miss_32": 11
+        },
+        "coda_a_pubblicazione_ms": {
+          "mediana": 13.267477,
+          "minimo": 8.586775,
+          "massimo": 151.298877
+        },
+        "promozioni_GiB_arrotondati": 7.8799999999999955,
+        "staging_GiB_arrotondati": 12.259999999999991
+      }
+    },
+    "nuovo-archivio": {
+      "piani": {
+        "previsioni": 10,
+        "messaggi_inviati": 10,
+        "tempo_worker_ms": {
+          "mediana": 12.150324999999999,
+          "minimo": 11.843873,
+          "massimo": 12.309524
+        },
+        "gate_motore": null,
+        "worker_delta_letture_fisiche_B": 0,
+        "memoria_M40_MiB_massima": 200
+      },
+      "misura": {
+        "case": "nuovo-archivio",
+        "correct": true,
+        "finish": "stop",
+        "visible_intervals": 74,
+        "visible_native_tokens": 75,
+        "clock_estimate_intervals": 73,
+        "native_bytes_verified": true,
+        "visible_s": 5.3710139190006885,
+        "visible_tok_s": 13.777659323915543,
+        "all_decode_tok_s": 12.935340274872953,
+        "ttft_s": 6.667143254999246,
+        "first_visible_s": 13.510967371999868,
+        "prompt_tokens": 99,
+        "completion_tokens": 159
+      },
+      "richiesta_sha256": "73e047f1a2f7d721e6de55d726414a9e8e4766f2805c0108c19b05a36d4445c0",
+      "risposta_sha256": "abc297964ee29f27125cfdc6f53b8e8047d5a579d4628ff9159f5c118fbbfd7c",
+      "stream_sha256": "0b34be1af46bc13c532bf0b5e620295148042ebadbef092d2ed1042f0d495ebb",
+      "prefill_s": 6.653811497,
+      "durata_totale_s": 18.91515143900324,
+      "http_ms": {
+        "p50": 8.98084700020263,
+        "p95": 312.1133339955122,
+        "minimo": 0.12341799447312951,
+        "massimo": 341.80409599503037
+      },
+      "collocazione": {
+        "attivazioni": 86880,
+        "miss_attivazioni": 26509,
+        "HBM_pct": 69.48779926335176,
+        "miss_distinti_frame": 21772,
+        "byte_logici_letti_da_esperti_RAM": 68710707200
+      },
+      "trasferimenti": {
+        "eventi": {
+          "R": 44,
+          "A": 10,
+          "E": 34,
+          "Q": 14,
+          "P": 14
+        },
+        "byte_pubblicati": 43520000,
+        "copie_pronte_al_primo_uso": 12,
+        "byte_logici_non_pronti_al_primo_uso_o_non_usati_nel_turno": 6144000,
+        "osservazioni_vittime": {
+          "osservabili_1": 14,
+          "ri_miss_1": 0,
+          "osservabili_4": 14,
+          "ri_miss_4": 1,
+          "osservabili_8": 14,
+          "ri_miss_8": 1,
+          "osservabili_16": 14,
+          "ri_miss_16": 1,
+          "osservabili_32": 6,
+          "ri_miss_32": 1
+        },
+        "coda_a_pubblicazione_ms": {
+          "mediana": 16.181223000000003,
+          "minimo": 8.426619,
+          "massimo": 118.017343
+        },
+        "promozioni_GiB_arrotondati": 4.660000000000025,
+        "staging_GiB_arrotondati": 11.13000000000001
+      }
+    },
+    "nuovo-battello": {
+      "piani": {
+        "previsioni": 11,
+        "messaggi_inviati": 11,
+        "tempo_worker_ms": {
+          "mediana": 12.155363999999999,
+          "minimo": 11.88257,
+          "massimo": 12.726666999999999
+        },
+        "gate_motore": null,
+        "worker_delta_letture_fisiche_B": 0,
+        "memoria_M40_MiB_massima": 200
+      },
+      "misura": {
+        "case": "nuovo-battello",
+        "correct": true,
+        "finish": "stop",
+        "visible_intervals": 14,
+        "visible_native_tokens": 15,
+        "clock_estimate_intervals": 13,
+        "native_bytes_verified": true,
+        "visible_s": 0.7376384340022923,
+        "visible_tok_s": 18.97948826234357,
+        "all_decode_tok_s": 15.23046785100843,
+        "ttft_s": 7.274367215002712,
+        "first_visible_s": 17.76423935299681,
+        "prompt_tokens": 106,
+        "completion_tokens": 172
+      },
+      "richiesta_sha256": "4f18b1b2b10039c2a60753059a9e6e5c1b80e75ed60a67f434cdadb60118549b",
+      "risposta_sha256": "1b45043c75493762a5e77fcb3ba6cbb957a6210ac38d2fb3bf25af3d0299db59",
+      "stream_sha256": "56674799253202ada63726dfc0508c58c31b9b9a90dff35d6c440040dfe2d9a8",
+      "prefill_s": 7.263300941000001,
+      "durata_totale_s": 18.516864616998646,
+      "http_ms": {
+        "p50": 5.48232150322292,
+        "p95": 210.4108429994085,
+        "minimo": 0.17830400611273944,
+        "massimo": 210.4108429994085
+      },
+      "collocazione": {
+        "attivazioni": 92640,
+        "miss_attivazioni": 17776,
+        "HBM_pct": 80.81174438687391,
+        "miss_distinti_frame": 15450,
+        "byte_logici_letti_da_esperti_RAM": 48909824000
+      },
+      "trasferimenti": {
+        "eventi": {
+          "R": 41,
+          "A": 11,
+          "Q": 45,
+          "E": 23,
+          "P": 45
+        },
+        "byte_pubblicati": 143872000,
+        "copie_pronte_al_primo_uso": 31,
+        "byte_logici_non_pronti_al_primo_uso_o_non_usati_nel_turno": 45568000,
+        "osservazioni_vittime": {
+          "osservabili_1": 45,
+          "ri_miss_1": 2,
+          "osservabili_4": 45,
+          "ri_miss_4": 3,
+          "osservabili_8": 37,
+          "ri_miss_8": 5,
+          "osservabili_16": 25,
+          "ri_miss_16": 6,
+          "osservabili_32": 13,
+          "ri_miss_32": 3
+        },
+        "coda_a_pubblicazione_ms": {
+          "mediana": 10.495496,
+          "minimo": 8.35465,
+          "massimo": 116.14398
+        },
+        "promozioni_GiB_arrotondati": 4.599999999999994,
+        "staging_GiB_arrotondati": 12.099999999999994
+      }
+    }
+  },
+  "campioni_servizi_ok": 1091,
+  "nessun_nuovo_OOM_o_pageout": true,
+  "swap_banco_B": 0,
+  "test_python": {
+    "passed": true,
+    "stdout": "",
+    "stderr": "",
+    "returncode": 0,
+    "cases": {
+      "pepeo": "o",
+      "radar": "d",
+      "aabb": null,
+      "": null,
+      "aabccdez": "b",
+      "èèò": "ò"
+    }
+  },
+  "fonti": {
+    "motore.log": "57ca325ce6a9f4703c0640c38285cc6bf6b257036f2267ed18ec7709f1a23c6a",
+    "access.bin": "d093abf448569d5abd0c24805f3ffd4ecc0dc5e814f0d22124d61926fa3a4083",
+    "m40.csv": "67765a5a30830c5ecc4fc5aae34172e711dd74ea390ac2c2aa63242976612dce",
+    "prefill.tsv": "8a82ff1e6cd8772cd0661b2380d714ce617faad9520bb70ad57ee495fc50bcbe",
+    "risorse.json": "6b781241f8742bbdaef8c6bafac2299e33ca014ab87cf9378d5cd60226e55876",
+    "manifest-lab.json": "c9f866b46f0e300b465d97b4f5bd6be5f17aff5b37afc4141e32beb84784d4ca",
+    "misure.json": "aa6b55dd528f5c712490ce6696c780745643a3ad7050238d57eb85189513d923"
+  }
+}
