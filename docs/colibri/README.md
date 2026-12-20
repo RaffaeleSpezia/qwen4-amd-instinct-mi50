@@ -325,6 +325,8 @@ Rapporti di Astra e interrogazioni in sola lettura della copia temporanea tramit
 
 ## Approfondimenti e nuovi esperimenti
 
+- [Rapporti di Astra in ordine cronologico](RAPPORTI-ASTRA.md) — archivio completo dei rapporti tecnici recuperati da Nexus, distinti per sessione operativa e copia in sola lettura, con data/ora e fonte.
+
 - [Registro tabellare degli esperimenti (CSV)](EXPERIMENTS.csv) — dati derivati dai rapporti, non log grezzi; righe e unità esplicite, stato e fonte per misura.
 
 - [Vulkan e ROCm/HIP: stato, confronto e riproducibilità](BACKENDS.md) — registro aggiornato e requisiti per ripetere tutte le prove su entrambi i backend.
