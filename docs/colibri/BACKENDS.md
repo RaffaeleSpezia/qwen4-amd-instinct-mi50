@@ -1,0 +1,99 @@
+# Colibrì su AMD Instinct MI50: Vulkan e ROCm/HIP
+
+**Stato: 20 dicembre 2026, 17:32 CET. Registro preliminare e specifica di riproducibilità.**
+
+Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti ancora da spiegare. Non è stato ancora validato un confronto di velocità a configurazione identica.
+
+## Piattaforma
+
+Consultare il [registro principale](README.md) per server, hardware, driver Vulkan, riferimento upstream e revisione del modello. Questi sono i riferimenti di partenza, non ancora un manifest completo delle build effettivamente provate. Le due build devono essere associate a commit e patch immutabili, non semplicemente a un branch.
+
+## Evidenze disponibili
+
+- HIP: port gfx906 eseguito tramite ROCm 6.3.3 isolato, senza necessità di cambiare i driver host nel protocollo di prova.
+- Correzioni riportate: doppia invocazione Bash, API HIP per RAM mappata, riferimenti Vulkan nel linking, supporto fisico KV FP16.
+- Microtest HIP: 327.680 casi dot interi superati; estratti di 32 righe per 11 operatori/tensori GGUF; prove attenzione causale, sparsa e finestrata con errore L2 relativo ≤ 2,86e-7 rispetto alla CPU. Questi risultati non certificano la correttezza dell'intero modello.
+- Il dot nativo applicato anche alla proiezione down non conservava l'identità numerica (213/2560 output FP32 diversi); limitato a gate/up K-quant, gli otto confronti riportati sono byte-identici. Microbenchmark sintetici: 136,74 → 123,88 µs con dieci esperti HBM; 13,21 → 13,29 ms con collocazione mista RAM/HBM. Non sono misure di generazione del modello.
+- Trasferimenti RAM mappata HIP: 11,97 GiB/s per 8 MiB e 15,84 µs per 4 KiB (misure locali).
+- Vulkan: motore già operativo; i risultati storici documentati nel registro non costituiscono un confronto A/B con HIP.
+
+## Confronto diagnostico del modello completo (non prestazionale)
+
+| Parametro | Vulkan | HIP |
+|---|---:|---:|
+| GPU | MI50 | MI50 |
+| Pesi | stesso Q4 | stesso Q4 |
+| Contesto configurato | 262.144 | 262.144 |
+| KV attiva | FP16 in RAM | FP16 in RAM |
+| MTP | off | off |
+| Mappa iniziale esperti | stessa | stessa |
+| HBM per cache esperti | 25,67 GiB | 17,44 GiB |
+| Esperti residenti | 8.664 | 5.953 |
+
+Prefisso di 15 token, continuazione di due token imposti, 248.320 logit per posizione:
+
+| Posizione | Top token Vulkan | Top token HIP | Errore L2 relativo riportato |
+|---|---:|---:|---:|
+| 15 | 77310 | 77310 | 15,40% |
+| 16 | 11 | 11 | 6,41% |
+
+Stesso top-1 non significa equivalenza. Manca il riferimento CPU del modello intero; è in corso il controllo del routing per layer e delle cause degli scarti. La diversa capacità effettiva della cache rende invalido un confronto di throughput diretto. Nessuna classifica Vulkan/HIP per ora. Un tempo di attesa GPU su un singolo passo non è una misura di tok/s visibili. Il valore storico Vulkan di 12,09 tok/s mediani non va confrontato con quel tempo.
+
+## Pacchetto riproducibile da completare con gli artefatti originali
+
+Struttura proposta (i file elencati non sono ancora attestati come presenti):
+
+```text
+docs/colibri/
+  BACKENDS.md
+  reproduction/
+    README.md
+    manifest.json
+    vulkan/
+      build.sh
+      run.sh
+      config.env.example
+    hip/
+      Containerfile
+      build.sh
+      run.sh
+      config.env.example
+    patches/
+    tests/
+      prompts.jsonl
+      tokens.json
+      correctness.sh
+      benchmark.sh
+      compare.py
+    results/
+      raw/
+      summary.csv
+      environment/
+      SHA256SUMS
+```
+
+Per ciascun backend, conservare:
+
+1. URL e SHA esatto del sorgente Colibrì, patch in ordine applicabile e licenza/attribuzione; riferimenti alle ottimizzazioni e ai test negativi precedenti. Nessuna patch va sostituita da una descrizione.
+2. Versioni di OS, kernel host, driver GPU, toolchain, SDK, runtime, Vulkan/RADV oppure ROCm/HIP, architettura gfx906, compiler flags e ambiente/container (immagine fissata per digest, ove applicabile). Comandi reali di installazione delle sole dipendenze necessarie, compilazione, avvio e arresto; niente modifica dei driver host implicita.
+3. Manifest hardware/NUMA/PCIe, modello e tokenizer con revisione e hash di ogni shard, istruzione per procurarseli dal titolare originale (non duplicare i pesi), quantizzazione e configurazione identica o differenze esplicite. Parametri memoria, cache, mappa iniziale esperti, placement KV/QSA, contesto, sampler, seed, MTP e predittore.
+4. Script eseguibili non interattivi, con percorsi configurabili e gestione degli errori. Nessun segreto, password, token o dato personale nei file. Non richiedere hardware ausiliario se non usato nel test.
+5. Fixture, prompt pubblicabili, token ID, output e log completi, contatori, script di confronto numerico e benchmark, dati grezzi e tabelle generate dagli stessi. Hash integrità, timestamp, identificatore build e run. Conservare fallimenti e anomalie.
+6. Guida completa in italiano ed inglese: prerequisiti, percorso Vulkan, percorso HIP, verifica rapida, confronto e problemi noti. Comandi e script devono essere provati realmente a partire da un checkout pulito; una verifica indipendente su altra macchina sarà documentata separatamente quando disponibile.
+
+## Protocollo A/B da eseguire dopo la validazione numerica
+
+- Stessi pesi, tokenizer, prompt/token esatti, context, seed/sampler, MTP off in entrambi, predittore disattivato, una sola GPU, KV FP16 in RAM; stessa capacità *effettiva* della cache e mappa iniziale degli esperti; dichiarare eventuali vincoli che impediscano l'identità.
+- Prima operatori elementari e attenzione, poi routing/esperti e logit per layer/posizione, controllo CPU dove praticabile; definire e registrare criteri e tolleranze numeriche prima del benchmark, non adattarli al risultato. Valutare top-k, errori numerici e qualità funzionale dei task; evitare di assumere Vulkan o HIP come riferimento assoluto.
+- Warm-up separato; eseguire i medesimi prompt più volte con ordine bilanciato, stessi limiti e condizioni operative; raccogliere prefill, TTFT, tok/s decode, tok/s di testo visibile, tempo alla risposta corretta, latenza per token, dispersione, HBM/RAM, traffico PCIe, I/O fisico durante il decode, cache hit/miss ed evictions. Registrare errori e output incompleti.
+- Una seconda serie isolata, solo dopo equivalenza con MTP off: MTP on con identica testa originale Q8_0, senza requantizzazione nascosta; verificare correttezza e tasso di accettazione.
+- Conservare anche misure con configurazioni ottimizzate per ciascun backend, ma in tabella diversa dal confronto a parità di configurazione.
+- Non dichiarare una prova riproducibile finché comandi, sorgenti e risultati grezzi non sono disponibili e la procedura non è stata eseguita da checkout pulito.
+
+## Provenienza e limiti
+
+Checkpoint sperimentali Astra del 20/12/2026, ore 16:35, 17:24 e 17:32 CET; dati locali riportati, non ancora replicati indipendentemente. Il corpus di log e il codice esatto devono ancora essere esportati dal server. Questo documento non contiene comandi di avvio presunti o risultati finali mancanti.
+
+## English summary
+
+Both Vulkan/RADV and ROCm/HIP gfx906 builds of Colibrì have run on the AMD Instinct MI50; HIP executed all 48 model layers with MTP disabled. Runtime support is established locally, but numerical parity and a matched performance comparison are not. Diagnostic logits differ despite matching top-1 tokens; effective expert-cache sizes also differ. No speed winner can be reported yet. The required reproducibility bundle includes pinned source revisions, ordered patches, tested build/run scripts for both backends, isolated HIP environment, model checksums, full configs, public test fixtures, raw logs, comparison scripts, and bilingual instructions. Matched correctness-first benchmarks and backend-specific optimized benchmarks must be kept separate. The proposed bundle above is a specification, not a claim that those artifacts already exist.
