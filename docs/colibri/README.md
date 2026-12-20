@@ -233,3 +233,5 @@ Rapporti di Astra e interrogazioni in sola lettura della copia temporanea tramit
 ## Approfondimenti e nuovi esperimenti
 
 - [Strategia cache predittiva orientata al compito](strategia-cache-predittiva.md) — proposta del 20/12/2026 per la previsione su più orizzonti, profilazione dell'intero contesto, ammissione simmetrica degli esperti e protocollo di test CPU/M40. Ipotesi da implementare e misurare; non costituisce un nuovo risultato sperimentale.
+
+- [S.T.R.O.N.Z.O. / STR — nuovo progetto autonomo](../str/README.md): specializzazione temporanea reversibile orientata al compito; sviluppo rinviato alla conclusione di Colibrì. [Direttive per Astra](../str/DIRETTIVE-ASTRA.md).
