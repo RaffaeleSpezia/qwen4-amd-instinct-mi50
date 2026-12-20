@@ -135,4 +135,4 @@ Criterio di adozione: un guadagno end-to-end ripetibile, non soltanto un maggior
 
 - [Registro complessivo del laboratorio](README.md).
 - Rapporti sperimentali del 20/12/2026 e dettagli del predittore: fonte interna del laboratorio (non raw logs pubblici).
-- Questa strategia è un'ipotesi tecnica. I risultati numerici della nuova ammissione e del predittore contestuale lungo **non sono ancora disponibili**. Documentare esito negativo, positivo o inconcludente di ogni fase con riproduzione, patch e dati.
+- Il replay causale del 20 dicembre confronta sei politiche sui cinque prompt di riferimento e su due inediti. Il beneficio sulla velocità della risposta e il predittore contestuale lungo restano da verificare. [Risultati e limiti del replay](ricette/replay_m40/RISULTATI.md) · [Dati per prompt e hash delle catture](EVIDENZE-M40-REPLAY-AMMISSIONE.json)
