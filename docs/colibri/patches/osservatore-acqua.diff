@@ -1,0 +1,134 @@
+diff --git a/c/lab_acqua.h b/c/lab_acqua.h
+new file mode 100644
+index 0000000..ffe16c6
+--- /dev/null
++++ b/c/lab_acqua.h
+@@ -0,0 +1,54 @@
++/* Capture each main-chain forward of the prefill and of the first verify.
++ * Copies follow the producer in its submission. The host reads only after
++ * the ordinary wait at the end of the forward. Diagnostic process only. */
++static int lab_acqua_phase, lab_acqua_seq;
++static VkcBuf *lab_acqua_buffer;
++static FILE *lab_acqua_file;
++static int lab_acqua_written[48];
++
++static void lab_acqua_bad(void) {
++    fprintf(stderr, "[LAB acqua] incomplete tensor capture\n");
++    exit(2);
++}
++static void lab_acqua_write(const void *p, size_t width, size_t count) {
++    if (!p || fwrite(p,width,count,lab_acqua_file)!=count) lab_acqua_bad();
++}
++static void lab_acqua_begin(Q38Chain *ch, int rows, int pos, int h, int v,
++                            int nlogits, const int *ids) {
++    if (!lab_acqua_phase) return;
++    VkcDmoe *d=&ch->dm;
++    if (lab_acqua_file || !d->tabh || d->lo!=0 || d->L!=48 || d->E!=512 ||
++        !vkc_reserve(&lab_acqua_buffer,(size_t)48*rows*h*sizeof(float),VKC_DOWN)) lab_acqua_bad();
++    char path[128];
++    snprintf(path,sizeof path,"/traccia/acqua-%d-%03d.bin",lab_acqua_phase,lab_acqua_seq++);
++    lab_acqua_file=fopen(path,"wbx");
++    if (!lab_acqua_file) lab_acqua_bad();
++    const uint32_t header[]={1,lab_acqua_phase,pos,rows,48,h,v,nlogits,512};
++    lab_acqua_write(header,sizeof(uint32_t),9);
++    lab_acqua_write(ids,sizeof(*ids),rows);
++    for (int l=0;l<48;l++) {
++        unsigned char mask[512];
++        for (int e=0;e<512;e++) {
++            const uint32_t *x=d->tabh+((size_t)l*512+e)*COLI_VK_XB_ENTRY;
++            if (!x[18] || x[21]>1) lab_acqua_bad();
++            mask[e]=(unsigned char)x[21];
++        }
++        lab_acqua_write(mask,1,512);
++    }
++    memset(lab_acqua_written,0,sizeof lab_acqua_written);
++}
++static int lab_acqua_tap(int l,int at,int n,int rows,int width,VkcBuf *input) {
++    if (!lab_acqua_file) return 1;
++    if (l<0 || l>=48 || at!=lab_acqua_written[l] || at+n>rows) lab_acqua_bad();
++    lab_acqua_written[l]+=n;
++    return vkc_copy(lab_acqua_buffer,((size_t)l*rows+at)*width,input,0,(size_t)n*width);
++}
++static void lab_acqua_end(int rows,int h,int v,int nlogits,const float *logit) {
++    if (!lab_acqua_file) return;
++    for (int l=0;l<48;l++) if (lab_acqua_written[l]!=rows) lab_acqua_bad();
++    lab_acqua_write(vkc_ptr(lab_acqua_buffer),sizeof(float),(size_t)48*rows*h);
++    lab_acqua_write(logit,sizeof(float),(size_t)nlogits*v);
++    if (fclose(lab_acqua_file)) lab_acqua_bad();
++    lab_acqua_file=NULL;
++    vkc_free(lab_acqua_buffer);lab_acqua_buffer=NULL;
++}
+diff --git a/c/qwen38.c b/c/qwen38.c
+index b4ec117..78e6890 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -3341,7 +3341,10 @@ static int serve_one(Model *m, ServeReq *q){
+ }
+ static int serve_one_turn(Model *m, ServeReq *q){
+     int *ids=NULL, np=0; float *lo=NULL; Q38ReqClock clk;
++    const int observe_water=getenv("COLI_LAB_ACQUA")!=NULL;
++    lab_acqua_phase=observe_water ? 1 : 0;
+     if(!q38_serve_start(m,q,&ids,&np,&lo,&clk,1)) return 0;
++    lab_acqua_phase=0;
+     lab_placement_path=getenv("COLI_LAB_PLACEMENT_RAM");
+     if (lab_placement_path) memset(lab_placement,0,sizeof lab_placement);
+     const char *route_path=getenv("COLI_LAB_ROUTE_RAM");
+@@ -3419,7 +3422,9 @@ static int serve_one_turn(Model *m, ServeReq *q){
+         vkt_predict_phase(gen);
+         if(flow_on()){uint64_t now=flow_ns();flow_emit("token",now,now,0,gen);}
+ #endif
++        lab_acqua_phase=(observe_water && s==0) ? 2 : 0;
+         lo = q38_spec_step(m, &spec, tk, np+s, q->max_tok-1-s);
++        lab_acqua_phase=0;
+         picked = lo ? spec.next_tok : -1;
+     }
+     if(lab_routes){fclose(lab_routes);lab_routes=NULL;}
+diff --git a/c/qwen38_chain.h b/c/qwen38_chain.h
+index 0eb2ce9..2b3d41e 100644
+--- a/c/qwen38_chain.h
++++ b/c/qwen38_chain.h
+@@ -1927,6 +1927,8 @@ static void q38c_mux_report(Model *m) {
+             g_q38_mux_slots, ch->mux_steps, ch->mux_rows, ch->mux_steps ? (double)ch->mux_rows / (double)ch->mux_steps : 0.0,
+             ch->mux_host_steps, ch->nconv, ch->nconv == 1 ? "'s" : "s'", ch->conv_handed);
+ }
++#include "lab_acqua.h"
++
+ static int q38c_forward_seg(Model *m, Q38Chain *ch, const int *ids, int S, int pos_base, int nlogits, float *hyper_h,
+                             int want_streams, float *mixed_h, float *logit, int *lost) {
+     *lost = 0;
+@@ -1951,6 +1953,7 @@ static int q38c_forward_seg(Model *m, Q38Chain *ch, const int *ids, int S, int p
+     int half = c->rotary_dim / 2;
+     vkc_gemm_rows(g_q38_rowwise ? 0 : -1);   /* a verify's rows get a decode step's bits */
+     int snapped = 0, dmoe = q38c_dmoe(ch, m, rows, S);
++    lab_acqua_begin(ch,S,pos_base,H,V,nlogits,ids);
+     if (!mx && dmoe && S > rows && q38c_layer_major() && ch->head && !mixed_h && !ch->ks.on &&
+         m->snap_rows <= 0 && vkt_host_pool_on() && !ch->dm.pc_prompt) {
+         int r = q38c_forward_lm(m, ch, ids, S, pos_base, nlogits, hyper_h, want_streams, logit, rows);
+@@ -1986,6 +1989,7 @@ static int q38c_forward_seg(Model *m, Q38Chain *ch, const int *ids, int S, int p
+                                       : (mx ? q38c_deltanet_mx(ch, m, l, i, n, c0) : q38c_deltanet(ch, m, l, i, n, c0, ns)));
+             ok = ok && q38c_gr_apply(ch, m, ch->inj_a, n);
+             ok = ok && q38c_gr_read(ch, m, &l->mlp_gr, ch->o_mn[i], n, ch->inj_m);
++            ok = ok && lab_acqua_tap(i,c0,n,S,H,ch->mixed);
+             if (ok && dmoe && vkc_dmoe_on(&ch->dm, i)) {   /* everything here, and on to the next layer */
+                 VkcRoute rp = {.kind = 0, .n_group = 1, .topk_group = 1, .norm = c->norm_topk ? 1 : 0, .temp = 1.f, .scale = 1.f};
+                 VkcMoe mp = {.D = H, .I = c->inter, .act = 0, .blocks = g_q38_gguf};
+@@ -2047,6 +2051,7 @@ static int q38c_forward_seg(Model *m, Q38Chain *ch, const int *ids, int S, int p
+         }
+     }
+     if (ch->head) memcpy(logit, vkc_ptr(ch->outd), (size_t)nlogits * V * sizeof(float));
++    lab_acqua_end(S,H,V,nlogits,logit);
+     ch->snap_valid = snapped;
+     vkc_gemm_rows(-1);
+     ch->forwards++;
+diff --git a/c/vk_tier.c b/c/vk_tier.c
+index 2349514..eef0e19 100644
+--- a/c/vk_tier.c
++++ b/c/vk_tier.c
+@@ -3596,6 +3596,7 @@ static void host_init(long long all) {
+     coli_vk_tier_pool_limit_dev(2, lim);
+     T.dmax[2] = (int)fit; T.max_resident += (int)fit; T.h_budget = lim;
+     T.promote_rate = T.full || T.ppart ? rate : 0;
++    if (T.full && getenv("COLI_LAB_ACQUA")) T.promote_rate=0; /* keep full host copies and freeze the warm placement */
+     if (given) T.c.ram_given(T.c.ram_ctx, lim);
+     char hb[32];
+     if (T.full)
