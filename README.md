@@ -13,7 +13,7 @@ made it change the meaning of sentences, and how it was found.**
 **Colibrì laboratory (Qwen3.8-Flash-Next):** [MI50 experimental log and optimization results](docs/colibri/README.md) (Italian, English abstract; separate from the Qwen4-35B-A3B benchmarks below).
 
 
-**S.T.R.O.N.Z.O. / STR:** [Reversible task-oriented temporary expert — planned research project](docs/str/README.md), to start once the Colibrì optimization phase is closed. No STR benchmark results yet.
+**S.T.R.O.N.Z.O. / STR:** [Self-Tuning Reversible On-demand Neural Zone Optimizer — planned research project](docs/str/README.en.md), to start once the Colibrì optimization phase is closed. No STR benchmark results yet.
 
 ---
 

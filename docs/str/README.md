@@ -6,6 +6,10 @@
 
 **Specialista Temporaneo Reversibile, Orientato alle Necessità, Zero Oblio**
 
+**English expansion:** Self-Tuning Reversible On-demand Neural Zone Optimizer.
+
+🇬🇧 [Complete English documentation](README.en.md) · [English technical specification](TECHNICAL-SPEC.en.md) · [English development directives](DIRETTIVE-ASTRA.en.md)
+
 **Progetto sperimentale di Raffaele Spezia · 20 dicembre 2026 · stato: pianificato, non avviato.**
 
 Nella documentazione tecnica e nei percorsi del repository usiamo anche la sigla breve **STR**.

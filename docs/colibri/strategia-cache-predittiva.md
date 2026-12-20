@@ -3,6 +3,8 @@
 **Proposta sperimentale v0.1 · 20 dicembre 2026**  
 Ideazione Raffaele Spezia; elaborazione tecnica ChatGPT; implementazione e verifica previste con Astra sul laboratorio MI50. Status: **progetto da implementare e misurare**, non risultato acquisito. Nessuna modifica al router, ai pesi o alla quantizzazione.
 
+🇬🇧 [Traduzione inglese integrale](../str/TECHNICAL-SPEC.en.md). Questa proposta storica ha dato origine al progetto autonomo [S.T.R.O.N.Z.O.](../str/README.md); per la pianificazione attuale, prevalgono le [direttive STR](../str/DIRETTIVE-ASTRA.md) con avvio dopo la conclusione delle ottimizzazioni Colibrì e conferma del proprietario.
+
 ## 1. Obiettivo: un modello ad hoc per ciascun compito, senza cambiare il modello
 
 Un modello MoE mantiene tutti i suoi esperti, ma il motore deve decidere quali pesi far risiedere nella HBM della GPU. L'idea è costruire, prima e durante ogni richiesta, una **configurazione di residenza specifica per il compito**. È una specializzazione della cache e della preparazione dell'inferenza, non addestramento o potatura del modello. Tutti gli esperti restano accessibili dalla RAM host e il router esatto mantiene l'ultima parola.

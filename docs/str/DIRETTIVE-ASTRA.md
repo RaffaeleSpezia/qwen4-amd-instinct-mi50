@@ -2,6 +2,8 @@
 
 **20 dicembre 2026 · status: BACKLOG / non avviare prima del checkpoint Colibrì.**
 
+🇬🇧 [English version](DIRETTIVE-ASTRA.en.md)
+
 Leggere [README](README.md) e la [specifica tecnica precedente](../colibri/strategia-cache-predittiva.md). Il proprietario ha deciso che STR sarà un progetto distinto, da sviluppare **dopo** il completamento delle ottimizzazioni Colibrì. Queste direttive sostituiscono l'eventuale interpretazione della precedente proposta di predizione contestuale come lavoro da eseguire immediatamente. Le correzioni semplici e comparazioni del predittore già incluse nel piano Colibrì rimangono nel piano corrente; non interrompere né duplicare prove in esecuzione. Archiviare qualunque risultato già acquisito. Nessuna nuova fase STR senza conferma del proprietario dopo il consolidamento di Colibrì.
 
 ## Gate STR-00 — Baseline e inventario
