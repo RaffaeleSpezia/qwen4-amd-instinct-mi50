@@ -140,6 +140,26 @@ HIP-GU-LDS-FIXTURE misura separatamente l’uso della memoria condivisa del grup
 
 Nei due casi misti la sonda verifica quattro trasferimenti distinti per 12.288.000 byte. Sul caso tutto HBM i tempi dei lotti dei due bracci si sovrappongono. La velocità HIP durante una risposta completa rimane da misurare, dopo la verifica delle divergenze residue. I manifest locali conservano comandi e impronte della fixture e dei risultati. SHA-256 dei logit HIP-TF-PREFILL-Q8: `9d3d00494391ab157820478119eced06465a8f4a9ceecf04b3c8f6869ae4f66a`.
 
+## Vulkan · Copie degli esperti Q8 con pool completo (20 dicembre 2026, 20:31 CET)
+
+Con tutti i 24.576 esperti del tronco in RAM o HBM e una copia completa in RAM (72,50 GiB), cinque risposte complete passano da **12,47 a 13,56 token/s visibili di mediana** (+8,8%). Il confronto usa una MI50, i pesi UD-Q4_K_XL originali, MTP Q8_0 attiva, KV FP16 tutta in RAM e contesto 262.144. Ciascun processo riserva 152,34 MiB di VRAM e parte con 7.671 posti per gli esperti. Nel braccio Q8 lo shader copia in HBM gli esperti scelti dal router nei cinque layer con down Q8_0. Il controllo esegue il calcolo ordinario con la stessa riserva. Un riscaldamento è escluso da ciascuna serie.
+
+| Prompt | Sola riserva, token/s | Copie Q8, token/s |
+|---|---:|---:|
+| Magazzino | 12,87 | 13,86 |
+| Divisione dell’acqua | 12,47 | 13,49 |
+| Funzione Python | 11,52 | 13,19 |
+| Richiamo | 13,49 | 13,56 |
+| Verbale | 12,12 | 14,44 |
+| **Mediana** | **12,47** | **13,56** |
+| Aggregata per tempo visibile | 12,22 | 13,51 |
+
+Sul magazzino coincidono tutti i 336 token generati, ragionamento compreso. Gli stessi 140 intervalli visibili richiedono 10,878 s con la sola riserva e 10,102 s con le copie. Le tracce interne del routing differiscono. Negli altri quattro casi cambiano anche le risposte. I log contano zero passaggi di staging nel controllo e 4.840 con le copie. Il processo registra zero letture fisiche nelle dodici richieste, inclusi i riscaldamenti. I contatori di OOM e page-out restano fermi e gli undici servizi monitorati risultano attivi per tutta la prova.
+
+Il validatore del banco aveva cercato le parole richieste soltanto negli ultimi 600 caratteri del verbale di controllo. La rivalutazione degli stessi stream completi supera i controlli funzionali in entrambi i bracci. La revisione rispetto alla fonte rileva un’aggiunta in entrambi i verbali: la sala verde viene definita «nuovo luogo», mentre la fonte precisa soltanto la sala. Conservati il giudizio automatico originario e le due revisioni. Le due funzioni Python superano sei chiamate ciascuna.
+
+Una serie per braccio, in sequenza. La capienza iniziale e l’impronta della mappa coincidono. La velocità di 15 token/s sostenuti con qualità verificata resta da dimostrare. Le misure per prompt includono intervalli, secondi, TTFT, latenze p50/p95, accettazione MTP e impronte degli input e dei risultati. [Evidenze delle due serie e limiti](EVIDENZE-STAGING-Q8.json)
+
 ## Pacchetto riproducibile da completare con gli artefatti originali
 
 Struttura proposta (i file elencati non sono ancora attestati come presenti):

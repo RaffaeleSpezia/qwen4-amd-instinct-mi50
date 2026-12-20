@@ -139,3 +139,6 @@
 "HIP-05","HIP vs Vulkan","FP32 MoE + GTT","routing","matching expert sets","count","768","364","diagnostic","S20","before=total; after=matching"
 "HIP-05","HIP","FP32 routers","loader","routers F32","count","","48","load confirmed; numerical test pending","S20",""
 "STRATA-00","Strata","source study","backlog","local benchmark","n/a","","","not run","S6",""
+"VULKAN-MODELLO-Q8-INTERO","Vulkan","Q8 copy vs same scratch reserved","mediana","visible decode","native tok/s","12.4665","13.5634","measured","EVIDENZE-STAGING-Q8.json","five prompts, one complete series per arm; strict source fidelity failed in both"
+"VULKAN-MODELLO-Q8-INTERO","Vulkan","Q8 copy vs same scratch reserved","minimo","visible decode","native tok/s","11.5201","13.1921","measured","EVIDENZE-STAGING-Q8.json","slowest complete visible response"
+"VULKAN-MODELLO-Q8-INTERO","Vulkan","Q8 copy vs same scratch reserved","aggregata","visible decode","native tok/s","12.2166","13.5127","measured","EVIDENZE-STAGING-Q8.json","total native visible intervals over total seconds"
