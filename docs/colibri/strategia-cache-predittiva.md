@@ -59,6 +59,18 @@ A lungo termine si stima la distribuzione supportata dai dati, non l'identità d
 
 Il predittore può usare uno stato incrementale del contesto (summary/embedding o vettori già disponibili) senza ricevere l'intera KV o i pesi. L'accesso a tutti i token è un'opzione da confrontare, non un requisito. Se si addestra una rete per la previsione di profili, gli obiettivi sono conteggi o probabilità di uso dei prossimi H token, separati per layer/esperto e orizzonte; le etichette future servono soltanto durante l'addestramento/replay offline. In esercizio nessuna informazione futura deve filtrare al predittore.
 
+
+### Macchina a stati: specialista temporaneo e tuttologo reversibile
+
+La formulazione di Raffaele: «un esperto ad hoc che torna all'occorrenza ad essere un tuttologo che pensa piano e può ridiventare esperto veloce».
+
+- **Generalista:** profilo di residenza globale e adattamento ordinario. È lo stato iniziale o di fallback in caso di incertezza, carico eterogeneo, cambio inatteso di argomento o predizione non disponibile. Il modello non perde capacità; costi di accesso host possono essere maggiori ma vanno misurati.
+- **Preparazione:** il pianificatore propone un nuovo profilo specifico per il compito/fase, con confidence e costo stimato di transizione. Aggiornare solo gli esperti per i quali il guadagno previsto lungo la nuova fase giustifica il costo; trasferimenti opportunistici e non bloccanti.
+- **Specialista:** profilo stabile a elevata pertinenza al compito, sempre con routing esatto e fallback RAM. Non è un modello distinto né un sottoinsieme irrevocabile di esperti; la specializzazione riguarda solo la residenza.
+- **Transizione:** se il routing osservato diverge persistentemente dal profilo, ridurre l'aggressività, conservare le competenze ancora utili, passare al generalista logico o direttamente al profilo successivo. Non svuotare né riempire da zero tutta la cache. Isteresi, cooldown, budget dei byte e scadenza del piano impediscono oscillazioni.
+
+Esperimento dedicato: sequenza di richieste omogenee A→A e miste A→B→A (ad esempio meccanica, codice, analisi testuale), più un prompt con cambi di fase interni e casi imprevisti. Confrontare cache generalista fissa, pianificazione adattiva e ritorno al generalista; misurare hit rate e throughput in regime stabile, byte e tempo per transizione, tempo di recupero all'obiettivo di hit rate, TTFT e throughput dell'intero compito. Nessuna promessa di specializzazioni semantiche degli esperti o di accelerazione prima delle prove.
+
 ## 4. Dal pronostico alla decisione: costo netto
 
 Tenere **separate** le frequenze realmente misurate e le stime della rete, senza boost arbitrario della frequenza storica. Calibrare candidati mancanti e residenti sulla stessa metrica e orizzonte.
