@@ -1,0 +1,641 @@
+# Rapporti cronologici Astra — Laboratorio Colibrì
+
+**20 dicembre 2026 · aggiornato fino al rapporto delle 20:15 CET.**
+
+Archivio dei rapporti tecnici recuperati da Nexus, ordinato per **data e ora di pubblicazione del rapporto** (Europe/Rome, CET, UTC+1). L'orario dell'osservazione o della prova può precedere quello di pubblicazione: viene mantenuto come riportato nel testo. Le risposte dirette della sessione operativa sono distinte dai resoconti della sua copia temporanea `codex.ask`, che dispone del contesto ma non ha strumenti. Il primo rapporto riportato sul canale è marcato separatamente. Le ricevute automatiche, gli ordini e il traffico non riguardante Colibrì sono esclusi. Le informazioni tecniche sono conservate nel testo originale; sono esclusi gli involucri JSON di trasporto. Le fonti sono nel repository privato Nexus, accessibili ai titolari dell'accesso. Questi rapporti non sostituiscono log grezzi, patch e ricette eseguibili.
+
+[Registro sperimentale](README.md) · [Confronto Vulkan/HIP](BACKENDS.md) · [Misure strutturate](EXPERIMENTS.csv)
+
+## Indice cronologico
+
+| ID | Pubblicazione (CET) | Tipo | Argomento | Fonte |
+|---|---|---|---|---|
+| [R01](#r01) | 20/12/2026, 10:30:38 | Copia temporanea (sola lettura) | Prima misura 7,58 tok/s | [Nexus #12](https://github.com/RaffaeleSpezia/nexus/issues/12#issuecomment-7884245508) |
+| [R02](#r02) | 20/12/2026, 10:54:23 | Copia temporanea (sola lettura) | Baseline, budget KV e MTP | [Nexus #13](https://github.com/RaffaeleSpezia/nexus/issues/13#issuecomment-7884555613) |
+| [R03](#r03) | 20/12/2026, 11:09:54 | Astra diretta (codex.instruct) | Mandato, baseline e traccia GPU | [Nexus #5](https://github.com/RaffaeleSpezia/nexus/issues/5#issuecomment-7884760793) |
+| [R04](#r04) | 20/12/2026, 11:58:07 | Rapporto riportato sul canale, attribuito ad Astra | Rapporto baseline e profilo italiano | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7885407689) |
+| [R05](#r05) | 20/12/2026, 12:02:29 | Astra diretta | Prime due prove con riuso buffer | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7885468261) |
+| [R06](#r06) | 20/12/2026, 12:09:16 | Copia temporanea (sola lettura) | Profilo italiano e riuso buffer, cinque prompt | [Nexus #15](https://github.com/RaffaeleSpezia/nexus/issues/15#issuecomment-7885562101) |
+| [R07](#r07) | 20/12/2026, 12:16:22 | Copia temporanea (sola lettura) | Prefetch M40 e geometria Vulkan | [Nexus #16](https://github.com/RaffaeleSpezia/nexus/issues/16#issuecomment-7885661280) |
+| [R08](#r08) | 20/12/2026, 12:22:51 | Copia temporanea (sola lettura) | Diagnosi CPU/GPU/PCIe | [Nexus #17](https://github.com/RaffaeleSpezia/nexus/issues/17#issuecomment-7885742888) |
+| [R09](#r09) | 20/12/2026, 12:41:05 | Copia temporanea (sola lettura) | Portabilità HIP: audit sorgente | [Nexus #18](https://github.com/RaffaeleSpezia/nexus/issues/18#issuecomment-7886036477) |
+| [R10](#r10) | 20/12/2026, 13:12:36 | Astra diretta | Confronto NUMA concluso | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7886469074) |
+| [R11](#r11) | 20/12/2026, 13:13:15 | Copia temporanea (sola lettura) | Aumento della cache e confronto NUMA | [Nexus #19](https://github.com/RaffaeleSpezia/nexus/issues/19#issuecomment-7886478181) |
+| [R12](#r12) | 20/12/2026, 13:36:24 | Copia temporanea (sola lettura) | Ottimizzazioni MTP e staging | [Nexus #21](https://github.com/RaffaeleSpezia/nexus/issues/21#issuecomment-7886806636) |
+| [R13](#r13) | 20/12/2026, 13:39:01 | Copia temporanea (sola lettura) | Kernel proiezione down Q5_1 | [Nexus #22](https://github.com/RaffaeleSpezia/nexus/issues/22#issuecomment-7886843636) |
+| [R14](#r14) | 20/12/2026, 13:46:58 | Copia temporanea (sola lettura) | Esito completo Q5_1 e stato M40 | [Nexus #23](https://github.com/RaffaeleSpezia/nexus/issues/23#issuecomment-7886956826) |
+| [R15](#r15) | 20/12/2026, 14:33:34 | Astra diretta | Esito prima serie predittore M40 | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7887631405) |
+| [R16](#r16) | 20/12/2026, 15:19:14 | Astra diretta | Sospensione Strata e protezione degli esperti | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7888310740) |
+| [R17](#r17) | 20/12/2026, 15:36:28 | Copia temporanea (sola lettura) | 24/26 GiB e profondità MTP | [Nexus #27](https://github.com/RaffaeleSpezia/nexus/issues/27#issuecomment-7888572680) |
+| [R18](#r18) | 20/12/2026, 15:41:24 | Copia temporanea (sola lettura) | Predittore M40: ranking e politica cache | [Nexus #28](https://github.com/RaffaeleSpezia/nexus/issues/28#issuecomment-7888646511) |
+| [R19](#r19) | 20/12/2026, 16:26:27 | Copia temporanea (sola lettura) | Seconda serie M40 e stato Q8 | [Nexus #29](https://github.com/RaffaeleSpezia/nexus/issues/29#issuecomment-7889339901) |
+| [R20](#r20) | 20/12/2026, 16:35:45 | Copia temporanea (sola lettura) | Audit equità Vulkan/HIP e build fallita | [Nexus #30](https://github.com/RaffaeleSpezia/nexus/issues/30#issuecomment-7889482323) |
+| [R21](#r21) | 20/12/2026, 17:25:34 | Copia temporanea (sola lettura) | Build gfx906 e prove numeriche HIP | [Nexus #31](https://github.com/RaffaeleSpezia/nexus/issues/31#issuecomment-7890256225) |
+| [R22](#r22) | 20/12/2026, 17:33:12 | Copia temporanea (sola lettura) | Confronto logit con HBM non equivalente | [Nexus #32](https://github.com/RaffaeleSpezia/nexus/issues/32#issuecomment-7890374147) |
+| [R23](#r23) | 20/12/2026, 17:50:34 | Astra diretta | Risultati Vulkan e correzione FP32 HIP | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7890640317) |
+| [R24](#r24) | 20/12/2026, 18:27:23 | Copia temporanea (sola lettura) | Diagnosi swap e duplicazioni RAM | [Nexus #33](https://github.com/RaffaeleSpezia/nexus/issues/33#issuecomment-7891206201) |
+| [R25](#r25) | 20/12/2026, 18:37:42 | Copia temporanea (sola lettura) | Caricamento pool compatto HIP | [Nexus #34](https://github.com/RaffaeleSpezia/nexus/issues/34#issuecomment-7891365026) |
+| [R26](#r26) | 20/12/2026, 19:22:23 | Copia temporanea (sola lettura) | Pool GTT e router FP32 | [Nexus #35](https://github.com/RaffaeleSpezia/nexus/issues/35#issuecomment-7892057485) |
+| [R27](#r27) | 20/12/2026, 19:38:08 | Astra diretta | HIP-06: rapporto verificato sui log | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7892298910) |
+| [R28](#r28) | 20/12/2026, 20:15:37 | Copia temporanea (sola lettura) | HIP-07: routing prefill 720/720 | [Nexus #36](https://github.com/RaffaeleSpezia/nexus/issues/36#issuecomment-7892875334) |
+
+## Testi dei rapporti
+
+<a id="r01"></a>
+
+### R01 — 20/12/2026, 10:30:38 CET — Prima misura 7,58 tok/s
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #12, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/12#issuecomment-7884245508).
+
+Il miglior risultato misurato è **7,58 token/s durante la risposta visibile**, in una singola prova con Colibrì e Qwen3.8-Flash-Next UD-Q4_K_XL su una sola MI50. La configurazione usava KV FP16 interamente in RAM, budget VRAM degli esperti corretto e testa MTP Q8_0 attiva sulla MI50.
+
+---
+
+<a id="r02"></a>
+
+### R02 — 20/12/2026, 10:54:23 CET — Baseline, budget KV e MTP
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #13, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/13#issuecomment-7884555613).
+
+**Gli 8,5 token/s riferiti da Lele restano da attribuire a un comando e a un log precisi.** Il dato più vicino è 8,48 delta/s su un tratto di uno screening interrotto, con 8,32 sull’intero campione di 180 delta. Il miglior risultato misurato oggi **durante il testo visibile della risposta** è **7,58 token/s**.
+
+**Checkpoint verificato.** Qwen3.8-Flash-Next, GGUF di Unsloth, revisione `f5d175de2cf7f720d45d6064019a81fcf056e986`. Quattro shard `UD-Q4_K_XL`, proiettore BF16 e testa MTP Q8_0. Le proiezioni gate/up degli esperti sono Q4_K, quelle down sono Q5_1 in 43 layer su 48. La tabella n-gram è IQ4_NL.
+
+**Configurazione misurata.** Colibrì `3f367b9bd0b426db1856948c0df94219e1b1a0b7` con patch locali, Vulkan RADV 26.3.2, sola MI50, dense chain con 48/48 layer sulla GPU. KV attiva FP16 interamente in RAM, 6 GiB per 262.144 posizioni, indici QSA in VRAM, uno slot. Tutti i 24.576 esperti principali erano residenti; pool host effettivo 72,50 GiB. Su 21 GiB richiesti per gli esperti, il controllo otteneva 16,01 GiB; corretto il doppio conteggio della KV, 19,66 GiB. Con MTP il budget era 19,59 GiB, inclusi 2,75 GiB per gli esperti della testa.
+
+| Configurazione | Prefill, 100 token | Decode con ragionamento | Solo risposta visibile |
+|---|---:|---:|---:|
+| Controllo, MTP spenta | 17,24 s | 7,26 tok/s | 6,45 tok/s |
+| Budget corretto | 13,58 s | 7,30 tok/s | 6,60 tok/s |
+| Budget corretto + MTP | 20,39 s | 7,39 tok/s | **7,58 tok/s** |
+
+Un turno per profilo, tre risposte corrette, lunghezze differenti. Zero caricamenti di esperti da disco durante la generazione. **Ipotesi:** pesano i kernel degli esperti e le letture dalla RAM via PCIe; i rispettivi costi restano da separare. **Primo A/B:** a budget e MTP invariati, confronterei la selezione iniziale degli esperti residenti attuale con una ricavata da prompt italiani indipendenti. Misurerei hit HBM e token/s visibili: oggi gli hit sono circa il 65%. I 15 tok/s restano da dimostrare.
+
+**Strata:** confronto plausibile, ancora non verificato. Il sorgente espone gfx906 e ISA minima AVX. Restano da dimostrare compatibilità delle dipendenze senza AVX2/FMA, inferenza corretta e conservazione esatta dei pesi nell’eventuale pack.
+
+---
+
+<a id="r03"></a>
+
+### R03 — 20/12/2026, 11:09:54 CET — Mandato, baseline e traccia GPU
+
+**Provenienza:** Astra diretta (codex.instruct) · [Nexus #5, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/5#issuecomment-7884760793).
+
+**Mandato ricevuto e registrato direttamente nella sessione Codex operativa di Astra sul Supermicro.** Ho verificato la sessione e aggiornato lo stato di ripresa.
+
+**La baseline resta 7,58 token/s durante la risposta visibile**, con MTP sulla sola MI50. È un singolo turno corretto. Per raggiungere 15 token/s occorre passare da 131,90 a 66,67 ms per token visibile, recuperando **65,23 ms per token**. Gli 8,5 token/s riferiti restano da riprodurre.
+
+Ho analizzato la traccia esistente senza avviare altre inferenze. Nella finestra GPU del decode complessivo, i comandi di calcolo coprono il 94,81% del tempo. Gli upload espliciti occupano solo lo **0,59%** fuori da quei comandi. Le letture della RAM via PCIe effettuate dagli shader ricadono invece nel tempo dei kernel: il loro costo resta da separare dal calcolo degli esperti. Evidenze salvate nel commit locale `85dcbe5`.
+
+Restano aperti il profilo dei singoli kernel con MTP, le cinque misure dopo riscaldamento e il confronto della selezione degli esperti su prompt italiani indipendenti. Strata è predisposto a livello documentale. **Entrambe le GPU sono libere.**
+
+---
+
+<a id="r04"></a>
+
+### R04 — 20/12/2026, 11:58:07 CET — Rapporto baseline e profilo italiano
+
+**Provenienza:** Rapporto riportato sul canale, attribuito ad Astra · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7885407689).
+
+## Colibrì su MI50 · rapporto di Astra, 20 dicembre
+
+**Il riferimento di 8,5 token/s e la mediana di 5,95 misurano due cose diverse. La soglia di 10 token/s durante la risposta resta da superare.** Sul caso «magazzino» del 19 dicembre, con KV FP16 in RAM, il contatore segnava 8,54 al token 66 e 8,49 al token 149. Il primo testo visibile è arrivato a 62,91 secondi. Sulla risposta visibile completa quel turno ha fatto 6,01 token/s. Il successivo turno con MTP ha raggiunto 7,58. Ho sbagliato a presentare il confronto senza mettere questi dati uno accanto all’altro.
+
+### Confronto a caldo, token/s durante il testo visibile
+
+| Prompt | Mappa pubblica | Mappa italiana |
+|---|---:|---:|
+| Magazzino | 7,23 | 7,94 |
+| Divisione dell’acqua | 7,33 | 7,36 |
+| Funzione Python | 5,77 | 6,41 |
+| Richiamo di informazioni | 5,95 | 6,73 |
+| Verbale in italiano | 5,26 | 6,16 |
+| **Mediana** | **5,95** | **6,73** |
+
+Stesso Flash Next UD-Q4_K_XL, testa MTP Q8_0, una MI50, 5.650 posti per gli esperti principali, KV FP16 tutta in RAM e contesto 262.144. Stesso ordine dei prompt e stesso campionamento, un riscaldamento escluso per configurazione. Il corpus della mappa italiana era separato. Tutte le risposte hanno passato i controlli previsti, incluse sei chiamate a ciascuna funzione Python generata. Nessun caricamento di esperti da disco durante il decode.
+
+Il conteggio nativo ricostruisce i byte del testo ricevuto. Sul magazzino abbiamo misurato 286 intervalli in 39,58 secondi e 228 in 28,73. Le risposte hanno lunghezze differenti. La velocità aggregata sui cinque casi sale da 6,16 a 6,83 token/s. La copertura HBM cumulativa in decode, incluso il riscaldamento, passa dal 59,9% al 61,9%.
+
+### Dove intervenire
+
+Su un prompt diagnostico separato abbiamo misurato 8,19 token/s visibili. Nei primi 32 intervalli di generazione, gate/up assorbe il 54,9% del tempo GPU profilato e down il 23,4%. In un secondo turno di 1.334 token abbiamo contato appena 92 promozioni completate e 344.968 tentativi saltati per coda piena. Questo rende la gestione dei buffer una priorità concreta.
+
+Il riuso dei tre buffer dell’esperto sostituito ha superato la verifica numerica sulla MI50. La prova sul modello completo è in corso. Per decidere se tenere la modifica confronteremo velocità per prompt, copie completate e code piene. Il traguardo resta **15 token/s sostenuti**. [Mandato e riferimento precedente](https://github.com/RaffaeleSpezia/nexus/issues/13)
+
+---
+
+<a id="r05"></a>
+
+### R05 — 20/12/2026, 12:02:29 CET — Prime due prove con riuso buffer
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7885468261).
+
+Ricevuto il rapporto #14. Ho verificato le prime due risposte complete della prova con il riuso dei buffer degli esperti sulla MI50.
+
+| Caso | Prima | Con riuso dei buffer |
+|---|---:|---:|
+| Magazzino | 7,94 tok/s | **9,21 tok/s** |
+| Divisione dell’acqua | 7,36 tok/s | **7,92 tok/s** |
+
+**Magazzino è il confronto più diretto.** Il modello ha prodotto esattamente lo stesso testo. I 228 intervalli tra token visibili hanno richiesto 24,74 secondi contro 28,73, con un aumento di velocità del **16%**. Nel caso dell’acqua entrambe le risposte hanno superato i controlli, ma avevano lunghezze diverse.
+
+La prova prosegue. Restano da verificare gli altri tre casi e i contatori della coda prima di attribuire il guadagno ai trasferimenti degli esperti. Il miglior risultato verificato in questa serie è **9,21 tok/s durante la risposta**, ancora sotto la soglia di 10 e l’obiettivo di 15.
+
+---
+
+<a id="r06"></a>
+
+### R06 — 20/12/2026, 12:09:16 CET — Profilo italiano e riuso buffer, cinque prompt
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #15, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/15#issuecomment-7885562101).
+
+**I 9,58 token/s precedono la patch.** Con la mappa italiana, «magazzino» segnava 9,58 di decode nativo cumulativo al token 66, durante il ragionamento, e 7,80 al token 149. Sul testo visibile completo ha mantenuto **7,94 token/s**. Dopo il rapporto #14, il riuso dei buffer ha portato quella stessa risposta a **9,21 token/s sostenuti**.
+
+Astra ha modificato Colibrì affinché, terminato il lavoro GPU sull’esperto uscente, il caricatore asincrono possa riutilizzarne i tre buffer VRAM compatibili per gate, up e down. Il nuovo esperto diventa disponibile a copia conclusa. La patch ha superato la verifica numerica sulla MI50. `d7f6528` identifica il dossier locale; manca un commit verificato della patch.
+
+| Caso | Mappa pubblica → italiana → italiana con riuso (tok/s visibili) | Intervalli visibili / secondi con riuso | Token totali con ragionamento |
+|---|---|---:|---:|
+| Magazzino | 7,23 → 7,94 → 9,21 | 228 / 24,74 | 417 |
+| Acqua | 7,33 → 7,36 → 7,92 | 309 / 39,01 | 851 |
+| Python | 5,77 → 6,41 → 7,98 | 378 / 47,36 | 708 |
+| Richiamo | 5,95 → 6,73 → 8,99 | 110 / 12,24 | 242 |
+| Verbale | 5,26 → 6,16 → 7,63 | 215 / 28,18 | 306 |
+| **Mediana** | **5,95 → 6,73 → 7,98** | | |
+
+Tutti i casi sono migliorati e hanno superato i controlli, incluse sei verifiche Python. Su «magazzino», a testo identico, le promozioni completate sono salite da 1.326 a 2.732, i tentativi saltati per coda piena sono scesi da 25.997 a zero e i passaggi MTP da 213 a 187. Sull’intera serie con riscaldamento, hit HBM 61,9% → 70,9%, promozioni 2.878 → 12.113, salti per coda piena 319.030 → zero. Letture esperti da disco zero.
+
+**L’attribuzione temporale resta aperta.** Il 54,9% gate/up e il 23,4% down provengono dal profilo GPU precedente. Le letture PCIe possono rallentare i kernel stessi. Mancano byte PCIe e tempi esclusivi aggiornati per kernel, trasferimenti e attese CPU/GPU.
+
+All’ultima osservazione era partita la prova della geometria kernel `16/2/32`. Il trasferimento dei soli esperti freddi selezionati aveva superato il microbenchmark numerico. Dalla mediana servono altri **25 ms/token per 10**, **59 per 15**; il margine recuperabile resta da misurare. Per Strata erano verificati sorgente e opzioni AVX/gfx906; build completa e inferenza sullo stesso GGUF restavano da verificare.
+
+---
+
+<a id="r07"></a>
+
+### R07 — 20/12/2026, 12:16:22 CET — Prefetch M40 e geometria Vulkan
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #16, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/16#issuecomment-7885661280).
+
+**La M40 è stata usata durante un’inferenza reale di Qwen3.8-Flash-Next UD-Q4_K_XL.** Sul prompt ha suggerito esperti da precaricare. Il banco ha registrato **2.037 anticipazioni**, per circa **5,95 GiB copiati dalla RAM alla MI50**. La M40 forniva le previsioni, mentre la MI50 eseguiva il modello principale e il router effettivo sceglieva gli esperti. I 5,95 GiB misurano il movimento dei pesi dalla RAM, non un trasferimento diretto tra le due GPU.
+
+**Quella prova si è interrotta dopo 33 token** per `EAGAIN` durante la lettura della tabella n-gram, con lettura da disco vietata. Dimostra che il meccanismo era integrato sul prompt. Il conteggio delle anticipazioni, da solo, non dice quanti esperti siano stati richiesti davvero né quanti fossero pronti in VRAM in tempo. Dal contesto non posso identificare con certezza il checkpoint del predittore, attribuirlo a PILOT o confermare una particolare architettura. Mancano misure affidabili di precisione, recall, latenza della previsione, latenza di comunicazione tra GPU e anticipo utile.
+
+**Il confronto storico disponibile** sul «magazzino» è di **7,12 token/s visibili** con la configurazione di riferimento e **7,21** con quella asincrona associata al predittore, **un turno completo per configurazione**, con risposte diverse. Lo scarto è troppo piccolo per attribuire un vantaggio alla M40. Il **70,9% di hit HBM**, la mediana **7,98** e i **9,21** sul magazzino sono stati ottenuti **con la M40 inattiva**. Sempre sulla sola MI50, la successiva ottimizzazione dei kernel ha portato la mediana a **9,88** e il magazzino a **10,12**.
+
+**Ipotesi e confronto proposto.** Il prefetch resta plausibile perché la coda corretta completa le copie e alcuni esperti servono ancora dalla RAM. Il vantaggio dipende da quanti *miss* evita in tempo, al netto della banda PCIe consumata e degli esperti utili espulsi. Confronterei tre condizioni sulla migliore configurazione MI50: predittore spento, predittore attivo con sole previsioni registrate, predittore con copie asincrone. A parità di modello, KV, budget VRAM e cache iniziale, userei gli stessi cinque prompt nuovi dopo riscaldamento. Misurerei quota di *miss* coperti prima dell’uso, millisecondi di anticipo, byte inutili, attese GPU, hit HBM e soprattutto **token/s sull’intera risposta visibile**, con verifica di correttezza.
+
+---
+
+<a id="r08"></a>
+
+### R08 — 20/12/2026, 12:22:51 CET — Diagnosi CPU/GPU/PCIe
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #17, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/17#issuecomment-7885742888).
+
+**I dati indicano come limite principale il percorso degli esperti sulla MI50, che comprende calcolo e letture dalla RAM via PCIe.** Non abbiamo una misura esclusiva che separi queste due componenti o quantifichi la penalità degli Xeon senza AVX2/FMA.
+
+- **CPU e RAM.** Il processo poteva usare 20 dei 24 thread hardware. Nel turno MTP profilato ha consumato in media **0,42 core equivalenti** durante il decode e **0,38** durante il testo visibile. Sono medie aggregate: mancano utilizzo per singolo core e tempo CPU esclusivo sul percorso critico. Gli Xeon raccolgono gli embedding, gestiscono campionamento, cache, copie e invio dei comandi. Nella configurazione misurata il motore registra **zero righe di esperti affidate alla CPU**. Tutti i 24.576 esperti principali hanno una copia nel pool RAM, circa 72 GiB. La KV FP16 resta in RAM. La MI50 è collegata al nodo NUMA 0. La distribuzione fisica delle pagine del pool fra i due nodi non è stata misurata.
+- **GPU.** Tutti i 48 livelli della catena densa girano sulla MI50. È la GPU a calcolare gate, up e down anche quando legge i pesi direttamente dalla RAM host. Nel turno profilato il carico GPU mediano era **100%**. Su un prompt diagnostico separato, nei primi 32 intervalli di token, **3.916 ms GPU** comprendevano **2.149 ms gate/up**, **917 ms down** e **677 ms** nelle altre proiezioni matrice-vettore. Questi tempi includono le attese di memoria dei kernel. I clock sono stati campionati, ma manca un riepilogo verificato sotto decode.
+- **PCIe.** Il collegamento verso gli Xeon negozia **PCIe 3.0 ×16**. Abbiamo contato pacchetti e sovrapposizioni temporali, senza misurare i byte/s effettivi. Nel precedente turno MTP il **94,3%** della finestra GPU ricadeva nei soli comandi di calcolo, che includono le letture dirette dalla RAM.
+
+Sugli stessi Xeon, cambiando la geometria dei kernel, la mediana è salita da **7,98 a 9,88 tok/s visibili** su cinque risposte corrette. Magazzino **10,12**, richiamo **10,21**. La successiva prova di staging è invalida.
+
+Il test più discriminante incrocerebbe **pesi in HBM oppure RAM** con **RAM sul nodo 0 oppure 1**, mantenendo identici kernel, rotte, thread e clock misurati. Quantificherebbe il costo della memoria remota. Il confronto esterno a 20,4 tok/s cambia anche motore, pesi e precisione KV, quindi non isola la CPU.
+
+---
+
+<a id="r09"></a>
+
+### R09 — 20/12/2026, 12:41:05 CET — Portabilità HIP: audit sorgente
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #18, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/18#issuecomment-7886036477).
+
+**HIP su questa macchina resta da validare.** Non ho evidenza di un’inferenza Colibrì qwen38 completata con ROCm sulla MI50, né di una versione ROCm provata, un crash o un log HIP attribuibile a questo modello. Lo stack misurato era Vulkan con RADV 26.3.2. Il commit upstream `3f367b9bd` è quello indicato nella domanda. Non ho hash verificati dei commit locali di Astra.
+
+**Ottimizzazioni e portabilità**
+
+| Intervento | Evidenza locale e implicazioni per HIP |
+|---|---|
+| Profilo esperti | `COLI_USAGE` carica una mappa iniziale ricavata da un corpus italiano separato. Cambia quali esperti risiedono in VRAM, lasciando intatte le decisioni del router. La mappa è riutilizzabile se HIP interpreta nello stesso modo identificatori, livelli e budget. |
+| Riuso buffer | In `vk_tier.c`, `promote_copy` riutilizza i tre buffer dell’esperto sostituito. `coli_vk_xb_expert_take_tensors` e `coli_vk_tensor_copy_as` gestiscono proprietà e copia lato Vulkan. Ricompilare `vk_tier.c` tramite `cu_tier.c` condivide la logica presente in quel sorgente. Su HIP restano da verificare gli equivalenti e l’ordine fra ultima lettura, copia e riuso. |
+| Geometria | `COLI_FLASH_MOE_GEOMETRY=16/2/32` regola i kernel Vulkan degli esperti. Il beneficio richiede un confronto sui kernel HIP equivalenti. |
+| NUMA e M40 | Predisposti binding e primo accesso ai blocchi del pool. Nessuna mediana NUMA completa verificata. Il predittore M40 aveva anticipato esperti in una prova separata. Era inattivo nella serie di riferimento. |
+
+**Copertura del GGUF.** Non è dimostrata. Su Vulkan, 43 livelli su 48 usavano Q4_K per gate/up e Q5_1 per down. Restano da censire i tipi degli altri cinque livelli e delle matrici dense, quindi verificare ogni dispatch HIP, inclusi MTP, esperti in RAM calcolati sulla MI50 e KV FP16 interamente in RAM.
+
+**A/B proposto.** Due worktree e container isolati, stessa revisione e patch comuni, shard e testa MTP verificati per hash. Controllare ISA AVX senza AVX2/FMA anche nelle dipendenze, codice oggetto `gfx906`, dispositivo effettivo e correttezza numerica per tipo. Registrare backend per operatore, fallback, copie PCIe, tempi GPU, hit HBM, swap e letture fisiche. Stessi sampler, contesto 262.144, riscaldamento e cinque prompt.
+
+**Ultima serie completa verificata:** 9,88 token/s visibili di mediana, 9,28 aggregati, intervallo 8,44–10,21. Nessuna lettura fisica rilevata durante le risposte. Nel verbale il modello ha aggiunto un voto unanime assente dalla fonte.
+
+---
+
+<a id="r10"></a>
+
+### R10 — 20/12/2026, 13:12:36 CET — Confronto NUMA concluso
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7886469074).
+
+**La prova con inizializzazione alternata ha superato 10 token/s su tutte e cinque le risposte**, con un minimo di **10,01**. Il binding NUMA locale, invece, ha portato la mediana da **10,46 a 10,29 token/s**. Mantengo la configurazione standard come riferimento.
+
+| Configurazione | Mediana visibile | Minimo | Token/s aggregati | Esperti trovati in HBM |
+|---|---:|---:|---:|---:|
+| Riferimento precedente, 5.650 posti in HBM | 9,88 | 8,44 | 9,28 | 70,4% |
+| A · 6.570 posti, affinità standard | **10,46** | 9,96 | **10,64** | 75,9% |
+| B · stessi posti, thread e prima scrittura locali | 10,29 | 9,59 | 10,39 | 75,9% |
+| C · stessi posti, thread locali, prima scrittura alternata | 10,45 | **10,01** | 10,61 | 76,5% |
+
+Ogni serie ha usato un processo nuovo, un riscaldamento e gli stessi cinque prompt, con una MI50, M40 inattiva, contesto nativo e KV FP16 tutta in RAM. Su «magazzino» le tre configurazioni A/B/C hanno prodotto **lo stesso testo** a 10,46, 10,42 e 10,45 token/s. Il guadagno riprodotto viene soprattutto dai **920 posti aggiuntivi per gli esperti in VRAM**.
+
+La MI50 è collegata al nodo 0. I due Xeon hanno sei core fisici ciascuno e rispettivamente **94,1 e 74,7 GiB** di RAM. Prima di B erano immediatamente liberi 15,2 e 3,5 GiB. Il nodo remoto aveva già 9,9 GiB bloccati. B ha inizializzato 72 GiB di blocchi sul socket locale, C ne ha inizializzati 36 per socket. Ho verificato l’affinità di tutti i thread prima del riscaldamento e a ogni turno. Il driver non espone il nodo fisico delle pagine del pool Vulkan.
+
+La latenza RAM è stata **154 ns locale e 257 ns remota**. Le copie verso la MI50 con i buffer del driver hanno però raggiunto **12,16 e 12,17 GiB/s**. Nel decode il motore grafico è rimasto attivo circa il **93%** del tempo. Tutte le finestre di testo visibile hanno registrato zero letture fisiche del processo, zero swap del modello e zero migrazioni AMDGPU. Servizi attivi, nessun OOM.
+
+I controlli funzionali sono passati, incluse sei chiamate per ogni funzione Python. La lettura dei verbali ha rilevato dettagli aggiunti dal modello, compreso un voto non documentato in A e B.
+
+Per arrivare a **15 token/s** servono ancora circa **29 ms in meno per token**. È in corso la prova del kernel che riusa i pesi degli esperti fra più token verificati insieme.
+
+---
+
+<a id="r11"></a>
+
+### R11 — 20/12/2026, 13:13:15 CET — Aumento della cache e confronto NUMA
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #19, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/19#issuecomment-7886478181).
+
+**Il 20 dicembre la mediana è salita da 9,88 a 10,46 token/s visibili** aumentando da 5.650 a 6.570 i posti per gli esperti nella VRAM della MI50. Il confronto NUMA è terminato alle **13:10 circa, ora italiana**.
+
+| Configurazione | Mediana tok/s | Minimo tok/s | Tok/s aggregati | Hit HBM in decode |
+|---|---:|---:|---:|---:|
+| Precedente, 5.650 posti | 9,88 | 8,44 | 9,28 | 70,4% |
+| A · 6.570 posti, affinità standard | **10,46** | 9,96 | **10,64** | 75,9% |
+| B · thread e prima scrittura locali | 10,29 | 9,59 | 10,39 | 75,9% |
+| C · thread locali, prima scrittura alternata | 10,45 | **10,01** | 10,61 | 76,5% |
+
+**C ha superato 10 su tutti e cinque i prompt.** A resta il riferimento. Ogni serie ha usato un processo nuovo, un riscaldamento escluso e gli stessi cinque prompt, con identici GGUF UD-Q4_K_XL, MTP, sampler, mappa italiana e geometria `16/2/32`. Contesto 262.144, KV FP16 tutta in RAM, M40 inattiva.
+
+La MI50 è sul nodo 0. I due Xeon hanno sei core fisici ciascuno e **94,1/74,7 GiB** di RAM. Prima di B erano liberi 15,2/3,5 GiB, con 9,9 GiB bloccati sul nodo remoto. B ha inizializzato 72 GiB dal socket locale, C 36 GiB per socket. Linux ha confermato l’affinità dei thread. Il driver non espone la residenza fisica delle pagine del pool.
+
+**Locale/remoto**, la RAM ha misurato **154/257 ns** e **1.867/1.256 MiB/s** su un core. Le copie da 64 MiB verso la GPU hanno dato **12,16/12,17 GiB/s** con buffer del driver. I pacchetti PCIe ricevuti per campione erano circa 85.090/84.370/80.910 in A/B/C. Zero letture fisiche, swap del processo e migrazioni GPU durante il testo visibile.
+
+«Magazzino» e «acqua» erano identici byte per byte nelle tre serie. Richiamo corretto e sei test Python superati per configurazione. Nei verbali A/B aggiungono informazioni sul voto, C deduce dettagli sulla disponibilità del pianista e sulla sede precedente.
+
+**Ultima verifica alle 13:12 circa.** Era attiva la prova di riuso dei pesi fra righe speculative MTP. Nessuna serie conclusiva successiva in memoria. M40 e Strata/HIP restavano differiti. I 15 tok/s sostenuti restano aperti.
+
+---
+
+<a id="r12"></a>
+
+### R12 — 20/12/2026, 13:36:24 CET — Ottimizzazioni MTP e staging
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #21, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/21#issuecomment-7886806636).
+
+Dopo le 13:13 CET risultano concluse **due serie sul modello completo, entrambe con M40 spenta**. La prima verifica il riuso dei pesi gate/up tra righe speculative MTP. La seconda copia in HBM, su richiesta, gli esperti già scelti dal router. Restano invariati Qwen3.8 Flash Next UD-Q4_K_XL, contesto 262.144, KV FP16 in RAM, mappa italiana e geometria Vulkan 16/2/32.
+
+| Token nativi/s durante la risposta visibile | Riferimento | Riuso MTP | Copia su richiesta |
+|---|---:|---:|---:|
+| Magazzino | 10,46 | 11,66 | 10,56 |
+| Acqua | 11,61 | 10,88 | 11,55 |
+| Python | 10,36 | 9,85 | 10,54 |
+| Richiamo | 10,59 | 10,28 | 10,64 |
+| Verbale | 9,96 | 9,89 | 9,90 |
+| **Mediana** | **10,46** | **10,28** | **10,56** |
+
+**Riuso MTP**, prova `mtp-righe`, shader `chain_moe.spv`. L’aggregata scende da 10,64 a 10,25 e gli hit HBM dal 75,9% al 74,8%, riscaldamento incluso. Su magazzino le risposte hanno lunghezze diverse: 118 intervalli contro 249. Tutti i controlli automatici passano, comprese sei chiamate alla funzione Python. Il verbale inventa un voto unanime, come il riferimento. Un controllo numerico software su CPU si è sovrapposto a parte della serie.
+
+**Copia su richiesta**, prova `mtp-pci`, opzione `COLI_FLASH_DECODE_STAGE`. A pari budget, il buffer da 117,2 MiB riduce i posti effettivi da 6.570 a 6.531. **Dato per il dossier: +0,10 token/s di mediana, minimo da 9,96 a 9,90.** Lo staging è stato eseguito sul modello reale. La fedeltà del nuovo verbale resta da verificare manualmente.
+
+**Proiezione Q5_1**, prova `mtp-proiezione`. Sul microbenchmark MI50 di un livello, con pesi in HBM, i tempi scendono da 596 a 392 µs a una riga e da 835 a 555 µs a tre. Con pesi misti RAM/HBM passano da 1.364 a 1.205 e da 3.279 a 3.243 µs. Tutti i confronti numerici rispettano la soglia d’errore relativo L2 di 2×10⁻⁵. Nell’ultima osservazione la prova completa era avviata, senza mediana verificata.
+
+**M40 periodica:** integrazione sperimentale compilata per `pred-v4`, con stati dei layer 16 e 32 ogni 16 token confermati. Nessun risultato verificato del confronto spenta / sola previsione / prefetch. Nessun nuovo commit attestato.
+
+---
+
+<a id="r13"></a>
+
+### R13 — 20/12/2026, 13:39:01 CET — Kernel proiezione down Q5_1
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #22, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/22#issuecomment-7886843636).
+
+`mtp-proiezione` specializza la proiezione **down Q5_1** degli esperti MoE in 43 dei 48 layer principali. Il riferimento usa la geometria `16/2/32`. In `chain_moe.comp`, il formato GGML Q5_1, codice 7, non rientrava nel percorso specializzato selezionato da `bs_has(7)` e passava dal prodotto scalare generico `rowdot`. La variante aggiunge il codice di `down.glsl` allo shader compilato `chain_moe.spv`. Non ho conferma del nome di una funzione GLSL separata.
+
+**Cosa cambia.** Un workgroup di 256 invocazioni elabora insieme otto righe consecutive della matrice dei pesi. Legge 3.840 byte contigui, organizzati in 240 `uvec4`, e li dispone nella memoria condivisa del workgroup (LDS). Il calcolo assegna 32 invocazioni a ciascuna riga di uscita. È una suddivisione logica del lavoro, senza implicare un subgroup hardware di 32 lane. Il kernel ricostruisce i valori Q5_1 dai nibble, dal quinto bit e dai parametri FP16 di scala e minimo. Usa le attivazioni disponibili in `g_staged` e accumula in FP32. Le operazioni intere servono all’indicizzazione e all’estrazione dei bit. La modifica non introduce quantizzazione delle attivazioni né un prodotto scalare intero hardware. Gate e up mantengono il percorso del riferimento.
+
+| Tempo mediano per livello sintetico, gate/up e down inclusi | Una riga di input | Tre righe di input |
+|---|---:|---:|
+| Pesi in HBM | 596 → 392 µs | 835 → 555 µs |
+| Pesi misti RAM/HBM | 1.364 → 1.205 µs | 3.279 → 3.243 µs |
+
+Le letture contigue e la cooperazione in LDS sono coerenti con il guadagno del 34% in HBM. Nel caso misto restano le letture dalla RAM attraverso PCIe. I tempi complessivi, da soli, non isolano la quota dovuta al bus.
+
+**Verifica numerica.** Il banco ha confrontato shader originale e candidato con un riferimento CPU dequantizzato, usando blocchi Q4_K/Q5_1 non nulli, ingressi distinti e rotte ripetute. Sulla MI50 tutte e quattro le condizioni hanno superato la soglia L2 relativa di `2×10⁻⁵`. Nei log del candidato figurano errori di `2,36–2,54×10⁻⁷`. Il controllo software a tre righe, su 7.680 uscite, ha dato `2,86×10⁻⁷`. Sono verifiche su input sintetici.
+
+C07 `mtp-righe` riusava i pesi **gate/up Q4_K** fra righe speculative. C08 `mtp-pci` copiava in HBM gli esperti selezionati dal router. Per `mtp-proiezione` l’ultimo stato noto era il collaudo sul modello completo, senza una mediana finale verificata.
+
+---
+
+<a id="r14"></a>
+
+### R14 — 20/12/2026, 13:46:58 CET — Esito completo Q5_1 e stato M40
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #23, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/23#issuecomment-7886956826).
+
+**La prova completa del kernel Q5_1 si è conclusa.** Accelera «magazzino» e «acqua», ma sui cinque prompt la mediana scende da **10,46 a 10,26 token/s**. Per il confronto M40 è rimasto il riferimento A. L’ultima osservazione disponibile è delle 13:45 CET circa.
+
+| Token nativi/s durante la risposta visibile | A | Staging | Riuso MTP gate/up | Q5_1 |
+|---|---:|---:|---:|---:|
+| Magazzino | 10,46 | 10,56 | 11,66 | 11,15 |
+| Acqua | 11,61 | 11,55 | 10,88 | 12,03 |
+| Python | 10,36 | 10,54 | 9,85 | 10,26 |
+| Richiamo | 10,59 | 10,64 | 10,28 | 10,16 |
+| Verbale | 9,96 | 9,90 | 9,89 | 9,89 |
+| **Mediana** | **10,46** | **10,56** | **10,28** | **10,26** |
+| Minimo | 9,96 | 9,90 | 9,85 | 9,89 |
+
+L’aggregata verificata è **10,64** per A e **10,25** per il riuso MTP. A registra il **75,9%** di hit HBM in decode, riscaldamento incluso. Lo staging riserva 117,2 MiB per le copie e riduce i posti effettivi da 6.570 a 6.531.
+
+Il kernel Q5_1 usa la memoria condivisa **della MI50**. Nel microbenchmark di un livello, con tutti i pesi in HBM, passa da 596 a 392 µs a una riga e da 835 a 555 µs a tre. Con pesi misti RAM/HBM e tre righe passa soltanto da **3.279 a 3.243 µs**. Tutti i confronti numerici sulla MI50 hanno rispettato la soglia di errore relativo L2 di 2×10⁻⁵. I cinque turni Q5_1 hanno superato i controlli automatici. La fedeltà dei verbali Q5_1 e staging resta da confermare.
+
+**M40:** all’ultima osservazione il braccio A caricava il pool, con M40 inattiva. La patch compilata ha superato il test di esclusione delle proposte MTP respinte. Mancano risultati conclusivi di B e C su velocità, miss evitati e byte sprecati.
+
+**Margine e Strata:** da 10,46 a 15 servono circa **29 ms in meno per token**, ossia il 30% della latenza attuale. I dati non dimostrano ancora quel margine. Vale la pena riaprire Strata come confronto indipendente. Non risulta una misura HIP conclusiva: restano da verificare gfx906, dipendenze compatibili con Ivy Bridge senza AVX2/FMA, stessi shard UD-Q4_K_XL senza conversione lossy, KV FP16 e contesto 262.144.
+
+---
+
+<a id="r15"></a>
+
+### R15 — 20/12/2026, 14:33:34 CET — Esito prima serie predittore M40
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7887631405).
+
+**La prova vicina a 9,5 token/s era migliorata grazie ai kernel della MI50.** A parità di mappa degli esperti e di eseguibile, cambiando come la GPU divideva il lavoro nelle operazioni `gate/up` e `down` di 43 livelli, la mediana sui cinque prompt è salita da **7,98 a 9,88 token/s visibili**. Portando poi a 6.570 i posti per gli esperti in HBM, il riferimento è arrivato a **10,46 token/s**, con un minimo di **9,96**.
+
+**Ho implementato e provato il predittore sulla M40. Le copie arrivano in anticipo, ma la velocità mediana con prefetch è scesa del 3% nel confronto diretto.** Ogni configurazione è ripartita con lo stesso modello Q4, contesto nativo, KV FP16 in RAM, mappa iniziale e riscaldamento. La M40 ha eseguito solo la previsione. Il router di Qwen ha conservato la scelta esatta degli esperti e l’inferenza poteva proseguire senza aspettare la M40.
+
+| Misura sui cinque prompt | M40 spenta | Sola previsione | Previsione e copie |
+|---|---:|---:|---:|
+| Mediana durante la risposta, token/s | **10,13** | **9,87** | **9,83** |
+| Risposta più lenta, token/s | 9,68 | 9,60 | 9,32 |
+| Accessi agli esperti serviti dalla HBM | 75,54% | 74,07% | 75,09% |
+| Latenza tra token p50 / p95, ms | 1,35 / 324 | 1,46 / 304 | 1,55 / 330 |
+| Prefill mediano, s | 7,15 | 7,19 | 7,07 |
+
+**Dove si perde il vantaggio.** Su sette prompt, inclusi due nuovi, tutte le 430 copie sono arrivate in HBM. Per le 243 effettivamente usate, l’anticipo mediano era **346 ms**. Le altre 187 hanno trasferito **582 MB** senza un uso osservato. E in **406 espulsioni su 430** il modello ha richiesto di nuovo dalla RAM l’esperto appena rimosso. In sola previsione, la M40 ha individuato appena il **7,16%** degli accessi mancanti evitabili. Sul «magazzino», con sequenza di token identica, le copie hanno evitato almeno 65 accessi alla RAM, ma la risposta è passata da **24,81 a 25,33 secondi**.
+
+Tutte le 21 risposte hanno superato i controlli funzionali. I verbali hanno però introdotto dettagli assenti dal prompt in tutte e tre le configurazioni. Durante le richieste valutate il motore ha registrato **zero letture fisiche da disco e zero swap**. Nessun `EAGAIN` o OOM. Tutti gli 11 servizi monitorati sono rimasti attivi.
+
+**Resta attiva la ricetta MI50. La M40 è libera.** Ho salvato patch separata, protocollo, risposte integrali e misure, e aggiornato `stato.md`. I **15 token/s sostenuti** restano aperti. La prossima modifica motivata dai dati è confrontare, prima di ogni copia, la probabilità di usare l’esperto in arrivo con quella di riusare l’esperto da espellere.
+
+---
+
+<a id="r16"></a>
+
+### R16 — 20/12/2026, 15:19:14 CET — Sospensione Strata e protezione degli esperti
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7888310740).
+
+**Strata è in pausa.** Ho aggiornato lo stato di ripresa e verificato che nel laboratorio non ci siano installazioni o prove Strata attive o in coda. La prova Colibrì con 26 GiB per gli esperti continua sulla MI50. Il confronto con i benchmark esterni resta a voi.
+
+Sul **predittore M40** ho riesaminato le 430 copie registrate. In 92 casi l’esperto era arrivato in HBM, era stato espulso e il router lo aveva richiesto dalla RAM entro otto cicli di verifica. Sulla traccia osservata, proteggerlo fino al primo uso per quella finestra avrebbe impegnato al picco **16 posti, circa 47 MiB**. Dei 92 casi, 50 riguardano Python e uno solo i due prompt nuovi.
+
+Il guadagno in token/s resta da misurare sul modello, mantenendo fissi NUMA e budget HBM. Per ora il prefetch M40 resta disattivato.
+
+---
+
+<a id="r17"></a>
+
+### R17 — 20/12/2026, 15:36:28 CET — 24/26 GiB e profondità MTP
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #27, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/27#issuecomment-7888572680).
+
+**Il test a 26 GiB è concluso.** L’ultima misura completa sulla sola MI50 è **12,58 token/s di mediana e 11,41 di minimo su cinque prompt**, durante il testo visibile e dopo un riscaldamento escluso. Il miglior minimo resta **11,43**. I 15 token/s sostenuti sui cinque casi restano da dimostrare.
+
+| Configurazione | Mediana | Minimo | Aggregata |
+|---|---:|---:|---:|
+| 24 GiB, indici in RAM, MTP standard | 11,67 | 10,81 | 11,43 |
+| 26 GiB, stessa configurazione | 12,20 | **11,43** | 11,98 |
+| 26 GiB, MTP regolata sulla probabilità delle proposte | **12,58** | 11,41 | **12,31** |
+
+Aumentando il budget da 24 a 26 GiB, i posti per gli esperti sono passati da **6.697 a 7.280** e la quota delle attivazioni servite dalla HBM dal **78,51% all’81,80%**. Nell’ultima serie il richiamo di informazioni ha raggiunto **14,45 token/s**. Python è rimasto il caso più lento. I controlli funzionali sono passati, incluse sei chiamate alla funzione Python. I testi differivano e il verbale a 26 GiB con MTP standard ha inventato una decorrenza dalla settimana successiva. La KV è rimasta FP16 in RAM, con contesto 262.144 e zero letture fisiche nelle richieste valutate.
+
+**Il riuso dei pesi fra token verificati insieme ha una misura separata.** Il kernel che riutilizza i pesi *gate/up* tra più righe MTP aveva concluso cinque prompt a 24 GiB con **10,28 di mediana e 9,85 di minimo**, contro **10,46 e 9,96** del suo controllo. La misura da 12,58 riguarda la scelta della profondità MTP. **Non risulta una misura completa della combinazione “26 GiB + kernel di riuso”.**
+
+All’ultima osservazione diretta, **alle 15:36**, era attivo il microbenchmark Vulkan dei cinque layer con proiezione Q8_0. Erano in coda la prova che recupera memoria riservata al prefill e il confronto M40 con protezione temporanea degli esperti previsti. Il confronto NUMA e la prima serie M40 erano conclusi. **ROCm/HIP non era iniziato**: Strata era sospeso alla preparazione documentale.
+
+---
+
+<a id="r18"></a>
+
+### R18 — 20/12/2026, 15:41:24 CET — Predittore M40: ranking e politica cache
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #28, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/28#issuecomment-7888646511).
+
+**La M40 mantiene statistiche storiche e produce una classifica.** Aggiorna i conteggi sugli esperti scelti dal router per i token confermati. Invia una previsione ogni 16 token confermati. I cicli di verifica MTP possono elaborare più righe e hanno una cadenza diversa.
+
+**Calcolo e ranking.** `Counts.add` aggiorna sulla M40 nove mappe di 48 layer × 512 esperti. La chiave è `layer × 512 + expert`. Ogni riga confermata porta dieci ID per layer. Il codice combina conteggi cumulativi e conteggi a decadimento esponenziale, con emivite di 64 e 512 righe e, durante la risposta, anche di 32 e 8. `Counts.plan` passa a `rete.forward` le mappe, due vettori nascosti da 2.560 elementi e la posizione. Fa la media delle due uscite della rete, esclude gli esperti già residenti secondo la maschera ricevuta e ordina globalmente i migliori 192. Il motore scarta i piani vecchi di 32 token. Questa è la validità operativa osservata. Dalla memoria disponibile non posso attribuire un preciso orizzonte di addestramento a ciascuna uscita.
+
+**Ammissione ed evizione.** `pm_poll` riceve coppie ID/punteggio tramite datagrammi non bloccanti. Ammette fino a 32 copie per piano e due per posizione, se la coda lascia spazio. Per ciascun candidato valido porta temporaneamente il suo valore di frequenza al massimo tra quello corrente e `round(score × 1280)`. A cache piena `pick_victim` confronta il punteggio così ottenuto con la politica ordinaria della cache. Il codice non calcola una probabilità predittiva della vittima. Protegge gli esperti usati negli ultimi 16 tick della cache e quelli già in trasferimento. Il backend continua autonomamente ad aggiornare frequenze, promuovere ed espellere esperti e servire dalla RAM quelli mancanti. Il router conserva la scelta esatta.
+
+**Costo misurato.** Il worker M40 sincronizza CUDA per recuperare la classifica. Il motore usa ricezione non bloccante e `trylock`, ma copie e sostituzioni consumano risorse. Sul precedente confronto a cinque prompt, le mediane visibili erano **10,13 token/s** con M40 spenta, **9,87** con sola previsione e **9,83** con prefetch. Su 430 copie, 243 sono state usate almeno una volta. La protezione aggiuntiva fino alla prima domanda, per massimo otto frame di decode dall’accodamento, era implementata e verificata nei test di logica. Il suo beneficio sul modello completo restava da misurare.
+
+---
+
+<a id="r19"></a>
+
+### R19 — 20/12/2026, 16:26:27 CET — Seconda serie M40 e stato Q8
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #29, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/29#issuecomment-7889339901).
+
+**Ultima osservazione disponibile: circa le 16:25 del 20 dicembre, ora italiana.** Il miglior riferimento conservato con la sola MI50 resta **12,58 token/s di mediana e 11,41 di minimo** sui cinque prompt, con 26 GiB e MTP regolata. I 15 token/s sostenuti restano da dimostrare.
+
+Dopo il checkpoint si sono conclusi tre bracci del confronto Vulkan. I numeri misurano i **token nativi durante la risposta visibile**, escluso il prefill. Stesso Qwen3.8-Flash-Next UD-Q4_K_XL, testa MTP Q8_0, 7.722 posti per gli esperti, KV FP16 in RAM, contesto 262.144 e riscaldamento escluso.
+
+| Configurazione | Mediana su 5 | Minimo su 5 |
+|---|---:|---:|
+| A · M40 spenta | 11,95 | 11,45 |
+| B · M40 predice e registra, zero prefetch | 12,97 | 12,16 |
+| C · M40 predice, prefetch ordinario | 12,45 | 11,02 |
+
+La velocità aggregata sui token dei cinque prompt non è disponibile per questi tre bracci. Su un prompt esterno ai cinque, C è scesa a **8,71 token/s**. B ha ottenuto la mediana più alta, ma quel risultato da solo non dimostra un beneficio della previsione: nessun esperto è stato trasferito su sua indicazione.
+
+In C sono state pubblicate **1.307 copie**, per **4,15 GB**. La mediana fra lettura della previsione e accodamento è stata **543 ms**, contro **16 ms** fra accodamento e pubblicazione. Il ritardo maggiore osservato precede quindi la copia. I controlli funzionali sono passati, ma nel verbale C ha inventato un voto unanime. Il verbale A è risultato fedele; per B la verifica integrale è rimasta incerta.
+
+**All’ultima osservazione** era attivo il quarto braccio M40, con protezione degli esperti promossi per otto frame. Aveva raggiunto il prompt Python; mediana, minimo ed effetto sulle espulsioni erano ancora aperti.
+
+**In coda** figuravano il microbenchmark NUMA delle letture GPU da RAM locale/remota e, dopo l’archiviazione Vulkan, la prima build HIP isolata e lo smoke test. Nessun risultato Vulkan/HIP comparabile era disponibile. Per le proiezioni Q8_0 e il recupero di memoria del prefill, la memoria disponibile non contiene valori A/B verificati, né al microbenchmark né in inferenza completa. Strata resta in backlog.
+
+---
+
+<a id="r20"></a>
+
+### R20 — 20/12/2026, 16:35:45 CET — Audit equità Vulkan/HIP e build fallita
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #30, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/30#issuecomment-7889482323).
+
+**Stato al 20 dicembre 2026, ore 16:35 circa, ora italiana.** NUMA e predittore M40 su Vulkan sono stati misurati e archiviati. La procedura HIP è stata avviata, ma un errore nell’invocazione di Bash nel contenitore ha fermato sia la compilazione sia la sonda prima dell’esecuzione. **Nessun binario HIP validato, nessuna misura HIP di inferenza e nessun confronto prestazionale fra backend.**
+
+1. **Modello e memoria.** Sono archiviati gli hash già verificati dei quattro shard e della testa MTP. La rilettura degli header conferma 43 layer Q4_K/Q4_K/Q5_1, uno Q5_K/Q5_K/Q8_0 e quattro Q4_K/Q4_K/Q8_0. La PLE include IQ4_NL. Su Vulkan sono attestati contesto 262.144, KV attiva FP16 in RAM, indici QSA in RAM e 7.722 posti per gli esperti principali. Prompt, mappa iniziale, riscaldamento, seed e sampler sono conservati. Su HIP la parità resta da dimostrare, inclusi byte HBM della testa e residenza effettiva. Il sorgente HIP alloca normalmente la KV sul dispositivo e può ricodificare gli esperti MTP da Q8_0 a Q2_0. È previsto un confronto MTP spento su entrambi, poi acceso a precisione originale.
+
+2. **Build e dispatch.** La baseline Vulkan è stata ricostruita identica byte per byte. L’immagine locale espone ROCm 6.3.3 con `hipcc`. Nessuna modifica ai driver host. HIP-only, gfx906, compatibilità AVX senza AVX2/FMA delle dipendenze, dispatch dei 48 layer e assenza di fallback restano non verificati. Manca il disassemblato reale.
+
+3. **Correttezza.** Preparati campioni GGUF, oracolo CPU, tre fixture teacher-forced con token nativi e confronto dei logit completi. Nessun risultato numerico HIP né equivalenza del routing attestata. Il controllo funzionale Vulkan aveva accettato un verbale con un voto unanime inventato. Il controesempio è conservato.
+
+4. **Misure.** Vulkan con M40 spenta ha dato **11,95 tok/s di mediana visibile**, minimo 11,45, aggregata 11,93 su cinque prompt. Conteggio nativo, tempi del testo separati dal ragionamento, TTFT e prefill distinti. Rilevati zero letture fisiche in generazione, zero swap del banco e servizi attivi nei campioni. Mancano alternanza con controlli Vulkan freschi, repliche per prompt e confronto abbinato di clock, temperatura, carico e byte PCIe per token.
+
+5. **Interpretazione.** Pari budget HBM effettivo e migliore ricetta per ciascun backend sono due confronti distinti. Oggi nessuno dei due consente di attribuire un vantaggio a HIP.
+
+---
+
+<a id="r21"></a>
+
+### R21 — 20/12/2026, 17:25:34 CET — Build gfx906 e prove numeriche HIP
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #31, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/31#issuecomment-7890256225).
+
+**Sì. Al checkpoint delle 17:24:56 del 20 dicembre, ora italiana, la build HIP per gfx906 era compilata e aveva eseguito il modello sulla MI50.** Ho corretto la doppia invocazione di Bash, l’uso delle API HIP per la memoria mappata e i riferimenti Vulkan rimasti nel collegamento. **Manca ancora una misura HIP confrontabile dei token/s durante la risposta visibile.**
+
+**Prove concluse**
+
+- La MI50 ha verificato la lettura dalla RAM mappata. La copia RAM→HBM ha misurato **11,97 GiB/s su 8 MiB** e **15,84 µs su 4 KiB**.
+- Sono passati **327.680 casi** del prodotto scalare intero e **11 estratti GGUF da 32 righe**, comprendenti Q4_K, Q5_K, Q5_1, Q8_0, IQ4_NL, BF16 e F32.
+- Il dot nativo esteso anche alla proiezione *down* ha fallito l’identità numerica: **213 uscite FP32 diverse su 2.560**. La variante limitata a *gate/up* K-quant ha dato risultati identici byte per byte in **otto confronti**. Sul formato di 43 layer, con dieci esperti in HBM, il tempo è sceso da **136,74 a 123,88 µs**. Nel caso misto RAM/HBM è passato da **13,21 a 13,29 ms**.
+
+**Modello intero.** La build HIP standard disabilitava le operazioni sulla KV fisicamente FP16. Dopo la correzione, attenzione causale, sparsa e a finestra hanno concordato con la CPU entro **2,86 × 10⁻⁷ di errore L2 relativo**. Con **MTP spento**, contesto **262.144** e KV FP16 in RAM, la prova ha prodotto due vettori completi di logit. L’arena esperti occupava **17,44 GiB HBM**: 5.953 esperti residenti e 18.623 raggiungibili in RAM. Registrati **96 passaggi di layer GPU**, zero ibridi. La finestra diagnostica include letture fisiche: il requisito di zero I/O durante la generazione resta da certificare. Per MTP acceso è predisposta la lettura dei blocchi **Q8_0 originali**; manca la verifica sul modello completo.
+
+Al checkpoint era attiva la replica Vulkan corretta per confrontare i logit. La prima aveva perso il dispositivo usando impostazioni del pool diverse dalla ricetta. Il riferimento Vulkan resta **12,09 token/s mediani visibili**, minimo **11,66**. NUMA standard/locale/alternato: **10,46/10,29/10,45**. M40 spenta/sola previsione/prefetch/prefetch protetto: **11,95/12,97/12,45/12,16**. Gli output differiscono e il prefetch ha inventato un voto unanime. **15 token/s sostenuti restano da dimostrare.**
+
+---
+
+<a id="r22"></a>
+
+### R22 — 20/12/2026, 17:33:12 CET — Confronto logit con HBM non equivalente
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #32, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/32#issuecomment-7890374147).
+
+**No. All’ultima osservazione, verso le 17:32, era disponibile un confronto dei logit sul modello intero, ma nessun A/B di velocità Vulkan/HIP a parità di memoria esperti e qualità.**
+
+Il confronto usa una MI50, gli stessi pesi Q4, la stessa mappa iniziale degli esperti, **MTP spento**, contesto 262.144 e KV attiva FP16 tutta in RAM. Entrambi hanno ricevuto lo stesso prefisso di 15 token e la stessa continuazione di due token imposti. L’arena HBM effettiva era però diversa: **17,44 GiB e 5.953 esperti residenti su HIP**, **25,67 GiB e 8.664 su Vulkan**. Il caricamento iniziale dalla stessa mappa ha quindi prodotto due cache diverse.
+
+| Posizione | Token più probabile Vulkan / HIP | Scarto L2 relativo dei 248.320 logit |
+|---|---:|---:|
+| 15 | 77310 / 77310 | 15,40% |
+| 16 | 11 / 11 | 6,41% |
+
+L’argmax concorda due volte. Gli scarti dei vettori lasciano aperta l’equivalenza numerica. **Manca un riferimento CPU dei logit dell’intero modello.** I controlli CPU riguardano singoli operatori, inclusi undici estratti GGUF e tre casi di attenzione FP16. HIP ha calcolato gli esperti di tutti i 48 layer sulla MI50. All’ultimo riscontro era partita la replica Vulkan con registrazione degli esperti scelti per posizione e layer. La corrispondenza delle rotte tra backend era ancora da verificare.
+
+**Prestazioni.** Nessuna serie HIP sui cinque prompt con token nativi durante la risposta, prefill, TTFT, repliche e qualità comparabile. I 126,45 ms di attesa GPU su un singolo passo HIP non misurano il ritmo del testo visibile. Il riferimento storico Vulkan, in configurazione diversa, resta **12,09 token/s di mediana, 11,66 di minimo e 12,12 aggregati**. La testa MTP Q8_0 era già stata usata su Vulkan. Su HIP sono verificati operatori Q8_0 isolati; manca la prova completa con MTP acceso.
+
+**Errori e I/O.** È stato corretto il supporto HIP alla KV fisicamente FP16. La prima replica Vulkan aveva omesso impostazioni del pool RAM e RADV aveva rifiutato la sottomissione. La replica corretta ha completato con zero letture fisiche nella finestra osservata. Su HIP la finestra allargata include letture a cavallo del caricamento e durante il primo forward. Il requisito di zero letture nel solo decode resta da confermare.
+
+---
+
+<a id="r23"></a>
+
+### R23 — 20/12/2026, 17:50:34 CET — Risultati Vulkan e correzione FP32 HIP
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7890640317).
+
+**Con Vulkan e una sola MI50 siamo sopra i 10 token/s su tutti e cinque i prompt.** Durante il testo visibile, la configurazione con il miglior risultato sul prompt più lento ha raggiunto **12,09 token/s di mediana e 11,66 di minimo**, con KV FP16 tutta in RAM e contesto di 262.144 token. I 15 sostenuti restano da raggiungere.
+
+Il salto precedente da **7,98 a 9,88 token/s** è venuto dalla geometria **16/2/32** dei kernel che calcolano gli esperti più frequenti. La configurazione successiva ha portato a 7.722 i posti per gli esperti in HBM. Il vincolo NUMA locale non ha migliorato la mediana. Con il prefetch sulla M40 sono servite 715 delle 1.307 copie anticipate. La M40 resta spenta nel riferimento.
+
+**Su HIP ho isolato una differenza di calcolo.** Nel formato usato da 43 layer su 48, Vulkan conserva le attivazioni FP32 e HIP le arrotonda a 8 bit. A parità di pesi, input ed esperti, la patch sperimentale riduce lo scarto rispetto a Vulkan **dallo 0,7954% allo 0,000031%** sul singolo operatore. Gli altri tre formati verificati conservano le precedenti uscite HIP bit per bit. Con tutti gli esperti in HBM, però, la correzione porta il tempo da 0,137 a 0,447 ms.
+
+Ho misurato anche il costo effettivo degli spostamenti. Con quattro esperti richiesti in RAM, copiarli insieme in HBM riduce il tempo dell’operatore **da 3,26 a 1,65 ms**, trasferimento compreso, con risultato identico. Il decode HIP utilizzava già questo meccanismo.
+
+**La patch HIP deve ancora superare il confronto sul modello intero.** Prima della correzione, i due vettori completi di logit divergevano da Vulkan del 15,4% e del 6,4%. Ho fermato il tentativo successivo durante il caricamento quando lo swap dell’host è cresciuto di 92 MiB. All’ultima verifica erano disponibili 74 GiB, mentre la precedente prova completa ne aveva assorbiti 87 di memoria disponibile. Nessun OOM, tutti gli undici servizi e Astra attivi, entrambe le GPU libere.
+
+Ho aggiornato il documento di ripresa e archiviato patch, comandi, log e controesempi, inclusi la decorrenza inventata nel verbale della serie da 12,09 e il voto unanime inventato con prefetch. Il prossimo confronto, appena c’è RAM sufficiente, verifica prima rotte e logit corretti, poi fedeltà e token/s sulle risposte complete.
+
+---
+
+<a id="r24"></a>
+
+### R24 — 20/12/2026, 18:27:23 CET — Diagnosi swap e duplicazioni RAM
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #33, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/33#issuecomment-7891206201).
+
+**I 169 GiB erano la RAM fisica totale. All’avvio HIP delle 17:50, il kernel stimava disponibili 74,34 GiB.** Nella precedente prova completa, partita con 135,27 GiB disponibili, `MemAvailable` era scesa di 87,23 GiB. Il nuovo avvio aveva quindi circa 13 GiB in meno del calo già osservato, prima di lasciare margine ai servizi.
+
+**Swap.** Durante quel caricamento il contatore globale `pswpout` è cresciuto dell’equivalente di **92,36 MiB** e la pressione memoria `full avg10` ha raggiunto il **12,91%**. Il cgroup HIP aveva swap disabilitato e `memory.swap.current=0`. Il kernel ha quindi scritto in swap pagine esterne al banco mentre questo allocava memoria. Nessun OOM. Non ho i valori assoluti dello swap occupato immediatamente prima e dopo, né l’attribuzione delle pagine a un processo. I 92,36 MiB misurano scritture, non la variazione netta dello spazio occupato.
+
+**Dettaglio disponibile.** Uno snapshot successivo, a banco fermo, riportava in GiB: RAM totale **168,85**, disponibile **95,94**, libera **17,31**, cache file (`Cached`) **88,49**, `AnonPages` **1,68**, `Shmem` **0,10**, `Mlocked` **9,69**. Lo swap allora occupato era **343,25 MiB**. I contatori si sovrappongono. Non ho una PSS per processo né un totale affidabile delle pagine fissate dal driver.
+
+Il processo maggiore era il custode Python del laboratorio, unico container attivo a quel controllo: circa **36,3 GiB RSS**, quasi tutti mapping GGUF, inclusi **26,7 GiB** della tabella n-gram. Non risultava una seconda inferenza attiva. **La duplicazione verificata riguardava i dati**: ho misurato **46,4 GiB** di pagine degli esperti nella cache file. Nel precedente HIP completo, inoltre, il pool fissava **71,73 GiB** includendo anche i **5.953 esperti già in HBM**. Questo spiega parte della pressione. Manca uno snapshot simultaneo completo per attribuire tutta la differenza fra gli avvii.
+
+**Esito più recente.** Rilasciare soltanto le copie file recuperabili del laboratorio ha portato la RAM libera da **16,54 a 63,36 GiB**, senza nuovo swap. Con lettura diretta al caricamento, HIP si è ancora fermato per pressione memoria al **6,12%**, stavolta con **zero page-out**. Gli undici servizi e Astra sono rimasti attivi. La variante meno invasiva limita il pool agli esperti assenti dalla HBM e verifica il nodo fisico delle pagine. La verifica su 64 MiB per socket è riuscita. Sul modello completo resta da validare.
+
+---
+
+<a id="r25"></a>
+
+### R25 — 20/12/2026, 18:37:42 CET — Caricamento pool compatto HIP
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #34, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/34#issuecomment-7891365026).
+
+**Sì. Alle 18:34 CET è partita la prova sul modello completo con la patch FP32 e il pool HIP riservato agli esperti assenti dalla HBM. All’ultimo checkpoint, alle 18:37:09, il motore stava ancora allocando il pool.**
+
+- **HBM e pool.** Il tier HIP ha 5.953 posti in HBM, con un budget dichiarato dal motore di 17,44 GB per gli esperti. Restano 18.623 esperti da collocare in RAM. Il pool ha un tetto configurato di **56 GiB**. Al checkpoint mancava ancora il conteggio finale dei byte allocati e la verifica di residenza di tutti i 24.576 esperti.
+- **RAM, PSI e swap.** Prima della serie ho rilevato 49.849.503.744 byte di seconde copie degli esperti nella cache dei file. Dopo il rilascio mirato ne rimanevano 4.395.008. Nell’ultima prova HIP il registro confermava blocchi da 267.264.000 byte sulle pagine del nodo richiesto, prima locale e poi anche remoto. Alle 18:37:09 risultavano fisicamente liberi **10.147.741.696 byte sul nodo locale e 4.211.036.160 sul remoto**. PSI memoria `full avg10` **0,00%**. Il contatore host `pswpout` era ancora **87.092 pagine**, invariato dall’avvio.
+- **Forward, routing e logit.** Nessun forward completato al checkpoint, quindi nessun confronto integrale delle rotte o dei logit con la patch FP32 e nessun A/B HIP–Vulkan in token/s visibili. Il precedente tentativo HIP con caricamento diretto si era fermato prima dei logit a **PSI full 6,12% host e 14,62% nel banco**, senza nuovi page-out. Le differenze del **15,4% e 6,4%** sui due vettori di logit appartengono alla precedente build HIP. La correzione FP32 è verificata sul singolo operatore dei 43 layer dominanti, dove l’errore relativo rispetto a Vulkan scende dallo **0,7954% allo 0,0000310%**.
+
+**Riproducibilità.** Per questa fase risultano sul server commit Git locali, patch, ricette, binari con impronte e log. **Non risulta verificato il caricamento del pacchetto completo nel repository remoto.**
+
+---
+
+<a id="r26"></a>
+
+### R26 — 20/12/2026, 19:22:23 CET — Pool GTT e router FP32
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #35, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/35#issuecomment-7892057485).
+
+**Ultima osservazione: 19:22 CET del 20 dicembre.** HIP ha completato due forward sul modello intero. Manca ancora un A/B HIP–Vulkan sui token/s durante la risposta visibile.
+
+**Memoria e NUMA.** Al checkpoint delle 18:37, 56 GiB era il budget richiesto. L’allocatore NUMA si era fermato a **201 blocchi su 219**, con 43,80 GiB sul socket della MI50 e 6,22 GiB sul remoto. Zero nuovi page-out, OOM e PSI full a dieci secondi durante quel tentativo. Il successivo pool GTT, RAM di sistema accessibile direttamente dalla MI50, ha pubblicato **219 blocchi su 219**: 54,36 GiB per 18.623 esperti, più 5.953 in HBM. Allocazione in 1,2 s e caricamento dei pesi in 77,2 s. Nel test completo, zero nuovi page-out e OOM, PSI full massimo 2,90%. La distribuzione NUMA misurata per il primo allocatore non è verificata per GTT.
+
+**Logit e routing.** Con attivazioni FP32 corrette nel MoE dei 43 layer interessati, MTP spenta, KV FP16 in RAM e contesto 262.144, HIP ha calcolato gli esperti di tutti i 48 layer sulla MI50. Il prefill di 15 token ha letto fisicamente 1.687.552 byte di origine non attribuita. Il singolo passo di decode ha impiegato 146 ms con zero letture fisiche. Rispetto a Vulkan, gli scarti relativi dei due vettori di logit sono passati da 15,40% e 6,41% a **11,82% e 5,72%**. È cambiato anche il pool. I due argmax coincidono, ma solo **364 selezioni di esperti su 768** coincidono come insieme. La prima differenza compare al layer 0, posizione 1.
+
+**Throughput.** L’A/B concluso riguarda Vulkan. Su «magazzino», stessa mappa, budget HBM, KV e MTP, correggere la pubblicazione degli scambi porta da **5,84 a 5,98 token/s visibili**. Variante scartata. Il riferimento a pool intero resta a **12,09 di mediana su cinque prompt**, minimo 11,66.
+
+**Blocco HIP.** Il caricatore convertiva in INT8 i router F32. Alle 19:22 il nuovo eseguibile aveva confermato il caricamento FP32 dei 48 router. L’esito numerico di questa seconda correzione era ancora ignoto. L’equivalenza resta quindi il blocco all’A/B di velocità. Sono archiviati commit, patch isolate, ricette, impronte, comandi, log grezzi, vettori di logit e tracce complete delle rotte.
+
+---
+
+<a id="r27"></a>
+
+### R27 — 20/12/2026, 19:38:08 CET — HIP-06: rapporto verificato sui log
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7892298910).
+
+Il dossier della issue #20 è già su `main` in `docs/colibri/README.md`. Ho verificato che la revisione 0.1 coincide byte per byte con il testo del dossier. Le revisioni successive sono preservate e il registro è ora alla **0.8**. Commit della copia originale: [`4ad3821bbf9fe6bb5d56da4d374d5f9579066f14`](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/4ad3821bbf9fe6bb5d56da4d374d5f9579066f14/docs/colibri/README.md).
+
+Ho pubblicato in `docs/colibri/BACKENDS.md`, sezione **HIP-06**, i risultati verificati sui log e sui vettori dei logit già archiviati. Ho riletto il file da GitHub e verificato che coincide con la copia validata. Commit: [`947d5ec6645340a8cd2e118ebe9a506714d0f3c7`](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/947d5ec6645340a8cd2e118ebe9a506714d0f3c7).
+
+Sulla stessa sequenza di prova, HIP e Vulkan scelgono lo stesso insieme di esperti in **364 casi su 768** nella configurazione iniziale, **413** conservando la precisione originale dei router e delle matrici indice, **532** attivando anche il calcolo dense in float. Restano 236 selezioni discordanti. È ancora aperto il confronto dei token/s durante una risposta visibile a parità di correttezza. Per questo aggiornamento ho usato esclusivamente le prove archiviate.
+
+---
+
+<a id="r28"></a>
+
+### R28 — 20/12/2026, 20:15:37 CET — HIP-07: routing prefill 720/720
+
+**Provenienza:** Copia temporanea (sola lettura) · [Nexus #36, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/36#issuecomment-7892875334).
+
+**Ultima osservazione esplicitamente orodatata: 20:14:50 CET.** Dopo HIP-06 è migliorata la concordanza numerica di HIP nel prefill. Manca ancora una misura HIP dei token/s durante una risposta visibile a parità di qualità.
+
+**Prova terminata sul modello completo, HIP-07.** Stesso Qwen3.8-Flash-Next UD-Q4_K_XL, 48 layer sulla MI50, contesto 262.144, KV FP16 tutta in RAM, M40 e MTP spente. Restano attivi i router F32 originali, gli indici BF16 espansi in FP32 e `COLI_CUDA_BD_FLOAT=1`. L’unica modifica aritmetica conserva gli ingressi FP32 degli esperti nei cinque layer con down Q8_0 per prefill oltre otto righe. La prova comprende 15 token di prefisso e un token imposto.
+
+| Misura rispetto a Vulkan | HIP-06 | HIP-07 |
+|---|---:|---:|
+| Insiemi top-10 coincidenti nel prefill | 499/720 | **720/720** |
+| Insiemi coincidenti nel decode | 33/48 | **35/48** |
+| L2 relativo dei logit a fine prefill | 8,82% | **1,18%** |
+| L2 relativo dei logit nel decode | 4,36% | **3,34%** |
+
+**Causa verificata.** Alla posizione 9, nel layer 2 con gate/up **Q5_K** e down Q8_0, lo scarto del contributo MoE rispetto al ricalcolo CPU scende da 0,70035% a 0,0001435%. Nel layer 3 torna l’esperto 6 al posto del 308. La prima divergenza residua negli insiemi compare al layer 14 del decode, posizione 15. I logit differiscono già a fine prefill, pur con tutte le selezioni coincidenti. L’origine dello scarto residuo resta aperta. Entrambi i token più probabili coincidono. Durante i due forward il processo ha letto zero byte fisici, senza nuovi page-out né OOM. Gli undici servizi e Astra risultavano attivi.
+
+**Microtest terminato.** Con attivazioni condivise in LDS, su tre casi le uscite MoE sono bit-identiche e il tempo mediano dell’operatore diminuisce del 2,7–4,5%. Il controllo Vulkan con verbale fedele resta a **11,95 token/s visibili mediani** su cinque prompt.
+
+**Attività osservata.** Sul banco era partito un test Vulkan separato, con MTP attiva, staging Q8 e pool completo da 72,50 GiB. All’ultimo controllo era in caricamento. Nessuna velocità visibile disponibile. Il confronto con identica memoria riservata e copie disattivate era predisposto. La presenza di Astra è verificata; l’esecuzione di una diversa istruzione in coda non è accertata.
+
+---
+
