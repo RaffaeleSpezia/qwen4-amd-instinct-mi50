@@ -1,0 +1,14 @@
+--- a/c/backend_cuda.cu
++++ b/c/backend_cuda.cu
+@@ -7151,6 +7151,11 @@
+     return cuda_ok(cudaGetLastError(), "chain moe launch");
+ }
+ /* the staging a decode step's host experts go to (moe_bd_launch): stage NULL, none */
++extern "C" int coli_hip_flash_counts(int device,unsigned long long out[4]) {
++    DeviceContext *ctx=find_ctx(device);
++    return ctx && ctx->flash_counts && select_ctx(ctx) &&
++           cudaMemcpy(out,ctx->flash_counts,sizeof(*out)*4,cudaMemcpyDeviceToHost)==cudaSuccess;
++}
+ extern "C" int coli_cuda_moe_stage(int device, void *stage, size_t slot_bytes, int slots) {
+     DeviceContext *ctx = find_ctx(device);
+     if (!ctx || (stage && (slots < 1 || slot_bytes % 16))) return 0;

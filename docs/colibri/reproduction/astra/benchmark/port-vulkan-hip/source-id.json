@@ -1,0 +1,22 @@
+{
+  "backend_cuda.cu": {
+    "base": "c130bea138b462984b6a32ae480bf92b62ee0660052978c2e56cbbb060d0fe52",
+    "candidate": "e5bd4163ef40698ad395f1efc806d5085a3c2e58e08b9e61752c4eed893ef4b8"
+  },
+  "cuda_chain.cu": {
+    "base": "94d0db32101a6cf8750a5d4cb1a25014995457b8fa8288761c5bc8628791ba5c",
+    "candidate": "e41420557e0dc00c1af56740438e151844473c987a0123b396f66cac0764f939"
+  },
+  "qwen38.c": {
+    "base": "7c3049360b0e855168051d48aa4ab4ca15eebfdddf19f9fe5aebe6dc9b270b22",
+    "candidate": "4bc4bf47247d2331bb313001228eb2119a009f30dd547a3ca411f6acdebfb8a4"
+  },
+  "qwen38_cuda_chain.h": {
+    "base": "22d2298f18db2c123e7d3ee27ca515f6f9c528605d21e32d48a098c8172f12cc",
+    "candidate": "85d1c040ec7626223a7bdb59a2b1d9a9509b55230477125ad7f93f25b8bc924d"
+  },
+  "qwen38": {
+    "base": "d03869350b0d6ae451e031d3d2727bf373c2e9ce125c4e6d88449374b1a284a1",
+    "candidate": "af6fdd5795f6a1b5854565b5b84d9113b2b548c9fa5825ef1d425570565aeaf2"
+  }
+}

@@ -1780,9 +1780,184 @@
       "sha256": "76a9b20aa4b81f89667ec45c6c5cc287608690ffe91809a40914855cb30fe21b"
     },
     {
+      "path": "benchmark/port-vulkan-hip/00-audited-hip-base.patch",
+      "kind": "patch_series",
+      "sha256": "235fe120cb2b08aaf827e527650093d1d547d5530ae4634d9c10280345d49d8c"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/01-selective-stage.patch",
+      "kind": "patch_series",
+      "sha256": "88b50d92783bd23699a9188feda41b065e89216b31fe88777e6b2537de365543"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/02-down-tiles.patch",
+      "kind": "patch_series",
+      "sha256": "b0f3019989e6bd16c9ba65a38ccd87879a087ec9ef95c067188fe0377a352327"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/03-stage-counters.patch",
+      "kind": "patch_series",
+      "sha256": "3b013b9ddd3d3f3d351ce259412db9fc2a4ab0b34bef800e577f57eb8476037d"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/04a-gtt-stream.patch",
+      "kind": "patch_series",
+      "sha256": "b3650e34e46fcc8ea9ae15a1ede95c645c8633f4f5528ce48b5d79bc2faed829"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/04b-resident-policy.patch",
+      "kind": "patch_series",
+      "sha256": "6f368c77ef107fe06d1f61c24e39c45a8aa2dc5d04fa547ea1945a77f183cd64"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/05a-counters-snapshot.patch",
+      "kind": "patch_series",
+      "sha256": "43001aa1237adc61a82aca15a20feb3cc1e3826389fa10f016203667c340b55a"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/05b-turn-counters.patch",
+      "kind": "patch_series",
+      "sha256": "e7e25029ab51550aed4665db6bfd79f75e42139cb7e76311733d1acd878b616f"
+    },
+    {
       "path": "benchmark/port-vulkan-hip/INVENTARIO.md",
       "kind": "documentation",
       "sha256": "fbedef6c323b7b64d60df27277ff58b6387dbf6562e1d38baf2c3c58d479dde6"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORTING.md",
+      "kind": "documentation",
+      "sha256": "81616f0d83b0351c42f5000f3ba0e98b40bbdb64beff80a71112bb608cbf02cd"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/RIPRODUCI.md",
+      "kind": "documentation",
+      "sha256": "996c43d844635b10c0bb1cf652c436cfe263130b4149533bcff49e00a117f7d8"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/build-backend.sh",
+      "kind": "hip_build",
+      "sha256": "3948f1b3eac33a086c2ede1592f860aff3b113cc55265bdc9d99ade540ddd59e"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/build-clean.sh",
+      "kind": "hip_build",
+      "sha256": "2101a869acdfbc6349033cf0f951de144cb53f9648f65ee377a8ba389a8fa8cb"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture-recipe.json",
+      "kind": "raw_results",
+      "sha256": "d2221ff0cb87c26ed88f3e6a8c4751543245f4bc2015a96f90b824f242df332f"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture.cpp",
+      "kind": "raw_results",
+      "sha256": "2482e8b45d3d2064efbbaa6f9c99c6dbb63bd5172d47e4f8dfbcc5015b0de815"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture.sh",
+      "kind": "hip_build",
+      "sha256": "dd8804fe84aa22f4dff7a864d864b46b615307dfcdd03825117b74b73212b493"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture/experiment.log",
+      "kind": "raw_results",
+      "sha256": "8ac2ece47c7a9135867cd807c7825f94f663e9e6a5b34649ab38b246b6c15ba4"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture/gtt.log",
+      "kind": "raw_results",
+      "sha256": "4eefbf9f085b03557a258d94e060c22a0836599dcc72985119dc24e38a8cf3e2"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture/hashes.json",
+      "kind": "raw_results",
+      "sha256": "f29a8ad8a9b37d9c6381c9ed247d27f069c6473a387261e6f6c3ca803d17f513"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture/q4-q51-control.log",
+      "kind": "raw_results",
+      "sha256": "a9e211a687f4781f4f60be82239c5e5a748587939f72e8ab16baa173d8a997c3"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture/q4-q51-service.log",
+      "kind": "raw_results",
+      "sha256": "c3ff48827e2c295271f65c96ff4c6bd81acc90d8e8ec63afd31d5ac8e0fdeb92"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture/q4-q8-control.log",
+      "kind": "raw_results",
+      "sha256": "a00128d1345498ae4c30ebbcfeac1b31010e12e9032db2cb6010270faeaf13f1"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture/q4-q8-gate-up.log",
+      "kind": "raw_results",
+      "sha256": "1988f8a2e9603b3dc6b40ba70eda7147076fa031f2c7e4e0be2552db0f04a0bc"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture/q4-q8-service.log",
+      "kind": "raw_results",
+      "sha256": "a00128d1345498ae4c30ebbcfeac1b31010e12e9032db2cb6010270faeaf13f1"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture/q5-q8-control.log",
+      "kind": "raw_results",
+      "sha256": "bdc4b96deb144a8a33b20db996b6164c3779fb9e74a459e9bb544cd9c5d735b7"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture/q5-q8-gate-up.log",
+      "kind": "raw_results",
+      "sha256": "7c361b480cca8a792725fb7284d61bf809691a78cde96fc2488314e8aea7d6f5"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture/q5-q8-service.log",
+      "kind": "raw_results",
+      "sha256": "bdc4b96deb144a8a33b20db996b6164c3779fb9e74a459e9bb544cd9c5d735b7"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture/tile-0.log",
+      "kind": "raw_results",
+      "sha256": "c3ff48827e2c295271f65c96ff4c6bd81acc90d8e8ec63afd31d5ac8e0fdeb92"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/fixture/tile-1.log",
+      "kind": "raw_results",
+      "sha256": "c3ff48827e2c295271f65c96ff4c6bd81acc90d8e8ec63afd31d5ac8e0fdeb92"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/gtt-copy.cpp",
+      "kind": "raw_results",
+      "sha256": "8cbc2a882522c6ea141c113422eeb7f49cb3eacd9e17bf9a78dad74b938c98bb"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/oracolo-attivazioni.c",
+      "kind": "raw_results",
+      "sha256": "7deb6ebee53fb8626df3f37d5bf9391574e7b64ff8260823387325e3de81ef88"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/oracolo-moe.c",
+      "kind": "raw_results",
+      "sha256": "ee608f6d58545bc7314b9f753d24339d9a03cedd1d2a916069c80db9a7944f62"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/relink.sh",
+      "kind": "hip_build",
+      "sha256": "08e97354c7a1bd3e90b288f8510fbb62488c0e78e843d282c673e4cfe7d17df1"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/serie.py",
+      "kind": "quality_checks",
+      "sha256": "556c1b94ff01a888242f4084b4c3c823c39b72e4a8955ec26eb8f097e2ffba8e"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/source-id.json",
+      "kind": "raw_results",
+      "sha256": "99677ba191521e57738587658826818c506f6b926437d8d13c5af6261f1f218d"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/verifica-fixture.py",
+      "kind": "quality_checks",
+      "sha256": "51b7c5209e73655f6893d76926d77c1034b3448bb723187490ba75efc3ba5771"
     },
     {
       "path": "benchmark/vulkan-operativo-dense-float/README.md",

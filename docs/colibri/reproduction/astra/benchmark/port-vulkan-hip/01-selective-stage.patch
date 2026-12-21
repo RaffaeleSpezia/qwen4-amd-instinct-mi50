@@ -1,0 +1,54 @@
+--- a/c/backend_cuda.cu
++++ b/c/backend_cuda.cu
+@@ -6843,7 +6843,7 @@
+             const char *g = (const char *)x.g, *u = (const char *)x.u, *d = (const char *)x.d;
+             size_t sp = 0;
+             if (x.host && g && u >= g && d >= g) {
+-                size_t a = (size_t)(u - g) + gub, b = (size_t)(d - g) + dnb;
++                size_t a = (size_t)(u - g) + gub, b = dnb ? (size_t)(d - g) + dnb : 0;
+                 sp = ((a > b ? a : b) + 15) / 16 * 16;
+             }
+             h = sp && sp <= sslot;
+@@ -7060,22 +7060,29 @@
+     int ok = 0, tg = p->fmt - 100, td = (p->fmt_d ? p->fmt_d : p->fmt) - 100;
+     const char *stg = nullptr;
+     size_t sslot = 0;
++    static const char *policy = getenv("COLI_HIP_FLASH_STAGE");
++    const bool native_shape = p->S >= 1 && p->S <= 4 && p->D == 2560 && p->I == 640 &&
++                              p->K == 10 && p->E >= 10 && p->E <= 512;
++    const bool service_layer = (tg == 12 && td == 7) || ((tg == 12 || tg == 13) && td == 8);
++    const bool gate_only = native_shape && service_layer && policy &&
++        (!strcmp(policy, "gate-up") || (!strcmp(policy, "service") && td == 7));
+     if (ctx->moe_stage && p->S * p->K <= BD_STAGE_SLOTS) {   /* the step's host experts to the staging first */
+         size_t gub = (size_t)p->I * (((size_t)p->D / BD_BLK[tg] * BD_BYTES[tg] + 3) / 4 * 4);
+         size_t dnb = (size_t)p->D * (((size_t)p->I / BD_BLK[td] * BD_BYTES[td] + 3) / 4 * 4);
+         stg = ctx->moe_stage; sslot = ctx->moe_stage_slot;
+         int sn = p->S * p->K < ctx->moe_stage_n ? p->S * p->K : ctx->moe_stage_n;
+         if (sn < 1) sn = 1;
+-        coli_launch(bd_stage_k, dim3(48u, (unsigned)sn), 256, 0, st, tab, ids, *p, ctx->moe_stage, sslot, ctx->moe_stage_n, gub, dnb);
+-    }
++        coli_launch(bd_stage_k, dim3(48u, (unsigned)sn), 256, 0, st, tab, ids, *p, ctx->moe_stage, sslot, ctx->moe_stage_n, gub, gate_only ? 0 : dnb);
++    }
++    const char *down_stage = gate_only ? nullptr : stg;
+     if(q38_float_moe(p)) {
+         const bool gate_up = tg == 12
+             ? moe_bd_gu_launch<12,true>(tab,x,ids,hid,p,btab,ctx->smem_optin,stg,sslot,st)
+             : moe_bd_gu_launch<13,true>(tab,x,ids,hid,p,btab,ctx->smem_optin,stg,sslot,st);
+         if (!gate_up) return 0;
+         const bool down = td == 7
+-            ? moe_bd_dn_launch<7,true>(tab,ids,hid,p,btab,ctx->smem_optin,stg,sslot,st)
+-            : moe_bd_dn_launch<8,true>(tab,ids,hid,p,btab,ctx->smem_optin,stg,sslot,st);
++            ? moe_bd_dn_launch<7,true>(tab,ids,hid,p,btab,ctx->smem_optin,down_stage,sslot,st)
++            : moe_bd_dn_launch<8,true>(tab,ids,hid,p,btab,ctx->smem_optin,down_stage,sslot,st);
+         return down && cuda_ok(cudaGetLastError(),"chain moe float input");
+     }
+     switch (tg) {
+@@ -7086,7 +7093,7 @@
+     }
+     if (!ok) return 0;
+     switch (td) {
+-#define BD_DN_CASE(t) case t: ok = moe_bd_dn_launch<t>(tab, ids, hid, p, btab, ctx->smem_optin, stg, sslot, st); break;
++#define BD_DN_CASE(t) case t: ok = moe_bd_dn_launch<t>(tab, ids, hid, p, btab, ctx->smem_optin, down_stage, sslot, st); break;
+         BD_MOE_TYPES(BD_DN_CASE)
+ #undef BD_DN_CASE
+         default: return 0;

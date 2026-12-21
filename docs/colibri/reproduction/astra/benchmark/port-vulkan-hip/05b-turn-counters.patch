@@ -1,0 +1,17 @@
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -3491,6 +3491,14 @@
+         lab_placement_path=NULL;
+     }
+     if(tokens && fclose(tokens)){perror("Q38_TOKEN_LOG"); exit(1);}
++#if defined(COLI_LAB_HIP_GTT)
++    if (getenv("COLI_HIP_FLASH_COUNTERS")) {
++        extern int coli_hip_flash_counts(int,unsigned long long *);
++        unsigned long long c[4];
++        if (!coli_hip_flash_counts(0,c)) { fprintf(stderr,"[flash-stage] counters unavailable\n"); exit(1); }
++        fprintf(stderr,"[flash-turn] routes=%llu host=%llu copied=%llu bytes=%llu\n",c[0],c[1],c[2],c[3]);
++    }
++#endif
+     q38_spec_end(m, &spec);
+     /* I vettori dell'immagine valgono per QUESTO turno soltanto: lasciarli
+      * agganciati farebbe rispondere la richiesta successiva sulla foto

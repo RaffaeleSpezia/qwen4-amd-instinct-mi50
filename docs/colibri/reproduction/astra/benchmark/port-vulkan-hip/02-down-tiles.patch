@@ -1,0 +1,74 @@
+--- a/c/backend_cuda.cu
++++ b/c/backend_cuda.cu
+@@ -6926,9 +6926,14 @@
+     (void)p;return false;
+ #endif
+ }
++static bool flash_tile(const CcMoe &p) {
++    static const char *flag = getenv("COLI_HIP_FLASH_GEOMETRY");
++    return flag && !strcmp(flag, "1") && p.D == 2560 && p.I == 640 &&
++           p.fmt == 112 && p.fmt_d == 107 && p.K == 10 && p.S >= 1 && p.S <= 4;
++}
+ template<int TG, bool FloatInput=false>
+ __global__ static void __launch_bounds__(256) moe_bd_gu_k(const CcExpert *__restrict__ tab, const float *__restrict__ x,
+-        const int *__restrict__ ids, float *__restrict__ hid, CcMoe p, int lpr, int rw, const bd_u32 *__restrict__ btab,
++        const int *__restrict__ ids, float *__restrict__ hid, CcMoe p, int lpr, int rw, int pair_steps, const bd_u32 *__restrict__ btab,
+         const char *__restrict__ stg, size_t sslot) {
+     COLI_PDL_WAIT();
+     extern __shared__ uint4 bd_sm4[];
+@@ -6964,7 +6969,8 @@
+         float g = 0.f, uu = 0.f;
+         if (live) {
+             const bd_u32 *wg = (const bd_u32 *)ke[k].g + (size_t)o * rw, *wu = (const bd_u32 *)ke[k].u + (size_t)o * rw;
+-            for (int q = ql; q < nq; q += lpr) {
++            for (int q0 = ql; q0 < nq; q0 += lpr * pair_steps)
++              for (int step = 0, q = q0; step < pair_steps && q < nq; ++step, q += lpr) {
+                 if constexpr (FloatInput) {
+                     const float *act=x+p.x_off+(size_t)s*p.x_row+32*q;
+                     g+=q38_float_step<TG>(wg,q,act,btab);
+@@ -6981,12 +6987,17 @@
+ }
+ template<int TD, bool FloatInput=false>
+ __global__ static void __launch_bounds__(256) moe_bd_dn_k(const CcExpert *__restrict__ tab, const int *__restrict__ ids,
+-        float *__restrict__ hid, CcMoe p, int lpr, int tiles, int rw, const bd_u32 *__restrict__ btab,
++        float *__restrict__ hid, CcMoe p, int lpr, int tiles, bool interleave, int rw, const bd_u32 *__restrict__ btab,
+         const char *__restrict__ stg, size_t sslot) {
+     COLI_PDL_WAIT();
+     extern __shared__ uint4 bd_sm4[];
+     int wgi = (int)(blockIdx.x + blockIdx.y * gridDim.x), j = wgi / tiles, tile = wgi - j * tiles;
+-    if (j >= p.S * p.K) return;
++    if (interleave) {
++        const int span = 2 * p.S * p.K;
++        j = (wgi % span) / 2;
++        tile = 2 * (wgi / span) + (wgi % 2);
++    }
++    if (j >= p.S * p.K || tile >= tiles) return;
+     int s = j / p.K, k = j - s * p.K, e = ids[p.i_off + s * p.i_row + k];
+     if (e < 0) return;
+     CcExpert ex = tab[p.t_off + e];
+@@ -7030,7 +7041,7 @@
+     int lpr = bd_lpr(p->D), upw = 8 * (32 / lpr), nwg = (p->K * p->I + upw - 1) / upw;   /* units a block */
+     if (nwg > 1024) nwg = 1024;
+     int rw = (int)((size_t)p->D / BD_BLK[TG] * BD_BYTES[TG] + 3) / 4;
+-    coli_launch(moe_bd_gu_k<TG, FloatInput>, dim3((unsigned)nwg, (unsigned)p->S), 256, sm, st, tab, x, ids, hid, *p, lpr, rw, btab, stg, sslot);
++    coli_launch(moe_bd_gu_k<TG, FloatInput>, dim3((unsigned)nwg, (unsigned)p->S), 256, sm, st, tab, x, ids, hid, *p, lpr, rw, flash_tile(*p) ? 2 : 1, btab, stg, sslot);
+     return 1;
+ }
+ template<int TD, bool FloatInput=false>
+@@ -7041,10 +7052,14 @@
+     static unsigned raised;
+     bd_smem_raise((const void *)moe_bd_dn_k<TD, FloatInput>, sm, smem_max, &raised);
+     int lpr = bd_lpr(p->I), rpp = 8 * (32 / lpr), tiles = (p->D + rpp - 1) / rpp;   /* a down tile: one pass of the block */
+-    uint64_t nb = (uint64_t)p->S * p->K * tiles;
++    const bool geometry = flash_tile(*p);
++    if (geometry) tiles = (p->D + 31) / 32;
++    static const char *order = getenv("COLI_HIP_FLASH_DOWN_ORDER");
++    const bool interleave = geometry && p->S >= 2 && order && !strcmp(order, "1");
++    uint64_t nb = (uint64_t)p->S * p->K * (interleave ? (tiles + 1) / 2 * 2 : tiles);
+     unsigned gx = nb < 65535 ? (unsigned)nb : 65535u, gy = (unsigned)((nb + gx - 1) / gx);
+     int rw = (int)((size_t)p->I / BD_BLK[TD] * BD_BYTES[TD] + 3) / 4;
+-    coli_launch(moe_bd_dn_k<TD, FloatInput>, dim3(gx, gy), 256, sm, st, tab, ids, hid, *p, lpr, tiles, rw, btab, stg, sslot);
++    coli_launch(moe_bd_dn_k<TD, FloatInput>, dim3(gx, gy), 256, sm, st, tab, ids, hid, *p, lpr, tiles, interleave, rw, btab, stg, sslot);
+     return 1;
+ }
+ #define BD_MOE_TYPES(X) X(6) X(7) X(8) X(10) X(11) X(12) X(13) X(14) X(16) X(17) X(18) X(19) X(20) X(21) X(22) X(23) X(29) X(40) X(42)

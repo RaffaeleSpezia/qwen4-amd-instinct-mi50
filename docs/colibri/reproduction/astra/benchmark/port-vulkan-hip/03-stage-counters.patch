@@ -1,0 +1,90 @@
+--- a/c/backend_cuda.cu
++++ b/c/backend_cuda.cu
+@@ -165,6 +165,7 @@
+     bd_u32 *bdtab;          /* blockdec_host.h's table, made with the first block-format tensor */
+     size_t smem_optin;      /* shared bytes a block may ask for (the block GEMVs past 48 KiB) */
+     int sms;                /* multiprocessors (f32_gemm_launch's tile) */
++    unsigned long long *flash_counts; /* routed slots, host slots, distinct staged experts, bytes */
+     char *moe_stage; size_t moe_stage_slot; int moe_stage_n;   /* coli_cuda_moe_stage: a decode step's host experts' copies */
+     struct { cudaStream_t st; void *p; size_t cap; } skp[8];   /* gemv_i8_w4's split partials, a buffer a stream (gemv_sk_part; CUDA: COLI_CUDA_SK_PART=1) */
+ #ifdef COLI_ANS
+@@ -2032,6 +2033,12 @@
+     for (int i = 0; i < g_nctx; i++) {
+         DeviceContext *ctx = &g_ctx[i];
+         if (!select_ctx(ctx, true)) continue;
++        if (ctx->flash_counts) {
++            unsigned long long c[4] = {};
++            if (cudaMemcpy(c, ctx->flash_counts, sizeof c, cudaMemcpyDeviceToHost) == cudaSuccess)
++                fprintf(stderr,"[flash-stage] routes=%llu host=%llu copied=%llu bytes=%llu\n",c[0],c[1],c[2],c[3]);
++            cudaFree(ctx->flash_counts);
++        }
+         if (ctx->bdtab) cudaFree(ctx->bdtab);
+         if (ctx->mxfp4_weights) cudaFree(ctx->mxfp4_weights);
+         if (ctx->mxfp4_scales) cudaFree(ctx->mxfp4_scales);
+@@ -6828,18 +6835,21 @@
+     x->g = b; x->u = b + ((const char *)x->u - g0); x->d = b + ((const char *)x->d - g0);
+ }
+ __global__ static void __launch_bounds__(256) bd_stage_k(const CcExpert *__restrict__ tab, const int *__restrict__ ids, CcMoe p,
+-        char *__restrict__ stg, size_t sslot, int nslot, size_t gub, size_t dnb) {
++        char *__restrict__ stg, size_t sslot, int nslot, size_t gub, size_t dnb, unsigned long long *counts) {
+     COLI_PDL_WAIT();
+     __shared__ int eid[BD_STAGE_SLOTS], fo[BD_STAGE_SLOTS], pl[BD_STAGE_SLOTS];
+     __shared__ const char *src[BD_STAGE_SLOTS];
+     __shared__ size_t len[BD_STAGE_SLOTS];
+     __shared__ int any_host;
++    __shared__ int routed[BD_STAGE_SLOTS], host[BD_STAGE_SLOTS];
+     int n = p.S * p.K, j = threadIdx.x;
+     if (j < n) {   /* each slot's expert, whether the bus serves it, its span */
+         int s = j / p.K, e = ids[p.i_off + s * p.i_row + (j - s * p.K)];
+         int h = 0;
++        routed[j] = e >= 0; host[j] = 0;
+         if (e >= 0) {
+             CcExpert x = tab[p.t_off + e];
++            host[j] = x.host != 0;
+             const char *g = (const char *)x.g, *u = (const char *)x.u, *d = (const char *)x.d;
+             size_t sp = 0;
+             if (x.host && g && u >= g && d >= g) {
+@@ -6856,6 +6866,12 @@
+     __syncthreads();
+     if (j < n && eid[j] >= 0) any_host = 1;
+     __syncthreads();
++    if (counts && blockIdx.x == 0 && blockIdx.y == 0 && j == 0) {
++        int valid = 0, cold = 0;
++        for (int i = 0; i < n; ++i) { valid += routed[i]; cold += host[i]; }
++        atomicAdd(counts, (unsigned long long)valid);
++        atomicAdd(counts + 1, (unsigned long long)cold);
++    }
+     if (!any_host) {
+         if (blockIdx.x == 0 && blockIdx.y == 0 && j < n) ((int *)stg)[j] = -1;
+         return;
+@@ -6881,6 +6897,10 @@
+     int place = (int)blockIdx.y, from = -1;
+     for (int q = 0; q < n; q++) if (pl[q] == place && fo[q] == q) { from = q; break; }
+     if (from < 0) return;
++    if (counts && blockIdx.x == 0 && j == 0) {
++        atomicAdd(counts + 2, 1ull);
++        atomicAdd(counts + 3, (unsigned long long)len[from]);
++    }
+     const uint4 *a = (const uint4 *)src[from];
+     uint4 *b = (uint4 *)(stg + CC_MOE_STAGE_MAP + (size_t)place * sslot);
+     size_t nv = len[from] / 16, step = (size_t)gridDim.x * blockDim.x;
+@@ -7087,7 +7107,7 @@
+         stg = ctx->moe_stage; sslot = ctx->moe_stage_slot;
+         int sn = p->S * p->K < ctx->moe_stage_n ? p->S * p->K : ctx->moe_stage_n;
+         if (sn < 1) sn = 1;
+-        coli_launch(bd_stage_k, dim3(48u, (unsigned)sn), 256, 0, st, tab, ids, *p, ctx->moe_stage, sslot, ctx->moe_stage_n, gub, gate_only ? 0 : dnb);
++        coli_launch(bd_stage_k, dim3(48u, (unsigned)sn), 256, 0, st, tab, ids, *p, ctx->moe_stage, sslot, ctx->moe_stage_n, gub, gate_only ? 0 : dnb, native_shape && service_layer ? ctx->flash_counts : nullptr);
+     }
+     const char *down_stage = gate_only ? nullptr : stg;
+     if(q38_float_moe(p)) {
+@@ -7134,6 +7154,10 @@
+ extern "C" int coli_cuda_moe_stage(int device, void *stage, size_t slot_bytes, int slots) {
+     DeviceContext *ctx = find_ctx(device);
+     if (!ctx || (stage && (slots < 1 || slot_bytes % 16))) return 0;
++    if (stage && !ctx->flash_counts && getenv("COLI_HIP_FLASH_COUNTERS")) {
++        if (!select_ctx(ctx) || cudaMalloc((void **)&ctx->flash_counts, 4*sizeof(unsigned long long)) != cudaSuccess ||
++            cudaMemset(ctx->flash_counts, 0, 4*sizeof(unsigned long long)) != cudaSuccess) return 0;
++    }
+     ctx->moe_stage = (char *)stage; ctx->moe_stage_slot = stage ? slot_bytes : 0;
+     ctx->moe_stage_n = stage ? (slots < BD_STAGE_SLOTS ? slots : BD_STAGE_SLOTS) : 0;
+     return 1;
