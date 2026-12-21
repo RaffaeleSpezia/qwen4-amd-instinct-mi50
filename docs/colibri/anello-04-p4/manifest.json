@@ -1,0 +1,76 @@
+{
+  "sources": {
+    "c/anello.inc": {
+      "before": null,
+      "after": "d36e6932e2914ad542c16f2e61f7babd040d12639405b8007d4d7a6fd6e5c07f"
+    },
+    "c/lab_m40_features.h": {
+      "before": "5687bd208908c975734583bc4b164c97d44ce17c0cdac634647735a03d24cb6b",
+      "after": "f20f91d0ac1242372edca0dea19dbf51bce358d6461f029aaecd50caefc1939b"
+    },
+    "c/lab_m40_tier.inc": {
+      "before": "0206d24e05daae6cf339846538f00d190d96c6b36a38dac69d0eee4c00fba89e",
+      "after": "f1ed34fd2fd8562105d17793b4664b5d15c0a2fa50cb7fd951aeaf508213395b"
+    },
+    "c/q38_pred_start.h": {
+      "before": "0bd7f998b74d13a1cb4cbc5ffc7590be7acc841cc6e0205da37c9128d2a3d01a",
+      "after": "403316e8c6ab8a288c436e37b89958efb94d571da4c007acfda7ae486bfc3a59"
+    },
+    "c/qwen38.c": {
+      "before": "ea7dc9b94f1d2e2ef5e8171a81aaa9e5bbe05c3604d09c0ed3c8c31786c7d9d6",
+      "after": "ccbf511b74b0c24b043dbc333157199dd5e33c8357ad3cd92ee1330a8f38a873"
+    },
+    "c/qwen38_chain.h": {
+      "before": "8e489f310b7e002cb4482f564da2507e41870c7e1b4d4803ca1fc0fbb4fe3921",
+      "after": "53f23fbb8b5364f361097f81ca9d1e549ee1b4ad3758737af2fa63d5789d9834"
+    },
+    "c/vk_chain.c": {
+      "before": "b5e4d4c5e48a851db6e95c31aa4d230637484efa8f4a8ab7461ada2c0d2d0f2c",
+      "after": "51329c6223ecdbbfc8bcf9df431711703e91f097a16811b9c3be01b0a3386ba6"
+    },
+    "c/vk_tier.c": {
+      "before": "04015db678e71d6339b2313af13c794bfef3cd710bb32066b15e8a8f6e8c085a",
+      "after": "903243551c28af0a7dced2f1f7329fbae002cda4b387854d8ba1474086c9da26"
+    },
+    "lab_anello/pred/worker.py": {
+      "after": "64182251a8cf89d346019d53bee5e12c64734b758bff5c56bd48dff953c43393"
+    },
+    "lab_anello/pred/rete.py": {
+      "after": "b822d8a3ca7926ae8467647f25b3ef1cd1a8f4823734a19feea60569e860acff"
+    },
+    "lab_anello/pred/periodico.py": {
+      "after": "2f9c3ef674814413fa23c09c793f095c7c987f57d3693994c04941ef11a7cb80"
+    }
+  },
+  "patch": "dd2d2bec7822d03bd6c124c9286c515303e61e225f622b21a2049905f872926e",
+  "engine": "84029aaae8b4d4fff1a1e9aa84406a69aef6ab02d3b08ef2cd9d21a24e4a8ff9",
+  "weights": {
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf": "45792ae869072d8229384c51c7c73dd959e191505252b41dd71852d9746f5ce4",
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf": "acc44040f74d0e55fb89c3967056cce5dbda1bcc52e909c3ba6fc72b5e9c0858",
+    "mmproj-BF16.gguf": "2e788f8c511d8093c7b43cb87b2fd7e14228340318057f8fb20c86df2efe2355",
+    "mtp-Qwen3.8-Flash-Next-Q8_0.gguf": "58a47d6a216307e9b97172d5bfdc3436a8994b632f5e436b9bb6edf8951da8d1",
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf": "5de8b5dbf89409acc39468decafd4a4a95b13c29d88a14b0356107897829ec36",
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00003-of-00004.gguf": "8c76e79d444b16a663d9c8db54e585ed3b1da13eebd2619c37b0c355da803c82"
+  },
+  "sizing": {
+    "cap": 809,
+    "mib": 2428,
+    "slots": {
+      "0": 710,
+      "34": 24,
+      "51": 75
+    },
+    "physical_bytes": 2545776108,
+    "byte_budget": 2548833953,
+    "min_window_s": 0.747107633,
+    "slowest_burst32_s": 0.25429655,
+    "link_B_s": 6905186330.681558,
+    "worst_ordinary_window_B": 854118400,
+    "peak_vram_B": 32892665856,
+    "device_B": 34342961152,
+    "headroom_B": 1450295296,
+    "shortlist": 2427,
+    "reserved_ordinary_queue": 32,
+    "remaining_bandwidth_B_s": 3411602077
+  }
+}
