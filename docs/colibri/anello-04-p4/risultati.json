@@ -1,0 +1,352 @@
+{
+  "date": "2026-12-22T00:51:33.215183+01:00",
+  "configuration": {
+    "cap": 809,
+    "mib": 2428,
+    "slots": {
+      "0": 710,
+      "34": 24,
+      "51": 75
+    },
+    "physical_bytes": 2545776108,
+    "byte_budget": 2548833953,
+    "min_window_s": 0.747107633,
+    "slowest_burst32_s": 0.25429655,
+    "link_B_s": 6905186330.681558,
+    "worst_ordinary_window_B": 854118400,
+    "peak_vram_B": 32892665856,
+    "device_B": 34342961152,
+    "headroom_B": 1450295296,
+    "shortlist": 2427,
+    "reserved_ordinary_queue": 32,
+    "remaining_bandwidth_B_s": 3411602077
+  },
+  "arms": [
+    {
+      "arm": "A",
+      "native": {
+        "case": "it-magazzino",
+        "correct": null,
+        "finish": "stop",
+        "visible_intervals": 146,
+        "visible_native_tokens": 147,
+        "clock_estimate_intervals": 146,
+        "native_bytes_verified": true,
+        "visible_s": 9.995985693996772,
+        "visible_tok_s": 14.605863240448846,
+        "all_decode_tok_s": 12.50099417423132,
+        "ttft_s": 6.600005595013499,
+        "first_visible_s": 30.28131743200356,
+        "prompt_tokens": 100,
+        "completion_tokens": 422
+      },
+      "response_s": 40.28921488899505,
+      "math_ok": true,
+      "predicted_issued": 16191,
+      "predicted_published": 15851,
+      "used": 5987,
+      "ready_first": 5573,
+      "late": 558,
+      "never_demanded": 4369,
+      "victim_remiss": 9359,
+      "changes": 21095,
+      "ring": 0,
+      "ring_percent": 0.0,
+      "useful_ring_share": 0,
+      "timely_ring_share": 0,
+      "issued_max": 809,
+      "published_max": 809,
+      "class_peak": {},
+      "peak_slots": 0,
+      "rejected": {
+        "protected_victim": 516,
+        "candidate_changed": 228,
+        "victim_changed": 175,
+        "quota": 3774,
+        "sostituzione_o_scadenza": 0,
+        "fine_turno": 0
+      },
+      "discarded": 0,
+      "pending_at_end": 0,
+      "retry_events": {
+        "victim_changed": 175,
+        "mutex_retry": 44,
+        "candidate_changed": 228,
+        "protected_victim": 516,
+        "reader_in_flight": 36
+      },
+      "total_offered": 20884,
+      "estimate_us_p50": 56181.122,
+      "excluded_after_http": 372,
+      "payload_B": 50771968000,
+      "all_published_payload_B": 66317516800,
+      "flow": {
+        "total": 176388,
+        "written": 176388,
+        "full": true,
+        "valid_bits": [
+          64,
+          64
+        ],
+        "families": [
+          "0",
+          "1"
+        ],
+        "timestamps_comparable": true,
+        "copy_ms": 5300.39552,
+        "overlap_ms": 4286.60464,
+        "overlap_pct": 80.87329754591597,
+        "compute_fence_host_ms": 28280.417175,
+        "settle_host_ms": 343.838841,
+        "copy_tagged_tickets": 16191
+      },
+      "hit_HBM": 86.22534987277353,
+      "queue_p50_ms": 295.637919,
+      "queue_p95_ms": 433.384616,
+      "protection": {
+        "counts": {
+          "0": {
+            "retired": 5244,
+            "observable_4": 5180,
+            "observable_8": 5148,
+            "observable_32": 4924,
+            "observable_128": 4041,
+            "cold_again_128": 1658,
+            "cold_again_8": 230,
+            "cold_again_32": 811,
+            "cold_again_4": 30
+          },
+          "1": {
+            "retired": 16191,
+            "observable_4": 16191,
+            "observable_8": 15674,
+            "cold_again_8": 869,
+            "observable_32": 15090,
+            "cold_again_32": 2848,
+            "observable_128": 12014,
+            "cold_again_128": 5740,
+            "cold_again_4": 333
+          }
+        },
+        "violations": 0,
+        "examples": [],
+        "admission_filters": {
+          "recent": 230411,
+          "stable": 22595,
+          "at_retire": 0
+        },
+        "cutoffs": [
+          4,
+          8,
+          32,
+          128
+        ],
+        "source": {
+          "0": "ordinary",
+          "1": "predictive direct",
+          "2": "ring",
+          "3": "workspace return"
+        }
+      },
+      "ranked_steps": 27,
+      "coverage": null,
+      "paired": null,
+      "peak_Mi50_GiB": 30.63604736328125,
+      "peak_M40_MiB": 200,
+      "OOM": 0,
+      "swap_trial_B": 0,
+      "physical_reads_B": 0,
+      "raw_answer_sha": "d4373e79d22660bdaa547ab1eca9de97ad8473fff39017cb5864f8128ead4b0b",
+      "complete_flow": true,
+      "window_note": "Counts exclude work completed after the end of the user-visible request."
+    },
+    {
+      "arm": "B",
+      "native": {
+        "case": "it-magazzino",
+        "correct": null,
+        "finish": "stop",
+        "visible_intervals": 180,
+        "visible_native_tokens": 181,
+        "clock_estimate_intervals": 180,
+        "native_bytes_verified": true,
+        "visible_s": 13.415797331021167,
+        "visible_tok_s": 13.417018426760848,
+        "all_decode_tok_s": 12.283250185674516,
+        "ttft_s": 6.839308884984348,
+        "first_visible_s": 35.5132150669815,
+        "prompt_tokens": 100,
+        "completion_tokens": 518
+      },
+      "response_s": 48.95038472599117,
+      "math_ok": false,
+      "predicted_issued": 18339,
+      "predicted_published": 17946,
+      "used": 6690,
+      "ready_first": 5830,
+      "late": 1534,
+      "never_demanded": 3286,
+      "victim_remiss": 11871,
+      "changes": 24468,
+      "ring": 17946,
+      "ring_percent": 73.34477685139774,
+      "useful_ring_share": 27.342,
+      "timely_ring_share": 23.827,
+      "issued_max": 809,
+      "published_max": 805,
+      "class_peak": {
+        "0": 710,
+        "51": 75,
+        "34": 24
+      },
+      "peak_slots": 809,
+      "rejected": {
+        "protected_victim": 504,
+        "candidate_changed": 215,
+        "victim_changed": 278,
+        "no_free_bank": 1292,
+        "quota": 2043,
+        "sostituzione_o_scadenza": 0,
+        "fine_turno": 0
+      },
+      "discarded": 393,
+      "pending_at_end": 0,
+      "retry_events": {
+        "victim_changed": 278,
+        "candidate_changed": 215,
+        "mutex_retry": 46,
+        "protected_victim": 504,
+        "no_free_bank": 1292,
+        "held_at_publication": 393,
+        "discard": 393,
+        "queue_retry": 4
+      },
+      "total_offered": 22671,
+      "estimate_us_p50": 53931.127,
+      "excluded_after_http": 32,
+      "payload_B": 57603276800,
+      "all_published_payload_B": 77092260152,
+      "flow": {
+        "total": 206359,
+        "written": 206359,
+        "full": true,
+        "valid_bits": [
+          64,
+          64
+        ],
+        "families": [
+          "0",
+          "1"
+        ],
+        "timestamps_comparable": true,
+        "copy_ms": 6120.11456,
+        "overlap_ms": 5514.96528,
+        "overlap_pct": 90.11212495996153,
+        "compute_fence_host_ms": 36397.046606,
+        "settle_host_ms": 183.669562,
+        "copy_tagged_tickets": 18339
+      },
+      "hit_HBM": 84.17093848580441,
+      "queue_p50_ms": 340.26845549999996,
+      "queue_p95_ms": 460.173462,
+      "protection": {
+        "counts": {
+          "0": {
+            "retired": 6522,
+            "observable_4": 6458,
+            "observable_8": 6426,
+            "observable_32": 6202,
+            "observable_128": 5274,
+            "cold_again_8": 381,
+            "cold_again_32": 1444,
+            "cold_again_128": 2887,
+            "cold_again_4": 86
+          },
+          "2": {
+            "retired": 17946,
+            "observable_4": 17378,
+            "observable_8": 17378,
+            "cold_again_8": 1133,
+            "observable_32": 16863,
+            "cold_again_32": 3692,
+            "observable_128": 13830,
+            "cold_again_128": 7163,
+            "cold_again_4": 450
+          }
+        },
+        "violations": 0,
+        "examples": [],
+        "admission_filters": {
+          "recent": 280203,
+          "stable": 26627,
+          "at_retire": 393
+        },
+        "cutoffs": [
+          4,
+          8,
+          32,
+          128
+        ],
+        "source": {
+          "0": "ordinary",
+          "1": "predictive direct",
+          "2": "ring",
+          "3": "workspace return"
+        }
+      },
+      "ranked_steps": 33,
+      "coverage": {
+        "A": "p809m2428-A",
+        "B": "p809m2428-B",
+        "common_token_prefix": 7,
+        "matching_layer_routes": 296,
+        "possible_layer_routes": 336,
+        "confirmed_cold_calls": 259,
+        "covered_calls": 0,
+        "covered_calls_pct": 0.0,
+        "distinct_cold_needs": 226,
+        "distinct_covered": 0,
+        "distinct_covered_pct": 0.0,
+        "full_control_distinct_window_miss": 21269,
+        "full_B_window_hit_from_ring": 36937,
+        "descriptive_intersection": 812,
+        "descriptive_pct_of_control": 3.8178,
+        "note": "Full-window overlap is descriptive when output tokens diverge; matched-prefix coverage uses identical layer routing only."
+      },
+      "paired": {
+        "A": "p809m2428-A",
+        "B": "p809m2428-B",
+        "same_tokens": false,
+        "common_tokens": 7,
+        "same_answer": false,
+        "matching_frames": 0,
+        "control_frames": 164,
+        "bench_frames": 205,
+        "control_distinct_cold_needs": 0,
+        "covered_distinct": 0,
+        "useful_coverage_pct": null,
+        "matched_control_miss_calls": 0,
+        "covered_control_miss_calls": 0,
+        "control_entry_keys": 21040,
+        "covered_also_control_entry_keys": 0,
+        "visible_tps_delta": -1.1888448136879983,
+        "wall_delta_s": 8.661169836996123
+      },
+      "peak_Mi50_GiB": 30.636577606201172,
+      "peak_M40_MiB": 200,
+      "OOM": 0,
+      "swap_trial_B": 0,
+      "physical_reads_B": 0,
+      "raw_answer_sha": "73c2f17e0aaf1483eeedbc3a601d8d95c85ece8107c0d41146458f4b20f22294",
+      "complete_flow": true,
+      "window_note": "Counts exclude work completed after the end of the user-visible request."
+    }
+  ],
+  "release": {
+    "verified": true,
+    "accelerators_free": true,
+    "services_active": 11,
+    "MI50_idle_MiB": 10.359375,
+    "M40_idle_MiB": 0
+  }
+}
