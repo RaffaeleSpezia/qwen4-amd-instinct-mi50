@@ -1,0 +1,18 @@
+{
+  "case": "val-verbale",
+  "request_start_monotonic": 78741.974888906,
+  "elapsed_s": 90.16766602400457,
+  "first_text_s": 62.91714036700432,
+  "first_output_delta_s": 34.72697758099821,
+  "last_output_delta_s": 90.14897933900647,
+  "usage": {
+    "prompt_tokens": 102,
+    "completion_tokens": 362,
+    "total_tokens": 464
+  },
+  "finish": "stop",
+  "done": true,
+  "passed": null,
+  "issues": [],
+  "read_bytes": 0
+}

@@ -1,0 +1,9 @@
+{
+  "case": "val-verbale",
+  "completed": true,
+  "source_fidelity_passed": false,
+  "counterexample": "nuova sede",
+  "reason": "The source changes the weekday and names the room; it does not say the venue changed.",
+  "same_visible_bytes_as_hip_mtp_off": true,
+  "decision": "keep functional fix in lab, reject deployment of this recipe"
+}

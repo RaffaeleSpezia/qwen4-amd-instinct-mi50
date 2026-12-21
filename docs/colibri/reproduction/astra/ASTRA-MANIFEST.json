@@ -502,7 +502,17 @@
     {
       "path": "benchmark/mtp-on-verbale/righe/README.md",
       "kind": "documentation",
-      "sha256": "115c5d092cdf350cd805a708ff0ee77b6a11beb5936eb7c466376bfa6d752f38"
+      "sha256": "f917cf3e31a043617b630110037086d8a9c2a23cd920750556ab1926a2d2e5b6"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/answer.txt",
+      "kind": "raw_results",
+      "sha256": "ed01fececc966788bd3eecabd962a2191c4775f946e84a1b476d6f3dd47e0401"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "3e72cada7a46cf54701b7b3c68a243f8cce46ad656f0037407c8d25c9dd69498"
     },
     {
       "path": "benchmark/mtp-on-verbale/righe/build.sh",
@@ -513,6 +523,11 @@
       "path": "benchmark/mtp-on-verbale/righe/correzione.patch",
       "kind": "source_or_patch_series",
       "sha256": "99f4621cc2c8a0f2b6d9abedb6e27ee2e15529ce7c583cac0a0c98e708c0b83a"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/esecuzione.json",
+      "kind": "raw_results",
+      "sha256": "e3b1b34ddc60fa1a8314e8e78549f041d0c770307aa7a30247b8e336a3bda662"
     },
     {
       "path": "benchmark/mtp-on-verbale/righe/fixture.cpp",
@@ -528,6 +543,51 @@
       "path": "benchmark/mtp-on-verbale/righe/fixture.py",
       "kind": "correctness_test",
       "sha256": "5d416f51ca75da80f7f0f4e3798f732533d7b238f8207297c1fcc9100170e004"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/motore.log",
+      "kind": "raw_results",
+      "sha256": "5f7713cb964442b1de1f002c801782967dd7f8e66151f771e00fc550ef055193"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/provenienza.json",
+      "kind": "raw_results",
+      "sha256": "e997bc48e473f0d31e5499c1d9c38523a51baee508337fdb235db0ca91496781"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/quality.json",
+      "kind": "raw_results",
+      "sha256": "1ae99adf6e83b69fed6f4a248ab96d537975359c0033b8f1c06df648475a62c4"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/result.json",
+      "kind": "raw_results",
+      "sha256": "6470b1d32784578cdc2f53199a9dff8c17f7714d3b12eec96d7ebc3a0337c0aa"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "d700db68c6d1d7ff399e39e51f0d95e02d1845aa1d01e203a39aaa02432694ca"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/run.json",
+      "kind": "hip_run",
+      "sha256": "7c991866463bfebd2150b0a7d0d62deb51a50c47ccc95933d3e4beef12146f7d"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/stream.sse",
+      "kind": "raw_results",
+      "sha256": "137801ea2b44eac0086e0f9bc706bb5b3a340fcd4c0077caa554c996c6814e85"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "08c5802dffe2b870392e5bb98d4437edb810760b795f8726a6cd04da4759fb8b"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/velocita.json",
+      "kind": "raw_results",
+      "sha256": "f527fb3ca87f9e994d7f5d4bf5f2c148b5a7b8d9a37c61f23b643b20c166a1a7"
     },
     {
       "path": "benchmark/mtp-on-verbale/velocita.py",
@@ -1427,7 +1487,7 @@
   ],
   "pending": [
     "Externally provisioned toolchains and lab pack bootstrap on another machine",
-    "MTP OFF free-generation control completed; both backends failed source fidelity on the meeting case. HIP MTP ON original failure localized to indexed float projection. The repaired Q8_0 operator passed a GPU fixture. End-to-end MTP ON evaluation and matched Vulkan coverage remain separate checks.",
+    "HIP MTP ON original Q8_0 head verified end-to-end on one free-generation case, 6.87 visible tok/s with the unsupported venue change. Matched MTP ON Vulkan control pending.",
     "Historical runs beyond included raw samples"
   ]
 }
