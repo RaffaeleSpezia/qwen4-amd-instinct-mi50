@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "bundle_version": "0.1",
+  "status": "partial-operational-inventory",
+  "base_commit": "947d5ec6645340a8cd2e118ebe9a506714d0f3c7",
+  "source_snapshot": "2026-12-21",
+  "artifacts_present": [
+    {
+      "kind": "operational_profile_inventory",
+      "path": "PROFILES-STATUS.json",
+      "sha256": "1b60a06f6c772a09913a62bd91a23341f996c85af0ff0018f75b861a14ed95c4"
+    }
+  ],
+  "confirmed": {
+    "gateway_status": "active",
+    "qwen4_profile_registered_and_validated": true,
+    "qwen38_flash_profile_registered": false,
+    "exclusive_gateway_lease_manager": true,
+    "colibri_http_adapter": false
+  },
+  "pending": [
+    "original_ordered_patch_series_and_exact_run_commands",
+    "complete_model_shard_hashes",
+    "Colibri gateway lifecycle adapter and exclusive MI50 lease integration",
+    "end-to-end smoke tests for both profiles and switching",
+    "Vulkan/HIP numerical diagnosis and matched comparison",
+    "clean-checkout reproduction"
+  ],
+  "limitations": [
+    "No model payloads, credentials, private paths, raw request logs or prompt data are included.",
+    "The approximately 30 visible token/s Qwen4 figure is owner-reported and was not measured in this checkpoint.",
+    "The 14.06/13.31/14.54 Colibri result is a five-prompt M40-off comparison, not a fully quality-qualified production result.",
+    "Do not mark either backend package complete until the pending artifacts and tests exist."
+  ]
+}
