@@ -42,30 +42,50 @@
       "speculative": "MTP Q8_0 in the measured reference",
       "model_shards": 4,
       "source_revision": "f5d175de2cf7f720d45d6064019a81fcf056e986",
-      "measured_recipe": "Best historical series: mixed gate/up staging + interleaved down + probability-based MTP depth. Separate slower stable-prefill control.",
+      "measured_recipe": "Active manual service: wave32 two-row Q5_1 down, mixed gate/up staging, adaptive MTP depth. Original Q4 or higher weights and full-context FP16 host KV.",
       "latest_matched_control_visible_tokens_s": {
-        "median": 14.06,
-        "minimum": 13.31,
-        "aggregate": 14.54,
-        "promotions": "M40 predictive off; standard promotions on"
+        "shader": "tile-down",
+        "median": 15.09,
+        "minimum": 13.89,
+        "aggregate": 14.98,
+        "prompts": 5
       },
       "engine_upstream": "3f367b9bd0b426db1856948c0df94219e1b1a0b7",
       "best_visible_tokens_s": {
-        "median": 15.4,
-        "minimum": 13.17,
-        "aggregate": 14.91,
+        "shader": "wave32",
+        "median": 16.05,
+        "minimum": 14.97,
+        "aggregate": 15.73,
         "prompts": 5,
-        "quality": "unsupported change of venue in meeting minutes"
+        "quality": "4/5 faithful; meeting minutes added details absent from the source"
       },
-      "manual_profile_smoke": {
+      "registered": false,
+      "validated": false,
+      "previous_manual_profile_smoke": {
         "passed": true,
         "answer": "47",
         "visible_native_tokens_per_second": 14.4743,
         "ttft_seconds": 23.93,
         "timing_origin": "already ready native endpoint"
       },
-      "registered": false,
-      "validated": false
+      "manual_profile": {
+        "default_shader": "wave32",
+        "rollback_shader": "tile-down",
+        "shader_sha256": "8935e15aef39d21ca377d172e5c0d4e49aaf966e0e6cd50018fe626f8aab8c62",
+        "rollback_command": "mi50-profili flash start --shader tile-down",
+        "benchmark": "benchmark/vulkan-down-q51-wave32/suite.json"
+      },
+      "manual_profile_smoke": {
+        "passed": true,
+        "answer": "47",
+        "completed": "2026-12-21T14:21:53.407132+01:00",
+        "finish": "stop",
+        "ttft_seconds": 20.29657663499529,
+        "first_visible_text_seconds": 27.486017596005695,
+        "engine_physical_bytes_read": 0,
+        "timing_origin": "request on the ready native endpoint",
+        "evidence": "smoke/flash-wave32/attivazione.json"
+      }
     }
   ],
   "runtime_observations": [

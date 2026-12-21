@@ -1,0 +1,8 @@
+{
+  "first_launch_observation": "health read timed out before the launcher printed ready; the runner continued loading",
+  "regression_check": "single injected read timeout followed by a real health query on the same live container",
+  "simulated_timeout_handled": true,
+  "live_status": "ok",
+  "context_tokens": 262144,
+  "max_tokens": 262144
+}

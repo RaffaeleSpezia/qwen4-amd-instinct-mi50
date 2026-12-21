@@ -12,7 +12,7 @@
     {
       "path": "MANUALE.md",
       "kind": "documentation",
-      "sha256": "b0f38ffb4d9a1def66e409a516c01f01996a100bc9441971296360834b124b6a"
+      "sha256": "05fa48f1e3cf9d377090ce7148f247a9809a4959c3af179d6bc08ba9c0c1389c"
     },
     {
       "path": "NOTICE",
@@ -22,7 +22,7 @@
     {
       "path": "PROFILES-STATUS.json",
       "kind": "operational_profile_inventory",
-      "sha256": "5f5663479a5a6c94b99053903f4ab415a028f1f69ac9bca48524b6087ac423da"
+      "sha256": "67c8e529dc47eb40073463478800a1c6b0e25d877cc013c105c694cf3b50e3b7"
     },
     {
       "path": "RIPRODUZIONE.md",
@@ -3652,7 +3652,7 @@
     {
       "path": "manuale/mi50-profili",
       "kind": "vulkan_run",
-      "sha256": "165aebb248ebb352046d9c1a880457785556183c6ff39842f264c75776b2a6d0"
+      "sha256": "a9bce4b4d17c5e82dcb558b7586ca9de980909f1fee0ce02f01f1db16bba7fb0"
     },
     {
       "path": "manuale/pagine-flash-pool.py",
@@ -4512,7 +4512,7 @@
     {
       "path": "benchmark/vulkan-down-q51-wave32/README.md",
       "kind": "documentation",
-      "sha256": "13fbb4611e4639b70e0de2dc10335ebd7ee45b02003094a92814dd8475e07e4a"
+      "sha256": "561f54f9ff06dece1fcf50c0565bd50c492443e5417125e74174a445ed0ae43e"
     },
     {
       "path": "benchmark/vulkan-down-q51-wave32/build.sh",
@@ -4608,6 +4608,46 @@
       "path": "benchmark/vulkan-down-q51-wave32/verifica.py",
       "kind": "reproduction",
       "sha256": "dcb650fba558d009d450c45a519b9dd61ad8d8455d8cebec55d2841c241c3ba2"
+    },
+    {
+      "path": "manuale/flash-down-wave32.spv",
+      "kind": "compiled_shader",
+      "sha256": "8935e15aef39d21ca377d172e5c0d4e49aaf966e0e6cd50018fe626f8aab8c62"
+    },
+    {
+      "path": "smoke/flash-wave32/README.md",
+      "kind": "documentation",
+      "sha256": "6eedece5ad9c600ffced89f2f4001ace1a1b7e27c741705a2926547db227f25e"
+    },
+    {
+      "path": "smoke/flash-wave32/attivazione.json",
+      "kind": "raw_results",
+      "sha256": "266b499e8c0f8c54ba37f077bb44a44f61e033d421958aa69885a6ec8bc1fb4d"
+    },
+    {
+      "path": "smoke/flash-wave32/readiness.json",
+      "kind": "raw_results",
+      "sha256": "7b3897f3a9a50c5ddca4dfd303fb56cc8535ea91906960decc98bb6e3530aa6d"
+    },
+    {
+      "path": "smoke/flash-wave32/richiesta.json",
+      "kind": "raw_results",
+      "sha256": "05a46c917558b441dc185d2a35a74b4fb4cdf730e57839d57060b15504e3a2e6"
+    },
+    {
+      "path": "smoke/flash-wave32/risposta.txt",
+      "kind": "raw_results",
+      "sha256": "6a8fe08ff954d6824848ff8565a190d865650562b400072bcd6ed5f669ca7d9a"
+    },
+    {
+      "path": "smoke/flash-wave32/rollback-mounts.json",
+      "kind": "raw_results",
+      "sha256": "6930a97fe1b4768a75c05cfc6160354910b1e8e407081792a37bf209f42c9819"
+    },
+    {
+      "path": "smoke/flash-wave32/stream.jsonl",
+      "kind": "raw_results",
+      "sha256": "b1d100b48a8ac205fa5068722a76c1354556528173e76776ab222c3483f6c7cd"
     }
   ],
   "pending": [

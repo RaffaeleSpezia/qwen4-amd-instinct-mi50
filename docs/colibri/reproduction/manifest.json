@@ -45,9 +45,9 @@
     },
     {
       "path": "docs/colibri/MANUALE-OPERATIVO.md",
-      "git_blob_sha": "af9749550f41473f29e88d36e68873f92780b41a",
+      "git_blob_sha": "655903bcf07029e61dc93c4c53af3478b2b0cfdd",
       "kind": "operator_manual_it",
-      "source_commit": "56f10b04c310a9f0095a3efd9e0e6a700558edac"
+      "source_commit": "253b902050c1da5fb98090a6c331bd200d4c1b74"
     }
   ],
   "reported_original_hashes": [

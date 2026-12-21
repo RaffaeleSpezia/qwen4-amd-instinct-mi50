@@ -16,7 +16,7 @@ Frame reale del layer 6, posizione 130, attivazioni deterministiche, pesi origin
 
 ## Modello intero · VULKAN-SUITE-Q51-WAVE32
 
-**Esito:** conservare la patch come migliore variante Flash misurata in questo confronto. È più veloce in tutti e cinque i prompt, con 16,05 token nativi/s visibili di mediana (+6,4%). Il servizio continua a usare lo shader precedente. La nuova misura resta sotto la soglia proposta di 17 token/s.
+**Esito:** conservare la patch come migliore variante Flash misurata in questo confronto. È più veloce in tutti e cinque i prompt, con 16,05 token nativi/s visibili di mediana (+6,4%). Al termine di questo confronto il servizio usava ancora lo shader precedente. Il 21 dicembre, dopo l’approvazione del proprietario, wave32 è diventato il profilo operativo. [Verifica sul servizio](../../smoke/flash-wave32/attivazione.json). La nuova misura resta sotto la soglia proposta di 17 token/s.
 
 | Testo visibile, token/s | Servizio, controllo fresco | Due righe per wave64 |
 |---|---:|---:|

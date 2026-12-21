@@ -1,0 +1,16 @@
+
+
+In officina ci sono:
+
+- **8 scatole**
+- **7 rondelle in ogni scatola**
+
+Quindi il totale delle rondelle è:
+
+**8 × 7 = 56 rondelle**
+
+Ne vengono usate **9**, quindi bisogna sottrarre:
+
+**56 − 9 = 47 rondelle**
+
+**Restano 47 rondelle.**

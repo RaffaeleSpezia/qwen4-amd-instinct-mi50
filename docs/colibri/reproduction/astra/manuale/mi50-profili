@@ -61,7 +61,14 @@ def digest(path):
     with path.open('rb') as f:
         return hashlib.file_digest(f,'sha256').hexdigest()
 
-def start_flash(trace):
+def flash_startup_health():
+    try:
+        return api('flash', '/health', timeout=2)
+    except (urllib.error.URLError, ConnectionError, TimeoutError):
+        # The listening socket can accept connections while the model is still loading.
+        return {}
+
+def start_flash(trace, shader):
     if container():
         raise SystemExit('Flash già avviato. Consultare lo stato.')
     if busy() or sp.run(['fuser',gpu],capture_output=True).returncode != 1:
@@ -101,13 +108,19 @@ def start_flash(trace):
     if psi >= 1 or gtt < 77*2**30 or avail < 8629129216+12*2**30:
         raise SystemExit('Margine RAM/GTT insufficiente o pressione RAM in corso.')
     record = json.loads((archive/'VULKAN-MODELLO-Q8-Q51-INTERO-GU-PROBABILITA-ORDINE-DOWN/esperimento.json').read_text())
+    moe_shader = archive/'VULKAN-ORDINE-TILE-BUILD/tile-down.spv'
+    expected_moe = record['shader']
+    if shader == 'wave32':
+        moe_shader = here/'flash-down-wave32.spv'
+        expected_moe = '8935e15aef39d21ca377d172e5c0d4e49aaf966e0e6cd50018fe626f8aab8c62'
     inputs = {
         'binario': (archive/'VULKAN-STAGE-MISTO-LINK/qwen38','/lab/colibri/c/qwen38'),
         'shader_gu': (archive/'VULKAN-STAGE-GU-BUILD/gate-up.spv','/lab/colibri/c/shaders/chain_flash_mixed_stage.spv'),
-        'shader': (archive/'VULKAN-ORDINE-TILE-BUILD/tile-down.spv','/lab/colibri/c/shaders/chain_moe.spv'),
+        'shader': (moe_shader,'/lab/colibri/c/shaders/chain_moe.spv'),
         'mappa': (lab/'A'/series/'scelti.usage','/traccia/scelti.usage')}
     for key,(path,_) in inputs.items():
-        if digest(path)!=record[key]: raise SystemExit('Impronta inattesa per '+key)
+        expected = expected_moe if key == 'shader' else record[key]
+        if digest(path)!=expected: raise SystemExit('Impronta inattesa per '+key)
     server = old/'colibri/c/openai_server.py'
     # Keep a separate file for each launch. Never patch the laboratory sources in place.
     directory = Path(tempfile.mkdtemp(prefix='flash-',dir=run))
@@ -115,6 +128,7 @@ def start_flash(trace):
     sp.run(['patch','--batch','--fuzz=0','-s','-o',patched,server,here/'drain.patch'],check=True)
     total = int(re.search(r'^MemTotal:\s*(\d+)',mem,re.M)[1])*1024
     args = ['docker','run','--init','--rm','-d','--name',name,'--label','colibri.profile=flash-manuale',
+            '--label',f'colibri.flash.shader={shader}',
             '--network','host','--memory',str(total),'--memory-swap',str(total),
             '--user',f'{os.getuid()}:{os.getgid()}','--ulimit','memlock=-1:-1','--cpuset-cpus','1-5,7-11,13-17,19-23',
             '--cpu-shares','256','--oom-score-adj','700','--device',str(gpu),
@@ -148,15 +162,12 @@ def start_flash(trace):
         if (sw-pages)*os.sysconf('SC_PAGE_SIZE') >= 2**20 or killed>oom or available<8*2**30 or pressure>=5:
             sp.run(['docker','stop','--time','-1',ident],check=True,stdout=sp.DEVNULL)
             raise SystemExit('Caricamento Flash fermato per pressione della memoria. Consultare il log di avvio.')
-        try:
-            h = api('flash','/health',timeout=2)
-            if h.get('status')=='ok':
-                if h.get('context_tokens')!=262144 or h.get('max_tokens')!=262144:
-                    sp.run(['docker','stop','--time','-1',ident],check=True,stdout=sp.DEVNULL)
-                    raise SystemExit('Il runner ha dichiarato un contesto o un budget inatteso.')
-                print('Flash pronto. Contesto 262144.');return
-        except (urllib.error.URLError,ConnectionError):
-            pass
+        h = flash_startup_health()
+        if h.get('status')=='ok':
+            if h.get('context_tokens')!=262144 or h.get('max_tokens')!=262144:
+                sp.run(['docker','stop','--time','-1',ident],check=True,stdout=sp.DEVNULL)
+                raise SystemExit('Il runner ha dichiarato un contesto o un budget inatteso.')
+            print(f'Flash pronto. Shader {shader}. Contesto 262144.');return
         time.sleep(1)
     raise SystemExit("Avvio Flash terminato prima della disponibilità. Verificare memoria, lock e log.")
 
@@ -165,9 +176,13 @@ def main():
     p.add_argument('profile',choices=['qwen4','flash','stato'])
     p.add_argument('action',choices=['start','chat','stop','logs'],nargs='?')
     p.add_argument('--trace-tokens',action='store_true',help='Solo smoke sintetico, trace temporanea in RAM.')
+    p.add_argument('--shader', choices=('wave32','tile-down'), help='Shader per flash start. Predefinito wave32, rollback tile-down.')
     a=p.parse_args()
+    if a.shader and (a.profile, a.action) != ('flash', 'start'):
+        p.error('--shader si usa con flash start.')
     if a.profile=='stato':
-        present=bool(container())
+        ident=container()
+        present=bool(ident)
         flash={'stato':'spento'}
         if present:
             try:
@@ -176,6 +191,10 @@ def main():
                        'in_coda':h.get('scheduler',{}).get('queued'),'contesto':h.get('context_tokens')}
             except (OSError,ValueError):
                 flash={'stato':'avvio o arresto in corso'}
+            label=sp.run(['docker','inspect','--format','{{index .Config.Labels "colibri.flash.shader"}}',ident],
+                         text=True,capture_output=True)
+            if label.returncode == 0 and label.stdout.strip() in ('wave32','tile-down'):
+                flash['shader']=label.stdout.strip()
         print(json.dumps({'mi50_riservata':busy(),'qwen4':api('qwen4','/internal/mi50'),
                           'flash_container':present,'flash':flash,'VRAM_MiB':int((drm/'mem_info_vram_used').read_text())//2**20}))
         return
@@ -203,7 +222,7 @@ def main():
             raise SystemExit('Il gateway ha rifiutato lo scaricamento.')
         print('Qwen4 scaricato. Gateway disponibile.');return
     if a.profile=='flash' and a.action=='start':
-        start_flash(a.trace_tokens);return
+        start_flash(a.trace_tokens, a.shader or 'wave32');return
     if a.profile=='flash' and a.action in ('stop','logs'):
         ident=container()
         if not ident:

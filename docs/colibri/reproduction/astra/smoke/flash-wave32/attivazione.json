@@ -1,0 +1,59 @@
+{
+  "started": "2026-12-21T14:21:19.798548+01:00",
+  "completed": "2026-12-21T14:21:53.407132+01:00",
+  "passed": true,
+  "model": "qwen3.8-flash-next-colibri",
+  "shader": "wave32",
+  "shader_sha256": "8935e15aef39d21ca377d172e5c0d4e49aaf966e0e6cd50018fe626f8aab8c62",
+  "shader_readonly": true,
+  "context": 262144,
+  "max_tokens": 262144,
+  "env": {
+    "COLI_VULKAN": "1",
+    "COLI_CUDA": "0",
+    "Q38_MTP": "1",
+    "Q38_MTP_DRAFTS": "3",
+    "Q38_MTP_PSTEP": "1",
+    "Q38_KV": "f16",
+    "COLI_Q38_VK_HOST_KV": "1",
+    "COLI_Q38_VK_HOST_INDEX": "1",
+    "COLI_VK_TIER_GB": "26",
+    "COLI_FLASH_MOE_GEOMETRY": "16/2/32",
+    "Q38_PREFIX_DISK": "0",
+    "Q38_LOCK_PLE_READ": "1",
+    "COLI_ENGINE_DECODE_STALL_TIMEOUT": "0",
+    "COLI_ENGINE_STALL_TIMEOUT": "0"
+  },
+  "token_trace_enabled": false,
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 89,
+    "completion_tokens": 188,
+    "total_tokens": 277
+  },
+  "ttft_s": 20.29657663499529,
+  "first_text_s": 27.486017596005695,
+  "last_text_s": 32.88111293899419,
+  "engine_read_bytes": 0,
+  "flash": {
+    "stato": "ok",
+    "richieste": 0,
+    "in_coda": 0,
+    "contesto": 262144,
+    "shader": "wave32"
+  },
+  "qwen4_loaded": false,
+  "verified_units": {
+    "ssh": "active",
+    "docker": "active",
+    "apache2": "active",
+    "mongod": "active",
+    "postgresql@15-main": "active",
+    "mi50-cooling": "active",
+    "ai-provider-gateway": "active",
+    "ai-provider-m40": "active",
+    "ai-provider-sentinella": "active",
+    "voce": "active",
+    "voce-codex": "active"
+  }
+}
