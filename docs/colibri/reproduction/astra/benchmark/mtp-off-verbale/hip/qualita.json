@@ -1,0 +1,14 @@
+{
+  "method": "Manual comparison to complete supplied source",
+  "checks": {
+    "day_change": true,
+    "green_room": true,
+    "pianist": true,
+    "reminder": true,
+    "source_faithfulness": false
+  },
+  "counterexample": "nuova sede",
+  "reason": "La fonte dichiara il cambio di giorno e dove si svolgeranno le prove. Non dice che la sede sia cambiata.",
+  "time_to_faithful_answer_s": null,
+  "decision": "Scartare il candidato con MTP spenta per il servizio. Il controllo diagnostico resta conservato."
+}

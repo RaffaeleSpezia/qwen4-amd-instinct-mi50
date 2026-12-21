@@ -210,6 +210,171 @@
       "sha256": "a20d7d98aec05e6edb44ba9e36a4c0c9b48982700405e77c94c6eb6c23e26c97"
     },
     {
+      "path": "benchmark/mtp-off-verbale/README.md",
+      "kind": "documentation",
+      "sha256": "066764770bf695241945f8801c035cacb55ccb56589506836fce14766bdd7d63"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/client.py",
+      "kind": "benchmark_test",
+      "sha256": "1a6bb05acf2de8d96e2bb0b2d1e355faee3900e2822fd5f56c3b384d1a90f008"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/answer.txt",
+      "kind": "raw_results",
+      "sha256": "ed01fececc966788bd3eecabd962a2191c4775f946e84a1b476d6f3dd47e0401"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "77e0fe83d386a7fe36bdfe5e1bc4997ff9a09d611373a134832e80736411527c"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/esecuzione.json",
+      "kind": "raw_results",
+      "sha256": "e3b1b34ddc60fa1a8314e8e78549f041d0c770307aa7a30247b8e336a3bda662"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/esperti.usage",
+      "kind": "raw_results",
+      "sha256": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/motore.log",
+      "kind": "raw_results",
+      "sha256": "f9cbd80fea5040d83c3bcabe4ac9e4e8d883098af3b697bcd84fd5dd60f4ec1b"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/provenienza.json",
+      "kind": "raw_results",
+      "sha256": "cafc6a05c88223966d1761d2f40b571c7d69a11b56796c11e705b463b3998f6a"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/qualita.json",
+      "kind": "raw_results",
+      "sha256": "e26e2fbd190192697996bab908f349e60fd49c597406256d136cb7006f2744fa"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/request.json",
+      "kind": "raw_results",
+      "sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/residenza.bin",
+      "kind": "raw_results",
+      "sha256": "06cb297d5664088a129ee1dcf167e3bea51a64eb21c8333c49873918a215a3fe"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/result.json",
+      "kind": "raw_results",
+      "sha256": "ca6a55a507286348fe3ffd62871f0ea52ece720089ee2cc0cf24b4c2539d17a7"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "5419376a3b5f60c9a28cc7d4c0110183f3b8007555b6e2b6245ee70a19f1ab19"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/run.json",
+      "kind": "hip_run",
+      "sha256": "736a87199e462c804591e0b45e50e5cbdacdb3ed871bade11a751250277a4032"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/stream.sse",
+      "kind": "raw_results",
+      "sha256": "959c7faacebcbb8c7005c30eeddd23e42f84873bd08a02da2b55aef9b7ed07ef"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "83faa2b936ebd225c8dd4de708187b8a9ed3117ed67c1abba81886dd4e9eb5e5"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/hip/velocita.json",
+      "kind": "raw_results",
+      "sha256": "7592dc85d976fa9db7827e6a2bbde8b0b0b0e5636ae9859ebf15ee1c120a78d4"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/velocita.py",
+      "kind": "benchmark_test",
+      "sha256": "7806c7a03eaf5f5df0e6eeed186aa9e11c8f694f7ed4636e6886d4dc11b62b55"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/answer.txt",
+      "kind": "raw_results",
+      "sha256": "ffb20d1d1a2c97bdde4d7181dc05c45fab6c1b791d1f591b4f07d86598d2ea26"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "7f709f3fb3c41faf20d088cbd5b42bc1333d8f01247b1a5fd526227635a994d4"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/esecuzione.json",
+      "kind": "raw_results",
+      "sha256": "44f798ef20d63601a9964ea8aa596fd227def9bfca4d202107f4562ab4e583f7"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/esperti.usage",
+      "kind": "raw_results",
+      "sha256": "4c6e19be1806b3b60be1e361b969d57fd77164616601e74b80fbbbbec401a556"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/motore.log",
+      "kind": "raw_results",
+      "sha256": "ba9fcfe74543b0219d0f01d5fb931af61ad8cad916d6625a1eb8e48dc268fa00"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/provenienza.json",
+      "kind": "raw_results",
+      "sha256": "04326e966e9ff9ca4c15000bf1c3beebb1b57ee7d2f481114d1bcb8bc7f7f526"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/qualita.json",
+      "kind": "raw_results",
+      "sha256": "f3a72c9bb550c895222764f1d0cd33e4814c1994bd72c0ff415c752931a05bbd"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/request.json",
+      "kind": "raw_results",
+      "sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/residenza.bin",
+      "kind": "raw_results",
+      "sha256": "06cb297d5664088a129ee1dcf167e3bea51a64eb21c8333c49873918a215a3fe"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/result.json",
+      "kind": "raw_results",
+      "sha256": "e8f30ff7e71c3250633d1c97e1db266820d83599788fe146ae45bedee6e54cd6"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "f67379c3e8b47351527e06705f345cd404c1a5f3c754b1111522e2634319ef77"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/run.json",
+      "kind": "vulkan_run",
+      "sha256": "cedc49b2ce8cbb34f076755dff51412f06d3edcec94bcad7b64a6acaf3bc92a6"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/stream.sse",
+      "kind": "raw_results",
+      "sha256": "3221abb1eb44275c025ca9dae1842fca49e4342b3aca4a6c4c2c80c8517b49b8"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "31c79a550e5796655d6578d664bcbcebf358d653bcfc9b33803ff358741e1e4b"
+    },
+    {
+      "path": "benchmark/mtp-off-verbale/vulkan/velocita.json",
+      "kind": "raw_results",
+      "sha256": "86e12b2fcb006bb875904e721127b17ebf019698030f6f13ee762f591d47c4ec"
+    },
+    {
       "path": "fixture/hip/layer.bin",
       "kind": "raw_results",
       "sha256": "5e9fdb1a18eb5fb6a42ddea31f752e877f4cbecee7a760a26ee7d81663460ac3"

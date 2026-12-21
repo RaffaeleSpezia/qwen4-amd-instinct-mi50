@@ -1,0 +1,179 @@
+[env] unknown variable COLI_COMPACT
+[env] unknown variable COLI_FLASH_HEAT_WINDOW
+[env] unknown variable COLI_Q38_VK_HOST_INDEX
+[env] unknown variable Q38_LOCK_PLE_READ
+[env] unknown variable COLI_VK_VOCAB_GROUPS
+[env] unknown variable COLI_ENGINE_STALL_TIMEOUT
+[env] unknown variable Q38_RESIDENT_EXPERTS
+[env] unknown variable COLI_ENGINE_DECODE_STALL_TIMEOUT
+[env] unknown variable COLI_ENGINE
+[env] unknown variable COLI_VK_SECOND_HBM_HEAP
+[env] unknown variable COLI_FLASH_MOE_GEOMETRY
+[env] unknown variable COLI_LAB_WARM_SLOTS
+[env] unknown variable Q38_TOKEN_LOG
+[env] unknown variable COLI_Q38_VK_HOST_KV
+[env] unknown variable COLI_LAB_HBM_MASK
+[OMP] qwen38: hot-thread tuning, re-exec once (COLI_NO_OMP_TUNE=1 to skip)
+[env] unknown variable COLI_COMPACT
+[env] unknown variable COLI_FLASH_HEAT_WINDOW
+[env] unknown variable COLI_Q38_VK_HOST_INDEX
+[env] unknown variable Q38_LOCK_PLE_READ
+[env] unknown variable COLI_VK_VOCAB_GROUPS
+[env] unknown variable COLI_ENGINE_STALL_TIMEOUT
+[env] unknown variable Q38_RESIDENT_EXPERTS
+[env] unknown variable COLI_ENGINE_DECODE_STALL_TIMEOUT
+[env] unknown variable COLI_ENGINE
+[env] unknown variable COLI_VK_SECOND_HBM_HEAP
+[env] unknown variable COLI_FLASH_MOE_GEOMETRY
+[env] unknown variable COLI_LAB_WARM_SLOTS
+[env] unknown variable Q38_TOKEN_LOG
+[env] unknown variable COLI_Q38_VK_HOST_KV
+[env] unknown variable COLI_LAB_HBM_MASK
+[env] OMP_PROC_BIND is not read by qwen38 (it belongs to glm53 deepseek-v41) -- it will have no effect
+[env] OMP_PLACES is not read by qwen38 (it belongs to glm53 deepseek-v41) -- it will have no effect
+[gguf] MTP head /lab/modelli/flash-next/mtp-Qwen3.8-Flash-Next-Q8_0.gguf: 34 tensors
+[gguf] /lab/modelli/flash-next/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf: 4 file(s), 1224 tensors, read in place (native ggml types, no conversion)
+[gguf] mmproj /lab/modelli/flash-next/mmproj-BF16.gguf: 334 tensors
+== Qwen3.8-Flash-Next native text engine | cache=10/layer | CPU ==
+[tok] loaded 248320 base pieces + 33 added tokens (max id 248319) from /snap/tokenizer.json
+[qwen38] vision tower (mmproj): 27 blocks, hidden 1152, 16 heads, patch 16, merge 2
+[qwen38] native text weights: prefix=model, 48 layers, PLE=1, cache=10/layer, FP8=native, BF16=native (resident matrices 6.79 GiB)
+[gguf] the MTP head's 29 tensors (blk.48.*) stay unread: it is not attached
+[qwen38] routed experts: GGUF Q4_K/Q4_K/Q5_1 (layer 0), 2.93 MiB per expert; cache 10/layer
+[VK] pipeline cache: /tmp/.cache/colibri/vk-pipelines/vk-1002-66a1-06803002-d983c745481df45972bbf44e2417b6b4.bin (new)
+[VK] VRAM pressure-proofing: memory_priority on, memory_budget on
+[VK] memory: staged uploads, resident data in device-local memory (type 0, 16384 MiB heap) copied from host staging memory (type 2) on a queue of its own (COLI_VK_STAGED=1)
+[VK] ready: AMD Radeon Graphics (RADV VEGA20), compute qfam 0, memtype 3, fused gate+up, absorb attention, tiled GEMM from S=2 and S*O>=4096, staged uploads
+[VK] qwen38: device ready, dense matrices on the device (default)
+[VK] qwen38: dense chain on (a discrete GPU, beside the expert tier)
+[VK] qwen38 chain fit: free 34340974591 B, reserve 1073741824 B, fixed 799170816 B (the engine's 312631552 B, the pools' 486539264 B), tail 682394368 B, layers 93776768 129617280 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 B, matrices 86988864 121804872 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 B
+[VK] qwen38 chain: 48 of 48 layers on the device (4.12 GiB), 0 on the CPU (free 31.98 GiB, reserve 1.00 GiB)
+[VK] chain: a frame ran 2000 ms on the device (3 ops, 0 of them attention; 0 copies, 0.0 MiB; COLI_VK_FRAME_MS 1500): the next frames smaller (level 1 of 6)
+[VK] chain: this driver does not hold a frame at an event the host sets while it runs (the probe: started 0, after 20 ms 0, at the end 2); the hybrid steps run on the timelines
+[VK] qwen38 chain: 48 of 48 layers placed: 4137536520 B of matrices on the device (the fit counted 4137536520 B for these layers), chain buffers 263081728 B, device memory held 4563402752 B
+[VK] qwen38 chain: 48 layers on the device (12 QSA), 774 matrices resident, 9.8 MiB of parameters
+[VK] chain: chain_moe.spv (block formats) took 5.3 s to build
+[VK] chain: chain_moe.spv (block formats) took 5.1 s to build
+[VK] chain: 33 pipelines made before the expert tier, in 25.7 s (COLI_VK_CHAIN_PREWARM=0: at first use)
+[VK] qwen38: dense weights on the device only (a discrete GPU with room for them: 0.32 of 26.10 GiB free; COLI_VK_DENSE_HOST=1 keeps the host copy)
+[VK] qwen38: 228 dense matrices on the device only, 326.2 MiB of host RAM given back; kept on the host: the embedding (its rows are gathered on the CPU), the vision tower, norms; RSS now 7.182 GiB
+[USAGE] expert history: 2394355 selections (/ram/esperti.usage)
+[VK] tier qwen38: the GGUF experts' blocks go to the device as the file has them (Q4_K gate/up, Q5_1 down on 43 of 48 layers, the others their own types; COLI_VK_GGUF_RAW=0: int8 per 32)
+[PREFIX] store: up to 4096 MiB of the prompts read, kept by content for any later request (blocks of 256 tokens; COLI_PREFIX_STORE=0 off)
+[VK] qwen38: 2013272064 bytes of QSA indices budgeted on system heap, ctx=262144
+[VK] tier lab: heat halves every 256 rows
+[VK] tier qwen38: on, AMD Radeon Graphics (RADV VEGA20), budget 25.67 GiB = 5875 experts of 3.0 MiB (fmt 112, down fmt 107; 5 layers in 2 forms other than most layers', every expert in a room of its own form's size (3 sizes); 429.0 MiB left for the dense chain's KV mirror and a prompt chunk), device memory, own queue, up to 0 promotions per token, balanced against the CPU, streaming cold experts of prompt steps through 64 slots
+[VK] tier qwen38: host pool on, 18701 experts in 55.25 GiB of system RAM the device reads over PCIe (the 18701 its memory leaves; COLI_VK_TIER_HOST=0 off, COLI_VK_TIER_HOST_GB sets it)
+[VK] tier qwen38: warm start, 24576 experts in 212.0s (23124 from the history, 1452 more to fill the device: every expert of the model)
+[qwen38] RAM-only tier inventory: 24576/24576 main experts resident
+[qwen38] RAM-only PLE: 28800138432 bytes locked by the engine before the first prompt
+resident weights loaded in 17.2s | RSS after load: 34.01 GB
+[gateway] input modalities: text, image
+OpenAI-compatible API listening on http://[loopback]/v1
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[serve] max_tokens 262144 clamped to 262042 (context 262144 - prompt 102); raise Q38_MAXT for longer answers
+[VK] qwen38 chain: QSA index buffers in host-visible RAM, 262144 positions per layer
+[api] [loopback] - "POST /v1/chat/completions HTTP/1.1" 200 -
+[VK] qwen38 chain: full K/V mirror in GPU-addressable RAM, 262144 positions, 2 bytes/value
+[VK] tier qwen38 stream: a step of 100 rows; cold experts with 16 rows or more go to the device (the GEMM's 16 rows: the upload and the CPU's rows not measured yet); layer 0: 114 resident, 164 streamed (164 of them copied from the host pool), 0 kept on the CPU (0 rows)
+[qwen38 spec gate] turn 1: T(1) 121.3 ms, rows 2:1.87 3:2.68 4:3.34, rho 0.59, acceptance by position 0.57 0.83 0.67 0.50 0.50
+[qwen38 lookup] turn 1: 1.11 tokens/forward (279 forwards per 310 tokens) | acceptance 66.0% (31/47 drafts in 38 verifies) | gate on, 42 declined, 11 probes
+[VK] qwen38: 0 matmuls on the GPU (774 matrices resident, 4596.7 MiB; placed int8 0, bf16 12, f32 713)
+[VK] qwen38 chain: 281 forwards, 3859 frames (500560 ops, 217213 matmuls, 628 tiled GEMM), 38959.9 ms waiting for the device, 11013.6 ms of routed experts on the host, 13445 layer steps with the routed experts in the frame (5 of them a prompt chunk's, 1402 in the integer form), 8684.9 MiB on the device
+[VK] qwen38 chain: 0 prompts' host pool experts on the CPU, 1 staged (the measures: the staging 0.0 GB/s, 0.00 GB a chunk, 0.0 us a pair on the CPU; COLI_VK_CHAIN_POOL_CPU_ROWS=0 stages every prompt)
+[VK] tier qwen38 turn: device 205440 of 205440 routed experts (100.0%; this turn 205440 of 205440) | CPU RAM hits 0, disk loads 0 | resident 5875 (budget 5875, 17.38 GiB of 25.67 GiB, 70 blocks, frag 0.21) | uploads 24576 (71.73 GiB, 24576 warm), evictions 0, skipped 0 queue + 0 rate, failed 0 | device 4529.9 ms, CPU share 14.5 ms, waited 4260.8 ms (6% of device time hidden) | balance: device share 1.00, 0 rows handed to the CPU | in the dense chain: 162440 routed experts with no host step | exclusive: 0 RAM copies of device experts given up first | stream: 43 steps, 0 cold experts (0.0 KiB, 0.00 GB/s) and 0 rows streamed in 1109 sub-batches, prefetched 0 (0 used), 0 cold experts (0 rows) kept on the CPU, 5144 host pool experts copied into the slots (14.72 GiB) | allocation reuse requested 0, copied 0, failed 0 | host pool: resident 18701 (budget 18701, 54.59 GiB of 55.25 GiB); of the chain's routed experts 63.4% in the device's memory, 63.4% of a decode step's
+[PREFIX] store: 1 lookups, 0 from the store (0 prompt tokens not read again); 0.0 MiB in 0 blocks and 0 checkpoints, 0 evicted
+[qwen38] RAM-only PLE: 0 NOWAIT retries served from locked mapping, 0 bytes
+[VK] memory at exit: weights 4596.7 MiB, expert tier 17796.5 MiB (peaks), KV mirror 0.0 MiB in memory type 0 (device-local, not host-visible); the dense chain's state in type 0 (device-local); 22149.2 MiB staged in 36887 copies (6825 submits), 0.0 MiB of them straight from host memory in 0 copies (0 not imported), 87 blocks zero-filled; resident data in host memory: 0.0 MiB
+[VK] qwen38: dense weights at exit: 228 matrices on the device only (326.2 MiB of host copies dropped), 0 read back from disk for the CPU (0.0 MiB); RSS 1.736 GiB

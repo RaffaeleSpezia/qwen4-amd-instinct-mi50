@@ -1,0 +1,17 @@
+{
+  "method": "Manual comparison to complete supplied source",
+  "checks": {
+    "day_change": true,
+    "green_room": true,
+    "pianist": true,
+    "reminder": true,
+    "source_faithfulness": false
+  },
+  "counterexample": [
+    "all’unanimità",
+    "nuova sede"
+  ],
+  "reason": "La fonte non riferisce né una votazione unanime né una sede precedente diversa.",
+  "time_to_faithful_answer_s": null,
+  "decision": "Scartare il candidato con MTP spenta per il servizio. Il controllo diagnostico resta conservato."
+}
