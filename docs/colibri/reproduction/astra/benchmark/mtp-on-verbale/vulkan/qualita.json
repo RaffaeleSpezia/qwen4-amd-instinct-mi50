@@ -1,0 +1,10 @@
+{
+  "case": "val-verbale",
+  "completed": true,
+  "source_fidelity_passed": false,
+  "unsupported_claims": [
+    "all’unanimità",
+    "nuova sede"
+  ],
+  "decision": "exclude matched control from deployment"
+}

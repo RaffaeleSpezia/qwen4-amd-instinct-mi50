@@ -377,7 +377,7 @@
     {
       "path": "benchmark/mtp-on-verbale/README.md",
       "kind": "documentation",
-      "sha256": "2de663496129c2c4f1bb6234cd67335ce2312910d7b62f139a0ffab75cb95e1b"
+      "sha256": "fef4d1c8dab4b8ff8406243c9d12cedfc74be5f4f6980efd02190592b9b7e8cd"
     },
     {
       "path": "benchmark/mtp-on-verbale/client.py",
@@ -593,6 +593,81 @@
       "path": "benchmark/mtp-on-verbale/velocita.py",
       "kind": "benchmark_test",
       "sha256": "7806c7a03eaf5f5df0e6eeed186aa9e11c8f694f7ed4636e6886d4dc11b62b55"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/answer.txt",
+      "kind": "raw_results",
+      "sha256": "429184a3540f03ddf08d6782c793a684977b9f534526fc497d76933ef1d8b6d1"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "7e6b4c8ce0fa295dba0580ff0984f360654168ba70838dc2cb7003678fce9750"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/esecuzione.json",
+      "kind": "raw_results",
+      "sha256": "44f798ef20d63601a9964ea8aa596fd227def9bfca4d202107f4562ab4e583f7"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/esperti.usage",
+      "kind": "raw_results",
+      "sha256": "ad604eda60cdfb9e276b3e4e95331d3a302e1a1c8918a7fe328502e959a03bef"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/motore.log",
+      "kind": "raw_results",
+      "sha256": "e698af70f9c7b319f3d450419d66effc7fc1cfb2f9aa2659381d72168434e8fb"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/provenienza.json",
+      "kind": "raw_results",
+      "sha256": "ad3eaeb66ea39af9f63009f1d38f62f12ba02a4780b9c7cea4550d01aeab2fa2"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/qualita.json",
+      "kind": "raw_results",
+      "sha256": "77eb4e7602b9dd26d52794cdce01820a09eda3f7b0c5689f3d380452eb0ae351"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/request.json",
+      "kind": "raw_results",
+      "sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/residenza.bin",
+      "kind": "raw_results",
+      "sha256": "09e6ffcd633f19ea7fb8f05f0cccd175a4e1af502b3935334922391273751a2a"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/result.json",
+      "kind": "raw_results",
+      "sha256": "89c8d0b75ab15803ac9b28f07d7d9ddc664849508e99e86f2fcf8916a931bbe8"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "8f0f127aea8785dbb8d61885d1269d48be274eb3b8282096c6b336ac620018cc"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/run.json",
+      "kind": "vulkan_run",
+      "sha256": "2786525e7a7be81bc952642949741e3f69d059a7e0c01b4e60cebd4822a85e33"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/stream.sse",
+      "kind": "raw_results",
+      "sha256": "fc9ca910e856a8ddc24eee8bacffb3b7f2dea7c6de98f37e7ed7a933f7f636e8"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "2cf8f6b739dba8c298fd051fc0bb29d74499ec6e09afb6f1722dffc79ad994d9"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/vulkan/velocita.json",
+      "kind": "raw_results",
+      "sha256": "76a9b20aa4b81f89667ec45c6c5cc287608690ffe91809a40914855cb30fe21b"
     },
     {
       "path": "fixture/hip/layer.bin",
@@ -1487,7 +1562,7 @@
   ],
   "pending": [
     "Externally provisioned toolchains and lab pack bootstrap on another machine",
-    "HIP MTP ON original Q8_0 head verified end-to-end on one free-generation case, 6.87 visible tok/s with the unsupported venue change. Matched MTP ON Vulkan control pending.",
+    "MTP ON original head verified under both backends on the same MI50 with identical main-expert residency. Remaining comparison: full draft vocabulary on HIP to match Vulkan effective settings.",
     "Historical runs beyond included raw samples"
   ]
 }
