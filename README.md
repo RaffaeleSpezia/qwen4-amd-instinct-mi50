@@ -10,7 +10,9 @@ made it change the meaning of sentences, and how it was found.**
 
 🇮🇹 *Versione italiana: [LEGGIMI.md](LEGGIMI.md)*
 
-**Colibrì laboratory (Qwen3.8-Flash-Next):** [MI50 experimental log and optimization results](docs/colibri/README.md) (Italian, English abstract; separate from the Qwen4-35B-A3B benchmarks below).
+**[Measurement-driven optimization by autonomous agents](docs/agent-optimization/README.md)** · [Experiment template](docs/agent-optimization/experiment.json)
+
+[Colibrì case study](docs/colibri/CASE.md) · Qwen3.8-Flash-Next on reused hardware · 15.09 → **16.05 visible tokens/s** (five-prompt median, 4/5 faithful). [Lab log](docs/colibri/README.md)
 
 [Start, use and stop either model](docs/colibri/MANUALE-OPERATIVO.md)
 
