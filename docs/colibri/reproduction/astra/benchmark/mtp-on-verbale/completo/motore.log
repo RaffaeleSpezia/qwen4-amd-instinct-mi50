@@ -1,0 +1,180 @@
+[env] unknown variable COLI_LAB_HBM_MASK
+[env] unknown variable COLI_CUDA_CHAIN_KV_HOST
+[env] unknown variable COLI_LAB_Q38_PREFILL_Q8_FLOAT
+[env] unknown variable COLI_LAB_Q38_FP_ACT
+[env] unknown variable COLI_COMPACT
+[env] unknown variable COLI_ENGINE
+[env] unknown variable Q38_LOCK_PLE_READ
+[env] unknown variable COLI_LAB_POOL_GTT
+[env] unknown variable Q38_TOKEN_LOG
+[env] unknown variable Q38_RESIDENT_EXPERTS
+[env] unknown variable COLI_CUDA_CHAIN_MTP_ORIGINAL
+[env] unknown variable COLI_LAB_NATIVE_TRUNK
+[env] unknown variable COLI_ENGINE_DECODE_STALL_TIMEOUT
+[env] unknown variable COLI_ENGINE_STALL_TIMEOUT
+[env] CUDA_DENSE is not read by qwen38 (it belongs to colibri) -- it will have no effect
+[gguf] MTP head /lab/modelli/flash-next/mtp-Qwen3.8-Flash-Next-Q8_0.gguf: 34 tensors
+[gguf] /lab/modelli/flash-next/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf: 4 file(s), 1224 tensors, read in place (native ggml types, no conversion)
+[gguf] mmproj /lab/modelli/flash-next/mmproj-BF16.gguf: 334 tensors
+== Qwen3.8-Flash-Next native text engine | cache=10/layer | CPU ==
+[tok] loaded 248320 base pieces + 33 added tokens (max id 248319) from /snap/tokenizer.json
+[qwen38] vision tower (mmproj): 27 blocks, hidden 1152, 16 heads, patch 16, merge 2
+[qwen38] native text weights: prefix=model, 48 layers, PLE=1, cache=10/layer, FP8=native, BF16=native (resident matrices 6.79 GiB)
+[qwen38] MTP head mtp.*: wiring b (a norm per stream, fc_hidden per stream), RoPE base 1e+07, 96.86 MiB resident; routed experts Q8_0 from the snapshot (its own GGUF), cache 10 (Q38_MTP_CAP) x 4.98 MiB = 0.05 GiB full
+[qwen38] MTP norm weights, mean: embedding -0.7642, hidden -0.3284, mixer 3.7881 (q38_rms0 scales by 1+w; a plain norm's weights would sit near 1)
+[qtier] qwen38: 7.20 GiB asked for the CUDA chain (its mirrors at 262144 positions, its scratch and own matrices)
+[qtier] RAM holds 10 of 512 experts a layer: the tier copies each expert it takes as it passes
+[CUDA] device 0: AMD Radeon Graphics, 34.3 GB VRAM, sm_90, PCI 0000:05:00
+[qtier] dev 0: 31.8 GB free, allowance 26.0 GB
+[place] auto: dev 0 holds 11606.7 MB of trunk (lmhead yes, 0 dnproj layers), 14.67 GB left for experts
+[qtier] dev 0: 428 MiB more for a prompt's staging of the experts off the card (939 MiB in all; a layer's every expert 1950 MiB)
+[qtier] dev 0: budget 14.25 GB for experts (~4863 experts) after trunk
+[qtier] dev 0: the GGUF experts' arena, 14.25 GB in slots of their layers' sizes (3 sizes, 2.94 to 3.82 MB; the largest layer's for every expert would hold 21% fewer)
+[qtier] CUDA VRAM expert tier active: 1 device(s), 3.82 MB/expert, copied as they pass
+[CUDA] mode: routed experts (qwen36 VRAM tier)
+[qtier] qwen38: the GGUF's experts on the CUDA tier as the file has them (RAM LRU 10/layer; experts go to VRAM as they get hot)
+[qtier] qwen38 trunk: 493 of 493 offered matrices resident (int8, a GGUF's blocks as they are; 4.13 GiB; 0.00 GiB of BF16 released) in 0.9s; the rest answers from the CPU
+[audit] native dense router layer=0 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=1 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=2 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=3 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=3 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=4 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=5 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=6 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=7 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=7 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=8 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=9 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=10 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=11 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=11 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=12 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=13 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=14 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=15 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=15 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=16 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=17 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=18 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=19 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=19 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=20 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=21 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=22 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=23 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=23 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=24 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=25 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=26 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=27 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=27 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=28 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=29 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=30 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=31 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=31 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=32 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=33 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=34 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=35 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=35 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=36 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=37 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=38 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=39 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=39 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=40 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=41 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=42 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=43 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=43 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=44 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=45 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=46 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=47 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=47 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=48 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=48 gpu_format=fp32 input=bf16 elements=1638400
+[chain] qwen38: the MTP head's layer on device 0 too (its routed experts the host's step; Q38_MTP_CHAIN=0: the head on the CPU)
+[chain] qwen38: the MTP head's 512 routed experts on the card in Q8_0/Q8_0 (2.49 GiB, from Q8_0 in 4.0 s; COLI_CUDA_CHAIN_MTP_CARD=0: in RAM)
+[chain] qwen38: a decode step's routed experts in the frame (the tier's residents by address, format 100 (a GGUF's blocks, by layer), group 0; COLI_CUDA_CHAIN_MOE=0: the host's step)
+[chain] qwen38: 48 layers on CUDA device 0 (13 QSA), the final mixer and lm_head too; 3.30 GiB of the tier's trunk, 489.2 MiB uploaded by the chain, 9.9 MiB of parameters
+[qwen38] MTP drafts per verify 3, the verify's depth by their probabilities 1 (the head on the card; Q38_MTP_DRAFTS, Q38_MTP_PSTEP set them)
+[qwen38] routed experts: GGUF Q4_K/Q4_K/Q5_1 (layer 0), 2.93 MiB per expert; cache 10/layer
+[USAGE] expert history: 1194240 selections (/ram/esperti.usage)
+[qtier] qwen38: warm start, 4864 of the GGUF's experts in VRAM, the history's most used first (.coli_usage) -- 18.3 s
+[host-pool] immutable GTT published 232 blocks 61780480000 bytes for 19712 off-card experts
+[chain] qwen38: host pool, 19712 of the 19712 experts the card leaves in 57.54 GiB of page-locked RAM the device reads over the bus, the history's most used first (1.3 s to allocate, 89.1 s to read; COLI_CUDA_CHAIN_POOL=0 off, COLI_CUDA_CHAIN_POOL_GB sets it)
+[chain] qwen38: a step's pooled experts copied to the device first (16 places, 60.9 MiB)
+[chain] qwen38: a prompt chunk's layer's pooled experts copied to the device while the layers before it run (246 to 320 places a layer, 940.2 MiB; the most a layer has: 443; each at its layer's size)
+[qwen38] RAM-only PLE: 28800138432 bytes locked by the engine before the first prompt
+[audit] 48 layers: 4864 experts in HBM, 19712 GPU-addressable in pinned RAM. Disk and host expert fallback disabled.
+resident weights loaded in 17.9s | RSS after load: 34.43 GB
+[chain] mapped host KV/index: 13 layers, 262144 positions, KV FP16, 9160366592 bytes, host-pinned device mapping
+[chain] qwen38: a 2048-row chunk's buffers reserved and the backend's kernels loaded before the first request (10019 ms)
+[gateway] input modalities: text, image
+OpenAI-compatible API listening on http://[loopback]/v1
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[serve] max_tokens 262144 clamped to 262042 (context 262144 - prompt 102); raise Q38_MAXT for longer answers
+[api] [loopback] - "POST /v1/chat/completions HTTP/1.1" 200 -
+[PREFIX] store: up to 4096 MiB of the prompts read, kept by content for any later request (blocks of 256 tokens; COLI_PREFIX_STORE=0 off)
+[qwen38 MTP] turn 1: 1.97 tokens/forward (184 forwards per 362 tokens) | acceptance 74.8% (178/238 drafts) | wiring b | fixed depth, by position: 1 75.3% (137/182) 2 75.0% (24/32) 3 70.8% (17/24) | ended mid-verify
+[qwen38 spec gate] turn 1: T(1) 117.5 ms, rows 2:1.70 3:4.69 4:3.55, rho 0.70, acceptance by position 0.50 0.50 0.50 0.50 0.50
+[qwen38 lookup] turn 1: 1.97 tokens/forward (184 forwards per 362 tokens) | acceptance 0.0% (0/0 drafts in 0 verifies) | gate on, 39 declined, 5 probes
+[chain] qwen38: 186 forwards, 469 frames (372977 ops, 142548 matmuls), 46374.7 ms waiting for the device, 0.0 ms of routed experts on the host, 6508.5 MiB on the device; per decode step 249.98 ms waiting, 0.00 ms of experts (185 steps)
+[chain] qwen38: 8928 layer steps with the routed experts in the frame, 0 of them hybrid (0 slots on the host in 0.0 ms, 0.0 ms waiting for the device's routes), 104322 slots from the host pool
+[chain] qwen38: 537 MTP head rows with their routed experts on the card (Q8_0/Q8_0)
+[chain] qwen38: 48 prompt layer steps staged the host pool's experts (43.94 GB copied over the bus)
+[chain] qwen38: 537 MTP head rows and 256 drafts' logits on the card
+[PREFIX] store: 1 lookups, 0 from the store (0 prompt tokens not read again); 0.0 MiB in 0 blocks and 0 checkpoints, 0 evicted
+[qwen38] RAM-only PLE: 0 NOWAIT retries served from locked mapping, 0 bytes

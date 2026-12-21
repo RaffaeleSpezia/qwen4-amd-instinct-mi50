@@ -7,3 +7,5 @@ The archive contains the original partial stream, native token ID, request, reso
 ### Controllo Vulkan MTP ON
 
 Sul verbale, 200 intervalli visibili in 32,10 s (6,23 token/s), 27,95 s al primo token e 42,68 s al primo testo a server pronto. I 4.864 esperti principali in HBM coincidono, ID per ID, con HIP; l’allocazione separata contiene tutti i 512 esperti Q8_0 della testa. Il tier ha servito tutti i 5.420 accessi agli esperti della testa sulla MI50. Durante la richiesta, zero letture fisiche del processo e zero caricamenti di esperti da disco. Il modello introduce una nuova sede e un voto unanime assenti dal prompt. Questa configurazione diagnostica usa meno esperti principali in HBM rispetto ai 7.671 del profilo operativo. Per i candidati MTP, Vulkan ha valutato tutto il vocabolario, mentre il primo turno HIP corretto ha usato una lista. La [proiezione HIP corretta](righe/README.md) risolve il blocco originale.
+
+Il [confronto finale a vocabolario intero](completo/README.md) riporta tempi, qualità e limiti su entrambi i backend. La velocità visibile è 7,17 token/s su HIP e 6,23 su Vulkan sullo stesso verbale.

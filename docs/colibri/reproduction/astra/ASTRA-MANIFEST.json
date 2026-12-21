@@ -377,12 +377,82 @@
     {
       "path": "benchmark/mtp-on-verbale/README.md",
       "kind": "documentation",
-      "sha256": "fef4d1c8dab4b8ff8406243c9d12cedfc74be5f4f6980efd02190592b9b7e8cd"
+      "sha256": "af0b0f8015e8a58018a301dd138733df87f73cb71d99ea828d5228532e2581f9"
     },
     {
       "path": "benchmark/mtp-on-verbale/client.py",
       "kind": "benchmark_test",
       "sha256": "1c5032af5aaec2f49e62e7f9cdc9ee61a7d4213b6420cbb6e52f121a994cb720"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/completo/README.md",
+      "kind": "documentation",
+      "sha256": "783d1f6718b497046a80bec770bf087437a598e84144a4f6d288fd76a6515b39"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/completo/answer.txt",
+      "kind": "raw_results",
+      "sha256": "ed01fececc966788bd3eecabd962a2191c4775f946e84a1b476d6f3dd47e0401"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/completo/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "02e41ed4ccc4cc24ca4bc4a21e739801ee79805aac58c1f868239bbbe6310d74"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/completo/esecuzione.json",
+      "kind": "raw_results",
+      "sha256": "e3b1b34ddc60fa1a8314e8e78549f041d0c770307aa7a30247b8e336a3bda662"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/completo/motore.log",
+      "kind": "raw_results",
+      "sha256": "ee36c8952ac8536a3830a12e8a325063397facc2423f66825bb3cab25e36668a"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/completo/provenienza.json",
+      "kind": "raw_results",
+      "sha256": "7f9232d7080563aa01f850c1c0de686258be84f861b13bea5b1e0036b51f4f7d"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/completo/quality.json",
+      "kind": "raw_results",
+      "sha256": "9e570c8d06ee30f5af24c174e843ad9c1ee801e2956cfe2f8f5f99b5386dc556"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/completo/result.json",
+      "kind": "raw_results",
+      "sha256": "1aa84368effe3412444b3ff083efda1102c64bd97709dc65bdb2b895de69f561"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/completo/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "072e07a72314360394f0b0bf15546d245c846b42dc3502429fc686f436623e8e"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/completo/run.json",
+      "kind": "hip_run",
+      "sha256": "27a95220a80121da7ad56b45e8d2b8a66c91afe098405cf48cb67e21ce726563"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/completo/stream.sse",
+      "kind": "raw_results",
+      "sha256": "e3663182a91515c788b3c2ba2bc7e00db5df62c0bd835a14c39b82af1a120e48"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/completo/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "0121bde1e7ef61e9ff03fa2cadf453116e5aca32d10d026dafe754e32cf33311"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/completo/velocita.json",
+      "kind": "raw_results",
+      "sha256": "f5a0799503d703a934dbba66584ca913ddeaa43ea27ceae05dbd6bacc4ad4af3"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/confronto.json",
+      "sha256": "0b98b6d30b4ff1c8d82dca2ff760ae2ea5872d1b96735e27ad239ebdd1ec2626",
+      "kind": "raw_results"
     },
     {
       "path": "benchmark/mtp-on-verbale/hip/arrival.jsonl",
@@ -1562,7 +1632,7 @@
   ],
   "pending": [
     "Externally provisioned toolchains and lab pack bootstrap on another machine",
-    "MTP ON original head verified under both backends on the same MI50 with identical main-expert residency. Remaining comparison: full draft vocabulary on HIP to match Vulkan effective settings.",
+    "MTP OFF and ON matched controls completed on one source-grounded request per backend. Both fail source fidelity and are below 10 visible tok/s on that case; no five-prompt distribution or general quality claim for those diagnostic recipes.",
     "Historical runs beyond included raw samples"
   ]
 }

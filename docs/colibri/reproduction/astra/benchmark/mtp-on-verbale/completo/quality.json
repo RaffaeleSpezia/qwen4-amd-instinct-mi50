@@ -1,0 +1,11 @@
+{
+  "case": "val-verbale",
+  "completed": true,
+  "source_fidelity_passed": false,
+  "unsupported_claims": [
+    "nuova sede"
+  ],
+  "same_visible_bytes_as_hip_mtp_off": true,
+  "same_visible_bytes_as_hip_indexed_mtp": true,
+  "decision": "reject for service"
+}

@@ -1,0 +1,67 @@
+{
+  "hip": {
+    "throughput": {
+      "intervals": 187,
+      "visible_s": 26.071143725013826,
+      "visible_native_tok_s": 7.172681105684819,
+      "visible_tokens": 188,
+      "ttft_s": 35.102243820001604,
+      "first_visible_s": 65.69319416699,
+      "elapsed_s": 92.03216931199131,
+      "bytes_verified": true,
+      "engine_physical_read_bytes": 0,
+      "native_p50_ms": 185.89272801182233,
+      "native_p95_ms": 355.2909739955794,
+      "engine_decode_all_intervals_s": 6.37120320316504
+    },
+    "quality": {
+      "case": "val-verbale",
+      "completed": true,
+      "source_fidelity_passed": false,
+      "unsupported_claims": [
+        "nuova sede"
+      ],
+      "same_visible_bytes_as_hip_mtp_off": true,
+      "same_visible_bytes_as_hip_indexed_mtp": true,
+      "decision": "reject for service"
+    },
+    "hs": {
+      "main_resident_experts": 4864,
+      "head_experts": 512,
+      "main_mask_sha256": "09e6ffcd633f19ea7fb8f05f0cccd175a4e1af502b3935334922391273751a2a"
+    },
+    "prompt_count": 1
+  },
+  "vulkan": {
+    "throughput": {
+      "intervals": 200,
+      "visible_s": 32.0997732859978,
+      "visible_native_tok_s": 6.23057359994632,
+      "visible_tokens": 201,
+      "ttft_s": 27.946570946995053,
+      "first_visible_s": 42.67526672400709,
+      "elapsed_s": 74.9028531149961,
+      "bytes_verified": true,
+      "engine_physical_read_bytes": 0,
+      "native_p50_ms": 7.259375495777931,
+      "native_p95_ms": 488.9209259999916,
+      "engine_decode_all_intervals_s": 6.577157812653821
+    },
+    "quality": {
+      "case": "val-verbale",
+      "completed": true,
+      "source_fidelity_passed": false,
+      "unsupported_claims": [
+        "all’unanimità",
+        "nuova sede"
+      ],
+      "decision": "exclude matched control from deployment"
+    },
+    "hs": {
+      "main_resident_experts": 4864,
+      "head_experts": 512,
+      "main_mask_sha256": "09e6ffcd633f19ea7fb8f05f0cccd175a4e1af502b3935334922391273751a2a"
+    },
+    "prompt_count": 1
+  }
+}
