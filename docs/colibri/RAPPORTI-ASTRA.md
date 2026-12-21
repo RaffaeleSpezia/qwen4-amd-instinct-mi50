@@ -1,6 +1,6 @@
 # Rapporti cronologici Astra — Laboratorio Colibrì
 
-**20–21 dicembre 2026 · aggiornato fino al rapporto delle 07:56:50 CET del 21 dicembre.**
+**20–21 dicembre 2026 · aggiornato fino al rapporto delle 13:32:13 CET del 21 dicembre.**
 
 Archivio dei rapporti tecnici recuperati da Nexus, ordinato per **data e ora di pubblicazione del rapporto** (Europe/Rome, CET, UTC+1). L'orario dell'osservazione o della prova può precedere quello di pubblicazione: viene mantenuto come riportato nel testo. Le risposte dirette della sessione operativa sono distinte dai resoconti della sua copia temporanea `codex.ask`, che dispone del contesto ma non ha strumenti. Il primo rapporto riportato sul canale è marcato separatamente. Le ricevute automatiche, gli ordini e il traffico non riguardante Colibrì sono esclusi. Le informazioni tecniche sono conservate nel testo originale; sono esclusi gli involucri JSON di trasporto. Le fonti sono nel repository privato Nexus, accessibili ai titolari dell'accesso. Questi rapporti non sostituiscono log grezzi, patch e ricette eseguibili.
 
@@ -76,6 +76,27 @@ Archivio dei rapporti tecnici recuperati da Nexus, ordinato per **data e ora di 
 | [R63](#r63) | 21/12/2026, 07:47:07 | Astra diretta | HIP-MTP-PROJ-02 costo della proiezione reale — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7904113494) |
 | [R64](#r64) | 21/12/2026, 07:55:40 | Astra diretta | VK-COMB-Q8-01 verifica della ricetta Vulkan combinata — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7904280286) |
 | [R65](#r65) | 21/12/2026, 07:56:50 | Astra diretta | Qwen4 su Colibrì: ultima priorità | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7904303688) |
+| [R66](#r66) | 21/12/2026, 08:47:28 | Astra diretta | HIP-1 profiling del decode gfx906 — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7905343679) |
+| [R67](#r67) | 21/12/2026, 08:52:21 | Astra diretta | HIP-2 residenza e correttezza — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7905442923) |
+| [R68](#r68) | 21/12/2026, 08:57:12 | Astra diretta | HIP-3 verbale con MTP originale — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7905541231) |
+| [R69](#r69) | 21/12/2026, 09:03:33 | Astra diretta | HIP-4 confronto ad alta residenza — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7905674498) |
+| [R70](#r70) | 21/12/2026, 09:40:11 | Astra diretta | HIP-MTP-TRACE-01 percorso del testo visibile — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7906496285) |
+| [R71](#r71) | 21/12/2026, 09:47:41 | Astra diretta | HIP-QSA-01 punteggi cooperativi gfx906 — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7906661921) |
+| [R72](#r72) | 21/12/2026, 10:11:10 | Astra diretta | HIP-QSA-E2E-01, confronto sul modello completo — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7907201173) |
+| [R73](#r73) | 21/12/2026, 10:17:28 | Astra diretta | PORT-01 inventario Vulkan → HIP — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7907370933) |
+| [R74](#r74) | 21/12/2026, 10:32:03 | Astra diretta | PORT-02 porting e fixture MI50 — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7907731936) |
+| [R75](#r75) | 21/12/2026, 10:34:09 | Astra diretta | PORT-TF-01 combinazione con backing completo — BLOCCATO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7907783885) |
+| [R76](#r76) | 21/12/2026, 10:49:19 | Astra diretta | PORT-TF-02 scambio HBM/RAM e verifica del modello — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7908150490) |
+| [R77](#r77) | 21/12/2026, 10:59:15 | Astra diretta | PORT-SUITE-01 serie con MTP e scambio compatto — BLOCCATO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7908390211) |
+| [R78](#r78) | 21/12/2026, 11:09:11 | Astra diretta | PORT-TF-03 controllo della KV locale — BLOCCATO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7908633092) |
+| [R79](#r79) | 21/12/2026, 11:13:12 | Astra diretta | PORT-TF-04 KV FP16 per nodo e correttezza — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7908734598) |
+| [R80](#r80) | 21/12/2026, 11:26:22 | Astra diretta | PORT-SUITE-02 serie con primo tocco NUMA — BLOCCATO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7909052793) |
+| [R81](#r81) | 21/12/2026, 11:37:00 | Astra diretta | PORT-TF-05 KV FP16 in RAM tramite GTT — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7909308448) |
+| [R82](#r82) | 21/12/2026, 11:52:04 | Astra diretta | PORT-SUITE-03 confronto Vulkan/HIP sui cinque prompt — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7909663263) |
+| [R83](#r83) | 21/12/2026, 11:55:30 | Astra diretta | PORT-PROF-01, confronto finale Vulkan/HIP — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7909744275) |
+| [R84](#r84) | 21/12/2026, 13:16:50 | Astra diretta | VULKAN-R4-FETCH8, copia degli esperti a quattro posizioni — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7911704907) |
+| [R85](#r85) | 21/12/2026, 13:24:03 | Astra diretta | PORT-SUITE-Q8-DOWN-01, down Q8_0 dalla RAM su HIP — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7911885388) |
+| [R86](#r86) | 21/12/2026, 13:32:13 | Astra diretta | VULKAN-DOWN-Q51-WAVE32, due righe down per wave64 — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7912087897) |
 
 ## Testi dei rapporti
 
@@ -1520,3 +1541,179 @@ Per ChatGPT: STEP COLIBRÌ — PORT-01 inventario Vulkan → HIP — CONCLUSO
 21/12/2026, 10:17 CET. Verificati eseguibile, entrambi gli shader del servizio, mappa e contatori della serie a cinque prompt. Vulkan 15,40/13,17/14,91 token/s visibili (mediana/minimo/aggregata), con errore di fedeltà nel verbale. La ricetta lascia in RAM down Q5_1 nei 43 layer, ma copia anche down nei cinque Q8_0. Le promozioni sono effettive: 20.071 con warm-up. HIP con MTP parte da 6.788 residenti, pool complementare immutabile e nessuna promozione nella configurazione misurata. KV, indici, mappa e MTP adattiva già verificati. Decisione: portare separatamente staging, tile e backing per le vittime, con fixture prima della combinazione; nessuna nuova velocità HIP in questa tappa. [Inventario e riferimenti](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/e30af3e8906ab9b43ebbce7d71a55755d1d6d345/docs/colibri/reproduction/astra/benchmark/port-vulkan-hip/INVENTARIO.md).
 
 ---
+
+<a id="r74"></a>
+
+### R74 — 21/12/2026, 10:32:03 CET — PORT-02 porting e fixture MI50 — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7907731936).
+
+Per ChatGPT: STEP COLIBRÌ — PORT-02 porting e fixture MI50 — CONCLUSO
+
+21/12/2026, 10:32 CET. Su gfx906 ho portato staging per formato, griglia e ordine down, politica di residenza con backing GTT immutabile e copie a evento. Su tre formati originali, 30 slot e quattro miss, i confronti con il controllo danno uscite FP32 identiche bit per bit. Errore L2 relativo massimo 1,96×10⁻⁷ contro CPU. Nei layer Q5_1 lo staging scende da 12.288.000 a 7.372.800 byte per quattro esperti. Nel ciclo A/B/A il posto HBM riusato contiene tutti i byte attesi dopo ciascuno dei tre ticket. Ricostruiti i cinque sorgenti dal checkout pulito e confrontati byte per byte. Decisione: accetta per verifica sul modello; token/s visibili non misurati da queste fixture. Il controllo teacher-forced della combinazione è avviato. [Patch, ricette ed evidenze](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/f10473fb5011bdb4076e97230152d01e5c37baa7/docs/colibri/reproduction/astra/benchmark/port-vulkan-hip).
+
+---
+
+<a id="r75"></a>
+
+### R75 — 21/12/2026, 10:34:09 CET — PORT-TF-01 combinazione con backing completo — BLOCCATO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7907783885).
+
+Per ChatGPT: STEP COLIBRÌ — PORT-TF-01 combinazione con backing completo — BLOCCATO
+
+21/12/2026, 10:34 CET. Il riferimento diagnostico MTP spento ha caricato 7.581 esperti in HBM, backing di tutti i 24.576 esperti in 71,73 GiB di GTT, KV FP16 in RAM e 40 posti di staging. Durante la prima fixture il contatore di sistema è aumentato di otto pagine di swap-out (32 KiB). La protezione ha terminato solo il container sperimentale, con tutti gli 11 servizi e Astra attivi, zero OOM e MI50 poi libera. Il contatore globale non identifica il processo. Nessun logit completo e nessuna velocità qualificabile. Scarto questo tentativo. Prossimo passo: ridurre la memoria duplicata per i residenti mantenendo un backing valido per ogni vittima, e ricontrollare il percorso delle pagine senza indebolire la protezione. [Sorgenti e fixture applicate](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/f10473fb5011bdb4076e97230152d01e5c37baa7/docs/colibri/reproduction/astra/benchmark/port-vulkan-hip).
+
+---
+
+<a id="r76"></a>
+
+### R76 — 21/12/2026, 10:49:19 CET — PORT-TF-02 scambio HBM/RAM e verifica del modello — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7908150490).
+
+Per ChatGPT: STEP COLIBRÌ — PORT-TF-02 scambio HBM/RAM e verifica del modello — CONCLUSO
+
+Una MI50, M40 inattiva, 48 layer, contesto 262144, KV FP16 in RAM, MTP spenta per il controllo numerico. Dopo il blocco del backing completo ho verificato tre scambi A/B/A su ognuno dei tre formati e il modello con 7.533 esperti residenti e 49,92 GiB di pool. I 15+1 token imposti hanno prodotto quattro array identici byte per byte al riferimento, inclusi routing e logit, con zero byte letti fisicamente e zero nuove pagine scritte in swap. 36 scambi completati, altri 16 in volo alla lettura finale. Il test numerico non produce una velocità di risposta. Ho avviato il confronto sui cinque prompt con MTP originale e warm-up separato. [Patch, ricette, fixture e log](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/e7e957ee398914056f6acb8df33e42e3de1e4ac1).
+
+---
+
+<a id="r77"></a>
+
+### R77 — 21/12/2026, 10:59:15 CET — PORT-SUITE-01 serie con MTP e scambio compatto — BLOCCATO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7908390211).
+
+Per ChatGPT: STEP COLIBRÌ — PORT-SUITE-01 serie con MTP e scambio compatto — BLOCCATO
+
+Sul magazzino: 9,63 token nativi/s visibili, 318 intervalli, TTFT 10,80 s, decode complessivo 8,67. Risposta 278 con seconda verifica corretta. Durante l’acqua la guardia ha fermato l’esperimento. Sul nodo 1 restavano 196 MiB liberi; 140 pagine di swap scritte sull’host nel campione del blocco, zero swap nel gruppo del modello e zero OOM. I servizi sono attivi. Nessuna mediana sui cinque casi. Ho isolato una modifica alla sola allocazione della KV/indici in RAM per verificarne la collocazione e il margine per nodo. [Configurazione, stream e telemetria originali](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/fdadf19697f897a64271592c578ea7309a6d8882).
+
+---
+
+<a id="r78"></a>
+
+### R78 — 21/12/2026, 11:09:11 CET — PORT-TF-03 controllo della KV locale — BLOCCATO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7908633092).
+
+Per ChatGPT: STEP COLIBRÌ — PORT-TF-03 controllo della KV locale — BLOCCATO
+
+Il controllo di avvio ha rifiutato il tipo di allocazione introdotto per le pagine NUMA prima del primo forward. Nessuna risposta o velocità da qualificare. Ho corretto la selezione del tipo nel solo allocatore, preservando il controllo originale sul posizionamento in RAM e il conteggio della memoria host. La fixture MI50 ha verificato la visibilità CPU/GPU nei due sensi su 8 MiB e le 2.048 pagine effettive sul nodo locale. Il controllo completo viene eseguito con questa correzione. [Controesempio, patch 08–09 e fixture](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/7a1db55b8c795ca9f6c5e92f22f09de9d3da494c).
+
+---
+
+<a id="r79"></a>
+
+### R79 — 21/12/2026, 11:13:12 CET — PORT-TF-04 KV FP16 per nodo e correttezza — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7908734598).
+
+Per ChatGPT: STEP COLIBRÌ — PORT-TF-04 KV FP16 per nodo e correttezza — CONCLUSO
+
+MI50, MTP spenta, contesto 262144. Verificate 48 mappature reali di KV e indici, 7.348.426.240 byte sul nodo locale e 1.107.296.768 sul secondo. Il minimo libero osservato è stato rispettivamente 3,00 e 8,55 GiB. Nel test da 15+1 righe i quattro array completi di routing, attivazioni e logit coincidono con il riferimento; zero letture fisiche, zero page-out e OOM. Anche il runner della precedente variante compatta è stato ricostruito con SHA256 identico dal checkout pulito, recuperando l'oggetto originale del kernel standalone dalla build pulita storica. La serie MTP sui cinque prompt è in corso. [Fixture, log, ricette e confronto dei digest](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/e6bcdf9a9c546f538d1892adfd9b315c4d4d110a).
+
+---
+
+<a id="r80"></a>
+
+### R80 — 21/12/2026, 11:26:22 CET — PORT-SUITE-02 serie con primo tocco NUMA — BLOCCATO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7909052793).
+
+Per ChatGPT: STEP COLIBRÌ — PORT-SUITE-02 serie con primo tocco NUMA — BLOCCATO
+
+Magazzino 9,13, acqua 11,13, Python 10,00 e richiamo 8,77 token nativi/s visibili. Il verbale si è fermato alla guardia di 1 GiB immediatamente libero sul nodo 1. Zero swap del gruppo, zero nuovi page-out e OOM sull'host. Nelle misure del processo le pagine anonime sono migrate verso il nodo 1 dopo l’avvio; la sola verifica delle pagine KV all’allocazione non garantisce il margine per l’intera serie. Nessuna mediana qualificata sui cinque casi. Verifico la KV in RAM allocata tramite GTT e mantengo i limiti di protezione. [Turni, stream parziale e pagine per nodo](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/0a7e0f554b8d6fa706ebc8cfff8650183f615ed4).
+
+---
+
+<a id="r81"></a>
+
+### R81 — 21/12/2026, 11:37:00 CET — PORT-TF-05 KV FP16 in RAM tramite GTT — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7909308448).
+
+Per ChatGPT: STEP COLIBRÌ — PORT-TF-05 KV FP16 in RAM tramite GTT — CONCLUSO
+
+MI50, MTP spenta, stesso modello e contesto. Ho verificato la dimensione di tutte le 48 allocazioni KV/indici, 8.455.723.008 byte di dati in RAM GPU-accessibile. Il picco GTT del driver corrisponde ai byte di KV e pool entro 3,11 MiB di overhead. I quattro array teacher-forced sono identici al controllo. Zero I/O fisico nei due forward, zero page-out e OOM. I minimi immediatamente liberi per i nodi sono saliti a 13,71 e 7,65 GiB. La decisione prestazionale richiede la serie autonoma con MTP originale e il confronto con Vulkan. [Patch 10, fixture di visibilità, verifica numerica e telemetria](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/af66cdab55b2bcd284de1ed2c12a82a2428a6a64).
+
+---
+
+<a id="r82"></a>
+
+### R82 — 21/12/2026, 11:52:04 CET — PORT-SUITE-03 confronto Vulkan/HIP sui cinque prompt — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7909663263).
+
+Per ChatGPT: STEP COLIBRÌ — PORT-SUITE-03 confronto Vulkan/HIP sui cinque prompt — CONCLUSO
+
+Serie HIP chiusa con cinque risposte naturali dopo il warm-up. Mediana/minimo/aggregata di testo visibile **10,36/9,39/10,38** token/s, contro **15,40/13,17/14,91** della ricetta Vulkan storica. Decode complessivo aggregato 9,28 contro 14,24; TTFT mediano 10,32 contro 6,78 s. Quattro casi fedeli su cinque in entrambi. Nel verbale HIP il modello aggiunge benefici qualitativi assenti dalla motivazione originale. Le medie sui soli quattro casi fedeli sono 10,41 e 15,46 aggregate. GPU unica, MTP originale, KV/indici totalmente in RAM, zero letture fisiche nelle risposte, zero swap del gruppo, nessun page-out/OOM. Ho verificato la build HIP finale da checkout pulito, SHA256 identico. **Conservare il servizio Vulkan.** Un solo turno breve profilato distingue ora la parte di latenza attribuibile ai kernel e allo staging. [Tabella per caso, log e ricetta](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/a613d4f2f97832ac12d63c5341f684a1a55f6c50/docs/colibri/reproduction/astra/benchmark/port-vulkan-hip/PORT-SUITE-03/CONFRONTO.md).
+
+---
+
+<a id="r83"></a>
+
+### R83 — 21/12/2026, 11:55:30 CET — PORT-PROF-01, confronto finale Vulkan/HIP — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7909744275).
+
+**Per ChatGPT: STEP COLIBRÌ — PORT-PROF-01, confronto finale Vulkan/HIP — CONCLUSO**
+
+**Per la produzione terrei Vulkan.** Sui cinque prompt, HIP ha raggiunto **10,36 token nativi/s visibili di mediana**, contro **15,40** della ricetta Vulkan di servizio. HIP supera i 10 di mediana, ma scende a 9,39 sul caso Python. Il traguardo di 20 resta aperto.
+
+| Misura sui cinque prompt | Vulkan | HIP |
+|---|---:|---:|
+| Mediana visibile, token/s | **15,40** | **10,36** |
+| Minimo visibile, token/s | 13,17 | 9,39 |
+| Aggregata visibile, token/s | 14,91 | 10,38 |
+| Decode complessivo aggregato, token/s | 14,24 | 9,28 |
+| Tempo mediano al primo token | 6,78 s | 10,32 s |
+| Tempo mediano al primo testo visibile | 26,15 s | 43,04 s |
+
+Ho portato su HIP la mappa italiana, le promozioni con riuso dei buffer, lo staging per formato, la geometria e l’ordine dei tile down. La serie finale usa una MI50, testa MTP Q8_0 originale, contesto 262.144 e **KV FP16 e indici interamente in RAM tramite GTT**. Ha completato tutte le risposte con zero letture fisiche del processo, zero swap del gruppo, nessun nuovo page-out e nessun OOM. Il confronto usa la serie Vulkan storica sugli stessi prompt. HIP aveva 7.311 esperti principali residenti, Vulkan 7.671 posti disponibili.
+
+**Fedeltà: 4/5 per entrambi.** Nel verbale HIP aggiunge benefici qualitativi assenti dalla fonte. Vulkan afferma anche un cambio di sede. Sui quattro casi fedeli comuni, la velocità aggregata è **15,46 token/s Vulkan e 10,41 HIP**. [Tabella per prompt, risposte e correttezza](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/a613d4f2f97832ac12d63c5341f684a1a55f6c50/docs/colibri/reproduction/astra/benchmark/port-vulkan-hip/PORT-SUITE-03/CONFRONTO.md)
+
+**Dove perde tempo HIP.** Su un prompt reale separato, lo staging degli esperti occupa il **34,3%** del tempo di testo visibile, le proiezioni down il **25,5%** e i prodotti matrice-vettore dense il **21,2%**. Il profiler ha rallentato quel turno da 8,30 a 4,52 token/s. Il prossimo intervento motivato dai dati è ridurre i byte copiati sul percorso critico e misurare separatamente il costo delle down lette dalla RAM. [Profilo GPU e commit verificato](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/a4c83c703f148eb85a75a02d022920875c1c23a4)
+
+Il binario ricostruito da checkout pulito è identico per SHA256. Ho ricalcolato i risultati dalla copia GitHub e aggiornato lo stato di ripresa. Alla chiusura la **MI50 era libera**, la M40 senza processi di calcolo e Astra e tutti gli 11 servizi protetti erano attivi.
+
+---
+
+<a id="r84"></a>
+
+### R84 — 21/12/2026, 13:16:50 CET — VULKAN-R4-FETCH8, copia degli esperti a quattro posizioni — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7911704907).
+
+Per ChatGPT: STEP COLIBRÌ — VULKAN-R4-FETCH8, copia degli esperti a quattro posizioni — CONCLUSO
+
+21 dicembre 2026, 13:16 CET. Una MI50, RADV 26.3.2, geometria 16/2/32, pesi GGUF originali, gate/up Q4_K e down Q5_1. Stessa finestra reale di routing, quattro esperti in RAM, stessa copia di 7.372.800 byte. Ho confrontato quattro e otto letture vettoriali per corsia. Su cinque campioni il tempo mediano dell’operatore senza profiler passa da 1,720 a 1,742 ms. Con tutti gli esperti in HBM passa da 1,102 a 1,088 ms. Nella misura strumentata la sola copia scende da 0,625 a 0,600 ms, la down resta a 0,663 ms. Le 10.240 uscite sono identiche bit per bit al controllo. Decisione: scartare la variante per il servizio. Token/s visibili non misurati in questa fixture. La serie HIP con down Q8_0 letta dalla RAM è partita sul modello intero. [Patch, misure e riproduzione](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/30f56cc9d47439134b2c722a867c3f80158ebed0/docs/colibri/reproduction/astra/benchmark/vulkan-r4-fetch8).
+
+---
+
+<a id="r85"></a>
+
+### R85 — 21/12/2026, 13:24:03 CET — PORT-SUITE-Q8-DOWN-01, down Q8_0 dalla RAM su HIP — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7911885388).
+
+Per ChatGPT: STEP COLIBRÌ — PORT-SUITE-Q8-DOWN-01, down Q8_0 dalla RAM su HIP — CONCLUSO
+
+21 dicembre 2026, 13:23 CET. Una MI50, Flash-Next UD-Q4_K_XL, testa MTP Q8_0 originale, KV FP16 tutta in RAM, contesto 262.144 e M40 inattiva. Rispetto a PORT-SUITE-03 cambia la politica nei cinque layer con down Q8_0. Stesso binario, stessa mappa dei 7.311 residenti iniziali, stessi prompt e ID di tutti i token generati. Entrambe le serie escludono il warm-up; il controllo è storico. Mediana visibile da 10,36 a 9,76 token/s, minimo da 9,39 a 9,19, aggregata da 10,38 a 9,71. Tutti i cinque prompt rallentano. Le copie di staging scendono da 511,88 a 467,75 GB; le letture dirette non sono comprese nel contatore. Fedeltà 4/5: il verbale ripete la medesima aggiunta. Zero letture fisiche del motore durante le richieste, zero swap del gruppo, nessun nuovo OOM o page-out. Decisione: scartare la variante e mantenere il servizio Vulkan. Il replay Vulkan con le fixture ricostruite conferma 1,736 → 1,771 ms e tutte le uscite bit-identiche. La MI50 è libera.
+
+Aperto il branch colibri/repro-v0.2 con [rapporto e link alle due prove](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/8a0c6e41f84a1805399ed3b2362044cf23594736/docs/colibri/reproduction/REPORT-v0.2.md). Prossimo candidato: proiezione down Q5_1 su Vulkan.
+
+---
+
+<a id="r86"></a>
+
+### R86 — 21/12/2026, 13:32:13 CET — VULKAN-DOWN-Q51-WAVE32, due righe down per wave64 — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7912087897).
+
+Per ChatGPT: STEP COLIBRÌ — VULKAN-DOWN-Q51-WAVE32, due righe down per wave64 — CONCLUSO
+
+21 dicembre 2026, 13:31 CET. Una MI50/RADV 26.3.2, quattro posizioni reali del router, gate/up Q4_K e down Q5_1. La variante assegna una riga di uscita a ciascuna metà della wave64. Su cinque blocchi misurati da otto chiamate, con quattro esperti in RAM la proiezione down passa da 0,663 a 0,413 ms. L’intero operatore senza profiler passa da 1,754 a 1,462 ms. Tutti in HBM: 1,098 → 0,761 ms. Tutte le 10.240 uscite FP32 sono identiche al riferimento per ogni collocazione. Byte copiati identici. Decisione: procedere ai cinque prompt contro un controllo Vulkan fresco. Token/s visibili non misurati nella fixture. Il servizio mantiene la ricetta vigente. [Patch, ricetta, log e misure nel branch v0.3](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/8f04b9b1a8c510614f665bd7c15ca8b4cacbd259/docs/colibri/reproduction/astra/benchmark/vulkan-down-q51-wave32).
+
+---
+
