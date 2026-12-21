@@ -1,0 +1,22 @@
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index 4cf015be77f61db47a8b8977e7e17b54cc08945b..065bd6027f4e809c6cd97f6b70b6d25061b91b2c 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -3267,6 +3267,7 @@ static int flash_stage_init(void);
+ static int flash_stage_mode(void) {
+     const char *value=getenv("COLI_FLASH_DECODE_STAGE");
+     if (value && !strcmp(value,"q8")) return 2;
++    if (value && !strcmp(value,"q8-reserve")) return 3; /* Match Q8 scratch without dispatch. */
+     return value && value[0]=='1' ? 1 : -1;
+ }
+ 
+@@ -3452,7 +3453,8 @@ static struct {
+ static int flash_stage_init(void) {
+     if(flash_stage.tried)return flash_stage.ready;
+     flash_stage.tried=1;
+-    const int q8=flash_stage_mode()==2;
++    const int mode=flash_stage_mode();
++    const int q8=(mode==2 || mode==3);
+     flash_stage.module=load_module(KC.core.spv_path,q8?"chain_flash_q8_stage.spv":"chain_flash_route_stage.spv");
+     if(flash_stage.module)flash_stage.plan=make_pipe(flash_stage.module,NULL);
+     const size_t bytes=(size_t)40*(q8?3993600:3072000);

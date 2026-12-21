@@ -1,0 +1,179 @@
+diff --git a/c/qwen38.c b/c/qwen38.c
+index b4ec117cfcb9c39d7a4891d0360321ed7ca10e4f..7faa406aff6e6da13e85f200dc062ef0f71ec49a 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -3354,6 +3354,11 @@ static int serve_one_turn(Model *m, ServeReq *q){
+     Q38Timers timers_before=clk.timers;
+ #ifdef COLI_VULKAN
+     const int measure_decode = getenv("Q38_PROFILE_DECODE") != NULL && vkc_ready();
++    int close_id=-1, closed_at=0, capture_start=0, capturing=0;
++    const int measure_visible=getenv("Q38_PROFILE_VISIBLE")!=NULL && vkc_ready();
++    if(measure_visible && try_special("</think>",0,8,&close_id)!=8){
++        fprintf(stderr,"[LAB visible] reasoning delimiter unavailable\n"); exit(2);
++    }
+ #endif
+     int gen=0, limited=1, cancelled=0, stopped=0, input_eof=0;
+     int eos_ids[4];int n_eos=serve_eos_ids(eos_ids,4,m->c.eos_id,m->c.vocab);
+@@ -3412,6 +3417,19 @@ static int serve_one_turn(Model *m, ServeReq *q){
+          * would only run a decode pass that prefill repeats. */
+         if(s == q->max_tok - 1) break;
+ #ifdef COLI_VULKAN
++        if(measure_visible){
++            if(!closed_at && tk==close_id) closed_at=gen;
++            else if(closed_at && gen==closed_at+1){
++                capturing=vkc_prof_begin_visible();
++                if(!capturing){fprintf(stderr,"[LAB visible] GPU timestamps unavailable\n"); exit(2);}
++                capture_start=gen;
++                fprintf(stderr,"[LAB visible] begin request=%s native=%d t=%.9f\n",q->id,gen,now_s());
++            } else if(capturing && gen-capture_start==48){
++                vkc_prof_end_visible();
++                fprintf(stderr,"[LAB visible] end request=%s native=%d t=%.9f tail=0\n",q->id,gen,now_s());
++                capturing=0;
++            }
++        }
+         if (measure_decode && gen==33) vkc_prof_end_decode(32);
+ #endif
+         if(m->draft_vocab)draft_vocab_count_token(m->draft_vocab,tk);
+@@ -3443,6 +3461,10 @@ static int serve_one_turn(Model *m, ServeReq *q){
+     q38_vision_detach(m);
+     free(lo); free(ids);
+ #ifdef COLI_VULKAN
++    if(capturing){
++        vkc_prof_end_visible();
++        fprintf(stderr,"[LAB visible] end request=%s native=%d t=%.9f tail=1\n",q->id,gen,now_s());
++    }
+     if (measure_decode && gen < 33) vkc_prof_end_decode(gen > 0 ? gen - 1 : 0);
+ #endif
+     if(cancelled) {
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index ee571e96e13cc4813c2b3507687487cd9344c974..d8ba53070f2313910eae99a0573d383af315c0a6 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -60,16 +60,16 @@ static const char *const pipe_file[P_NPIPE] = {
+ #define VKC_STAGE0 (((size_t)16 << 20) / VKC_FRAMES)   /* a frame's first staging buffer: 16 MiB over the frames, as when they were 4 of 4 MiB */
+ #define VKC_BIND 8
+ #define VKC_TRACK 64
+-#define VKC_PROF_Q 512
++#define VKC_PROF_Q 8192 /* Count any overflow of the diagnostic timestamp window. */
+ /* COLI_VK_CHAIN_PROF=1: device time per kind of op (timestamps after every op; ops
+  * that run side by side between two barriers share the time unevenly) */
+ enum { PK_GEMV8, PK_GEMV, PK_GEMM, PK_NORM, PK_ROPE, PK_ATTN, PK_DNCONV, PK_DNREC, PK_EW, PK_QSA, PK_PLE, PK_COPY,
+-       PK_MLA, PK_MLAW, PK_DSA, PK_KDA, PK_MHC, PK_ARES, PK_ROUTE, PK_MOE, PK_WAIT, PK_GU_Q5, PK_GU_OTHER, PK_DN_Q5, PK_DN_OTHER, PK_MOE_SUM, PK_N };
++       PK_MLA, PK_MLAW, PK_DSA, PK_KDA, PK_MHC, PK_ARES, PK_ROUTE, PK_MOE, PK_WAIT, PK_GU_Q5, PK_GU_OTHER, PK_DN_Q5, PK_DN_OTHER, PK_MOE_SUM, PK_STAGE_PLAN, PK_FETCH_Q51, PK_FETCH_Q8, PK_N };
+ static const char *const pk_name[PK_N] = {"GEMV int8", "GEMV other", "tiled GEMM", "norm", "rope", "attention",
+                                           "dn conv", "dn recurrence", "element-wise", "qsa", "ple", "copy",
+                                           "mla", "mla weights", "dsa", "kda", "mhc", "attnres", "route", "experts",
+                                           "waiting for the host", "expert gate-up layers down Q5_1", "expert gate-up other",
+-                                          "expert down Q5_1", "expert down other", "expert rank sum"};
++                                          "expert down Q5_1", "expert down other", "expert rank sum", "expert copy planning", "expert fetch Q5_1 layers", "expert fetch Q8 layers"};
+ /* the MLA, KDA, mHC and AttnRes pipelines: optional (an engine without such layers
+  * needs none of them, and a missing one turns off only its own ops) */
+ enum { PM_MLA, PM_HGEMV, PM_DSA, PM_KDA, PM_MHC, PM_ARES, PM_ROUTE, PM_N };
+@@ -186,7 +186,7 @@ typedef struct {
+     /* hazard tracking since the last barrier */
+     VkBuffer wr[VKC_TRACK], rd[VKC_TRACK]; int nwr, nrd;
+     VkcStats st;
+-    int prof, kind; float ts_period; uint32_t ts_mask;
++    int prof, visible_prof, kind; unsigned prof_dropped, prof_read_errors; float ts_period; uint32_t ts_mask;
+     double prof_ms[PK_N]; unsigned long long prof_n[PK_N];
+     /* COLI_VK_CHAIN_PROF=2: the matmuls' time by (fmt, rows of x, O, I), the slots' keys */
+     int prof_shapes; uint64_t prof_key[64]; double prof_sh_ms[64]; unsigned long long prof_sh_n[64];
+@@ -865,6 +865,10 @@ int vkc_init(void) {
+                     .queryType = VK_QUERY_TYPE_TIMESTAMP, .queryCount = VKC_PROF_Q};
+                 if (vkCreateQueryPool(KC.dev, &qi, NULL, &KC.fr[i].qp) != VK_SUCCESS) KC.prof = 0;
+             }
++            if (getenv("Q38_PROFILE_VISIBLE")) {
++                KC.visible_prof = KC.prof;
++                KC.prof = 0;
++            }
+         }
+     }
+     {   /* the frame governor's two timestamps a frame (frame_gov) */
+@@ -1014,6 +1018,7 @@ static int frame_wait(VkcFrame *f) {
+                 KC.prof_ms[f->kind[i]] += (double)d * KC.ts_period / 1e6; KC.prof_n[f->kind[i]]++;
+                 if (f->shape[i]) { KC.prof_sh_ms[f->shape[i] - 1] += (double)d * KC.ts_period / 1e6; KC.prof_sh_n[f->shape[i] - 1]++; }
+             }
++        else KC.prof_read_errors++;
+         f->nq = 0;
+     }
+     frame_reclaim(f);
+@@ -1021,7 +1026,8 @@ static int frame_wait(VkcFrame *f) {
+ }
+ static uint64_t g_prof_shape;   /* the matmul being recorded: (fmt, S, O, I), 0 outside one */
+ static void prof_mark(VkcFrame *f, int kind) {
+-    if (!KC.prof || !f->qp || f->nq >= VKC_PROF_Q) return;
++    if (!KC.prof) return;
++    if (!f->qp || f->nq >= VKC_PROF_Q) { KC.prof_dropped++; return; }
+     vkCmdWriteTimestamp(f->cmd, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, f->qp, (uint32_t)f->nq);
+     uint32_t slot = 0;
+     if (KC.prof == 2 && g_prof_shape) {
+@@ -1390,7 +1396,7 @@ int vkc_barrier(void) {
+ }
+ /* chain_fetch.comp: a workgroup per slice of a region, the regions along y */
+ #define VKC_FETCH_SLICE 65536   /* words a workgroup: 256 KiB */
+-int vkc_fetch(VkcBuf *reg, int first, int n, uint32_t max_words, VkcBuf *dst) {
++static int fetch_with_kind(VkcBuf *reg, int first, int n, uint32_t max_words, VkcBuf *dst, int kind) {
+     if (!vkc_ready() || !KC.core.bda || !reg || !dst || first < 0 || n < 0) return 0;
+     if (!n) return 1;
+     if ((size_t)(first + n) * 16 > reg->bytes) return 0;
+@@ -1399,12 +1405,15 @@ int vkc_fetch(VkcBuf *reg, int first, int n, uint32_t max_words, VkcBuf *dst) {
+         if ((KC.mod_fetch = load_module(KC.core.spv_path, "chain_fetch.spv"))) KC.fetch = make_pipe(KC.mod_fetch, NULL);
+     }
+     if (!KC.fetch) return 0;
+-    KC.kind = PK_COPY;
++    KC.kind = kind;
+     VkcBind bd[2] = {B(reg, 0), B(dst, 1)};
+     struct { int first, n, slice; } pc = {first, n, VKC_FETCH_SLICE};
+     uint32_t gx = (max_words + VKC_FETCH_SLICE - 1) / VKC_FETCH_SLICE;
+     return record(KC.fetch, bd, 2, &pc, sizeof pc, gx ? gx : 1, (uint32_t)n, 1);
+ }
++int vkc_fetch(VkcBuf *reg, int first, int n, uint32_t max_words, VkcBuf *dst) {
++    return fetch_with_kind(reg, first, n, max_words, dst, PK_COPY);
++}
+ int vkc_copy(VkcBuf *dst, size_t doff, VkcBuf *src, size_t soff, size_t n) {
+     return copy_bytes(dst, doff * 4, src, soff * 4, n * 4);
+ }
+@@ -3479,8 +3488,9 @@ static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p) {
+         (uint32_t)(flash_stage.address>>32),gate_words,down_words};
+     const size_t pc_bytes=extended?sizeof pc:sizeof pc - 2*sizeof(uint32_t);
+     VkcBind binds[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1)};
++    KC.kind=PK_STAGE_PLAN;
+     if(!vkc_barrier() || !record(flash_stage.plan,binds,4,&pc,pc_bytes,pc.pairs,1,1) ||
+-       !vkc_fetch(flash_stage.regions,0,pc.pairs*3,down_words,flash_stage.arena) || !vkc_barrier())return 0;
++       !fetch_with_kind(flash_stage.regions,0,pc.pairs*3,down_words,flash_stage.arena,p->dfmt==107?PK_FETCH_Q51:PK_FETCH_Q8) || !vkc_barrier())return 0;
+     if (!flash_stage.dispatches)
+         fprintf(stderr,"[VK] Flash routed staging: first dispatch, rows=%d E=%d K=%d\n",p->S,p->E,p->K);
+     flash_stage.dispatches++;
+@@ -4574,6 +4584,19 @@ void vkc_layer_free(ColiVkTensor **const *t, int nt, VkcBuf **const *b, int nb)
+     for (int i = 0; i < nb; i++) if (b[i] && *b[i]) { vkc_free(*b[i]); *b[i] = NULL; }
+ }
+ 
++int vkc_prof_begin_visible(void) {
++    if (!KC.visible_prof || !vkc_finish()) return 0;
++    KC.prof = KC.visible_prof;
++    KC.prof_dropped = KC.prof_read_errors = 0;
++    vkc_prof_begin_decode();
++    return 1;
++}
++void vkc_prof_end_visible(void) {
++    if (!KC.prof || !vkc_finish()) return;
++    fprintf(stderr, "[LAB visible] dropped=%u read_errors=%u\n", KC.prof_dropped, KC.prof_read_errors);
++    vkc_prof_print();
++    KC.prof = 0;
++}
+ void vkc_prof_begin_decode(void) {
+     if (!KC.prof || !vkc_finish()) return;
+     memset(KC.prof_ms, 0, sizeof KC.prof_ms);
+diff --git a/c/vk_chain.h b/c/vk_chain.h
+index 743f84500243151c2ce9cc93faac1b2aa756e931..5be378b4569c62b60f61b9309b4bcbc1ef4e5a62 100644
+--- a/c/vk_chain.h
++++ b/c/vk_chain.h
+@@ -981,6 +981,8 @@ int  vkc_chain_retry(const char *engine);
+ void vkc_restart_if_lost(const char *engine);
+ /* COLI_VK_CHAIN_PROF=1: one stderr line of device time per kind of op */
+ void vkc_prof_print(void);
++int vkc_prof_begin_visible(void);
++void vkc_prof_end_visible(void);
+ void vkc_prof_begin_decode(void);
+ void vkc_prof_end_decode(int forwards);
+ 

@@ -1,0 +1,40 @@
+diff --git a/c/backend_cuda.cu b/c/backend_cuda.cu
+index 3e9bca8e38b7c74c71612d493e954118f22af3eb..783f26315cf9ea1f7d365ac9e2218b68474a4b2d 100644
+--- a/c/backend_cuda.cu
++++ b/c/backend_cuda.cu
+@@ -6902,7 +6902,16 @@ __device__ static inline float q38_float_step(const bd_u32 *row,int q,const floa
+ static bool q38_float_moe(const CcMoe *p) {
+ #if defined(__HIP__) || defined(__HIP_PLATFORM_AMD__)
+     static const bool enabled=[] {const char *v=getenv("COLI_LAB_Q38_FP_ACT");return v && !strcmp(v,"1");}();
+-    return enabled && p->fmt==112 && p->fmt_d==107 && p->D==2560 && p->I==640;
++    if (!enabled || p->D != 2560 || p->I != 640) return false;
++    if (p->fmt == 112 && p->fmt_d == 107) return true;
++    // The full-prompt Vulkan GEMM reads unrounded inputs for these five main-model
++    // layers; decode-sized calls and the all-Q8 MTP head retain their own paths.
++    static const bool float_prompt = [] {
++        const char *value = getenv("COLI_LAB_Q38_PREFILL_Q8_FLOAT");
++        return value && !strcmp(value, "1");
++    }();
++    return float_prompt && p->S > CC_MOE_FRAME_ROWS && p->fmt_d == 108 &&
++           (p->fmt == 112 || p->fmt == 113);
+ #else
+     (void)p;return false;
+ #endif
+@@ -7050,9 +7059,14 @@ static int moe_bd_launch(DeviceContext *ctx, const CcExpert *tab, const float *x
+         coli_launch(bd_stage_k, dim3(48u, (unsigned)sn), 256, 0, st, tab, ids, *p, ctx->moe_stage, sslot, ctx->moe_stage_n, gub, dnb);
+     }
+     if(q38_float_moe(p)) {
+-        return moe_bd_gu_launch<12,true>(tab,x,ids,hid,p,btab,ctx->smem_optin,stg,sslot,st)
+-            && moe_bd_dn_launch<7,true>(tab,ids,hid,p,btab,ctx->smem_optin,stg,sslot,st)
+-            && cuda_ok(cudaGetLastError(),"chain moe float input");
++        const bool gate_up = tg == 12
++            ? moe_bd_gu_launch<12,true>(tab,x,ids,hid,p,btab,ctx->smem_optin,stg,sslot,st)
++            : moe_bd_gu_launch<13,true>(tab,x,ids,hid,p,btab,ctx->smem_optin,stg,sslot,st);
++        if (!gate_up) return 0;
++        const bool down = td == 7
++            ? moe_bd_dn_launch<7,true>(tab,ids,hid,p,btab,ctx->smem_optin,stg,sslot,st)
++            : moe_bd_dn_launch<8,true>(tab,ids,hid,p,btab,ctx->smem_optin,stg,sslot,st);
++        return down && cuda_ok(cudaGetLastError(),"chain moe float input");
+     }
+     switch (tg) {
+ #define BD_GU_CASE(t) case t: ok = moe_bd_gu_launch<t>(tab, x, ids, hid, p, btab, ctx->smem_optin, stg, sslot, st); break;

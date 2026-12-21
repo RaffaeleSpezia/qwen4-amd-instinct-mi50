@@ -1,0 +1,18 @@
+{
+  "model": "qwen3.8-flash-next-colibri",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Scrivi in italiano una funzione Python chiamata primo_unico che restituisca il primo carattere che compare una sola volta in una stringa, oppure None. Spiega perché funziona e mostra cosa restituisce con 'pepeo'."
+    }
+  ],
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "seed": 42,
+  "reasoning_effort": "high",
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "context_compaction": "off"
+}

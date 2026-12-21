@@ -1,0 +1,32 @@
+diff --git a/c/vk_tier.c b/c/vk_tier.c
+index 5fa3343ee469ac3909e392828524db2fb2061065..41ded6079e5cb787b33728bfa4a6331bf2a18ad9 100644
+--- a/c/vk_tier.c
++++ b/c/vk_tier.c
+@@ -247,7 +247,17 @@ static struct {
+     unsigned long long pc_experts; double pc_bytes;
+     int lost;                     /* the device stopped answering (issue): vkt_lost */
+  } T;
++#ifdef COLI_CU_TIER_EMBED
++/* The shared HIP tier records host monotonic intervals. Its backend has no Vulkan timestamp queries. */
++#define qflow_on cut_qflow_on
++#define flow_begin cut_flow_begin
++#define flow_dump cut_flow_dump
++#define flow_copy_id cut_flow_copy_id
++#define flow_emit cut_flow_emit
++#include "q38_flow.inc"
++#else
+ #include "q38_flow.h"
++#endif
+ static void af_tier_lock(void){
+     uint64_t ts=flow_on()?flow_ns():0;
+     pthread_mutex_lock(&T.mx);
+@@ -3782,6 +3792,9 @@ size_t vkt_take_back(size_t bytes) {
+ }
+ 
+ int vkt_init(const VktConfig *cfg, uint32_t *const *heat) {
++#ifdef COLI_CU_TIER_EMBED
++    flow_begin();
++#endif
+     if (T.on || !cfg) return 0;
+     if (!vkt_wanted()) return 0;
+     if (!coli_vk_available()) return 0;

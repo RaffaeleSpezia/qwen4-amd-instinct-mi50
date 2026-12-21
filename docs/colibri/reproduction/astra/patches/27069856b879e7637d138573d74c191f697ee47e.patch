@@ -1,0 +1,37 @@
+diff --git a/c/qwen38_cuda_chain.h b/c/qwen38_cuda_chain.h
+index 0df828ff2dad0fc132adafc1d4e49eca1840e7af..d26a0563441d2c73beead8830350dedb4c207e71 100644
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -2014,9 +2014,16 @@ static void q38cc_pool_init(Model *m) {
+     /* every expert, where RAM holds them (the CPU then computes none: no RAM cache to come) and
+      * the chain may take the arena: an eviction then copies nothing back */
+     int full = 0;
++    /* In the opt-in resident-only lab, memory that the driver gives back during
++     * warm-up was invisible at the first estimate. Recheck each real allocation
++     * and retain room for the entire native context and the lab's service reserve. */
++    const char *recheck = getenv("COLI_LAB_POOL_RECHECK");
++    const char *resident = getenv("Q38_RESIDENT_EXPERTS");
++    int rolling = recheck && !strcmp(recheck,"1") && resident && !strcmp(resident,"1") &&
++                  !(gbs && *gbs) && q38cc_promote_rate() > 0;
+     {   void *ab; size_t as, au, ad; int an; QtChainArena xa;
+         if (!(gbs && *gbs) && q38cc_promote_rate() > 0 && left + on_card == all &&
+-            avail_b - floor_b - later >= all_b && (qt_chain_arena(&ab, &as, &au, &ad, &an) || qt_chain_arena_exact(&xa))) { full = 1; fit = all; }
++            (rolling || avail_b - floor_b - later >= all_b) && (qt_chain_arena(&ab, &as, &au, &ad, &an) || qt_chain_arena_exact(&xa))) { full = 1; fit = all; }
+     }
+     if (per < 1 || fit < 1) {
+         fprintf(stderr, "[chain] qwen38: no RAM for a host pool (%.1f GiB free less 4 GiB, the RAM cache's %.1f GiB to come "
+@@ -2067,6 +2074,14 @@ static void q38cc_pool_init(Model *m) {
+     int got = 0;
+     for (; got < nb; got++) {
+         size_t bytes = lst ? bsz[got] : (size_t)(fit - (long long)got * per < per ? fit - (long long)got * per : per) * stride;
++        if (rolling && full) {
++            double available = compat_mem_available_gb() * 1e9;
++            if (available - later - 8.0 * GiB < (double)bytes) {
++                fprintf(stderr, "[audit] resident pool cannot safely fit block %d/%d: %.2f GiB available, %.2f GiB reserved for native state and services\n",
++                        got + 1, nb, available / GiB, later / GiB + 8.0);
++                exit(1);
++            }
++        }
+         if (!(ch->pool_buf[got] = cc_buf(bytes, CC_DOWN)) || !cc_dev_addr(ch->pool_buf[got])) { cc_free(ch->pool_buf[got]); ch->pool_buf[got] = NULL; break; }
+     }
+     if (lst) { long long k = 0; while (k < fit && pbi[k] < got) k++; fit = k; }   /* the places in the blocks it got */

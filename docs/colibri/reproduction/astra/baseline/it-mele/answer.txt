@@ -1,0 +1,7 @@
+
+
+Alla fine hai **32 mele**.
+
+Calcolo:
+
+**40 − 5 − 12 + 9 = 32**

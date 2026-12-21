@@ -1,0 +1,167 @@
+diff --git a/c/cuda_chain.cu b/c/cuda_chain.cu
+index 08d6aca50f6a6ea99430a8ef1df82bc87fe049e7..dc1662c12936cbf9f79bd66a41dbd0e6434fb256 100644
+--- a/c/cuda_chain.cu
++++ b/c/cuda_chain.cu
+@@ -64,7 +64,14 @@ extern "C" void coli_cuda_set_qwen36_mask(int device, unsigned mask);
+ extern "C" void coli_cuda_set_l2_fetch(int device, int enabled);
+ extern "C" int coli_cuda_qwen36_gemm_seq_async(ColiCudaTensor *, float *, const float *, int, void *, uint64_t);
+ 
+-struct CcBuf { int kind, dev; size_t bytes; float *d; void *h; unsigned long long down_seq; };
++struct CcBuf { int kind, dev; size_t bytes; float *d; void *h; unsigned long long down_seq;
++#if defined(COLI_HIP_GFX906_KVH) && defined(__linux__)
++    void *lab_base; size_t lab_length;
++#endif
++};
++#if defined(COLI_HIP_GFX906_KVH) && defined(__linux__)
++#include "hip_lab_pool.h"
++#endif
+ 
+ namespace {
+ #define CC_UP_MARKS 1024   /* host_up's marks in flight (three a promoted expert) */
+@@ -3652,11 +3659,22 @@ static int cc_device_now(void) { return g_cur >= 0 ? g_cc[g_cur].device : -1; }
+ /* ---- buffers ---------------------------------------------------------------------- */
+ static CcBuf *cc_buf(size_t bytes, int kind) {
+     CcCtx *c = live();
++    bool labelled=false;
++#if defined(COLI_HIP_GFX906_KVH) && defined(__linux__)
++    labelled=kind==CC_LAB_FIRST_TOUCH;
++    if(labelled)kind=CC_DOWN;
++#endif
+     if (!c || kind < 0 || kind > 2) return nullptr;
+     if (!bytes) bytes = 4;
+     CcBuf *b = (CcBuf *)std::calloc(1, sizeof *b);
+     if (!b) return nullptr;
+     b->kind = kind; b->dev = c->device; b->bytes = bytes;
++#if defined(COLI_HIP_GFX906_KVH) && defined(__linux__)
++    if(labelled) {
++        if(lab_pool_pages(b))return b;
++        std::free(b);return nullptr;
++    }
++#endif
+     if (kind == CC_DEV) {
+         /* zeroed on the chain's stream: a cudaMemset runs on the legacy default stream, which
+          * a non-blocking stream does not wait for, and landed after a first write now and then */
+@@ -3705,6 +3723,12 @@ static void cc_free(CcBuf *b) {
+         if (!c->lost) cudaStreamSynchronize(c->stream);   /* the frames that may read it */
+         if (!c->lost && c->cs_ok) cudaStreamSynchronize(c->cs);   /* and the copies that may write it */
+         if (b->kind == CC_DEV) { cudaFree(b->d); g_st.dev_bytes -= b->bytes; }
++#if defined(COLI_HIP_GFX906_KVH) && defined(__linux__)
++        else if(b->lab_base){
++            if(hipHostUnregister(b->h)==hipSuccess)munmap(b->lab_base,b->lab_length);
++            else std::fprintf(stderr,"[host-pool] could not unregister pool block\n");
++        }
++#endif
+         else cudaFreeHost(b->h);
+     }
+     (void)cudaGetLastError();
+diff --git a/c/cuda_chain.h b/c/cuda_chain.h
+index 9713b0c241f1bf62f07aa9fd6dee25c1d5513487..7d1e41baf7e3c1542d135265b56b56605dcaf6f1 100644
+--- a/c/cuda_chain.h
++++ b/c/cuda_chain.h
+@@ -58,6 +58,7 @@ typedef struct CcBuf CcBuf;
+ #define CC_DEV  0
+ #define CC_UP   1
+ #define CC_DOWN 2
++#define CC_LAB_FIRST_TOUCH 3
+ 
+ /* chain_norm.comp */
+ typedef struct { int nseg, D, per_row, x_off, x_row, x_seg, y_off, y_row, y_seg, w_off, w_mod, flags; float eps, post; } CcNorm;
+diff --git a/c/hip_lab_pool.h b/c/hip_lab_pool.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..c11bcd113ed5674010731b64086e21b6dc04e6e7
+--- /dev/null
++++ b/c/hip_lab_pool.h
+@@ -0,0 +1,72 @@
++/* Private laboratory allocator. Include after CcBuf, only in the Linux HIP host build. */
++#include <sched.h>
++#include <sys/mman.h>
++#include <unistd.h>
++
++static long lab_free_kib(int node) {
++    char path[128], line[256]; long value=-1;
++    std::snprintf(path,sizeof path,"/sys/devices/system/node/node%d/meminfo",node);
++    FILE *f=std::fopen(path,"r");
++    if (!f) return -1;
++    while (std::fgets(line,sizeof line,f))
++        if (std::sscanf(line,"Node %*d MemFree: %ld kB",&value)==1) break;
++    std::fclose(f);
++    return value;
++}
++
++static int lab_registered_node(void *ptr,int node) {
++    FILE *f=std::fopen("/proc/self/numa_maps","r");
++    if(!f)return -1;
++    char line[2048],key[32];int pages=-1;
++    std::snprintf(key,sizeof key," N%d=",node);
++    while(std::fgets(line,sizeof line,f)){
++        if(std::strtoull(line,nullptr,16)!=reinterpret_cast<uintptr_t>(ptr))continue;
++        char *hit=std::strstr(line,key);
++        pages=hit?std::atoi(hit+std::strlen(key)):0;
++        break;
++    }
++    std::fclose(f);
++    return pages;
++}
++
++static bool lab_pool_pages(CcBuf *b) {
++    const char *cpus=std::getenv("COLI_LAB_POOL_CPUS");
++    int cores[2]; char extra;
++    if(!cpus || std::sscanf(cpus,"%d,%d%c",&cores[0],&cores[1],&extra)!=2)return false;
++    cpu_set_t saved,target;
++    if(sched_getaffinity(0,sizeof saved,&saved))return false;
++    for(int n=0;n<2;n++){
++        if(cores[n]<0 || cores[n]>=CPU_SETSIZE || !CPU_ISSET(cores[n],&saved))return false;
++        char path[160];std::snprintf(path,sizeof path,"/sys/devices/system/cpu/cpu%d/node%d",cores[n],n);
++        if(access(path,F_OK))return false;
++    }
++    const size_t page=sysconf(_SC_PAGESIZE);
++    const size_t length=(b->bytes+page-1)/page*page;
++    const long local=lab_free_kib(0),remote=lab_free_kib(1);
++    if(local<0 || remote<0)return false;
++    const long min_free=long(length/1024)+(1L<<20);
++    const int node=(local>long(length/1024)+(9L<<20) || remote<min_free)?0:1;
++    if((node?remote:local)<min_free){
++        std::fprintf(stderr,"[host-pool] insufficient immediately free pages on both nodes, local=%ld remote=%ld KiB\n",local,remote);
++        return false;
++    }
++    char *base=(char *)mmap(nullptr,length+2*page,PROT_NONE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
++    if(base==MAP_FAILED)return false;
++    void *host=base+page;
++    auto fail=[&](){munmap(base,length+2*page);return false;};
++    if(mprotect(host,length,PROT_READ|PROT_WRITE) || madvise(host,length,MADV_NOHUGEPAGE))return fail();
++    CPU_ZERO(&target);CPU_SET(cores[node],&target);
++    if(sched_setaffinity(0,sizeof target,&target))return fail();
++    std::memset(host,0,length);
++    if(sched_setaffinity(0,sizeof saved,&saved)){std::perror("restore pool thread affinity");std::abort();}
++    if(hipHostRegister(host,length,hipHostRegisterMapped)!=hipSuccess)return fail();
++    void *mapped=nullptr;
++    const int pages=lab_registered_node(host,node);
++    if(pages!=int(length/page) || hipHostGetDevicePointer(&mapped,host,0)!=hipSuccess || !mapped){
++        std::fprintf(stderr,"[host-pool] address or placement check failed node=%d expected=%zu actual=%d\n",node,length/page,pages);
++        hipHostUnregister(host);return fail();
++    }
++    b->h=host;b->d=(float *)mapped;b->lab_base=base;b->lab_length=length+2*page;
++    std::fprintf(stderr,"[host-pool] node=%d pages=%d bytes=%zu\n",node,pages,b->bytes);
++    return true;
++}
+diff --git a/c/qwen38_cuda_chain.h b/c/qwen38_cuda_chain.h
+index d26a0563441d2c73beead8830350dedb4c207e71..479d56dc84df79e09017b6bf17dd7f79b4895a49 100644
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -2071,6 +2071,7 @@ static void q38cc_pool_init(Model *m) {
+     ch->pool_of = (int32_t *)malloc((size_t)L * E * sizeof(int32_t));
+     if (!ch->pool_buf || !ch->pool_of) { free(ch->pool_buf); free(ch->pool_of); ch->pool_buf = NULL; ch->pool_of = NULL; free(pl); free(out_l); free(hot); free(lst); free(pbi); free(pbo); free(bsz); return; }
+     for (size_t j = 0; j < (size_t)L * E; j++) ch->pool_of[j] = -1;
++    const int pool_kind=getenv("COLI_LAB_POOL_CPUS") ? CC_LAB_FIRST_TOUCH : CC_DOWN;
+     int got = 0;
+     for (; got < nb; got++) {
+         size_t bytes = lst ? bsz[got] : (size_t)(fit - (long long)got * per < per ? fit - (long long)got * per : per) * stride;
+@@ -2082,7 +2083,7 @@ static void q38cc_pool_init(Model *m) {
+                 exit(1);
+             }
+         }
+-        if (!(ch->pool_buf[got] = cc_buf(bytes, CC_DOWN)) || !cc_dev_addr(ch->pool_buf[got])) { cc_free(ch->pool_buf[got]); ch->pool_buf[got] = NULL; break; }
++        if (!(ch->pool_buf[got] = cc_buf(bytes, pool_kind)) || !cc_dev_addr(ch->pool_buf[got])) { cc_free(ch->pool_buf[got]); ch->pool_buf[got] = NULL; break; }
+     }
+     if (lst) { long long k = 0; while (k < fit && pbi[k] < got) k++; fit = k; }   /* the places in the blocks it got */
+     else if ((long long)got * per < fit) fit = (long long)got * per;

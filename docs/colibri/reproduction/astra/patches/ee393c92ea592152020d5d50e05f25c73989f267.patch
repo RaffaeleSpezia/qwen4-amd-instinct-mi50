@@ -1,0 +1,20 @@
+diff --git a/c/cuda_bd.cuh b/c/cuda_bd.cuh
+index c7f364381ebf4acf6d2d4461822c13bc4fdb6a6a..461f0af0d901c6e6f4d3060d3e63869e250c48e8 100644
+--- a/c/cuda_bd.cuh
++++ b/c/cuda_bd.cuh
+@@ -44,10 +44,13 @@ __device__ __forceinline__ float bd_sbyte(bd_u32 w, int k) { return (float)(int)
+ __device__ __forceinline__ int bd_dp4a(int a, int b, int c) {
+ #if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 610 && !defined(__HIP__) && !defined(__HIP_PLATFORM_AMD__)
+     return __dp4a(a, b, c);
+-#else
++#elif defined(__HIP_DEVICE_COMPILE__) && defined(__gfx906__) && defined(__clang__)
++#  if __has_builtin(__builtin_amdgcn_sdot4)
++    return __builtin_amdgcn_sdot4(a, b, c, false);
++#  endif
++#endif
+     return c + (int)(signed char)a * (int)(signed char)b + (int)(signed char)(a >> 8) * (int)(signed char)(b >> 8) +
+            (int)(signed char)(a >> 16) * (int)(signed char)(b >> 16) + (int)(signed char)(a >> 24) * (int)(signed char)(b >> 24);
+-#endif
+ }
+ 
+ /* 1 for the types with an integer step (bdi_step) */

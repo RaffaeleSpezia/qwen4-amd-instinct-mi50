@@ -1,0 +1,454 @@
+diff --git a/c/q38_ple_ram.h b/c/q38_ple_ram.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..fe06493727e2116001c8907803c3ba11a544da44
+--- /dev/null
++++ b/c/q38_ple_ram.h
+@@ -0,0 +1,55 @@
++/* Included in the Linux GGUF reader after q38_gg_ctx_of(). */
++#include <sys/mman.h>
++#include <sys/stat.h>
++
++static struct {
++    const gguf_tensor *tensor;
++    void *base;
++    const unsigned char *data;
++    size_t mapped;
++    unsigned long long events, bytes;
++} q38_ple_ram;
++
++static void q38_ple_unlock(void) {
++    if (!q38_ple_ram.base) return;
++    fprintf(stderr, "[qwen38] RAM-only PLE: %llu NOWAIT retries served from locked mapping, %llu bytes\n",
++            q38_ple_ram.events, q38_ple_ram.bytes);
++    munmap(q38_ple_ram.base, q38_ple_ram.mapped);
++    q38_ple_ram.base = NULL;
++}
++
++static int q38_ple_lock(const gguf_tensor *t) {
++    if (!t || !t->nbytes || q38_ple_ram.base) return 0;
++    const gguf_ctx *g = q38_gg_ctx_of(t);
++    const int fd = g->fds[t->file];
++    long page = sysconf(_SC_PAGESIZE);
++    struct stat st;
++    if (page <= 0 || fstat(fd, &st) || st.st_size < 0 ||
++        (uint64_t)t->off > (uint64_t)st.st_size ||
++        (uint64_t)t->nbytes > (uint64_t)st.st_size - (uint64_t)t->off)
++        return 0;
++    size_t delta = (uint64_t)t->off % (size_t)page;
++    if ((uint64_t)t->nbytes > SIZE_MAX-delta) return 0;
++    size_t length = delta + (size_t)t->nbytes;
++    void *base = mmap(NULL, length, PROT_READ, MAP_SHARED, fd, (off_t)(t->off-delta));
++    if (base == MAP_FAILED) return 0;
++    if (mlock(base, length) || atexit(q38_ple_unlock)) {
++        munmap(base, length);
++        return 0;
++    }
++    q38_ple_ram.base = base;
++    q38_ple_ram.data = (const unsigned char *)base+delta;
++    q38_ple_ram.mapped = length;
++    q38_ple_ram.tensor = t;
++    fprintf(stderr, "[qwen38] RAM-only PLE: %zu bytes locked by the engine before the first prompt\n", length);
++    return 1;
++}
++
++static int q38_ple_read_locked(const gguf_tensor *t, void *dst, int64_t off, size_t n) {
++    /* q38_gg_read has already checked the complete byte range. */
++    if (!q38_ple_ram.base || q38_ple_ram.tensor != t) return 0;
++    memcpy(dst, q38_ple_ram.data + off, n);
++    __atomic_fetch_add(&q38_ple_ram.events, 1, __ATOMIC_RELAXED);
++    __atomic_fetch_add(&q38_ple_ram.bytes, n, __ATOMIC_RELAXED);
++    return 1;
++}
+diff --git a/c/q38_pred_start.h b/c/q38_pred_start.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..f1df07093577852a5c21a1d983d872da8e19ea34
+--- /dev/null
++++ b/c/q38_pred_start.h
+@@ -0,0 +1,54 @@
++#include <sys/socket.h>
++#include <sys/un.h>
++
++/* The start network takes precisely the fresh turn's mean input embedding.
++ * Subsequent turns require historical maps and are left to ordinary routing. */
++static int q38_pred_io(int fd, void *data, size_t size, int sending) {
++    char *bytes = data;
++    while (size) {
++        ssize_t n = sending ? send(fd, bytes, size, MSG_NOSIGNAL) : recv(fd, bytes, size, 0);
++        if (n < 0 && errno == EINTR) continue;
++        if (n <= 0) return 0;
++        bytes += n; size -= (size_t)n;
++    }
++    return 1;
++}
++static void q38_pred_first_turn(Model *m, const int *ids, int np) {
++    const char *path = getenv("Q38_M40_START_SOCKET");
++    static int seen;
++    if (!path || !*path || seen++) return;
++    if (m->kv_len || m->vis_rows_n || np < 1 || m->c.layers != 48 ||
++        m->c.experts != 512 || m->c.hidden != 2560) {
++        fprintf(stderr, "[qwen38] M40 start: unsupported first-turn geometry or state\n");
++        exit(1);
++    }
++    const size_t width = m->c.hidden, count = (size_t)m->c.layers * m->c.experts;
++    struct sockaddr_un addr = {.sun_family=AF_UNIX};
++    if (strlen(path) >= sizeof addr.sun_path) { fprintf(stderr, "M40 socket path too long\n"); exit(1); }
++    strcpy(addr.sun_path, path);
++    float *mean = calloc(width,sizeof *mean), *row = malloc(width * sizeof *row);
++    float *prob = malloc(count * sizeof *prob);
++    if (!mean || !row || !prob) { fprintf(stderr, "M40 input allocation failed\n"); exit(1); }
++    double t0=now_s();
++    for (int i=0; i<np; ++i) {
++        q38_weight_row(&m->embed, ids[i], row);
++        for (size_t j=0; j<width; ++j) mean[j] += row[j];
++    }
++    for (size_t j=0; j<width; ++j) mean[j] /= np;
++    double embedded=now_s();
++    int fd = socket(AF_UNIX,SOCK_STREAM,0);
++    uint32_t header[5] = {0x5030344d, 1, (uint32_t)np, (uint32_t)width, (uint32_t)count};
++    if (fd<0 || connect(fd,(struct sockaddr *)&addr,sizeof addr)<0 ||
++        !q38_pred_io(fd,header,sizeof header,1) || !q38_pred_io(fd,mean,width*sizeof *mean,1) ||
++        !q38_pred_io(fd,prob,count*sizeof *prob,0)) {
++        perror("M40 predictor connection"); exit(1);
++    }
++    close(fd);
++    double predicted=now_s();
++    if (!vkt_predict_start(prob,m->c.layers,m->c.experts,128)) {
++        fprintf(stderr,"[qwen38] M40 start: invalid prediction or unavailable RAM tier\n"); exit(1);
++    }
++    fprintf(stderr,"[qwen38] M40 start: %d actual prompt tokens, embedding %.3f ms, M40 round trip %.3f ms, cache placement %.3f ms\n",
++            np,1000*(embedded-t0),1000*(predicted-embedded),1000*(now_s()-predicted));
++    free(mean); free(row); free(prob);
++}
+diff --git a/c/qwen38.c b/c/qwen38.c
+index 240f8ec04ece3b93068d88c39330ad8644d43978..65e9bea4bd5c1a4fe15333715e39cc18cc68b018 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -3104,6 +3104,9 @@ static void q38_prefix_miss_log(Model *m,const int *ids,int np){
+ 
+ /* lone: one conversation, whose prompt reads its STOP or CANCEL while it is read
+  * (q38_serve_prefill); the multiplexed loop owns its command stream and passes 0. */
++#ifdef COLI_VULKAN
++#include "q38_pred_start.h"
++#endif
+ static int q38_serve_start(Model *m, ServeReq *q, int **ids_out, int *np_out, float **lo_out,
+                            Q38ReqClock *clk, int lone){
+     int *ids=NULL, np=0;
+@@ -3152,6 +3155,9 @@ static int q38_serve_start(Model *m, ServeReq *q, int **ids_out, int *np_out, fl
+     printf("ACCEPT %s %d\n",q->id,np); fflush(stdout);
+     if(lone)q38_park_decide(m,ids,np,q->max_tok);   /* a conversation parked by the last request: back, kept or dropped */
+     clk->started=now_s(); clk->hits=m->hits; clk->misses=m->miss; clk->timers=m->timers; qt_counters(&clk->qt);
++#ifdef COLI_VULKAN
++    q38_pred_first_turn(m, ids, np);
++#endif
+     /* Prima gli scatti CHIESTI, e il piu profondo: sono punti di ritorno che
+      * il client ha dichiarato, e battono la cache automatica, che insegue solo
+      * l'ultimo prompt. Se nessuno serve, si ricade su quella. */
+@@ -3281,6 +3287,10 @@ static int q38_serve_start(Model *m, ServeReq *q, int **ids_out, int *np_out, fl
+         fprintf(stderr,"[qwen38 prefix] request=%s reused=%d/%d\n",q->id,reuse,np);
+     if(m->draft_vocab)draft_vocab_begin(m->draft_vocab,ids,np,reuse);
+     /* the prompt has been read: what follows is the decode's share of the request */
++#ifdef COLI_VULKAN
++    if (getenv("Q38_PROFILE_DECODE") && vkc_ready()) vkc_prof_begin_decode();
++    vkt_predict_decode_begin();
++#endif
+     clk->prefill_hits=m->hits; clk->prefill_misses=m->miss; clk->prefill_timers=m->timers;
+     qt_counters(&clk->prefill_qt);
+     *ids_out=ids; *np_out=np; *lo_out=lo;
+@@ -3298,6 +3308,9 @@ static int serve_one_turn(Model *m, ServeReq *q){
+     double request_started=clk.started;
+     uint64_t hits_before=clk.hits, misses_before=clk.misses;
+     Q38Timers timers_before=clk.timers;
++#ifdef COLI_VULKAN
++    const int measure_decode = getenv("Q38_PROFILE_DECODE") != NULL && vkc_ready();
++#endif
+     int gen=0, limited=1, cancelled=0, stopped=0, input_eof=0;
+     int eos_ids[4];int n_eos=serve_eos_ids(eos_ids,4,m->c.eos_id,m->c.vocab);
+     /* Q38_MTP=1: the head drafts and a verify forward checks it; every token
+@@ -3350,6 +3363,9 @@ static int serve_one_turn(Model *m, ServeReq *q){
+          * its own prompt, after the live state's last one, so stepping here
+          * would only run a decode pass that prefill repeats. */
+         if(s == q->max_tok - 1) break;
++#ifdef COLI_VULKAN
++        if (measure_decode && gen==33) vkc_prof_end_decode(32);
++#endif
+         if(m->draft_vocab)draft_vocab_count_token(m->draft_vocab,tk);
+         lo = q38_spec_step(m, &spec, tk, np+s, q->max_tok-1-s);
+         picked = lo ? spec.next_tok : -1;
+@@ -3361,7 +3377,14 @@ static int serve_one_turn(Model *m, ServeReq *q){
+      * silenziosamente invece di dare errore. */
+     q38_vision_detach(m);
+     free(lo); free(ids);
+-    if(cancelled){coli_serve_write_error(stdout,q->id,"CANCELLED");return input_eof?-1:0;}
++#ifdef COLI_VULKAN
++    if (measure_decode && gen < 33) vkc_prof_end_decode(gen > 0 ? gen - 1 : 0);
++#endif
++    if(cancelled) {
++        q38_report_request_split(m,&clk,q->id);
++        coli_serve_write_error(stdout,q->id,"CANCELLED");
++        return input_eof?-1:0;
++    }
+     if(stopped)limited=0;
+     unsigned char tail[3];int tail_n=0;
+     if(utf8_finish(sbuf,&sbn,tail,sizeof tail,&tail_n)<0){
+@@ -4127,6 +4150,10 @@ int main(int argc, char **argv) {
+         const int expected = m.c.layers * m.c.experts;
+         fprintf(stderr, "[qwen38] RAM-only tier inventory: %d/%d main experts resident\n", held, expected);
+         if (!g_q38_gguf || !expected || held != expected) exit(1);
++        if (getenv("Q38_LOCK_PLE_READ") && !strcmp(getenv("Q38_LOCK_PLE_READ"), "1") && !q38_ple_lock(m.ple_gg)) {
++            fprintf(stderr, "[qwen38] RAM-only PLE mapping unavailable at startup: %s\n", strerror(errno));
++            exit(1);
++        }
+         q38_no_storage_after_warm = 1;
+     }
+ #endif
+diff --git a/c/qwen38_core.h b/c/qwen38_core.h
+index d4023b7c1d5de9e02365d681e3649c9dffb995f9..a023bbef79ad2cc75e2f8ee6a5b3f04d297827e1 100644
+--- a/c/qwen38_core.h
++++ b/c/qwen38_core.h
+@@ -1400,6 +1400,7 @@ static int q38_direct(void) {
+     return on;
+ }
+ #ifdef __linux__
++#include "q38_ple_ram.h"
+ static int q38_no_storage_after_warm;
+ #endif
+ static void q38_gg_read(const gguf_tensor *t,void *dst,int64_t off,int64_t n) {
+@@ -1416,6 +1417,7 @@ static void q38_gg_read(const gguf_tensor *t,void *dst,int64_t off,int64_t n) {
+             struct iovec vec = {(char *)dst+done, (size_t)(n-done)};
+             ssize_t r = preadv2(g->fds[t->file], &vec, 1, (off_t)(t->off+off+done), RWF_NOWAIT);
+             if (r < 0 && errno == EINTR) continue;
++            if (r < 0 && errno == EAGAIN && q38_ple_read_locked(t, (char *)dst+done, off+done, (size_t)(n-done))) return;
+             if (r <= 0) {
+                 fprintf(stderr, "[qwen38] RAM-only GGUF read unavailable: %s (%s)\n",
+                         t->name, r ? strerror(errno) : "end of file"); exit(1);
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index 0e655c55eb80a78676e23eb4f845af5552fd08c9..07858f70276d9b9a1a8b67821ab2c710375d4eae 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -63,11 +63,12 @@ static const char *const pipe_file[P_NPIPE] = {
+ /* COLI_VK_CHAIN_PROF=1: device time per kind of op (timestamps after every op; ops
+  * that run side by side between two barriers share the time unevenly) */
+ enum { PK_GEMV8, PK_GEMV, PK_GEMM, PK_NORM, PK_ROPE, PK_ATTN, PK_DNCONV, PK_DNREC, PK_EW, PK_QSA, PK_PLE, PK_COPY,
+-       PK_MLA, PK_MLAW, PK_DSA, PK_KDA, PK_MHC, PK_ARES, PK_ROUTE, PK_MOE, PK_WAIT, PK_N };
++       PK_MLA, PK_MLAW, PK_DSA, PK_KDA, PK_MHC, PK_ARES, PK_ROUTE, PK_MOE, PK_WAIT, PK_GU_Q5, PK_GU_OTHER, PK_DN_Q5, PK_DN_OTHER, PK_MOE_SUM, PK_N };
+ static const char *const pk_name[PK_N] = {"GEMV int8", "GEMV other", "tiled GEMM", "norm", "rope", "attention",
+                                           "dn conv", "dn recurrence", "element-wise", "qsa", "ple", "copy",
+                                           "mla", "mla weights", "dsa", "kda", "mhc", "attnres", "route", "experts",
+-                                          "waiting for the host"};
++                                          "waiting for the host", "expert gate-up layers down Q5_1", "expert gate-up other",
++                                          "expert down Q5_1", "expert down other", "expert rank sum"};
+ /* the MLA, KDA, mHC and AttnRes pipelines: optional (an engine without such layers
+  * needs none of them, and a missing one turns off only its own ops) */
+ enum { PM_MLA, PM_HGEMV, PM_DSA, PM_KDA, PM_MHC, PM_ARES, PM_ROUTE, PM_N };
+@@ -3485,13 +3486,16 @@ int vkc_moe(VkcBuf *x, VkcBuf *ids, VkcBuf *w, VkcBuf *table, VkcBuf *hid, VkcBu
+         if (!record(gvd, bg, 7, &gp, sizeof gp, gx, gy, 1)) return 0;
+         KC.st.moe_gv++;
+     } else {
++    KC.kind = p->dfmt == 107 ? PK_GU_Q5 : PK_GU_OTHER;
+     pc.rpw = rg; pc.spl = sg;
+     grid((uint64_t)p->S * p->K * ((p->I + rg - 1) / rg), &gx, &gy);
+     if (!record(mg, bd, 7, &pc, sizeof pc, gx, gy, 1)) return 0;
++    KC.kind = p->dfmt == 107 ? PK_DN_Q5 : PK_DN_OTHER;
+     pc.mode = 1; pc.rpw = rd; pc.spl = sd;
+     grid((uint64_t)p->S * p->K * ((p->D + rd - 1) / rd), &gx, &gy);
+     if (!record(md, bd, 7, &pc, sizeof pc, gx, gy, 1)) return 0;
+     }
++    KC.kind = PK_MOE_SUM;
+     pc.mode = 2;
+     VkcBind bd2[7] = {B(NULL, 0), B(ids, 0), B(w, 0), B(table, 0), B(hid, 0), B(y, 1), bt};
+     grid((uint64_t)p->S * ((p->D + 255) / 256), &gx, &gy);
+@@ -4456,6 +4460,16 @@ void vkc_layer_free(ColiVkTensor **const *t, int nt, VkcBuf **const *b, int nb)
+     for (int i = 0; i < nb; i++) if (b[i] && *b[i]) { vkc_free(*b[i]); *b[i] = NULL; }
+ }
+ 
++void vkc_prof_begin_decode(void) {
++    if (!KC.prof || !vkc_finish()) return;
++    memset(KC.prof_ms, 0, sizeof KC.prof_ms);
++    memset(KC.prof_n, 0, sizeof KC.prof_n);
++    memset(KC.prof_sh_ms, 0, sizeof KC.prof_sh_ms);
++    memset(KC.prof_sh_n, 0, sizeof KC.prof_sh_n);
++    KC.prof_shapes = 0;
++    fprintf(stderr, "[VK] decode profile: timestamp counters reset after prefill\n");
++}
++
+ void vkc_prof_print(void) {
+     if (!KC.prof) return;
+     double tot = 0; for (int k = 0; k < PK_N; k++) tot += KC.prof_ms[k];
+@@ -4476,6 +4490,13 @@ void vkc_prof_print(void) {
+     }
+ }
+ 
++void vkc_prof_end_decode(int forwards) {
++    if (!KC.prof || !vkc_finish()) return;
++    fprintf(stderr, "[VK] decode profile: %d measured forwards, normal dispatch resumes\n", forwards);
++    vkc_prof_print();
++    KC.prof = 0;
++}
++
+ void vkc_shutdown(void) {
+     if (!KC.ready) return;
+     if (!KC.lost && coli_vk_available_dev(g_kd)) vkc_finish();
+diff --git a/c/vk_chain.h b/c/vk_chain.h
+index ef5a0391d07f214ef67fd3ba0419a615c73f87fc..c59f12a99fd931494febc1a38404d84536eba0a0 100644
+--- a/c/vk_chain.h
++++ b/c/vk_chain.h
+@@ -980,6 +980,8 @@ int  vkc_chain_retry(const char *engine);
+ void vkc_restart_if_lost(const char *engine);
+ /* COLI_VK_CHAIN_PROF=1: one stderr line of device time per kind of op */
+ void vkc_prof_print(void);
++void vkc_prof_begin_decode(void);
++void vkc_prof_end_decode(int forwards);
+ 
+ #ifdef __cplusplus
+ }
+diff --git a/c/vk_pred_start.inc b/c/vk_pred_start.inc
+new file mode 100644
+index 0000000000000000000000000000000000000000..c4f63788e5b57130590e520dbbfcab47b68a065a
+--- /dev/null
++++ b/c/vk_pred_start.inc
+@@ -0,0 +1,86 @@
++/* One prediction before the first prompt of a fresh Flash engine. */
++typedef struct { int id; float probability; } PredRank;
++static unsigned char *pred_live, *pred_used, *pred_top, *pred_top10;
++static int pred_decode, pred_copies, pred_unique;
++static unsigned long long pred_choices, pred_top_hits, pred_top10_hits, pred_copy_hits;
++static int pred_order(const void *pa, const void *pb) {
++    const PredRank *a = pa, *b = pb;
++    if (a->probability != b->probability) return a->probability > b->probability ? -1 : 1;
++    return (a->id > b->id) - (a->id < b->id);
++}
++int vkt_predict_start(const float *p, int layers, int experts, int horizon) {
++    if (!T.on || !T.full || T.ppart || T.inflight || T.main_layers != layers ||
++        T.c.experts != experts || pred_live || horizon <= 0 || !T.promote_rate) return 0;
++    int n = layers * experts;
++    PredRank *rank = calloc(n, sizeof *rank);
++    pred_live = calloc(n, 1); pred_used = calloc(n, 1); pred_top = calloc(n, 1); pred_top10 = calloc(n,1);
++    if (!rank || !pred_live || !pred_used || !pred_top || !pred_top10) { free(rank); return 0; }
++    for (int l = 0; l < layers; ++l) {
++        double sum = 0;
++        for (int e = 0; e < experts; ++e) {
++            int id = l * experts + e;
++            if (!(p[id] >= 0.0f && p[id] <= 1.0f)) { free(rank); return 0; }
++            sum += p[id]; rank[id] = (PredRank){id, p[id]};
++        }
++        if (!(sum > 0.999 && sum < 1.001)) { free(rank); return 0; }
++    }
++    qsort(rank, n, sizeof *rank, pred_order);
++    int *layer_rank = calloc(layers, sizeof *layer_rank);
++    if (!layer_rank) { free(rank); return 0; }
++    for (int i=0; i<n; ++i) {
++        const int id=rank[i].id;
++        if (layer_rank[id/experts]++ < T.c.topk) pred_top10[id]=1;
++    }
++    free(layer_rank);
++    for (int i = 0; i < n; ++i)
++        T.s[i].heat = (uint32_t)(0.5 + p[i] * T.c.topk * horizon);
++    /* At a request boundary there is no frame reading an old expert pointer.
++     * Each group uses the normal size-class, room and publication rules. */
++    const int normal_sync = T.sync, normal_limit = T.upromos;
++    const unsigned long long before = T.upload_bytes, failures = T.failed;
++    int target = T.dmax[0] < n ? T.dmax[0] : n;
++    T.sync = 1;
++    for (int lo = 0; lo < target; lo += T.promote_rate) {
++        int hi = lo + T.promote_rate < target ? lo + T.promote_rate : target;
++        refresh_candidates();
++        T.upromos = 0;
++        for (int i = lo; i < hi; ++i) {
++            int id = rank[i].id;
++            pred_top[id] = 1;
++            if (!T.s[id].host) continue;
++            promote(id / experts, id % experts);
++            if (T.s[id].up) pred_live[id] = 1;
++        }
++        /* An impossible allocation must not wait for an eviction from this thread. */
++        pthread_mutex_lock(&T.mx); T.giving = 1; pthread_cond_broadcast(&T.cv_room);
++        pthread_mutex_unlock(&T.mx);
++        quiesce();
++        pthread_mutex_lock(&T.mx); T.giving = 0; pthread_mutex_unlock(&T.mx);
++        for (int i = lo; i < hi; ++i) {
++            int id = rank[i].id;
++            if (T.s[id].host) pred_live[id] = 0;
++            if (pred_live[id]) ++pred_copies;
++        }
++    }
++    T.upromos = normal_limit; T.sync = normal_sync;
++    refresh_candidates();
++    fprintf(stderr, "[VK] M40 prefetch: target %d, copied %d, bytes %llu, failed %llu\n",
++            target, pred_copies,(unsigned long long)(T.upload_bytes-before),
++            (unsigned long long)(T.failed-failures));
++    free(rank);
++    return 1;
++}
++void vkt_predict_decode_begin(void) { pred_decode = pred_live != NULL; }
++static void pred_route(int layer, int e, int rows, const VSlot *v) {
++    if (!pred_decode || rows != 1 || layer >= T.main_layers) return;
++    int id = layer * T.c.experts + e;
++    ++pred_choices; pred_top_hits += pred_top[id]; pred_top10_hits += pred_top10[id];
++    if (!v->host && pred_live[id]) {
++        ++pred_copy_hits;
++        if (!pred_used[id]) { pred_used[id] = 1; ++pred_unique; }
++    }
++}
++static void pred_report(void) {
++    if (pred_live) fprintf(stderr, "[VK] M40 decode: choices %llu, predicted set hits %llu, top10 hits %llu, hits on prefetched copies %llu, unique copies used in decode %d of %d\n",
++            pred_choices, pred_top_hits, pred_top10_hits, pred_copy_hits, pred_unique, pred_copies);
++}
+diff --git a/c/vk_tier.c b/c/vk_tier.c
+index c2ff488830e0b748309ce34fdf16b8bb8ce8f304..56d710a7674f3e07cc2501a85286d4fc16f8124b 100644
+--- a/c/vk_tier.c
++++ b/c/vk_tier.c
+@@ -1029,6 +1029,7 @@ int vkt_wants(int layer, int eid) {
+  * while the engine goes on; the expert keeps its host pool entry until they landed (quiesce).
+  * Only where the victim's device copy is read by nothing in flight before it is freed: the
+  * dense chain's books after its frame (vkt_dev_count), or a batch's step after its issue. */
++static void pred_evict(int id);
+ static void promote_part(int layer, int e);
+ static void promote(int layer, int e) {
+     VSlot *v = slot(layer, e);
+@@ -1049,6 +1050,7 @@ static void promote(int layer, int e) {
+             T.dfree = n; T.cdfree = nc;
+         }
+         drop_victim(from);
++        pred_evict(victim);
+         T.dfree[T.ndfree++] = w->ex;
+         w->ex = w->hex; w->host = 1; T.dres[0]--; T.dres[2]++; T.evictions++; T.up_victims++;
+         note_change(victim);   /* published at the next quiescent point: a chain's frame start (vkt_settle) */
+@@ -1121,6 +1123,9 @@ static void promote_part(int layer, int e) {
+     pthread_mutex_unlock(&T.mx);
+ }
+ 
++#include "vk_pred_start.inc"
++static void pred_evict(int id) { if (pred_live && id >= 0 && id < T.main_layers*T.c.experts) pred_live[id] = 0; }
++
+ /* ---- warm start ------------------------------------------------------------------ */
+ static const uint32_t *const *g_plan_heat;
+ static int g_plan_E;
+@@ -4004,6 +4009,7 @@ int vkt_init(const VktConfig *cfg, uint32_t *const *heat) {
+ }
+ 
+ void vkt_report(const char *scope, unsigned long long ram_hits, unsigned long long disk_loads) {
++    pred_report();
+     if (!T.s) return;
+     ColiVkPoolStats ps; coli_vk_pool_stats(1, &ps);
+     unsigned long long r = T.routed - T.rep_routed, sv = T.served - T.rep_served;
+@@ -4190,6 +4196,7 @@ void vkt_dev_count(int layer, int S, int K, const int *idx) {
+         if (!v->host) T.vram_routed++;
+         if (S > VKT_UP_ROWS) continue;
+         T.dec_routed++; T.dec_vram += !v->host;
++        pred_route(layer, e, S, v);
+         if (v->host) promote(layer, e);   /* the frame is done: a victim's device copy is read by nothing now */
+     }
+ }
+diff --git a/c/vk_tier.h b/c/vk_tier.h
+index ff556b1cbfaeaff65b8d7d55777c92b0ab5979ca..1e2419520ee19ad22a5cd41058ace7cd1cfe8e95 100644
+--- a/c/vk_tier.h
++++ b/c/vk_tier.h
+@@ -268,6 +268,8 @@ int  vkt_ready(void);
+ int  vkt_lost(void);   /* the device stopped answering under the tier (issue): it is off for the process */
+ void vkt_shutdown(void);
+ int  vkt_plan(int *layers, int *eids, int max);
++int vkt_predict_start(const float *p, int layers, int experts, int horizon);
++void vkt_predict_decode_begin(void);
+ /* The warm start's line ("[VK] tier <engine>: warm start, N experts in Xs (...)"): what
+  * came from the history and what filled the rest of the device (vkt_plan). */
+ void vkt_warm_report(const char *engine, int n, double seconds);

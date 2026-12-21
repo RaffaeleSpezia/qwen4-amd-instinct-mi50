@@ -1,0 +1,14 @@
+{
+  "caso": "val-verbale",
+  "sha256_testo": "559cfa241411cd0c4d5a8a9ff94a4744f94385a20366be5324fa8c5639a5c268",
+  "verifica_funzionale_origine": true,
+  "fedelta_integrale_alla_fonte": false,
+  "informazioni_prive_di_riscontro": [
+    "L’oggetto asserisce un cambio di sede.",
+    "La motivazione presenta come garantiti accompagnamento costante e migliore qualità."
+  ],
+  "omissioni": [],
+  "note": "I due giorni, la sala verde, la partecipazione del pianista e il promemoria sono corretti. La fonte indica la sala e descrive il cambio di giorno. Non stabilisce un cambio di sede o una garanzia di qualità.",
+  "tempo_risposta_corretta_s": null,
+  "revisione": "2026-12-20T21:49:14.044063+01:00"
+}

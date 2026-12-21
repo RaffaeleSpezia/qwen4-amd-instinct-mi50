@@ -1,0 +1,22 @@
+diff --git a/c/cuda_chain.cu b/c/cuda_chain.cu
+index 888bd31d1f581e2cfa8c359688346009118de787..08d6aca50f6a6ea99430a8ef1df82bc87fe049e7 100644
+--- a/c/cuda_chain.cu
++++ b/c/cuda_chain.cu
+@@ -573,7 +573,7 @@ __global__ static void cc_rope_f16_k(float *__restrict__ x, float *__restrict__
+  * of them at an offset that is a multiple of four. */
+ __device__ __forceinline__ float cc_kvf(const float *p, size_t i) { return p[i]; }
+ __device__ __forceinline__ float4 cc_kv4(const float *p, size_t i) { return *reinterpret_cast<const float4 *>(p + i); }
+-#if !defined(__HIP__) && !defined(__HIP_PLATFORM_AMD__)
++#if !defined(__HIP__) && !defined(__HIP_PLATFORM_AMD__) || defined(COLI_HIP_GFX906_KVH)
+ __device__ __forceinline__ float cc_kvf(const __half *p, size_t i) { return __half2float(p[i]); }
+ __device__ __forceinline__ float4 cc_kv4(const __half *p, size_t i) {
+     uint2 u = *reinterpret_cast<const uint2 *>(p + i);
+@@ -5401,7 +5401,7 @@ static int cc_matmul_rows(ColiCudaTensor *t, CcBuf *ids, CcBuf *x, CcBuf *y, int
+ /* copy_regions_h: float32 regions of src (offsets and lengths in floats) into a float16 cache
+  * (in halves), each value rounded to the nearest float16: a step's K and V rows into the
+  * mirrors of a float16 KV cache, whose values rope_f16 has already rounded */
+-#if !defined(__HIP__) && !defined(__HIP_PLATFORM_AMD__)
++#if !defined(__HIP__) && !defined(__HIP_PLATFORM_AMD__) || defined(COLI_HIP_GFX906_KVH)
+ __global__ static void cc_copy_grid_h_k(__half *__restrict__ d, const float *__restrict__ s, CcGrid g) {
+     COLI_PDL_WAIT();
+     long long gid = (long long)blockIdx.x * blockDim.x + threadIdx.x;

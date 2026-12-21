@@ -1,0 +1,24 @@
+diff --git a/c/shaders/chain_moe.comp b/c/shaders/chain_moe.comp
+index 8e75dcbf1ac8cad6edccb4b887d617d85a686aa1..ee67f944c81d7b55b46d0d660c81dfab7dd25caa 100644
+--- a/c/shaders/chain_moe.comp
++++ b/c/shaders/chain_moe.comp
+@@ -412,6 +412,19 @@ void main() {
+     }
+     int O = p.mode == 0 ? p.I : p.D, n = p.mode == 0 ? p.D : p.I;
+     int nt = (O + rpw - 1) / rpw, j = wg / nt, t = wg - j * nt;
++#ifdef COLI_FLASH_TILE_ORDER
++    // Interleave two output tiles per routed pair to shorten the distance
++    // between reads of the same expert by verification rows.
++    if (p.mode == 0 && BD != 0 && BTG == 13 && BTD == 8 &&
++        p.D == 2560 && p.I == 640 && p.K == 10 && rpw == 16 &&
++        p.S >= 2 && p.S <= 4) {
++        int span = 2 * p.S * p.K;
++        int tile_pair = wg / span, within = wg - tile_pair * span;
++        j = within >> 1;
++        t = 2 * tile_pair + (within & 1);
++        if (t >= nt) return;
++    }
++#endif
+     if (j >= p.S * p.K) return;                         // uniform: the workgroup's pair
+     int s = j / p.K, k = j - s * p.K;
+     int e = ids[p.i_off + s * p.i_row + k];

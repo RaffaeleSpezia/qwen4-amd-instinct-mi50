@@ -1,0 +1,113 @@
+diff --git a/c/qwen38.c b/c/qwen38.c
+index 93e73fe8ba5e1e57f838dbffb2e0d4655a68f8e8..b4ec117cfcb9c39d7a4891d0360321ed7ca10e4f 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -957,6 +957,33 @@ static void emit_openai_result(const int *out, int np, int n_new, int stream){
+ /* ---------- native text inference core ---------- */
+ // Lab-only observation of the exact route IDs already returned by the fast chain.
+ static FILE *lab_routes;
++/* Counts taken from the table that the GPU actually used, before bookkeeping
++ * installs any newly arrived expert. No timing queries or GPU transfers. */
++static struct LabPlacement {
++    unsigned long long activations, cold_activations, distinct, cold_distinct, cold_bytes;
++} lab_placement[48];
++static const char *lab_placement_path;
++static void lab_observe_placement(int layer, int rows, int topk, const int *ids,
++                                  const uint32_t *table, int dim, int inter) {
++    if (!lab_placement_path || !table || layer<0 || layer>=48 || rows>8) return;
++    uint64_t seen[8]={0};
++    struct LabPlacement *s=&lab_placement[layer];
++    for (int j=0; j<rows*topk; ++j) {
++        int e=ids[j];
++        if (e<0 || e>=512) continue;
++        const uint32_t *entry=table+(size_t)e*32;
++        if (!entry[18]) continue;
++        int cold=entry[21]==1;
++        s->activations++;
++        s->cold_activations+=cold;
++        uint64_t bit=UINT64_C(1)<<(e%64);
++        if (seen[e/64]&bit) continue;
++        seen[e/64]|=bit;
++        s->distinct++;
++        s->cold_distinct+=cold;
++        if (cold) s->cold_bytes+=4ULL*(2ULL*entry[13]*inter+(uint64_t)entry[16]*dim);
++    }
++}
+ static void lab_route_record(int layer,int rows,int topk,const int *ids){
+     if (!lab_routes) return;
+     uint32_t header[3]={(uint32_t)layer,(uint32_t)rows,(uint32_t)topk};
+@@ -3315,6 +3342,8 @@ static int serve_one(Model *m, ServeReq *q){
+ static int serve_one_turn(Model *m, ServeReq *q){
+     int *ids=NULL, np=0; float *lo=NULL; Q38ReqClock clk;
+     if(!q38_serve_start(m,q,&ids,&np,&lo,&clk,1)) return 0;
++    lab_placement_path=getenv("COLI_LAB_PLACEMENT_RAM");
++    if (lab_placement_path) memset(lab_placement,0,sizeof lab_placement);
+     const char *route_path=getenv("COLI_LAB_ROUTE_RAM");
+     if(route_path) {
+         lab_routes=fopen(route_path,"ab");
+@@ -3394,6 +3423,17 @@ static int serve_one_turn(Model *m, ServeReq *q){
+         picked = lo ? spec.next_tok : -1;
+     }
+     if(lab_routes){fclose(lab_routes);lab_routes=NULL;}
++    if (lab_placement_path) {
++        FILE *f=fopen(lab_placement_path,"a");
++        if (f) {
++            for(int i=0;i<48;i++){
++                const struct LabPlacement *p=&lab_placement[i];
++                fprintf(f,"%d %llu %llu %llu %llu %llu\n",i,p->activations,p->cold_activations,p->distinct,p->cold_distinct,p->cold_bytes);
++            }
++            fclose(f);
++        } else perror("lab placement");
++        lab_placement_path=NULL;
++    }
+     if(tokens && fclose(tokens)){perror("Q38_TOKEN_LOG"); exit(1);}
+     q38_spec_end(m, &spec);
+     /* I vettori dell'immagine valgono per QUESTO turno soltanto: lasciarli
+diff --git a/c/qwen38_chain.h b/c/qwen38_chain.h
+index 0fd35617033a10b77fc270f7b5cbfc8e1979bb9f..dbf42b5a770ac4434de69b87281abb3aa15bcdbe 100644
+--- a/c/qwen38_chain.h
++++ b/c/qwen38_chain.h
+@@ -1361,6 +1361,8 @@ static void q38c_dmoe_done(Q38Chain *ch, Model *m, int from, int to, int n, int
+         if (ch->mx_rows) q38c_kv_down_mx(ch, m, i, n, 0); else q38c_kv_down(ch, m, i, n, pb);
+         const int *ids = vkc_dmoe_ids(&ch->dm, i);
+         lab_route_record(i,n,K,ids);
++        if (ch->dm.tabh && ch->dm.E==512)
++            lab_observe_placement(i,n,K,ids,ch->dm.tabh+(size_t)(i-ch->dm.lo)*512*COLI_VK_XB_ENTRY,c->hidden,c->inter);
+         for (int s = 0; s < n; s++) rt_count(i, ids + s * K, K);
+         for (int j = 0; j < n * K; j++) if (ids[j] >= 0) q38_ehit_mark(m, i, ids[j]);
+         vkt_dev_count(i, n, K, ids);
+diff --git a/c/vk_tier.c b/c/vk_tier.c
+index 851343178a06e57edc243145046061c666dce49a..4ef52196828d374bf36320754ed9fedde4b44d44 100644
+--- a/c/vk_tier.c
++++ b/c/vk_tier.c
+@@ -151,7 +151,7 @@ static struct {
+     uint32_t *routed_at, *layer_seq, seq;
+     double d2_ms;
+     VSlot *s;
+-    uint32_t tick, decay_at;          /* tokens seen (rows of the forward's first layer) */
++    uint32_t tick, decay_at, decay_period;          /* tokens seen (rows of the forward's first layer) */
+     int last_layer, first_layer, promos[2], promo_cap;   /* promotions this forward, the main layers' and the extra ones', each up to the cap */
+     int begin;                         /* vkt_begin_forward: the next issue starts a forward */
+     /* uploader */
+@@ -933,7 +933,7 @@ static void new_forward(void) {
+     if (T.tick >= T.decay_at) {
+         size_t n = (size_t)T.c.layers * T.c.experts;
+         for (size_t i = 0; i < n; i++) T.s[i].heat = tier_decay_value(T.s[i].heat);
+-        T.decay_at = T.tick + VKT_DECAY_TOKENS;
++        T.decay_at = T.tick + T.decay_period;
+     }
+     refresh_candidates();
+ }
+@@ -3979,7 +3979,11 @@ int vkt_init(const VktConfig *cfg, uint32_t *const *heat) {
+     if (!T.s || !T.grp) { free(T.s); free(T.grp); return 0; }
+     for (int e = 0; e < T.c.experts; e++) T.grp[e] = -1;
+     T.max_dev_rows = T.c.max_rows > 0 ? T.c.max_rows : 1 << 20;
+-    T.last_layer = 1 << 30; T.first_layer = -1; T.decay_at = VKT_DECAY_TOKENS;
++    T.last_layer = 1 << 30; T.first_layer = -1; T.decay_period = VKT_DECAY_TOKENS;
++    const char *window = getenv("COLI_FLASH_HEAT_WINDOW");
++    if (window && !strcmp(window, "256")) T.decay_period = 256;
++    T.decay_at = T.decay_period;
++    fprintf(stderr, VKT_TAG " tier lab: heat halves every %u rows\n", T.decay_period);
+     /* The history, scaled: the hottest expert of a layer starts at 32 and the rest in
+      * proportion, so a few minutes of a new workload can displace it (raw counts
+      * from a long history would hold the tier for hours). */

@@ -1,0 +1,91 @@
+diff --git a/c/backend_vulkan.c b/c/backend_vulkan.c
+index 1aa097b449e5177167a92925f0c0f3632ce55369..b1b0742b4fe1c80135853f851d4daa5efe5e0f41 100644
+--- a/c/backend_vulkan.c
++++ b/c/backend_vulkan.c
+@@ -5818,6 +5818,7 @@ int coli_vk_tensor_xb_entry(const ColiVkTensor *g, const ColiVkTensor *u, const
+     o[12] = (uint32_t)t[0]->fmt; o[13] = (uint32_t)t[0]->rowWords; o[14] = (uint32_t)t[0]->gs;
+     o[15] = (uint32_t)t[2]->fmt; o[16] = (uint32_t)t[2]->rowWords; o[17] = (uint32_t)t[2]->gs;
+     o[18] = 1;
++    o[21] = g->pool == &g_hpool && u->pool == &g_hpool && d->pool == &g_hpool;
+     return 1;
+ }
+ /* Whether the grouped route takes this batch (and its row total). */
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index 5043b9b04def440e8211fb7a7a84b9d276317914..85b654aef1bb91fd5f81d3f25c469e73d5dc6934 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -3428,7 +3428,47 @@ static void load_flash_geometry(void) {
+     }
+ }
+ int vkc_moe_ready(void) { return vkc_ready() && moe_build(); }
++/* Optional Flash decode experiment. Both route selection and the cold copies stay
++ * on the device. Sources are immutable until the frame is complete. */
++static struct {
++    int wanted, tried, ready;
++    VkPipeline plan;
++    VkShaderModule module;
++    VkcBuf *arena,*regions,*selected;
++    uint64_t address,dispatches;
++} flash_stage;
++static int flash_stage_init(void) {
++    if(flash_stage.tried)return flash_stage.ready;
++    flash_stage.tried=1;
++    flash_stage.module=load_module(KC.core.spv_path,"chain_flash_route_stage.spv");
++    if(flash_stage.module)flash_stage.plan=make_pipe(flash_stage.module,NULL);
++    flash_stage.arena=vkc_buf_addr((size_t)40*3072000,&flash_stage.address);
++    flash_stage.regions=vkc_buf(40*3*16,VKC_DEV);
++    flash_stage.selected=vkc_buf(512*32*4,VKC_DEV);
++    flash_stage.ready=flash_stage.plan && flash_stage.arena && flash_stage.regions && flash_stage.selected;
++    fprintf(stderr,"[VK] Flash routed staging: %s, 117.2 MiB maximum expert scratch\n",flash_stage.ready?"ready":"unavailable");
++    return flash_stage.ready;
++}
++static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p) {
++    struct { int pairs,K,io,ir,to,E; uint32_t lo,hi; } pc={
++        p->S*p->K,p->K,p->i_off,p->i_row,p->t_off,p->E,(uint32_t)flash_stage.address,(uint32_t)(flash_stage.address>>32)};
++    VkcBind binds[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1)};
++    if(!vkc_barrier() || !record(flash_stage.plan,binds,4,&pc,sizeof pc,pc.pairs,1,1) ||
++        !vkc_fetch(flash_stage.regions,0,pc.pairs*3,307200,flash_stage.arena) || !vkc_barrier())return 0;
++    flash_stage.dispatches++;
++    return 1;
++}
+ int vkc_moe(VkcBuf *x, VkcBuf *ids, VkcBuf *w, VkcBuf *table, VkcBuf *hid, VkcBuf *y, const VkcMoe *p) {
++    VkcMoe spec;
++    if(!flash_stage.wanted){
++        const char *enabled=getenv("COLI_FLASH_DECODE_STAGE");
++        flash_stage.wanted=enabled && enabled[0]=='1'?1:-1;
++    }
++    if(flash_stage.wanted==1 && g_kd==0 && p->blocks && p->gfmt==112 && p->dfmt==107 &&
++       p->D==2560 && p->I==640 && p->K==10 && p->S>=1 && p->S<=4 && p->E>=10 && p->E<=512 && flash_stage_init()) {
++        if(!flash_stage_route(ids,table,p))return 0;
++        spec=*p;spec.t_off=0;p=&spec;table=flash_stage.selected;
++    }
+     static int loaded; if(!loaded){load_flash_geometry();loaded=1;}
+     KC.kind = PK_MOE;
+     int sn = p->stage_n ? p->stage_n : p->D > p->I ? p->D : p->I;
+@@ -4531,6 +4571,13 @@ void vkc_shutdown(void) {
+     if (!KC.ready) return;
+     if (!KC.lost && coli_vk_available_dev(g_kd)) vkc_finish();
+     else vkDeviceWaitIdle(KC.dev);
++    if(g_kd==0 && flash_stage.tried) {
++        fprintf(stderr,"[VK] Flash routed staging: %llu layer steps\n",(unsigned long long)flash_stage.dispatches);
++        vkc_free(flash_stage.regions);vkc_free(flash_stage.selected);vkc_free(flash_stage.arena);
++        if(flash_stage.plan)vkDestroyPipeline(KC.dev,flash_stage.plan,NULL);
++        if(flash_stage.module)vkDestroyShaderModule(KC.dev,flash_stage.module,NULL);
++        memset(&flash_stage,0,sizeof flash_stage);
++    }
+     for (int i = 0; i < VKC_FRAMES; i++) {
+         VkcFrame *f = &KC.fr[i];
+         frame_reclaim(f);
+diff --git a/c/vk_dmoe.h b/c/vk_dmoe.h
+index 43954a8f9ca704eb3b48ebcae1f4f3048efc5f9b..6b074ad9f72f0f7b123b77c7bd39a27ca6033607 100644
+--- a/c/vk_dmoe.h
++++ b/c/vk_dmoe.h
+@@ -851,7 +851,7 @@ static int vkc_dmoe_layer(VkcDmoe *d, int layer, int n, VkcBuf *lg, VkcBuf *bias
+     VkcRoute r = *rt;
+     r.S = n; r.E = d->E; r.K = d->K; r.l_off = 0; r.l_row = d->E; r.i_off = io; r.i_row = d->K; r.w_off = 0; r.w_row = d->K;
+     VkcMoe m = *mp;
+-    m.S = n; m.K = d->K; m.t_off = i * d->E; m.x_off = 0; m.x_row = mp->D; m.i_off = io; m.i_row = d->K;
++    m.E = d->E; m.S = n; m.K = d->K; m.t_off = i * d->E; m.x_off = 0; m.x_row = mp->D; m.i_off = io; m.i_row = d->K;
+     m.w_off = 0; m.w_row = d->K; m.y_off = 0; m.y_row = mp->D;
+     if (!m.gfmt && d->tabh) m.gfmt = vkc_dmoe_fmt(d, i, 12);   /* the layer's gate/up format */
+     if (!m.dfmt && d->tabh) m.dfmt = vkc_dmoe_fmt(d, i, 15);   /* and down's (the integer form wants both) */

@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Selezione manuale della MI50. Il servizio Qwen4 mantiene il proprio ciclo di vita."""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import re
+import subprocess as sp
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+archive = Path(os.environ.get('COLIBRI_ARCHIVE', here.parent))
+lab = archive.parent
+old = Path(os.environ.get('COLIBRI_MODEL_LAB', lab.parent / 'laboratorio-colibri-2026-12-19'))
+provider = Path(os.environ.get('MI50_PROVIDER', Path.home() / 'ai-provider'))
+run = Path(os.environ.get('XDG_RUNTIME_DIR', '/run/user/' + str(os.getuid()))) / 'colibri-manuale'
+run.mkdir(exist_ok=True, mode=0o700)
+name = 'colibri-flash-manuale'
+series = 'mtp-pool-diretto-q8-q51-intero-gu-probabilita-ordine-down'
+qwen = 'qwen4-35b-a3b-abliterated'
+gpu = Path('/dev/dri/by-path/pci-0000:05:00.0-render').resolve()
+drm = Path('/sys/class/drm') / gpu.name / 'device'
+client = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+def request(profile, path, body=None, timeout=None):
+    if profile == 'flash':
+        key = (old/'lavoro/gateway.env').read_text().strip().partition('=')[2]
+        port = 18199
+    else:
+        key = (provider/'config/api-key').read_text().strip()
+        port = 18080
+    headers = {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'}
+    return client.open(urllib.request.Request(f'http://127.0.0.1:{port}'+path, body, headers),timeout=timeout)
+
+def api(profile, path, data=None, timeout=None):
+    with request(profile, path, data, timeout) as r:
+        return json.load(r)
+
+def output(*args):
+    return sp.check_output(args, text=True).strip()
+
+def busy():
+    with (provider/'state/mi50.lock').open('r') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+    return False
+
+def container():
+    return output('docker','ps','--no-trunc','-q','--filter','name=^/'+name+'$',
+                  '--filter','label=colibri.profile=flash-manuale')
+
+def digest(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
+
+def start_flash(trace):
+    if container():
+        raise SystemExit('Flash già avviato. Consultare lo stato.')
+    if busy() or sp.run(['fuser',gpu],capture_output=True).returncode != 1:
+        raise SystemExit('MI50 occupata. Attendere la fine della richiesta e arrestare il profilo attivo.')
+    if output('ss','-H','-ltn','sport = :18199'):
+        raise SystemExit('Porta Flash già occupata.')
+    for group, units in (([],['ssh','docker','apache2','mongod','postgresql@15-main']),
+                         (['--user'],['mi50-cooling','ai-provider-gateway','ai-provider-m40','ai-provider-sentinella','voce','voce-codex'])):
+        if output('systemctl',*group,'is-active',*units).splitlines()!=['active']*len(units):
+            raise SystemExit('Verificare i servizi prima di avviare Flash.')
+    if output('docker','inspect','--format','{{.State.Running}}','colibri-ram-a-20261220') != 'true':
+        raise SystemExit('Il pool delle pagine Flash non è pronto.')
+    # The outgoing Qwen4 shards alone can occupy over 32 GiB of clean Linux file cache.
+    # Release reclaimable pages while the same lock prevents Qwen4 from opening the files.
+    with (provider/'state/mi50.lock').open('r') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit('MI50 appena riservata.')
+        model = json.loads((provider/'config/catalog.json').read_text())['models'][qwen]
+        paths = {Path(model['path']), *(Path(f['path']) for f in model['additional_files'])}
+        for path in paths:
+            if path.suffix=='.gguf' and path.is_file():
+                with path.open('rb') as f:
+                    os.posix_fadvise(f.fileno(),0,0,os.POSIX_FADV_DONTNEED)
+    mem = Path('/proc/meminfo').read_text()
+    avail = int(re.search(r'^MemAvailable:\s*(\d+)',mem,re.M)[1])*1024
+    psi = float(re.search(r'^full avg10=([\d.]+)',Path('/proc/pressure/memory').read_text(),re.M)[1])
+    gtt = int((drm/'mem_info_gtt_total').read_text())-int((drm/'mem_info_gtt_used').read_text())
+    if psi >= 1 or gtt < 77*2**30 or avail < 8629129216+12*2**30:
+        raise SystemExit('Margine RAM/GTT insufficiente o pressione RAM in corso.')
+    record = json.loads((archive/'VULKAN-MODELLO-Q8-Q51-INTERO-GU-PROBABILITA-ORDINE-DOWN/esperimento.json').read_text())
+    inputs = {
+        'binario': (archive/'VULKAN-STAGE-MISTO-LINK/qwen38','/lab/colibri/c/qwen38'),
+        'shader_gu': (archive/'VULKAN-STAGE-GU-BUILD/gate-up.spv','/lab/colibri/c/shaders/chain_flash_mixed_stage.spv'),
+        'shader': (archive/'VULKAN-ORDINE-TILE-BUILD/tile-down.spv','/lab/colibri/c/shaders/chain_moe.spv'),
+        'mappa': (lab/'A'/series/'scelti.usage','/traccia/scelti.usage')}
+    for key,(path,_) in inputs.items():
+        if digest(path)!=record[key]: raise SystemExit('Impronta inattesa per '+key)
+    server = old/'colibri/c/openai_server.py'
+    # Keep a separate file for each launch. Never patch the laboratory sources in place.
+    directory = Path(tempfile.mkdtemp(prefix='flash-',dir=run))
+    patched = directory/'openai_server.py'
+    sp.run(['patch','--batch','--fuzz=0','-s','-o',patched,server,here/'drain.patch'],check=True)
+    total = int(re.search(r'^MemTotal:\s*(\d+)',mem,re.M)[1])*1024
+    args = ['docker','run','--init','--rm','-d','--name',name,'--label','colibri.profile=flash-manuale',
+            '--network','host','--memory',str(total),'--memory-swap',str(total),
+            '--user',f'{os.getuid()}:{os.getgid()}','--ulimit','memlock=-1:-1','--cpuset-cpus','1-5,7-11,13-17,19-23',
+            '--cpu-shares','256','--oom-score-adj','700','--device',str(gpu),
+            '--device',str(Path('/dev/dri/by-path/pci-0000:05:00.0-card').resolve()),
+            '--group-add',str(gpu.stat().st_gid),'--group-add',str(Path('/dev/dri/by-path/pci-0000:05:00.0-card').stat().st_gid),
+            '--workdir','/lab/colibri','--env-file',str(here/'flash.env'),'--env-file',str(old/'lavoro/gateway.env'),
+            '-e','HOME=/lab/lavoro','-e','PYTHONPATH=/lab/lavoro/python','--tmpfs','/traccia:rw,mode=1777']
+    mounts = [(old,'/lab'), (Path((old/'stato/flash-gguf-dir').read_text().strip()),'/lab/modelli/flash-next'),
+              (archive/'worktree-vulkan-stage-misto/c/shaders','/lab/colibri/c/shaders'), (patched,'/lab/colibri/c/openai_server.py'),
+              (provider/'state/mi50.lock','/run/mi50.lock'), *inputs.values()]
+    for path, dest in mounts:
+        args.extend(['--mount',f'type=bind,src={path},dst={dest},readonly'])
+    if trace: args.extend(['-e','Q38_TOKEN_LOG=/traccia/tokens.tsv'])
+    # The lock lives in the same container process as the server, including shutdown/drain.
+    args += [record['immagine'],'flock','-n','-F','/run/mi50.lock','c/coli','serve','--model','/lab/modelli/flash.colibri',
+             '--host','127.0.0.1','--port','18199','--gpu','0','--ctx','262144','--cap','10','--effort','high','--temp','1',
+             '--topk','20','--topp','0.95','--no-tune-profile','--queue-timeout','inf']
+    ident = output(*args)
+    with (directory/'avvio.log').open('wb') as log:
+        sp.Popen(['docker','logs','-f',ident],stdout=log,stderr=sp.STDOUT,start_new_session=True)
+    while container() == ident:
+        try:
+            h = api('flash','/health',timeout=2)
+            if h.get('status')=='ok' and h['context_tokens']==h['max_tokens']==262144:
+                print('Flash pronto. Contesto 262144.');return
+        except (urllib.error.URLError,ConnectionError):
+            pass
+        time.sleep(1)
+    raise SystemExit("Avvio Flash terminato prima della disponibilità. Verificare memoria, lock e log.")
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('profile',choices=['qwen4','flash','stato'])
+    p.add_argument('action',choices=['start','chat','stop','logs'],nargs='?')
+    p.add_argument('--trace-tokens',action='store_true',help='Solo smoke sintetico, trace temporanea in RAM.')
+    a=p.parse_args()
+    if a.profile=='stato':
+        print(json.dumps({'mi50_riservata':busy(),'qwen4':api('qwen4','/internal/mi50'),
+                          'flash_container':bool(container()),'VRAM_MiB':int((drm/'mem_info_vram_used').read_text())//2**20}))
+        return
+    if a.action=='chat' or (a.profile=='qwen4' and a.action=='start'):
+        if a.profile=='qwen4' and container():
+            raise SystemExit('Flash sta usando la MI50.')
+        payload=json.load(sys.stdin)
+        if a.profile=='qwen4': model_id=qwen
+        else: model_id=api('flash','/v1/models')['data'][0]['id']
+        if payload.setdefault('model',model_id)!=model_id: raise SystemExit('Alias diverso dal profilo selezionato.')
+        with request(a.profile,'/v1/chat/completions',json.dumps(payload).encode()) as r:
+            for chunk in iter(r.read1,b''):
+                sys.stdout.buffer.write(chunk);sys.stdout.buffer.flush()
+        return
+    if a.profile=='qwen4' and a.action=='stop':
+        state=api('qwen4','/internal/mi50')
+        if not state['pid']:
+            print('Qwen4 già scarico.');return
+        if state['model_id']!=qwen or state['requests'] or state['waiting'] or state['switching']:
+            raise SystemExit('Il gateway è occupato. Riprovare dopo la richiesta.')
+        if not api('qwen4','/internal/privato/scarica',b'')['unloaded']:
+            raise SystemExit('Il gateway ha rifiutato lo scaricamento.')
+        print('Qwen4 scaricato. Gateway disponibile.');return
+    if a.profile=='flash' and a.action=='start':
+        start_flash(a.trace_tokens);return
+    if a.profile=='flash' and a.action in ('stop','logs'):
+        ident=container()
+        if not ident:
+            print('Flash spento.');return
+        if a.action=='logs':sp.run(['docker','logs',ident],check=True);return
+        sp.run(['docker','stop','--time','-1',ident],check=True,stdout=sp.DEVNULL)
+        print('Flash scaricato.');return
+    p.error('Specificare start, chat o stop.')
+if __name__=='__main__':main()

@@ -1,0 +1,30 @@
+diff --git a/c/shaders/chain_flash_q8_stage.comp b/c/shaders/chain_flash_q8_stage.comp
+index e6ce8352b5c92144e3b19dd113084b875438867b..d95125ec7b774d83c27981f98a37d6de9c423d07 100644
+--- a/c/shaders/chain_flash_q8_stage.comp
++++ b/c/shaders/chain_flash_q8_stage.comp
+@@ -22,17 +22,22 @@ void main(){
+         (src[base+12u]==112u || src[base+12u]==113u) && src[base+15u]==108u &&
+ #endif
+         src[base+13u]*640u==p.gate_words && src[base+16u]*2560u==p.down_words;
++#ifdef COLI_FLASH_STAGE_GATE_ONLY_Q51
++    bool stage_down=p.down_words!=307200u;
++#else
++    const bool stage_down=true;
++#endif
+     uint start=uint(j)*(2u*p.gate_words+p.down_words);
+     if(lane<3u){
+         uint off=start+lane*p.gate_words, words=lane==2u?p.down_words:p.gate_words;
+-        regions[uint(j)*3u+lane]=fetch?uvec4(src[base+4u*lane],src[base+4u*lane+1u],off,words):uvec4(0u);
++        regions[uint(j)*3u+lane]=fetch && (lane<2u || stage_down)?uvec4(src[base+4u*lane],src[base+4u*lane+1u],off,words):uvec4(0u);
+     }
+     if(!owner)return;
+     uint val=src[base+lane];
+-    if(fetch && lane<12u){
++    if(fetch && lane<(stage_down?12u:8u)){
+         uint off=(start+(lane/4u)*p.gate_words)*4u,lo=p.arena_lo+off;
+         val=(lane&1u)==0u?lo:p.arena_hi+uint(lo<p.arena_lo);
+     }
+-    if(fetch && lane==21u)val=0u; // staged addresses now refer to HBM
++    if(fetch && stage_down && lane==21u)val=0u; // staged addresses now refer to HBM
+     chosen[safe*32u+lane]=val;
+ }

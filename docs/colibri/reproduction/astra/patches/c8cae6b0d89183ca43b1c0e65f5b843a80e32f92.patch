@@ -1,0 +1,51 @@
+diff --git a/c/tests/test_vk_tier.c b/c/tests/test_vk_tier.c
+index 5fd6e80f4eb090f6767f8e7bfd558a82c74aed2b..8bc615116281c8c2dd3ab804be8395653dc32ac2 100644
+--- a/c/tests/test_vk_tier.c
++++ b/c/tests/test_vk_tier.c
+@@ -1579,6 +1579,20 @@ static void promote_partial_case(const char *spv, int resident_only) {
+         for (int i = 0; i < n; i++) { VktExpertSrc src = src_of(&ex[pl[i]][pe[i]]); vkt_put(pl[i], pe[i], &src); }
+         vkt_put_done();
+         if(resident_only) CHECK(all_main_resident(),"Initial resident inventory incomplete");
++        if(resident_only==2) {
++            int idx[8*K];float w[8*K];
++            for(int t=0;t<40;t++){
++                vkt_begin_forward();
++                for(int l=0;l<L;l++){route(4,5,5,idx,w);vkt_dev_count(l,4,K,idx);}
++                vkt_settle();
++                CHECK(all_main_resident(),"Lost an expert in dense frame %d",t);
++            }
++            char counts[4096];report_line(counts,sizeof counts);
++            CHECK(after(counts," moved up, ")>=2 && after(counts," moved up, ")!=~0ULL,"Dense frame did not publish downward transfers");
++            CHECK(after(counts," went down in their place, ")==0,"Dense frame dropped an expert");
++            printf("dense-frame residence checked on 40 frames\n");
++            vkt_shutdown();model_free();coli_vk_shutdown();return;
++        }
+         unsigned m0 = dev_mask(0), m1 = dev_mask(1);
+         Books bk = {0, 0}; double worst = 0, worst_c = 0;
+         int idx[8 * K]; float w[8 * K];
+@@ -1933,9 +1947,9 @@ static void window_case(const char *spv) {
+ int main(int argc, char **argv) {
+     char buf[1024];
+     const char *spv = argc > 1 ? argv[1] : coli_vk_shader_path(buf, sizeof buf);
+-    if(argc>2 && !strcmp(argv[2],"resident-partial")) {
++    if(argc>2 && (!strcmp(argv[2],"resident-partial") || !strcmp(argv[2],"resident-frames"))) {
+         setenv("Q38_RESIDENT_EXPERTS","1",1);
+-        promote_partial_case(spv,1);
++        promote_partial_case(spv,!strcmp(argv[2],"resident-frames")?2:1);
+         printf(fails ? "FAIL (%d)\n" : "PASS\n",fails);
+         return fails!=0;
+     }
+diff --git a/c/vk_tier.c b/c/vk_tier.c
+index eb819d538f0a95dd85035e05ccbad30a79104242..9cd25d9794e0ca5f417246f8e80a4cf7578e7f25 100644
+--- a/c/vk_tier.c
++++ b/c/vk_tier.c
+@@ -4269,6 +4269,9 @@ void vkt_dev_count(int layer, int S, int K, const int *idx) {
+ /* T.full: the promotions that landed into the slot table, at a frame's start (vk_dmoe.h)
+  * where nothing reads the experts: the table read next has them. */
+ void vkt_settle(void) {
++    /* The dense decode does not join the old tier batch. Publish completed
++     * partial exchanges here too, before the next frame snapshots its table. */
++    if(T.on && T.ppart) { quiesce(); return; }
+     if(T.on && T.full){
+         uint64_t ts=flow_on()?flow_ns():0;
+         af_safe_point();quiesce();

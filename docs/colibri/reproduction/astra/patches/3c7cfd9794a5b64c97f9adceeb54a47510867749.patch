@@ -1,0 +1,121 @@
+diff --git a/c/qwen38_cuda_chain.h b/c/qwen38_cuda_chain.h
+index 9627959f4d1b5bc29e110bff686b4c3595db3fef..4c60e850e2167fd9e05146a53f4a07f6c4f3ce41 100644
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -452,17 +452,35 @@ static size_t q38cc_prompt_stage_bytes(Model *m) {
+  * kept the card waiting 1.9 ms for the CPU (an i5-13500, 16 threads) against 0.6 ms of the
+  * head's own work. A draft is only a guess the verify judges: its experts' precision moves how
+  * often a draft passes, never the text. Gate, up and down at 0, Q38CC_PAD(gate), twice that. */
++static int q38cc_head_original(void) {
++    const char *v = getenv("COLI_CUDA_CHAIN_MTP_ORIGINAL");
++    return v && !strcmp(v, "1");
++}
+ static int q38cc_head_card_on(Model *m) {
+     const char *e = getenv("COLI_CUDA_CHAIN_MTP_CARD");
+-    if ((e && *e == '0') || !q38cc_mtp_planned(m) || !g_q38_gguf || m->c.experts <= 0 || m->c.hidden % 64 || m->c.inter % 64 ||
+-        !cc_moe_block_type(GQ_Q2_0))
+-        return 0;
++    if ((e && *e == '0') || !q38cc_mtp_planned(m) || !g_q38_gguf || m->c.experts <= 0 ||
++        m->c.hidden % 64 || m->c.inter % 64) return 0;
+     const gguf_tensor *g[3]; q38_gg_expert_tensors(m, m->c.layers, g);
+     for (int q = 0; q < 3; q++) if (!g[q] || !gq_has_int(g[q]->type)) return 0;
++    if (!q38cc_head_original()) return cc_moe_block_type(GQ_Q2_0);
++    if (g[0]->type != g[1]->type) return 0;
++    for (int q = 0; q < 3; q++) {
++        const int cols = q < 2 ? m->c.hidden : m->c.inter;
++        const int elems = coli_cuda_block_elems(100 + g[q]->type);
++        const int64_t bytes = gq_row_bytes(g[q]->type, cols);
++        if (!cc_moe_block_type(g[q]->type) || elems <= 0 || cols % elems || bytes <= 0 || bytes % 4) return 0;
++    }
+     return 1;
+ }
+-static size_t q38cc_head_card_stride(const Cfg *c) {
+-    return 2 * Q38CC_PAD(gq_row_bytes(GQ_Q2_0, c->hidden) * c->inter) + Q38CC_PAD(gq_row_bytes(GQ_Q2_0, c->inter) * c->hidden);
++static size_t q38cc_head_card_stride(Model *m) {
++    const Cfg *c = &m->c;
++    int tg = GQ_Q2_0, td = GQ_Q2_0;
++    if (q38cc_head_original()) {
++        const gguf_tensor *g[3]; q38_gg_expert_tensors(m, c->layers, g);
++        if (!g[0] || !g[2]) return 0;
++        tg = g[0]->type; td = g[2]->type;
++    }
++    return 2 * Q38CC_PAD(gq_row_bytes(tg, c->hidden) * c->inter) + Q38CC_PAD(gq_row_bytes(td, c->inter) * c->hidden);
+ }
+ /* the K/V mirrors in float16: the rows rounded to it (q38_kv16) and a backend that reads such a
+  * cache (cc_attn_h); a mirror holds their values exactly, in half the device memory */
+@@ -547,7 +565,7 @@ static size_t q38cc_reserve_plan(Model *m, const Q38CCPlan *p) {
+             if (!offered) b += (size_t)hw[k]->rows * hw[k]->cols * 4;
+         }
+     }
+-    if (head && p->head_card) b += (size_t)c->experts * q38cc_head_card_stride(c);   /* the head's experts in Q2_0 */
++    if (head && p->head_card) b += (size_t)c->experts * q38cc_head_card_stride(m);   /* the head's experts in Q2_0 */
+     /* a sixteenth more: the chain's buffers came to 3.92 GiB against 4.31 estimated (Qwen3.8 IQ2_XS, 65536 positions) */
+     return b + b / 16 + p->stage;
+ }
+@@ -3741,13 +3759,15 @@ static int q38cc_head_card(Q38CChain *ch, Model *m) {
+     Cfg *c = &m->c; const int L = c->layers, E = c->experts, K = c->topk, H = c->hidden, I = c->inter;
+     const gguf_tensor *t[3]; q38_gg_expert_tensors(m, L, t);
+     const int64_t eb[3] = {gq_row_bytes(t[0]->type, H) * I, gq_row_bytes(t[1]->type, H) * I, gq_row_bytes(t[2]->type, I) * H};
+-    const int64_t qg = gq_row_bytes(GQ_Q2_0, H), qd = gq_row_bytes(GQ_Q2_0, I);
+-    const size_t pg = Q38CC_PAD(qg * I), stride = q38cc_head_card_stride(c), r = (size_t)Q38CC_DM_ROWS;
++    const int original = q38cc_head_original();
++    const int tg = original ? t[0]->type : GQ_Q2_0, td = original ? t[2]->type : GQ_Q2_0;
++    const int64_t qg = gq_row_bytes(tg, H), qd = gq_row_bytes(td, I);
++    const size_t pg = Q38CC_PAD(qg * I), stride = q38cc_head_card_stride(m), r = (size_t)Q38CC_DM_ROWS;
+     const double t0 = now_s();
+     if (!cc_reserve(&ch->hd_dev, (size_t)E * stride, CC_DEV) || !cc_reserve(&ch->hd_tab, (size_t)E * sizeof(CcExpert), CC_DEV) ||
+         !cc_reserve(&ch->hd_ids, r * K * 4, CC_DEV) || !cc_reserve(&ch->hd_w, r * K * 4, CC_DEV)) {
+         cc_free(ch->hd_dev); cc_free(ch->hd_tab); ch->hd_dev = ch->hd_tab = NULL;
+-        fprintf(stderr, "[chain] qwen38: no room on the card for the MTP head's experts in Q2_0 (%.2f GiB); they stay in RAM\n",
++        fprintf(stderr, "[chain] qwen38: no room on the card for the MTP head's experts (%.2f GiB); they stay in RAM\n",
+                 (double)E * stride / 1073741824.0);
+         return 0;
+     }
+@@ -3765,7 +3785,12 @@ static int q38cc_head_card(Q38CChain *ch, Model *m) {
+         for (int k = 0; k < ne * 3; k++) {   /* an expert's matrix */
+             const int x = k / 3, q = k % 3, rows = q < 2 ? I : H, cols = q < 2 ? H : I;
+             const int64_t rb = gq_row_bytes(t[q]->type, cols), qb = q < 2 ? qg : qd;
+-            uint8_t *raw = (uint8_t *)malloc((size_t)eb[q]), *dst = hb + (size_t)x * stride + (size_t)q * pg;
++            uint8_t *dst = hb + (size_t)x * stride + (size_t)q * pg;
++            if (original) {
++                q38_gg_read(t[q], dst, (int64_t)(e0 + x) * eb[q], eb[q]);
++                continue;
++            }
++            uint8_t *raw = (uint8_t *)malloc((size_t)eb[q]);
+             float *f = (float *)malloc((size_t)cols * sizeof(float));
+             if (!raw || !f) bad = 1;
+             else {
+@@ -3788,11 +3813,12 @@ static int q38cc_head_card(Q38CChain *ch, Model *m) {
+     if (!ok) {
+         cc_free(ch->hd_dev); cc_free(ch->hd_tab); ch->hd_dev = ch->hd_tab = NULL;
+         if (cc_lost()) return 0;
+-        fprintf(stderr, "[chain] qwen38: the MTP head's experts did not reach the card in Q2_0; they stay in RAM\n");
++        fprintf(stderr, "[chain] qwen38: the MTP head's experts did not reach the card; they stay in RAM\n");
+         return 0;
+     }
+-    fprintf(stderr, "[chain] qwen38: the MTP head's %d routed experts on the card in Q2_0 (%.2f GiB, from %s in %.1f s; "
+-                    "COLI_CUDA_CHAIN_MTP_CARD=0: in RAM)\n", E, (double)E * stride / 1073741824.0, gq_type_name(t[0]->type), now_s() - t0);
++    ch->hd_tg = tg; ch->hd_td = td;
++    fprintf(stderr, "[chain] qwen38: the MTP head's %d routed experts on the card in %s/%s (%.2f GiB, from %s in %.1f s; "
++                    "COLI_CUDA_CHAIN_MTP_CARD=0: in RAM)\n", E, gq_type_name(tg), gq_type_name(td), (double)E * stride / 1073741824.0, gq_type_name(t[0]->type), now_s() - t0);
+     return 1;
+ }
+ static void q38cc_head_card_free(Model *m) {
+@@ -5373,7 +5399,7 @@ static int q38cc_mtp_rows(Model *m, const float *streams, const int *next, int S
+         const int hyb = !card && ch->hd_base && ch->srv && ch->dm_dfl && n <= Q38CC_DM_ROWS;   /* on the pool's server */
+         if (card) {   /* routed, computed and summed on the card, in Q2_0 (q38cc_head_card) */
+             CcRoute rp = {n, E, c->topk, 0, 0, E, 0, 0, 0, c->topk, 0, c->topk, 1, 1, c->norm_topk ? 1 : 0, 1.f, 1.f, 0.f};
+-            CcMoe mp = {n, c->topk, H, c->inter, 100 + GQ_Q2_0, 0, 0, 3, 0, 0, H, 0, c->topk, 0, c->topk, 0, H, -1, E, 0, 100 + GQ_Q2_0, 0, 0, 0, 0.f, 0.f};
++            CcMoe mp = {n, c->topk, H, c->inter, 100 + ch->hd_tg, 0, 0, 3, 0, 0, H, 0, c->topk, 0, c->topk, 0, H, -1, E, 0, 100 + ch->hd_td, 0, 0, 0, 0.f, 0.f};
+             ok = ok && cc_matmul(q38cc_t(ch, &l->router), ch->mixed, 0, ch->lg, 0, n) && cc_route(ch->lg, NULL, ch->hd_ids, ch->hd_w, &rp) &&
+                  q38cc_shared(ch, m, l, L, n) && cc_moe(ch->hd_tab, ch->mixed, ch->hd_ids, ch->hd_w, ch->dm_hid, ch->dm_y, NULL, &mp) &&
+                  q38cc_moe_apply(ch, m, n, ch->dm_y);
+@@ -5472,7 +5498,7 @@ static void q38cc_report(Model *m) {
+                 (unsigned long long)ch->pd_rounds, ch->pd_ms[0], ch->pd_ms[1]);
+     if (ch->dv_drafts) fprintf(stderr, "[chain] qwen38: %llu drafts from the draft list's lm_head rows on the card\n", ch->dv_drafts);
+     if (ch->hd_rows) fprintf(stderr, "[chain] qwen38: %llu MTP head rows with their routed experts on the pool's server\n", ch->hd_rows);
+-    if (ch->hd_card_rows) fprintf(stderr, "[chain] qwen38: %llu MTP head rows with their routed experts on the card (Q2_0)\n", ch->hd_card_rows);
++    if (ch->hd_card_rows) fprintf(stderr, "[chain] qwen38: %llu MTP head rows with their routed experts on the card (%s/%s)\n", ch->hd_card_rows, gq_type_name(ch->hd_tg), gq_type_name(ch->hd_td));
+     if (ch->srv && ch->sv_jobs)
+         fprintf(stderr, "[chain] qwen38: the pool's server (%d threads): %llu layer steps, %llu pooled slots (%llu experts' groups) "
+                         "in %.1f ms (%.1f us a slot)\n", ch->srv->started, ch->sv_jobs, ch->sv_slots, (unsigned long long)Q38CC_LD(&ch->srv->groups),

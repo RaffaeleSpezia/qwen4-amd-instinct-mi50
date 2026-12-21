@@ -1,17 +1,11 @@
 {
   "schema_version": 1,
   "checkpoint": "2026-12-21",
-  "purpose": "Operational inventory before adding a second MI50 model profile.",
+  "purpose": "Manual operator profiles and lab reproduction evidence.",
   "gateway": {
     "service": "ai-provider-gateway.service",
     "status": "active",
     "endpoint": "OpenAI-compatible authenticated gateway",
-    "mi50_manager": {
-      "observed_state": "no model loaded",
-      "requests": 0,
-      "switching": false,
-      "waiting": 0
-    },
     "model_switching": "FIFO request leases; a model switch starts after active leases finish; one MI50 runner managed at a time."
   },
   "profiles": [
@@ -21,8 +15,8 @@
       "quantization": "UD-Q4_K_M",
       "backend": "MI50 Vulkan",
       "runtime": "mi50-vulkan-mapped-kv",
-      "kv": "FP16 on GPU",
-      "context": "native model metadata; no explicit context override",
+      "kv": "FP16 mapped host memory, GPU attention",
+      "context": 1048576,
       "speculative": "none",
       "registered": true,
       "validated": true,
@@ -41,33 +35,31 @@
       "registered": false,
       "validated": false,
       "model_shards": 4,
-      "source_revision": "3f367b9bd0b426db1856948c0df94219e1b1a0b7",
-      "measured_recipe": "pool Q8/Q5_1 full, stable prefill, expert-order shader, MTP, one MI50, M40 off",
+      "source_revision": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+      "measured_recipe": "Best historical series: mixed gate/up staging + interleaved down + probability-based MTP depth. Separate slower stable-prefill control.",
       "latest_matched_control_visible_tokens_s": {
         "median": 14.06,
         "minimum": 13.31,
         "aggregate": 14.54,
-        "promotions": "off"
+        "promotions": "M40 predictive off; standard promotions on"
+      },
+      "engine_upstream": "3f367b9bd0b426db1856948c0df94219e1b1a0b7",
+      "best_visible_tokens_s": {
+        "median": 15.4,
+        "minimum": 13.17,
+        "aggregate": 14.91,
+        "prompts": 5,
+        "quality": "unsupported change of venue in meeting minutes"
       }
     }
   ],
   "runtime_observations": [
-    "Gateway health returned HTTP 200 and exposes an authenticated model list.",
-    "The Qwen4 identifier is present in the gateway catalogue and marked validated.",
-    "The gateway currently has no Colibri backend adapter and the Qwen3.8-Flash model is absent from its catalogue.",
-    "The separately running Colibri page-cache container exposes no published HTTP port and is not an inference server.",
-    "At inventory time there was no active MI50 model lease or llama-server process."
+    "Qwen4 uses its existing gateway. Flash uses a separately started native local Colibri endpoint."
   ],
   "unverified": [
-    "Qwen4 observed 30 tokens/s was not reproduced during this checkpoint.",
-    "Qwen3.8-Flash gateway lifecycle, start command, health/readiness and unload path remain to be implemented and tested.",
-    "No end-to-end profile switch, request, latency or memory-pressure test was run.",
-    "Qwen3.8-Flash shard hashes and Qwen4 second-shard hash should be copied from verified local catalog into the public reproducibility inventory before declaring hashes complete.",
-    "The existing gateway has a single-model FIFO lease manager. A Colibri integration must join that same manager or share an equivalent exclusive MI50 lock before it is marked validated."
+    "General response quality, sustained 15 tok/s on every task, matched HIP throughput"
   ],
   "safety": [
-    "No active inference was stopped.",
-    "No model was loaded or unloaded.",
-    "No gateway, runtime, driver, access, permission, frontend or Nexus configuration was changed."
+    "Qwen4 retained its normal gateway, model and driver configuration."
   ]
 }

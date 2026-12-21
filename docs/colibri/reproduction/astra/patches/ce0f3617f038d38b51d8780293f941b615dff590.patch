@@ -1,0 +1,12 @@
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index ee571e96e13cc4813c2b3507687487cd9344c974..854add6918a16170efa7bd867679602ea92c682c 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -3479,6 +3479,7 @@ static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p) {
+         (uint32_t)(flash_stage.address>>32),gate_words,down_words};
+     const size_t pc_bytes=extended?sizeof pc:sizeof pc - 2*sizeof(uint32_t);
+     VkcBind binds[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1)};
++    KC.kind=PK_ROUTE; /* Attribute the descriptor planner in the diagnostic profile. */
+     if(!vkc_barrier() || !record(flash_stage.plan,binds,4,&pc,pc_bytes,pc.pairs,1,1) ||
+        !vkc_fetch(flash_stage.regions,0,pc.pairs*3,down_words,flash_stage.arena) || !vkc_barrier())return 0;
+     if (!flash_stage.dispatches)

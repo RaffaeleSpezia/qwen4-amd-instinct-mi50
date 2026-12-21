@@ -1,0 +1,24 @@
+diff --git a/c/qwen38.c b/c/qwen38.c
+index f8c6d5aa859b37a70a3b982a43a82a8f73a7e534..1fcac57c87615a455a97c445ef867a8dc55132b0 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -1361,6 +1361,11 @@ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out)
+             fprintf(stderr, "teacher-forced audit requires the native context\n"); exit(2);
+         }
+         m->max_t = c->max_positions;
++        const char *route_path = getenv("COLI_LAB_TF_ROUTE");
++        if (route_path) {
++            lab_routes = fopen(route_path, "wbx");
++            if (!lab_routes) { perror("teacher-forced routes"); exit(2); }
++        }
+         trace = fopen(path, "wbx");
+         if (!trace) { perror("teacher-forced logits"); exit(2); }
+         fprintf(stderr, "TF audit: ctx=%d vocab=%d prompt=%d rows=%d\n",
+@@ -1385,6 +1390,7 @@ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out)
+         logit = step(m, &full[i], 1, i);
+     }
+     if (logit) free(logit);
++    if (lab_routes) { if (fclose(lab_routes)) { perror("teacher-forced routes"); exit(2); } lab_routes = NULL; }
+     if (trace && fclose(trace)) { perror("teacher-forced logits"); exit(2); }
+     *nll_out = nll / scored;
+     return scored;

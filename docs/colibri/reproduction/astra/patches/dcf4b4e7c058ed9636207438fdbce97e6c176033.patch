@@ -1,0 +1,67 @@
+diff --git a/c/qwen38_chain.h b/c/qwen38_chain.h
+index dbf42b5a770ac4434de69b87281abb3aa15bcdbe..0eb2ce9056f414900818fad4a30ff68dbed58b7b 100644
+--- a/c/qwen38_chain.h
++++ b/c/qwen38_chain.h
+@@ -223,6 +223,13 @@ static int q38c_host_kv(void) {
+     return vkc_kv_env("COLI_Q38_VK_HOST_KV", 0) != 0;
+ }
+ 
++/* Optional host-visible system-memory placement for the QSA indices.
++ * Both buffers are shader storage with the original float32 layout.
++ * The K/V row cache and the expert tier keep their own placement. */
++static int q38c_index_kind(void) {
++    return vkc_kv_env("COLI_Q38_VK_HOST_INDEX", 0) ? VKC_DOWN : VKC_DEV;
++}
++
+ /* What the chain allocates at its first forward, after the tier has filled the device:
+  * the KV mirror whole at the context's capacity (at most a quarter of the device's free
+  * memory, past which vkc_kv_plan splits it anyway) and a prompt chunk of 512 rows. The
+@@ -238,14 +245,18 @@ static size_t q38c_late_bytes(Model *m, int ctx) {
+     size_t nb = (size_t)ctx / (c->idx_ratio > 0 ? c->idx_ratio : 1) + 1;
+     const size_t es = q38c_kvh_want() ? 2 : sizeof(float);   /* the K/V mirrors' element; the index keys stay float32 */
+     const size_t index_bytes = (size_t)ch->n_attn * idx * sizeof(float) * ((size_t)ctx + nb);
+-    size_t kv = index_bytes;
+-    if (!q38c_host_kv() || !vkc_host_read_on_system_heap()) {
++    const int system_heap = vkc_host_read_on_system_heap();
++    const int host_indices = q38c_index_kind() == VKC_DOWN && system_heap;
++    size_t kv = host_indices ? 0 : index_bytes;
++    if (host_indices)
++        fprintf(stderr, "[VK] qwen38: %zu bytes of QSA indices budgeted on system heap, ctx=%d\n", index_bytes, ctx);
++    if (!q38c_host_kv() || !system_heap) {
+         kv += (size_t)ch->n_attn * 2 * kvo * es * (size_t)ctx;
+         const size_t limit = vkc_dev_avail() / 4;
+         if (kv > limit) kv = limit;
+     }
+-    /* The full host K/V allocation uses the system heap. Keep the index and
+-     * scratch reserves on the device even when the K/V rows live in RAM. */
++    /* The full host K/V allocation uses the system heap. Charge the index to its own heap.
++     * The scratch reserve stays on the device. */
+     /* a row's scratch counted as q38c_chunk_rows counts it, at this context's capacity */
+     int keep = ch->rows, cap = m->kv_cap;
+     m->kv_cap = ctx;
+@@ -254,13 +265,6 @@ static size_t q38c_late_bytes(Model *m, int ctx) {
+     g_q38c_count = -1; ch->rows = keep; m->kv_cap = cap;
+     return kv + 512 * (size_t)(b2 - b1);
+ }
+-/* Optional host-visible system-memory placement for the QSA indices.
+- * Both buffers are shader storage with the original float32 layout.
+- * The K/V row cache and the expert tier keep their own placement. */
+-static int q38c_index_kind(void) {
+-    return vkc_kv_env("COLI_Q38_VK_HOST_INDEX", 0) ? VKC_DOWN : VKC_DEV;
+-}
+-
+ /* Plan and allocate the KV mirror before sizing a prompt chunk. */
+ static int q38c_mirror(Q38Chain *ch, Model *m) {
+     Cfg *c = &m->c; int kvo = c->kv_heads * c->head_dim;
+diff --git a/c/vk_tier.c b/c/vk_tier.c
+index 4ef52196828d374bf36320754ed9fedde4b44d44..2349514d95783bdb59821779f5ef62f5adc93926 100644
+--- a/c/vk_tier.c
++++ b/c/vk_tier.c
+@@ -3982,6 +3982,7 @@ int vkt_init(const VktConfig *cfg, uint32_t *const *heat) {
+     T.last_layer = 1 << 30; T.first_layer = -1; T.decay_period = VKT_DECAY_TOKENS;
+     const char *window = getenv("COLI_FLASH_HEAT_WINDOW");
+     if (window && !strcmp(window, "256")) T.decay_period = 256;
++    else if (window && !strcmp(window, "64")) T.decay_period = 64;
+     T.decay_at = T.decay_period;
+     fprintf(stderr, VKT_TAG " tier lab: heat halves every %u rows\n", T.decay_period);
+     /* The history, scaled: the hottest expert of a layer starts at 32 and the rest in

@@ -1,0 +1,30 @@
+diff --git a/c/cuda_bd.cuh b/c/cuda_bd.cuh
+index c7f364381ebf4acf6d2d4461822c13bc4fdb6a6a..e832a02d70ce2edd8845cb372ac627873277d101 100644
+--- a/c/cuda_bd.cuh
++++ b/c/cuda_bd.cuh
+@@ -50,6 +50,16 @@ __device__ __forceinline__ int bd_dp4a(int a, int b, int c) {
+ #endif
+ }
+ 
++/* gfx906: keep the original downstream rounding for the other GGUF types. */
++__device__ __forceinline__ int bd_kquant_dot(int a, int b, int c) {
++#if defined(__HIP_DEVICE_COMPILE__) && defined(__gfx906__) && defined(__clang__)
++#  if __has_builtin(__builtin_amdgcn_sdot4)
++    return __builtin_amdgcn_sdot4(a, b, c, false);
++#  endif
++#endif
++    return bd_dp4a(a, b, c);
++}
++
+ /* 1 for the types with an integer step (bdi_step) */
+ __host__ __device__ constexpr bool bdi_has(int t) {
+     return t == 6 || t == 7 || t == 8 || t == 10 || t == 11 || t == 12 || t == 13 || t == 14 || t == 16 || t == 17 || t == 18 || t == 19 || t == 20 ||
+@@ -243,7 +253,7 @@ __device__ __forceinline__ void bdi_step(const bd_u32 *__restrict__ W, bd_u32 q,
+             bdx_u4(X, r, (int)(e >> 2), xl); bdx_u4(X, r, (int)(e >> 2) + 2, xh);
+             int sl = 0, sh = 0;
+             #pragma unroll
+-            for (int k = 0; k < 4; k++) { sl = bd_dp4a(wl[k], xl[k], sl); sh = bd_dp4a(wh[k], xh[k], sh); }
++            for (int k = 0; k < 4; k++) { sl = bd_kquant_dot(wl[k], xl[k], sl); sh = bd_kquant_dot(wh[k], xh[k], sh); }
+             const float *dx = X.dx + r * X.nb; const int *xs = X.xs + r * 2 * X.nb;
+             acc[r] = bdi_upd_k45(acc[r], dx[gl >> 1], dx[gh >> 1], sl0, ml0, sh0, mh0, sl, sh, xs[gl], xs[gh]);
+         }

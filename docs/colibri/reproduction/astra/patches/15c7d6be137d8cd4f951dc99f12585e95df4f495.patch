@@ -1,0 +1,132 @@
+diff --git a/c/shaders/chain_flash_q8_stage.comp b/c/shaders/chain_flash_q8_stage.comp
+new file mode 100644
+index 0000000000000000000000000000000000000000..32489dcde54e87bc6a442e5321cbc9fedecf2cac
+--- /dev/null
++++ b/c/shaders/chain_flash_q8_stage.comp
+@@ -0,0 +1,33 @@
++#version 450
++// One group per actual routed pair. Duplicate pairs use the first pair's copy.
++layout(local_size_x=32) in;
++layout(binding=0,std430) readonly buffer Ids { int ids[]; };
++layout(binding=1,std430) readonly buffer Source { uint src[]; };
++layout(binding=2,std430) writeonly buffer Table { uint chosen[]; };
++layout(binding=3,std430) writeonly buffer Regions { uvec4 regions[]; };
++layout(push_constant) uniform Push { int pairs,K,i_off,i_row,t_off,E; uint arena_lo,arena_hi,gate_words,down_words; } p;
++
++int expert(int j){ return ids[p.i_off+(j/p.K)*p.i_row+j%p.K]; }
++void main(){
++    int j=int(gl_WorkGroupID.x), e=expert(j);
++    uint lane=gl_LocalInvocationID.x;
++    bool owner=e>=0 && e<p.E;
++    for(int h=0;h<j && owner;h++) if(expert(h)==e)owner=false;
++    uint safe=uint(clamp(e,0,p.E-1)),base=32u*(uint(p.t_off)+safe);
++    bool fetch=owner && src[base+18u]!=0u && src[base+21u]==1u &&
++        (src[base+12u]==112u || src[base+12u]==113u) && src[base+15u]==108u &&
++        src[base+13u]*640u==p.gate_words && src[base+16u]*2560u==p.down_words;
++    uint start=uint(j)*(2u*p.gate_words+p.down_words);
++    if(lane<3u){
++        uint off=start+lane*p.gate_words, words=lane==2u?p.down_words:p.gate_words;
++        regions[uint(j)*3u+lane]=fetch?uvec4(src[base+4u*lane],src[base+4u*lane+1u],off,words):uvec4(0u);
++    }
++    if(!owner)return;
++    uint val=src[base+lane];
++    if(fetch && lane<12u){
++        uint off=(start+(lane/4u)*p.gate_words)*4u,lo=p.arena_lo+off;
++        val=(lane&1u)==0u?lo:p.arena_hi+uint(lo<p.arena_lo);
++    }
++    if(fetch && lane==21u)val=0u; // staged addresses now refer to HBM
++    chosen[safe*32u+lane]=val;
++}
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index c41a893f69e41b5d3d5cb2597539696136224d42..bb2c392dd265df20b203ca3536632ca37ad97258 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -3263,11 +3263,17 @@ static VkPipeline grpq_pipe(int v, int coop);
+ static VkPipeline grpw_pipe(int v, int t);
+ static int grp_wide_rows(void);
+ static int flash_stage_init(void);
++/* Keep the established Q4_K/Q5_1 experiment independent of the Q8_0-down trial. */
++static int flash_stage_mode(void) {
++    const char *value=getenv("COLI_FLASH_DECODE_STAGE");
++    if (value && !strcmp(value,"q8")) return 2;
++    return value && value[0]=='1' ? 1 : -1;
++}
++
+ int vkc_prewarm(const VkcPrewarm *pw) {
+     const char *e = getenv("COLI_VK_CHAIN_PREWARM");   /* 1 on any device (tests), 0 never */
+     if (!vkc_ready() || !pw || !(e && *e ? *e != '0' : KC.discrete)) return 0;
+-    const char *flash_requested=getenv("COLI_FLASH_DECODE_STAGE");
+-    if (g_kd==0 && flash_requested && flash_requested[0]=='1') {
++    if (g_kd==0 && flash_stage_mode()>0) {
+         fprintf(stderr,"[VK] Flash routed staging: reserving before expert placement\n");
+         flash_stage_init();
+     }
+@@ -3446,35 +3452,56 @@ static struct {
+ static int flash_stage_init(void) {
+     if(flash_stage.tried)return flash_stage.ready;
+     flash_stage.tried=1;
+-    flash_stage.module=load_module(KC.core.spv_path,"chain_flash_route_stage.spv");
++    const int q8=flash_stage_mode()==2;
++    flash_stage.module=load_module(KC.core.spv_path,q8?"chain_flash_q8_stage.spv":"chain_flash_route_stage.spv");
+     if(flash_stage.module)flash_stage.plan=make_pipe(flash_stage.module,NULL);
+-    flash_stage.arena=vkc_buf_addr((size_t)40*3072000,&flash_stage.address);
++    const size_t bytes=(size_t)40*(q8?3993600:3072000);
++    flash_stage.arena=vkc_buf_addr(bytes,&flash_stage.address);
+     flash_stage.regions=vkc_buf(40*3*16,VKC_DEV);
+     flash_stage.selected=vkc_buf(512*32*4,VKC_DEV);
+     flash_stage.ready=flash_stage.plan && flash_stage.arena && flash_stage.address && flash_stage.regions && flash_stage.selected;
+     fprintf(stderr,"[VK] Flash staging components: shader=%d pipeline=%d arena=%d address=%d regions=%d table=%d\n",
+             !!flash_stage.module,!!flash_stage.plan,!!flash_stage.arena,!!flash_stage.address,!!flash_stage.regions,!!flash_stage.selected);
+-    fprintf(stderr,"[VK] Flash routed staging: %s, 117.2 MiB maximum expert scratch\n",flash_stage.ready?"ready":"unavailable");
++    fprintf(stderr,"[VK] Flash routed staging: %s, %.1f MiB maximum expert scratch\n",flash_stage.ready?"ready":"unavailable",(double)bytes/(1<<20));
+     return flash_stage.ready;
+ }
+ static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p) {
+-    struct { int pairs,K,io,ir,to,E; uint32_t lo,hi; } pc={
+-        p->S*p->K,p->K,p->i_off,p->i_row,p->t_off,p->E,(uint32_t)flash_stage.address,(uint32_t)(flash_stage.address>>32)};
++    const int q8=flash_stage.wanted==2;
++    const uint32_t gate_words=p->gfmt==113 ? 281600 : 230400;
++    const uint32_t down_words=q8 ? 435200 : 307200;
++    struct { int pairs,K,io,ir,to,E; uint32_t lo,hi,gate_words,down_words; } pc={
++        p->S*p->K,p->K,p->i_off,p->i_row,p->t_off,p->E,(uint32_t)flash_stage.address,
++        (uint32_t)(flash_stage.address>>32),gate_words,down_words};
++    const size_t pc_bytes=q8?sizeof pc:sizeof pc - 2*sizeof(uint32_t);
+     VkcBind binds[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1)};
+-    if(!vkc_barrier() || !record(flash_stage.plan,binds,4,&pc,sizeof pc,pc.pairs,1,1) ||
+-        !vkc_fetch(flash_stage.regions,0,pc.pairs*3,307200,flash_stage.arena) || !vkc_barrier())return 0;
++    if(!vkc_barrier() || !record(flash_stage.plan,binds,4,&pc,pc_bytes,pc.pairs,1,1) ||
++       !vkc_fetch(flash_stage.regions,0,pc.pairs*3,down_words,flash_stage.arena) || !vkc_barrier())return 0;
+     if (!flash_stage.dispatches)
+         fprintf(stderr,"[VK] Flash routed staging: first dispatch, rows=%d E=%d K=%d\n",p->S,p->E,p->K);
+     flash_stage.dispatches++;
+     return 1;
+ }
++#ifdef COLI_LAB_VERIFY_FETCH
++/* Used only by the standalone fixture after completing its frame. */
++int lab_flash_fetch_words(int pairs,unsigned *parts,unsigned long long *words) {
++    if(pairs<1 || pairs>40 || !flash_stage.ready || !flash_stage.dispatches)return 0;
++    size_t bytes=(size_t)pairs*3*16;
++    VkcBuf *readback=vkc_buf(bytes,VKC_DOWN);
++    int ok=readback && vkc_begin() && vkc_copy(readback,0,flash_stage.regions,0,bytes) && vkc_submit(1);
++    if(ok){
++        const uint32_t *r=vkc_ptr(readback);
++        *parts=0; *words=0;
++        for(int i=0;i<3*pairs;i++){*parts+=r[4*i+3]!=0; *words+=r[4*i+3];}
++    }
++    vkc_free(readback);return ok;
++}
++#endif
+ int vkc_moe(VkcBuf *x, VkcBuf *ids, VkcBuf *w, VkcBuf *table, VkcBuf *hid, VkcBuf *y, const VkcMoe *p) {
+     VkcMoe spec;
+-    if(!flash_stage.wanted){
+-        const char *enabled=getenv("COLI_FLASH_DECODE_STAGE");
+-        flash_stage.wanted=enabled && enabled[0]=='1'?1:-1;
+-    }
+-    if(flash_stage.wanted==1 && g_kd==0 && p->blocks && p->gfmt==112 && p->dfmt==107 &&
++    if(!flash_stage.wanted) flash_stage.wanted=flash_stage_mode();
++    const int stage_form=(flash_stage.wanted==1 && p->gfmt==112 && p->dfmt==107) ||
++                         (flash_stage.wanted==2 && (p->gfmt==112 || p->gfmt==113) && p->dfmt==108);
++    if(stage_form && g_kd==0 && p->blocks &&
+        p->D==2560 && p->I==640 && p->K==10 && p->S>=1 && p->S<=4 && p->E>=10 && p->E<=512 && flash_stage_init()) {
+         if(!flash_stage_route(ids,table,p))return 0;
+         spec=*p;spec.t_off=0;p=&spec;table=flash_stage.selected;

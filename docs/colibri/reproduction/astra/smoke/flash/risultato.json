@@ -1,0 +1,17 @@
+{
+  "model": "qwen3.8-flash-next-colibri",
+  "ttft_s": 23.93228544399608,
+  "primo_visibile_s": 31.597145652995096,
+  "ultimo_visibile_s": 37.40054970000347,
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 89,
+    "completion_tokens": 188,
+    "total_tokens": 277
+  },
+  "timings": null,
+  "corretto": true,
+  "intervalli_visibili": 84,
+  "tok_s_visibili": 14.47426360797705,
+  "read_bytes_motore_turno": 0
+}

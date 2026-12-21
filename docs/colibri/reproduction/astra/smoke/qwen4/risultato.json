@@ -1,0 +1,29 @@
+{
+  "model": "qwen4-35b-a3b-abliterated",
+  "ttft_s": 274.1065400929947,
+  "primo_visibile_s": 279.6439803910034,
+  "ultimo_visibile_s": 288.4329952150001,
+  "finish": "stop",
+  "usage": {
+    "completion_tokens": 545,
+    "prompt_tokens": 59,
+    "total_tokens": 604,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    }
+  },
+  "timings": {
+    "cache_n": 13,
+    "prompt_n": 46,
+    "prompt_ms": 1007.925,
+    "prompt_per_token_ms": 21.91141304347826,
+    "prompt_per_second": 45.638316342981874,
+    "predicted_n": 545,
+    "predicted_ms": 14353.801,
+    "predicted_per_token_ms": 26.385663602941175,
+    "predicted_per_second": 37.89936895460652
+  },
+  "corretto": true,
+  "intervalli_visibili": 335,
+  "tok_s_visibili": 38.11576231335368
+}

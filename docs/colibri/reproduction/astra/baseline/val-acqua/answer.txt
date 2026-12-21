@@ -1,0 +1,23 @@
+
+
+Il totale dell’acqua è:
+
+\[
+126 + 84 = 210 \text{ litri}
+\]
+
+L’acqua viene divisa in 7 bidoni uguali, quindi ogni bidone riceve la stessa quantità, cioè un settimo del totale:
+
+\[
+210 : 7 = 30 \text{ litri}
+\]
+
+Quindi ogni bidone contiene **30 litri**.
+
+Verifica del totale:
+
+\[
+7 \times 30 = 210 \text{ litri}
+\]
+
+Poiché \(210\) litri corrispondono alla somma iniziale \(126 + 84\), il calcolo è corretto.

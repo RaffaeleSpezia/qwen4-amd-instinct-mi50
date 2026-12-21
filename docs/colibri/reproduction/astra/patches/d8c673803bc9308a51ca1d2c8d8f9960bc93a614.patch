@@ -1,0 +1,56 @@
+diff --git a/c/qwen38.c b/c/qwen38.c
+index 82997aa9f4c9845168d15b13e0aac16ca8bbdf17..89c92f85fa7137ec5774f7b8bddbe964204b7753 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -1347,6 +1347,33 @@ static void generate(Model *m, const int *prompt, int np, int n_new, int *out) {
+     q38_spec_end(m, sp);
+ }
+ 
++/* The forced-token lab records physical reads of the model process separately from
++ * in-memory pread calls and prints only once the measured forward has completed. */
++#ifdef __linux__
++static long long q38_tf_read_bytes(void) {
++    FILE *f = fopen("/proc/self/io", "r");
++    if (!f) return -1;
++    char line[128];
++    long long value = -1;
++    while (fgets(line, sizeof line, f))
++        if (sscanf(line, "read_bytes: %lld", &value) == 1) break;
++    fclose(f);
++    return value;
++}
++static float *q38_tf_forward(Model *m, const int *ids, int rows, int pos) {
++    if (!getenv("COLI_LAB_TF_IO")) return step(m, ids, rows, pos);
++    long long before = q38_tf_read_bytes();
++    double start = now_s();
++    float *out = step(m, ids, rows, pos);
++    double seconds = now_s() - start;
++    long long after = q38_tf_read_bytes();
++    fprintf(stderr, "[tf-io] pos=%d rows=%d seconds=%.6f physical_read_bytes=%lld\n",
++            pos, rows, seconds, before < 0 || after < 0 ? -1 : after-before);
++    return out;
++}
++#else
++#define q38_tf_forward step
++#endif
+ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out) {
+     Cfg *c = &m->c;
+     if (nfull <= np) {
+@@ -1371,7 +1398,7 @@ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out)
+     ensure_kv(m);
+     m->kv_len = 0;
+     double nll = 0; int scored = 0;
+-    float *logit = step(m, full, np, 0);
++    float *logit = q38_tf_forward(m, full, np, 0);
+     for (int i = np; i < nfull; i++) {
+         if (trace && fwrite(logit, sizeof(*logit), c->vocab, trace) != (size_t)c->vocab) {
+             perror("teacher-forced logits"); exit(2);
+@@ -1382,7 +1409,7 @@ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out)
+         scored++;
+         free(logit); logit = NULL;
+         if (i == nfull - 1) break;
+-        logit = step(m, &full[i], 1, i);
++        logit = q38_tf_forward(m, &full[i], 1, i);
+     }
+     if (logit) free(logit);
+     if (trace && fclose(trace)) { perror("teacher-forced logits"); exit(2); }

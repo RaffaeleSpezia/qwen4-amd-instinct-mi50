@@ -1,0 +1,72 @@
+diff --git a/c/shaders/chain_flash_q8_stage.comp b/c/shaders/chain_flash_q8_stage.comp
+index 32489dcde54e87bc6a442e5321cbc9fedecf2cac..e6ce8352b5c92144e3b19dd113084b875438867b 100644
+--- a/c/shaders/chain_flash_q8_stage.comp
++++ b/c/shaders/chain_flash_q8_stage.comp
+@@ -15,7 +15,12 @@ void main(){
+     for(int h=0;h<j && owner;h++) if(expert(h)==e)owner=false;
+     uint safe=uint(clamp(e,0,p.E-1)),base=32u*(uint(p.t_off)+safe);
+     bool fetch=owner && src[base+18u]!=0u && src[base+21u]==1u &&
++#ifdef COLI_FLASH_STAGE_MIXED
++        src[base+12u]==(p.gate_words==281600u ? 113u : 112u) &&
++        src[base+15u]==(p.down_words==435200u ? 108u : 107u) &&
++#else
+         (src[base+12u]==112u || src[base+12u]==113u) && src[base+15u]==108u &&
++#endif
+         src[base+13u]*640u==p.gate_words && src[base+16u]*2560u==p.down_words;
+     uint start=uint(j)*(2u*p.gate_words+p.down_words);
+     if(lane<3u){
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index 065bd6027f4e809c6cd97f6b70b6d25061b91b2c..ee571e96e13cc4813c2b3507687487cd9344c974 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -3267,6 +3267,7 @@ static int flash_stage_init(void);
+ static int flash_stage_mode(void) {
+     const char *value=getenv("COLI_FLASH_DECODE_STAGE");
+     if (value && !strcmp(value,"q8")) return 2;
++    if (value && !strcmp(value,"q8-q51")) return 4;
+     if (value && !strcmp(value,"q8-reserve")) return 3; /* Match Q8 scratch without dispatch. */
+     return value && value[0]=='1' ? 1 : -1;
+ }
+@@ -3454,8 +3455,10 @@ static int flash_stage_init(void) {
+     if(flash_stage.tried)return flash_stage.ready;
+     flash_stage.tried=1;
+     const int mode=flash_stage_mode();
+-    const int q8=(mode==2 || mode==3);
+-    flash_stage.module=load_module(KC.core.spv_path,q8?"chain_flash_q8_stage.spv":"chain_flash_route_stage.spv");
++    const int q8=(mode==2 || mode==3 || mode==4);
++    const char *module=q8?"chain_flash_q8_stage.spv":"chain_flash_route_stage.spv";
++    if(mode==4)module="chain_flash_mixed_stage.spv";
++    flash_stage.module=load_module(KC.core.spv_path,module);
+     if(flash_stage.module)flash_stage.plan=make_pipe(flash_stage.module,NULL);
+     const size_t bytes=(size_t)40*(q8?3993600:3072000);
+     flash_stage.arena=vkc_buf_addr(bytes,&flash_stage.address);
+@@ -3468,13 +3471,13 @@ static int flash_stage_init(void) {
+     return flash_stage.ready;
+ }
+ static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p) {
+-    const int q8=flash_stage.wanted==2;
++    const int extended=(flash_stage.wanted==2 || flash_stage.wanted==4);
+     const uint32_t gate_words=p->gfmt==113 ? 281600 : 230400;
+-    const uint32_t down_words=q8 ? 435200 : 307200;
++    const uint32_t down_words=p->dfmt==108 ? 435200 : 307200;
+     struct { int pairs,K,io,ir,to,E; uint32_t lo,hi,gate_words,down_words; } pc={
+         p->S*p->K,p->K,p->i_off,p->i_row,p->t_off,p->E,(uint32_t)flash_stage.address,
+         (uint32_t)(flash_stage.address>>32),gate_words,down_words};
+-    const size_t pc_bytes=q8?sizeof pc:sizeof pc - 2*sizeof(uint32_t);
++    const size_t pc_bytes=extended?sizeof pc:sizeof pc - 2*sizeof(uint32_t);
+     VkcBind binds[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1)};
+     if(!vkc_barrier() || !record(flash_stage.plan,binds,4,&pc,pc_bytes,pc.pairs,1,1) ||
+        !vkc_fetch(flash_stage.regions,0,pc.pairs*3,down_words,flash_stage.arena) || !vkc_barrier())return 0;
+@@ -3501,8 +3504,10 @@ int lab_flash_fetch_words(int pairs,unsigned *parts,unsigned long long *words) {
+ int vkc_moe(VkcBuf *x, VkcBuf *ids, VkcBuf *w, VkcBuf *table, VkcBuf *hid, VkcBuf *y, const VkcMoe *p) {
+     VkcMoe spec;
+     if(!flash_stage.wanted) flash_stage.wanted=flash_stage_mode();
+-    const int stage_form=(flash_stage.wanted==1 && p->gfmt==112 && p->dfmt==107) ||
+-                         (flash_stage.wanted==2 && (p->gfmt==112 || p->gfmt==113) && p->dfmt==108);
++    const int enable_q51=(flash_stage.wanted==1 || flash_stage.wanted==4);
++    const int enable_q8=(flash_stage.wanted==2 || flash_stage.wanted==4);
++    const int stage_form=(enable_q51 && p->gfmt==112 && p->dfmt==107) ||
++                         (enable_q8 && (p->gfmt==112 || p->gfmt==113) && p->dfmt==108);
+     if(stage_form && g_kd==0 && p->blocks &&
+        p->D==2560 && p->I==640 && p->K==10 && p->S>=1 && p->S<=4 && p->E>=10 && p->E<=512 && flash_stage_init()) {
+         if(!flash_stage_route(ids,table,p))return 0;

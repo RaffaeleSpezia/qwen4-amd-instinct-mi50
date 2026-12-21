@@ -1,0 +1,19 @@
+diff --git a/c/shaders/chain_flash_q8_stage.comp b/c/shaders/chain_flash_q8_stage.comp
+index d95125ec7b774d83c27981f98a37d6de9c423d07..d3fab18f8b5c5c8d49d28167fd433a70d1536aaf 100644
+--- a/c/shaders/chain_flash_q8_stage.comp
++++ b/c/shaders/chain_flash_q8_stage.comp
+@@ -24,6 +24,14 @@ void main(){
+         src[base+13u]*640u==p.gate_words && src[base+16u]*2560u==p.down_words;
+ #ifdef COLI_FLASH_STAGE_GATE_ONLY_Q51
+     bool stage_down=p.down_words!=307200u;
++#ifdef COLI_FLASH_STAGE_REPEAT_DOWN
++    // A cold down projection shared by several exact routes is copied once.
++    if(fetch && !stage_down) {
++        for(int next=j+1;next<p.pairs;next++) {
++            if(expert(next)==e) { stage_down=true; break; }
++        }
++    }
++#endif
+ #else
+     const bool stage_down=true;
+ #endif

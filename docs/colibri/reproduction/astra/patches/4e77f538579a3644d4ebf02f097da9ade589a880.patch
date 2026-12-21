@@ -1,0 +1,145 @@
+diff --git a/c/backend_vulkan.c b/c/backend_vulkan.c
+index 53988a273a03ad0b34db7ae353eceaa028aee38b..781cd5117ab3ca06e90704b1035b7cce8d19121e 100644
+--- a/c/backend_vulkan.c
++++ b/c/backend_vulkan.c
+@@ -578,10 +578,18 @@ static VkUp g_up[2] = {{.mx = PTHREAD_MUTEX_INITIALIZER, .fill = 1}, {.mx = PTHR
+ static pthread_mutex_t g_qmx[2] = {PTHREAD_MUTEX_INITIALIZER, PTHREAD_MUTEX_INITIALIZER};
+ /* Every submit of the backend and the chain: when the uploader shares the main queue
+  * its thread submits there too, and vkQueueSubmit wants the queue externally synced. */
++static _Thread_local int trace_expert_submit;
++void lab_trace_expert_submit(int on) { trace_expert_submit = on; }
++static VkResult lab_submit(VkQueue q, const VkSubmitInfo *si, VkFence f) {
++    if (trace_expert_submit) fprintf(stderr, "[VK] trace layer=0 vkQueueSubmit enter\n");
++    VkResult r = vkQueueSubmit(q, 1, si, f);
++    if (trace_expert_submit) fprintf(stderr, "[VK] trace layer=0 vkQueueSubmit exit result=%d\n", (int)r);
++    return r;
++}
+ static VkResult vk_submit(int dev, VkQueue q, const VkSubmitInfo *si, VkFence f) {
+-    if (!g_up[dev].shared || q != g_up[dev].q) return vkQueueSubmit(q, 1, si, f);
++    if (!g_up[dev].shared || q != g_up[dev].q) return lab_submit(q, si, f);
+     pthread_mutex_lock(&g_qmx[dev]);
+-    VkResult r = vkQueueSubmit(q, 1, si, f);
++    VkResult r = lab_submit(q, si, f);
+     pthread_mutex_unlock(&g_qmx[dev]);
+     return r;
+ }
+@@ -2905,7 +2913,10 @@ static VkResult vk_fence_wait_us(VkDevice dev, VkFence f, long spin_us) {
+             if (r != VK_NOT_READY) return r;   /* VK_SUCCESS or a real error */
+         } while ((vk_now() - t0) * 1000.0 < (double)spin_us);
+     }
+-    return vkWaitForFences(dev, 1, &f, VK_TRUE, g_vk_software && dev == G.dev ? 300000000000ULL : 10000000000ULL);
++    if (trace_expert_submit) fprintf(stderr, "[VK] trace layer=0 vkWaitForFences enter\n");
++    VkResult result = vkWaitForFences(dev, 1, &f, VK_TRUE, g_vk_software && dev == G.dev ? 300000000000ULL : 10000000000ULL);
++    if (trace_expert_submit) fprintf(stderr, "[VK] trace layer=0 vkWaitForFences exit result=%d\n", (int)result);
++    return result;
+ }
+ static long vk_spin_us(void) {
+     if (g_vk_spin_us < 0) {
+diff --git a/c/qwen38.c b/c/qwen38.c
+index db95940a5a7dcf0d5830479570fd23eed90a9f14..240f8ec04ece3b93068d88c39330ad8644d43978 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -18,6 +18,9 @@
+  */
+ #ifndef _GNU_SOURCE
+ #define _GNU_SOURCE
++#ifdef __linux__
++#include <sys/uio.h>
++#endif
+ #endif
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -4114,6 +4117,19 @@ int main(int argc, char **argv) {
+     q38_vocab_init(snap, &m);
+ #ifdef COLI_VULKAN
+     q38_vk_tier_start(&m, cap);   /* COLI_VULKAN=1: hot routed experts on the device (vk_tier.c) */
++
++#ifdef __linux__
++    if (getenv("Q38_RESIDENT_EXPERTS") && !strcmp(getenv("Q38_RESIDENT_EXPERTS"),"1")) {
++        int held = 0;
++        for (int l = 0; l < m.c.layers; ++l)
++            for (int e = 0; e < m.c.experts; ++e)
++                held += vkt_resident(l, e);
++        const int expected = m.c.layers * m.c.experts;
++        fprintf(stderr, "[qwen38] RAM-only tier inventory: %d/%d main experts resident\n", held, expected);
++        if (!g_q38_gguf || !expected || held != expected) exit(1);
++        q38_no_storage_after_warm = 1;
++    }
++#endif
+     if(g_vk_ready&&!vkt_ready()&&!g_vk_dense)g_vk_dense=coli_vk_dense_decide("qwen38",0,1);   /* no tier after all */
+     if(g_vk_chain)atexit(vkc_shutdown_all);   /* registered after the tier's: runs before the device goes */
+ #endif
+diff --git a/c/qwen38_core.h b/c/qwen38_core.h
+index 5f8d8d592b526abd8fb3da0d887b941697811dba..d4023b7c1d5de9e02365d681e3649c9dffb995f9 100644
+--- a/c/qwen38_core.h
++++ b/c/qwen38_core.h
+@@ -1399,8 +1399,32 @@ static int q38_direct(void) {
+     if(on<0){const char *e=getenv("Q38_DIRECT");on=e&&*e?atoi(e)!=0:1;}
+     return on;
+ }
++#ifdef __linux__
++static int q38_no_storage_after_warm;
++#endif
+ static void q38_gg_read(const gguf_tensor *t,void *dst,int64_t off,int64_t n) {
+     const gguf_ctx *g=q38_gg_ctx_of(t);
++#ifdef __linux__
++    /* This lab profile fills the Vulkan expert tiers at startup and keeps the remaining
++     * GGUF tensors mlocked. Any incidental GGUF access may only hit RAM after startup. */
++    if (q38_no_storage_after_warm) {
++        if (off < 0 || n < 0 || off > t->nbytes || n > t->nbytes - off) {
++            fprintf(stderr, "[qwen38] invalid GGUF RAM range for %s\n", t->name); exit(1);
++        }
++        int64_t done = 0;
++        while (done < n) {
++            struct iovec vec = {(char *)dst+done, (size_t)(n-done)};
++            ssize_t r = preadv2(g->fds[t->file], &vec, 1, (off_t)(t->off+off+done), RWF_NOWAIT);
++            if (r < 0 && errno == EINTR) continue;
++            if (r <= 0) {
++                fprintf(stderr, "[qwen38] RAM-only GGUF read unavailable: %s (%s)\n",
++                        t->name, r ? strerror(errno) : "end of file"); exit(1);
++            }
++            done += r;
++        }
++        return;
++    }
++#endif
+     int r=n>=65536&&q38_direct()?gguf_read_direct(g,t,dst,off,n):gguf_read(g,t,dst,off,n);
+     if(r){fprintf(stderr,"GGUF %s: read failed\n",t->name);exit(1);}
+ }
+diff --git a/c/vk_tier.c b/c/vk_tier.c
+index 05fab9629a259ae37c7dc86472bf6e49feae3305..c2ff488830e0b748309ce34fdf16b8bb8ce8f304 100644
+--- a/c/vk_tier.c
++++ b/c/vk_tier.c
+@@ -1588,7 +1588,13 @@ static int host_view_share(int layer, int e, VktHostExpert *hx, int share);   /*
+ static int grow_hy(int n, int np);
+ static int grow_hyx(int S);
+ static const float *hy_keep_x(const float *src);
++extern void lab_trace_expert_submit(int on);
+ static int issue_big(int layer, const float *x, int S, int K, const int *idx, const float *w, uint8_t *taken) {
++    int trace_layer = getenv("Q38_TRACE_PREFILL") != NULL;
++    if (trace_layer) {
++        lab_trace_expert_submit(layer == 0);
++        fprintf(stderr, "[VK] trace layer=%d issue_big enter rows=%d ms=%.3f\n", layer, S, vkt_now_ms());
++    }
+     const int E = T.c.experts, H = T.c.hidden, n = S * K;
+     int *cnt = T.bcnt, *ofs = T.bofs, *cls = T.bcls;
+     memset(cnt, 0, (size_t)E * sizeof(int));
+@@ -1720,6 +1726,7 @@ static int issue_big(int layer, const float *x, int S, int K, const int *idx, co
+             T.st_half_cap = half;
+         }
+     }
++    if (trace_layer && layer == 0) fprintf(stderr, "[VK] trace layer=0 scratch ready\n");
+     if ((size_t)n * H > T.csy) {
+ #ifdef VKT_SUB_OUT
+         if (T.sy_pin) { vkt_host_unpin(T.sy); T.sy_pin = 0; }
+@@ -1911,6 +1918,10 @@ static int issue_big(int layer, const float *x, int S, int K, const int *idx, co
+ #undef PREFILL_GROUP
+     coli_vk_xb_sub_copy_drop();   /* copies no submit took (a step that ended early): their slots go back free */
+     free(order); free(bex); free(brows); free(bx); free(bw); free(bidx); free(eslot);
++    if (trace_layer) {
++        fprintf(stderr, "[VK] trace layer=%d sub-batches issued ms=%.3f\n", layer, vkt_now_ms());
++        lab_trace_expert_submit(0);
++    }
+     total += d2_taken;
+     T.big_taken = total;
+     if (T.hy_n) {   /* the join computes them */

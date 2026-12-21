@@ -1,0 +1,204 @@
+diff --git a/c/cuda_chain.cu b/c/cuda_chain.cu
+index dc1662c12936cbf9f79bd66a41dbd0e6434fb256..1aeb60702e4e15dc9c6b1808f5a3f97376fc8287 100644
+--- a/c/cuda_chain.cu
++++ b/c/cuda_chain.cu
+@@ -64,13 +64,24 @@ extern "C" void coli_cuda_set_qwen36_mask(int device, unsigned mask);
+ extern "C" void coli_cuda_set_l2_fetch(int device, int enabled);
+ extern "C" int coli_cuda_qwen36_gemm_seq_async(ColiCudaTensor *, float *, const float *, int, void *, uint64_t);
+ 
++#ifdef COLI_LAB_HIP_GTT
++#include "hip_lab_gtt.h"
++#endif
+ struct CcBuf { int kind, dev; size_t bytes; float *d; void *h; unsigned long long down_seq;
+ #if defined(COLI_HIP_GFX906_KVH) && defined(__linux__)
+     void *lab_base; size_t lab_length;
++#ifdef COLI_LAB_HIP_GTT
++    LabGtt *lab_gtt;
++#endif
+ #endif
+ };
+ #if defined(COLI_HIP_GFX906_KVH) && defined(__linux__)
+ #include "hip_lab_pool.h"
++#ifdef COLI_LAB_HIP_GTT
++extern "C" int coli_lab_gtt_publish_pool(CcBuf *buffer) {
++    return buffer && lab_gtt_publish(buffer->lab_gtt);
++}
++#endif
+ #endif
+ 
+ namespace {
+@@ -3671,6 +3682,16 @@ static CcBuf *cc_buf(size_t bytes, int kind) {
+     b->kind = kind; b->dev = c->device; b->bytes = bytes;
+ #if defined(COLI_HIP_GFX906_KVH) && defined(__linux__)
+     if(labelled) {
++#ifdef COLI_LAB_HIP_GTT
++        const char *render=std::getenv("COLI_LAB_POOL_GTT");
++        if(render && *render) {
++            void *alias=nullptr;
++            b->lab_gtt=lab_gtt_alloc(render,bytes,&b->h,&alias);
++            if(!b->lab_gtt){std::free(b);return nullptr;}
++            b->d=static_cast<float *>(alias);
++            return b;
++        }
++#endif
+         if(lab_pool_pages(b))return b;
+         std::free(b);return nullptr;
+     }
+@@ -3724,6 +3745,9 @@ static void cc_free(CcBuf *b) {
+         if (!c->lost && c->cs_ok) cudaStreamSynchronize(c->cs);   /* and the copies that may write it */
+         if (b->kind == CC_DEV) { cudaFree(b->d); g_st.dev_bytes -= b->bytes; }
+ #if defined(COLI_HIP_GFX906_KVH) && defined(__linux__)
++#ifdef COLI_LAB_HIP_GTT
++        else if(b->lab_gtt)lab_gtt_release(b->lab_gtt);
++#endif
+         else if(b->lab_base){
+             if(hipHostUnregister(b->h)==hipSuccess)munmap(b->lab_base,b->lab_length);
+             else std::fprintf(stderr,"[host-pool] could not unregister pool block\n");
+diff --git a/c/hip_lab_gtt.cpp b/c/hip_lab_gtt.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..17ef6d1a79b90dd1af18c3f328a782d4c336b8b4
+--- /dev/null
++++ b/c/hip_lab_gtt.cpp
+@@ -0,0 +1,70 @@
++/* Private immutable expert pool. No Vulkan loader, device commands or CPU expert code. */
++#include "hip_lab_gtt.h"
++#include <hip/hip_runtime_api.h>
++#include <amdgpu.h>
++#include <amdgpu_drm.h>
++#include <linux/dma-buf.h>
++#include <sys/ioctl.h>
++#include <fcntl.h>
++#include <unistd.h>
++#include <cerrno>
++#include <cstdint>
++#include <cstdio>
++#include <new>
++
++struct LabGtt {
++    int render=-1, fd=-1;
++    amdgpu_device_handle device=nullptr;
++    amdgpu_bo_handle bo=nullptr;
++    hipExternalMemory_t imported=nullptr;
++    void *host=nullptr, *alias=nullptr;
++    bool writing=false;
++};
++
++static int cpu_sync(int fd, uint64_t flags) {
++    dma_buf_sync sync{flags};
++    int status;
++    do { status=ioctl(fd,DMA_BUF_IOCTL_SYNC,&sync); } while(status<0 && errno==EINTR);
++    return status;
++}
++extern "C" int lab_gtt_publish(LabGtt *b) {
++    if(!b || !b->writing || cpu_sync(b->fd,DMA_BUF_SYNC_WRITE|DMA_BUF_SYNC_END)!=0)return 0;
++    b->writing=false;
++    return 1;
++}
++extern "C" void lab_gtt_release(LabGtt *b) {
++    if(!b)return;
++    if(b->writing && !lab_gtt_publish(b))std::perror("closing GTT CPU write");
++    if(b->alias && hipFree(b->alias)!=hipSuccess)std::fputs("failed to release HIP alias\n",stderr);
++    if(b->imported && hipDestroyExternalMemory(b->imported)!=hipSuccess)std::fputs("failed to release HIP external memory\n",stderr);
++    if(b->host)amdgpu_bo_cpu_unmap(b->bo);
++    if(b->fd>=0)close(b->fd);
++    if(b->bo)amdgpu_bo_free(b->bo);
++    if(b->device)amdgpu_device_deinitialize(b->device);
++    if(b->render>=0)close(b->render);
++    delete b;
++}
++extern "C" LabGtt *lab_gtt_alloc(const char *render,size_t bytes,void **host,void **device) {
++    LabGtt *b=new(std::nothrow) LabGtt;
++    if(!b)return nullptr;
++    auto fail=[&](const char *where){std::fprintf(stderr,"[host-pool] GTT failure at %s (%zu bytes)\n",where,bytes);lab_gtt_release(b);return static_cast<LabGtt *>(nullptr);};
++    b->render=open(render,O_RDWR|O_CLOEXEC);
++    if(b->render<0)return fail("render open");
++    uint32_t major=0,minor=0;
++    if(amdgpu_device_initialize(b->render,&major,&minor,&b->device))return fail("device initialize");
++    amdgpu_bo_alloc_request req{};req.alloc_size=bytes;req.phys_alignment=4096;req.preferred_heap=AMDGPU_GEM_DOMAIN_GTT;
++    if(amdgpu_bo_alloc(b->device,&req,&b->bo))return fail("GTT allocate");
++    uint32_t fd=0;
++    if(amdgpu_bo_export(b->bo,amdgpu_bo_handle_type_dma_buf_fd,&fd))return fail("fd export");
++    b->fd=int(fd);
++    if(amdgpu_bo_cpu_map(b->bo,&b->host))return fail("CPU map");
++    hipExternalMemoryHandleDesc desc{};
++    desc.type=hipExternalMemoryHandleTypeOpaqueFd;desc.handle.fd=dup(b->fd);desc.size=bytes;
++    if(desc.handle.fd<0)return fail("fd dup");
++    if(hipImportExternalMemory(&b->imported,&desc)!=hipSuccess){close(desc.handle.fd);return fail("HIP import");}
++    hipExternalMemoryBufferDesc view{};view.size=bytes;
++    if(hipExternalMemoryGetMappedBuffer(&b->alias,b->imported,&view)!=hipSuccess || !b->alias)return fail("HIP map");
++    if(cpu_sync(b->fd,DMA_BUF_SYNC_START|DMA_BUF_SYNC_WRITE))return fail("begin CPU writes");
++    b->writing=true;*host=b->host;*device=b->alias;
++    return b;
++}
+diff --git a/c/hip_lab_gtt.h b/c/hip_lab_gtt.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..5106e8ecb013f3ef6027447d639de8be9244ab5b
+--- /dev/null
++++ b/c/hip_lab_gtt.h
+@@ -0,0 +1,14 @@
++#ifndef COLI_LAB_HIP_GTT_H
++#define COLI_LAB_HIP_GTT_H
++#include <stddef.h>
++#ifdef __cplusplus
++extern "C" {
++#endif
++typedef struct LabGtt LabGtt;
++LabGtt *lab_gtt_alloc(const char *render, size_t bytes, void **host, void **device);
++int lab_gtt_publish(LabGtt *buffer);
++void lab_gtt_release(LabGtt *buffer);
++#ifdef __cplusplus
++}
++#endif
++#endif
+diff --git a/c/qwen38_cuda_chain.h b/c/qwen38_cuda_chain.h
+index 121ab88cd06e956ffe9bf44a26a65d33bbf3b886..8f784810c30d4ef5872df4abf5238793f7b853df 100644
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -1943,6 +1943,9 @@ static double q38cc_cpu_probe(Q38CChain *ch, Model *m, int i, const int *ex, int
+ static void q38cc_srv_up(Q38CChain *ch, Model *m);
+ static void q38cc_head_pool(Q38CChain *ch, Model *m);
+ static int q38cc_ms_on(void);
++#ifdef COLI_LAB_HIP_GTT
++extern int coli_lab_gtt_publish_pool(CcBuf *buffer);
++#endif
+ static void q38cc_pool_init(Model *m) {
+     Q38CChain *ch = q38cc_of(m);
+     const char *on = getenv("COLI_CUDA_CHAIN_POOL"), *gbs = getenv("COLI_CUDA_CHAIN_POOL_GB");
+@@ -2071,7 +2074,19 @@ static void q38cc_pool_init(Model *m) {
+     ch->pool_of = (int32_t *)malloc((size_t)L * E * sizeof(int32_t));
+     if (!ch->pool_buf || !ch->pool_of) { free(ch->pool_buf); free(ch->pool_of); ch->pool_buf = NULL; ch->pool_of = NULL; free(pl); free(out_l); free(hot); free(lst); free(pbi); free(pbo); free(bsz); return; }
+     for (size_t j = 0; j < (size_t)L * E; j++) ch->pool_of[j] = -1;
+-    const int pool_kind=getenv("COLI_LAB_POOL_CPUS") ? CC_LAB_FIRST_TOUCH : CC_DOWN;
++    int pool_kind=getenv("COLI_LAB_POOL_CPUS") ? CC_LAB_FIRST_TOUCH : CC_DOWN;
++#ifdef COLI_LAB_HIP_GTT
++    const char *gtt_path=getenv("COLI_LAB_POOL_GTT");
++    const int use_gtt=gtt_path && *gtt_path;
++    if(use_gtt){
++        const char *gpu_read=getenv("COLI_CUDA_CHAIN_POOL_READ");
++        const char *cpu_rows=getenv("COLI_CUDA_CHAIN_POOL_CPU_ROWS");
++        if(full || fit!=left || !resident || strcmp(resident,"1") || !gpu_read || strcmp(gpu_read,"1") || !cpu_rows || strcmp(cpu_rows,"0")){
++            fprintf(stderr,"[host-pool] immutable GTT pool requires complete off-card coverage and device reads\n"); exit(1);
++        }
++        pool_kind=CC_LAB_FIRST_TOUCH;
++    }
++#endif
+     int got = 0;
+     for (; got < nb; got++) {
+         size_t bytes = lst ? bsz[got] : (size_t)(fit - (long long)got * per < per ? fit - (long long)got * per : per) * stride;
+@@ -2123,6 +2138,16 @@ static void q38cc_pool_init(Model *m) {
+         const int64_t eb[3] = {gb, gb, db}; const size_t off[3] = {0, Q38CC_PAD(gb), 2 * Q38CC_PAD(gb)};
+         for (int q = 0; q < 3; q++) q38_gg_read(t[q], dst + off[q], (int64_t)hot[k].e * eb[q], eb[q]);
+     }
++#ifdef COLI_LAB_HIP_GTT
++    if(use_gtt) {
++        size_t published=0;
++        for(int b=0;b<got;b++){
++            if(!coli_lab_gtt_publish_pool(ch->pool_buf[b])){fprintf(stderr,"[host-pool] GTT publication failed at block %d\n",b);exit(1);}
++            published+=cc_bytes(ch->pool_buf[b]);
++        }
++        fprintf(stderr,"[host-pool] immutable GTT published %d blocks %zu bytes for %lld off-card experts\n",got,published,fit);
++    }
++#endif
+     for (int k = 0; k < (int)fit; k++) ch->pool_of[(size_t)hot[k].i * E + hot[k].e] = k;
+     /* a decode step's pooled experts: COLI_CUDA_CHAIN_POOL_READ=1 the device's over the bus, 0 the
+      * CPU's, else measured on the machine (q38cc_pd_begin) */

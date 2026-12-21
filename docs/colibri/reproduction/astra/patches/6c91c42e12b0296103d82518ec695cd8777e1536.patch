@@ -1,0 +1,40 @@
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index 85b654aef1bb91fd5f81d3f25c469e73d5dc6934..c41a893f69e41b5d3d5cb2597539696136224d42 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -3262,9 +3262,15 @@ static VkPipeline grp_pipe(int v, int t, int coop);
+ static VkPipeline grpq_pipe(int v, int coop);
+ static VkPipeline grpw_pipe(int v, int t);
+ static int grp_wide_rows(void);
++static int flash_stage_init(void);
+ int vkc_prewarm(const VkcPrewarm *pw) {
+     const char *e = getenv("COLI_VK_CHAIN_PREWARM");   /* 1 on any device (tests), 0 never */
+     if (!vkc_ready() || !pw || !(e && *e ? *e != '0' : KC.discrete)) return 0;
++    const char *flash_requested=getenv("COLI_FLASH_DECODE_STAGE");
++    if (g_kd==0 && flash_requested && flash_requested[0]=='1') {
++        fprintf(stderr,"[VK] Flash routed staging: reserving before expert placement\n");
++        flash_stage_init();
++    }
+     double t0 = vkc_now_ms();
+     int n = 0;
+     VkcBuf *x = vkc_buf(64 * 256 * 4, VKC_DEV), *w = vkc_buf((size_t)64 << 10, VKC_DEV), *y = vkc_buf(64 * 4, VKC_DEV),
+@@ -3445,7 +3451,9 @@ static int flash_stage_init(void) {
+     flash_stage.arena=vkc_buf_addr((size_t)40*3072000,&flash_stage.address);
+     flash_stage.regions=vkc_buf(40*3*16,VKC_DEV);
+     flash_stage.selected=vkc_buf(512*32*4,VKC_DEV);
+-    flash_stage.ready=flash_stage.plan && flash_stage.arena && flash_stage.regions && flash_stage.selected;
++    flash_stage.ready=flash_stage.plan && flash_stage.arena && flash_stage.address && flash_stage.regions && flash_stage.selected;
++    fprintf(stderr,"[VK] Flash staging components: shader=%d pipeline=%d arena=%d address=%d regions=%d table=%d\n",
++            !!flash_stage.module,!!flash_stage.plan,!!flash_stage.arena,!!flash_stage.address,!!flash_stage.regions,!!flash_stage.selected);
+     fprintf(stderr,"[VK] Flash routed staging: %s, 117.2 MiB maximum expert scratch\n",flash_stage.ready?"ready":"unavailable");
+     return flash_stage.ready;
+ }
+@@ -3455,6 +3463,8 @@ static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p) {
+     VkcBind binds[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1)};
+     if(!vkc_barrier() || !record(flash_stage.plan,binds,4,&pc,sizeof pc,pc.pairs,1,1) ||
+         !vkc_fetch(flash_stage.regions,0,pc.pairs*3,307200,flash_stage.arena) || !vkc_barrier())return 0;
++    if (!flash_stage.dispatches)
++        fprintf(stderr,"[VK] Flash routed staging: first dispatch, rows=%d E=%d K=%d\n",p->S,p->E,p->K);
+     flash_stage.dispatches++;
+     return 1;
+ }

@@ -1,0 +1,74 @@
+{
+  "id": "VULKAN-FETCH-32K-FIXTURE",
+  "inizio": "2026-12-21T05:18:40.605501+01:00",
+  "ipotesi": "More active gfx906 workgroups on sparse RAM fetches at the same payload. Only the routed decode fetch changes.",
+  "binario": "588deed0a0560bc629077d951c4a07541be960ec3a7a44d4af89213e32602728",
+  "casi": {
+    "controllo": {
+      "inizio": "2026-12-21T05:18:40.706763+01:00",
+      "per_esperti_in_ram": {
+        "0": {
+          "us": [
+            1815.8958,
+            1077.3419,
+            1069.6703,
+            1073.9097,
+            1075.1776
+          ],
+          "mediana_us": 1075.1776,
+          "l2_max": 3.44359028e-07,
+          "uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+        },
+        "4": {
+          "us": [
+            1701.8462,
+            1632.7959,
+            1687.8348,
+            1675.9918,
+            1694.0835
+          ],
+          "mediana_us": 1687.8348,
+          "l2_max": 3.44359028e-07,
+          "uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+        }
+      },
+      "exit_code": 0,
+      "fine": "2026-12-21T05:18:59.651439+01:00",
+      "log_sha256": "4316ff212f2d183dcd97a6a5cc2588696d878783119a50b5c7eeb99e1efd9a36"
+    },
+    "piccolo": {
+      "inizio": "2026-12-21T05:18:59.739709+01:00",
+      "per_esperti_in_ram": {
+        "0": {
+          "us": [
+            1843.6032,
+            1106.0757,
+            1102.3039,
+            1103.6446,
+            1102.3893
+          ],
+          "mediana_us": 1103.6446,
+          "l2_max": 3.44359028e-07,
+          "uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+        },
+        "4": {
+          "us": [
+            1817.0769,
+            1723.5009,
+            1779.3073,
+            1789.8291,
+            1791.3609
+          ],
+          "mediana_us": 1789.8291,
+          "l2_max": 3.44359028e-07,
+          "uscita": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+        }
+      },
+      "exit_code": 0,
+      "fine": "2026-12-21T05:19:18.823081+01:00",
+      "log_sha256": "4c6f9215672fdd5525d71de8bb78b4a50d18e0d4b1098802bcbe58aede952415"
+    }
+  },
+  "fine": "2026-12-21T05:19:18.827116+01:00",
+  "esito": "misurato e uscite identiche al riferimento per ogni braccio"
+}

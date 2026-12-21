@@ -1,0 +1,851 @@
+diff --git a/c/backend_vulkan.c b/c/backend_vulkan.c
+index 781cd5117ab3ca06e90704b1035b7cce8d19121e..9b952dcb6a72edce238e8ec2c409d54b7fc65b30 100644
+--- a/c/backend_vulkan.c
++++ b/c/backend_vulkan.c
+@@ -13,6 +13,7 @@
+ #endif
+ #include "backend_vulkan.h"
+ #include "blockdec_host.h"           /* the block formats' sizes and table (blockdec_table.h) */
++#include "q38_flow.h"
+ #include "vk_alloc.h"
+ #include "vk_igpu_threshold.h"
+ #include "vk_load.h"
+@@ -573,7 +574,9 @@ typedef struct {
+     struct { VkBuffer buf; VkDeviceMemory mem; } *imp[VK_UP_SLOTS];
+     int nimp[VK_UP_SLOTS], cimp[VK_UP_SLOTS];
+     unsigned long long imp_bytes, imp_copies, imp_refused;
++    VkQueryPool fq[VK_UP_SLOTS]; int fmark[VK_UP_SLOTS], fid[VK_UP_SLOTS];
+ } VkUp;
++#include "q38_flow.inc"
+ static VkUp g_up[2] = {{.mx = PTHREAD_MUTEX_INITIALIZER, .fill = 1}, {.mx = PTHREAD_MUTEX_INITIALIZER, .fill = 1}};
+ static pthread_mutex_t g_qmx[2] = {PTHREAD_MUTEX_INITIALIZER, PTHREAD_MUTEX_INITIALIZER};
+ /* Every submit of the backend and the chain: when the uploader shares the main queue
+@@ -582,13 +585,17 @@ static _Thread_local int trace_expert_submit;
+ void lab_trace_expert_submit(int on) { trace_expert_submit = on; }
+ static VkResult lab_submit(VkQueue q, const VkSubmitInfo *si, VkFence f) {
+     if (trace_expert_submit) fprintf(stderr, "[VK] trace layer=0 vkQueueSubmit enter\n");
++    uint64_t fs=flow_on()?flow_ns():0;
+     VkResult r = vkQueueSubmit(q, 1, si, f);
++    if(fs)flow_emit("queue_submit_host",fs,flow_ns(),flow_copy_id,q==g_up[0].q);
+     if (trace_expert_submit) fprintf(stderr, "[VK] trace layer=0 vkQueueSubmit exit result=%d\n", (int)r);
+     return r;
+ }
+ static VkResult vk_submit(int dev, VkQueue q, const VkSubmitInfo *si, VkFence f) {
+     if (!g_up[dev].shared || q != g_up[dev].q) return lab_submit(q, si, f);
++    uint64_t fs=flow_on()?flow_ns():0;
+     pthread_mutex_lock(&g_qmx[dev]);
++    if(fs)flow_emit("shared_queue_lock",fs,flow_ns(),flow_copy_id,0);
+     VkResult r = lab_submit(q, si, f);
+     pthread_mutex_unlock(&g_qmx[dev]);
+     return r;
+@@ -1207,7 +1214,29 @@ static void up_import_init(VkUp *u, VkPhysicalDevice phys, int has_hostmem, cons
+     (void)phys; (void)has_hostmem; (void)who;
+ #endif
+ }
++static void qflow_upload_lock(VkUp *u) {
++    uint64_t fs=flow_on()?flow_ns():0;
++    pthread_mutex_lock(&u->mx);
++    if(fs)flow_emit("upload_mutex",fs,flow_ns(),flow_copy_id,0);
++}
+ static int up_init(VkUp *u) {
++    if(getenv("Q38_FLOW_LOG") && u==g_up) {
++        VkPhysicalDeviceProperties pp;vkGetPhysicalDeviceProperties(G.phys,&pp);
++        uint32_t nf=0;vkGetPhysicalDeviceQueueFamilyProperties(G.phys,&nf,NULL);
++        VkQueueFamilyProperties *families=calloc(nf,sizeof *families);
++        if(families){
++            vkGetPhysicalDeviceQueueFamilyProperties(G.phys,&nf,families);
++            flow_period=pp.limits.timestampPeriod;flow_compute_family=G.qfam;flow_copy_family=u->fam;
++            if(G.qfam<nf)flow_compute_bits=families[G.qfam].timestampValidBits;
++            if(u->fam<nf)flow_copy_bits=families[u->fam].timestampValidBits;
++            flow_separate=!u->shared;
++            free(families);
++        }
++        if(flow_copy_bits)for(int j=0;j<VK_UP_SLOTS;j++){
++            VkQueryPoolCreateInfo info={.sType=VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO,.queryType=VK_QUERY_TYPE_TIMESTAMP,.queryCount=2};
++            if(vkCreateQueryPool(u->dev,&info,NULL,u->fq+j)!=VK_SUCCESS)u->fq[j]=VK_NULL_HANDLE;
++        }
++    }
+     VkCommandPoolCreateInfo cp = {.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO,
+         .flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT, .queueFamilyIndex = u->fam};
+     if (vkCreateCommandPool(u->dev, &cp, NULL, &u->cpool) != VK_SUCCESS) return 0;
+@@ -1232,6 +1261,7 @@ static int up_init(VkUp *u) {
+ }
+ static void up_destroy(VkUp *u) {
+     if (!u->dev) return;
++    for(int s=0;s<VK_UP_SLOTS;s++)if(u->fq[s]){vkDestroyQueryPool(u->dev,u->fq[s],NULL);u->fq[s]=VK_NULL_HANDLE;}
+     for (int s = 0; s < VK_UP_SLOTS; s++) { up_imp_release(u, s); free(u->imp[s]); u->imp[s] = NULL; u->cimp[s] = 0; }
+     if (u->sbuf) vkDestroyBuffer(u->dev, u->sbuf, NULL);
+     if (u->smem) vkFreeMemory(u->dev, u->smem, NULL);
+@@ -1710,7 +1740,7 @@ int coli_vk_init(const char *spv_path) {
+     /* Pressure-proofing extensions (both optional, detected at runtime):
+      * memory_priority ranks allocations for the kernel's eviction order,
+      * memory_budget exposes how much VRAM a new allocation can still take. */
+-    const char *dext[7]; uint32_t ndext = 0;
++    const char *dext[8]; uint32_t ndext = 0;
+     int has_cm = 0, has_ssc = 0;
+     {
+         uint32_t ne = 0;
+@@ -1900,12 +1930,23 @@ int coli_vk_init(const char *spv_path) {
+ #ifdef VK_KHR_push_descriptor
+     if (G.has_push_descriptors) dext[ndext++] = VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME;
+ #endif
++    if (getenv("Q38_FLOW_LOG")) {
++        uint32_t count=0;
++        if(vkEnumerateDeviceExtensionProperties(G.phys,NULL,&count,NULL)==VK_SUCCESS && count) {
++            VkExtensionProperties *props=calloc(count,sizeof *props);
++            if(props && vkEnumerateDeviceExtensionProperties(G.phys,NULL,&count,props)==VK_SUCCESS)
++                for(uint32_t i=0;i<count;i++) if(!strcmp(props[i].extensionName,"VK_EXT_calibrated_timestamps")) {
++                    dext[ndext++]="VK_EXT_calibrated_timestamps";flow_clock=1;break;
++                }
++            free(props);
++        }
++    }
+     di.enabledExtensionCount = ndext; di.ppEnabledExtensionNames = ndext ? dext : NULL;
+     G.prio = 0.75f;                              /* default class: dense/resident weights */
+ #ifdef VK_KHR_cooperative_matrix
+     if (G.has_coop) {   /* a device that refuses the extra features still comes up without them */
+         VkDeviceCreateInfo dc = di;
+-        const char *cext[9]; uint32_t nc = 0;
++        const char *cext[10]; uint32_t nc = 0;
+         for (uint32_t i = 0; i < ndext; i++) cext[nc++] = dext[i];
+         cext[nc++] = VK_KHR_COOPERATIVE_MATRIX_EXTENSION_NAME;
+         cext[nc++] = VK_EXT_SUBGROUP_SIZE_CONTROL_EXTENSION_NAME;
+@@ -2209,7 +2250,15 @@ static int up_fail(VkUp *u, VkResult r, const char *what) {
+ static int up_wait(VkUp *u, int s) {
+     if (!u->pending[s]) { up_imp_release(u, s); return 1; }   /* never submitted: its imports go */
+     u->pending[s] = 0;
++    uint64_t fw=flow_on()?flow_ns():0;
+     VkResult r = vk_fence_wait(u->dev, u->fence[s]);
++    if(fw)flow_emit("upload_fence_host",fw,flow_ns(),u->fid[s],0);
++    if(u->fmark[s] && r==VK_SUCCESS) {
++        uint64_t ts[2];
++        if(vkGetQueryPoolResults(u->dev,u->fq[s],0,2,sizeof ts,ts,sizeof ts[0],VK_QUERY_RESULT_64_BIT)==VK_SUCCESS)
++            flow_emit("upload_gpu",ts[0],ts[1],u->fid[s],0);
++    }
++    u->fmark[s]=0;
+     if (r == VK_SUCCESS && up_fault("wait")) r = VK_TIMEOUT;
+     up_imp_release(u, s);   /* the copies are done (or the device is gone) */
+     if (r == VK_SUCCESS) return 1;
+@@ -2227,6 +2276,12 @@ static int up_open(VkUp *u) {
+     if (r == VK_SUCCESS && up_fault("record")) r = VK_ERROR_OUT_OF_HOST_MEMORY;
+     if (r == VK_SUCCESS) r = vkBeginCommandBuffer(u->cmd[u->cur], &bi);
+     if (r != VK_SUCCESS) return up_fail(u, r, "command buffer");
++    u->fid[u->cur]=flow_copy_id;
++    if(flow_on() && u->fq[u->cur]){
++        u->fmark[u->cur]=1;
++        vkCmdResetQueryPool(u->cmd[u->cur],u->fq[u->cur],0,2);
++        vkCmdWriteTimestamp(u->cmd[u->cur],VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,u->fq[u->cur],0);
++    }
+     u->open = 1; u->used = 0;
+     return 1;
+ }
+@@ -2235,6 +2290,7 @@ static int up_submit(VkUp *u, int dev) {
+     VkCommandBuffer c = u->cmd[u->cur];
+     u->open = 0;
+     if (u->failed) { vkEndCommandBuffer(c); return 0; }   /* out of recording; never submitted */
++    if(u->fmark[u->cur])vkCmdWriteTimestamp(c,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,u->fq[u->cur],1);
+     /* the copies' writes made available to every later access, on whatever queue */
+     VkMemoryBarrier mb = {.sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER, .srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT,
+         .dstAccessMask = VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT};
+@@ -2388,7 +2444,7 @@ static void up_zero(int dev, VkDeviceMemory mem, uint64_t cap) {
+     vkGetBufferMemoryRequirements(u->dev, b, &req);
+     int lost = 0;
+     if (req.size <= cap && (req.memoryTypeBits & (1u << u->mt_dev)) && vkBindBufferMemory(u->dev, b, mem, 0) == VK_SUCCESS) {
+-        pthread_mutex_lock(&u->mx);
++        qflow_upload_lock(u);
+         if (up_open(u)) vkCmdFillBuffer(u->cmd[u->cur], b, 0, VK_WHOLE_SIZE, 0);
+         if (up_finish(u, dev)) u->blocks_filled++;
+         else up_failed(dev, "the block is used unfilled");
+@@ -2663,7 +2719,7 @@ static int upload_tensor_pool(VkWPool *P, ColiVkTensor **out, const void *weight
+         UpRows rows = {weights, cpu_row_bytes(fmt, I), (size_t)t->rowWords * 4};
+         size_t sb = scale_floats(fmt, I, O, gs) * sizeof(float);
+         VkUp *u = &g_up[P->dev];
+-        pthread_mutex_lock(&u->mx);
++        qflow_upload_lock(u);
+         /* rows without padding: straight from the weights when their pages import */
+         size_t z = 0;
+         int ok = ((rows.cpu_rb == rows.stride && up_add_host(u, weights, t->wbytes, 1, &t->wbuf, &z, &z, &t->wbytes)) ||
+@@ -6602,7 +6658,7 @@ int coli_vk_tensor_commit(ColiVkTensor *const *t, int n) {
+     for (int k = 0; k < n; k++) if (t[k] && t[k]->img) dev = t[k]->dev;
+     if (dev < 0) return 1;
+     VkUp *u = &g_up[dev];
+-    pthread_mutex_lock(&u->mx);
++    qflow_upload_lock(u);
+     int ok = 1;
+     for (int k = 0; k < n && ok; k++) {
+         if (!t[k] || !t[k]->img) continue;
+@@ -6653,7 +6709,7 @@ int coli_vk_tier_tensor_like(int dev, ColiVkTensor **t, const ColiVkTensor *src,
+  * way down here (coli_vk_tier_copies_down). */
+ static int tensor_copy_down(ColiVkTensor *const *dst, ColiVkTensor *const *src, int n) {
+     VkUp *u = &g_up[0];
+-    pthread_mutex_lock(&u->mx);
++    qflow_upload_lock(u);
+     int ok = u->on;
+     for (int k = 0; k < n && ok; k++) {
+         const ColiVkTensor *s = src[k]; const ColiVkTensor *d = dst[k];
+@@ -6684,7 +6740,7 @@ int coli_vk_tensor_copy(ColiVkTensor *const *dst, ColiVkTensor *const *src, int
+     for (int k = 0; k < n; k++) if (dst[k] && pool_staged(dst[k]->pool)) dev = dst[k]->dev;
+     if (dev < 0) return 1;
+     VkUp *u = &g_up[dev];
+-    pthread_mutex_lock(&u->mx);
++    qflow_upload_lock(u);
+     int ok = 1;
+     for (int k = 0; k < n && ok; k++) {
+         if (!dst[k] || !pool_staged(dst[k]->pool)) continue;
+diff --git a/c/q38_async_socket.h b/c/q38_async_socket.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..e5c6f975f4487e1eb3a6285fa59ee398efa7f60d
+--- /dev/null
++++ b/c/q38_async_socket.h
+@@ -0,0 +1,37 @@
++/* This detached thread owns its embedding and never calls into the live model. */
++typedef struct {
++    struct sockaddr_un address;
++    float *embedding;
++    uint32_t header[5];
++    int slots;
++} Q38Prediction;
++static void *q38_async_call(void *arg) {
++    Q38Prediction *job=arg;
++    int fd=socket(AF_UNIX,SOCK_STREAM,0);
++    size_t width=job->header[3],count=job->header[4];
++    float *p=calloc(count,sizeof *p);
++    uint64_t start=flow_ns();
++    int ok=p && fd>=0 && connect(fd,(struct sockaddr *)&job->address,sizeof job->address)==0 &&
++           q38_pred_io(fd,job->header,sizeof job->header,1) &&
++           q38_pred_io(fd,job->embedding,width*sizeof(float),1) &&
++           q38_pred_io(fd,p,count*sizeof(float),0);
++    uint64_t received=flow_ns();flow_emit("m40_socket",start,received,0,ok);
++    if(fd>=0)close(fd);
++    if(ok)ok=vkt_predict_post(p,job->slots);
++    flow_emit("m40_rank",received,flow_ns(),0,ok);
++    fprintf(stderr,"[qwen38] M40 async: worker returned %s for %u prompt tokens, round trip %.3f ms\n",
++            ok?"forecast":"unavailable",job->header[2],(received-start)/1.e6);
++    free(p);free(job->embedding);free(job);return NULL;
++}
++static void q38_async_start(const struct sockaddr_un *addr,float *embedding,int tokens,int width,int count) {
++    Q38Prediction *j=calloc(1,sizeof *j);pthread_t th;
++    if(!j){free(embedding);return;}
++    j->address=*addr;j->embedding=embedding;
++    uint32_t head[5]={0x5030344d,1,(uint32_t)tokens,(uint32_t)width,(uint32_t)count};
++    memcpy(j->header,head,sizeof head);j->slots=vkt_predict_capacity();
++    if(j->slots<1 || pthread_create(&th,NULL,q38_async_call,j)){
++        fprintf(stderr,"[qwen38] M40 async: predictor unavailable, normal routing continues\n");
++        free(j->embedding);free(j);return;
++    }
++    pthread_detach(th);
++}
+diff --git a/c/q38_flow.h b/c/q38_flow.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..6719a3367aef2b6ee3ce6707c2630a3f15503b39
+--- /dev/null
++++ b/c/q38_flow.h
+@@ -0,0 +1,16 @@
++#ifndef Q38_FLOW_H
++#define Q38_FLOW_H
++#include <stdint.h>
++#include <time.h>
++extern int qflow_on;
++static inline int flow_on(void) { return __atomic_load_n(&qflow_on,__ATOMIC_ACQUIRE); }
++static inline uint64_t flow_ns(void) {
++    struct timespec ts;
++    clock_gettime(CLOCK_MONOTONIC,&ts);
++    return (uint64_t)ts.tv_sec*1000000000ull+ts.tv_nsec;
++}
++void flow_begin(void);
++void flow_emit(const char *kind, uint64_t start, uint64_t end, int id, int value);
++void flow_dump(void);
++extern _Thread_local int flow_copy_id; /* encoded as expert_id + 1 for the predictor's own copies */
++#endif
+diff --git a/c/q38_flow.inc b/c/q38_flow.inc
+new file mode 100644
+index 0000000000000000000000000000000000000000..fd0010d71370cfe27def88790bb806dfd08410bf
+--- /dev/null
++++ b/c/q38_flow.inc
+@@ -0,0 +1,45 @@
++#include "q38_flow.h"
++typedef struct { const char *kind; uint64_t a,b; int id,value,main,ready; } FlowEvent;
++#define FLOW_EVENTS 262144
++static FlowEvent *flow_events;
++static unsigned flow_count;
++static pthread_t flow_main;
++static uint64_t flow_begin_ns;
++static float flow_period;
++static unsigned flow_compute_family,flow_copy_family,flow_compute_bits,flow_copy_bits;
++static int flow_separate,flow_clock;
++int qflow_on;
++_Thread_local int flow_copy_id;
++
++void flow_begin(void) {
++    if (!getenv("Q38_FLOW_LOG") || flow_events) return;
++    flow_events=calloc(FLOW_EVENTS,sizeof *flow_events);
++    if (!flow_events) return;
++    flow_main=pthread_self(); flow_begin_ns=flow_ns();
++    __atomic_store_n(&qflow_on,1,__ATOMIC_RELEASE);
++}
++void flow_emit(const char *kind,uint64_t a,uint64_t b,int id,int value) {
++    if (!flow_on()) return;
++    unsigned i=__atomic_fetch_add(&flow_count,1,__ATOMIC_RELAXED);
++    if(i>=FLOW_EVENTS) return;
++    FlowEvent *e=flow_events+i;
++    e->kind=kind;e->a=a;e->b=b;e->id=id;e->value=value;e->main=pthread_equal(flow_main,pthread_self());
++    __atomic_store_n(&e->ready,1,__ATOMIC_RELEASE);
++}
++void flow_dump(void) {
++    if (!__atomic_exchange_n(&qflow_on,0,__ATOMIC_ACQ_REL)) return;
++    unsigned total=__atomic_load_n(&flow_count,__ATOMIC_ACQUIRE);
++    FILE *f=fopen(getenv("Q38_FLOW_LOG"),"wx");
++    if(!f){perror("flow file");return;}
++    fprintf(f,"meta\t%llu\t%.9g\t%u\t%u\t%u\t%u\t%d\t%d\t%u\n",(unsigned long long)flow_begin_ns,
++            flow_period,flow_compute_family,flow_copy_family,flow_compute_bits,flow_copy_bits,flow_separate,flow_clock,total);
++    unsigned written=0;
++    for(unsigned i=0;i<total && i<FLOW_EVENTS;i++) {
++        const FlowEvent *e=&flow_events[i];
++        if(!__atomic_load_n(&e->ready,__ATOMIC_ACQUIRE))continue;
++        fprintf(f,"%s\t%llu\t%llu\t%d\t%d\t%d\n",e->kind,(unsigned long long)e->a,
++                (unsigned long long)e->b,e->id,e->value,e->main);
++        ++written;
++    }
++    fprintf(f,"end\t%u\n",written);fclose(f);
++}
+diff --git a/c/q38_pred_start.h b/c/q38_pred_start.h
+index f1df07093577852a5c21a1d983d872da8e19ea34..f720a89855e376a46c2536b464415a3330ab1f48 100644
+--- a/c/q38_pred_start.h
++++ b/c/q38_pred_start.h
+@@ -13,7 +13,10 @@ static int q38_pred_io(int fd, void *data, size_t size, int sending) {
+     }
+     return 1;
+ }
++#include "q38_flow.h"
++#include "q38_async_socket.h"
+ static void q38_pred_first_turn(Model *m, const int *ids, int np) {
++    flow_begin();
+     const char *path = getenv("Q38_M40_START_SOCKET");
+     static int seen;
+     if (!path || !*path || seen++) return;
+@@ -36,6 +39,11 @@ static void q38_pred_first_turn(Model *m, const int *ids, int np) {
+     }
+     for (size_t j=0; j<width; ++j) mean[j] /= np;
+     double embedded=now_s();
++    if(getenv("Q38_M40_ASYNC")){
++        q38_async_start(&addr,mean,np,width,count);
++        flow_emit("embedding_launch",(uint64_t)(t0*1.e9),flow_ns(),0,np);
++        free(row);free(prob);return;
++    }
+     int fd = socket(AF_UNIX,SOCK_STREAM,0);
+     uint32_t header[5] = {0x5030344d, 1, (uint32_t)np, (uint32_t)width, (uint32_t)count};
+     if (fd<0 || connect(fd,(struct sockaddr *)&addr,sizeof addr)<0 ||
+diff --git a/c/qwen38.c b/c/qwen38.c
+index 65e9bea4bd5c1a4fe15333715e39cc18cc68b018..3508f4fa1acdcbe7f2d1cd576125c2cf08960040 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -3367,6 +3367,10 @@ static int serve_one_turn(Model *m, ServeReq *q){
+         if (measure_decode && gen==33) vkc_prof_end_decode(32);
+ #endif
+         if(m->draft_vocab)draft_vocab_count_token(m->draft_vocab,tk);
++#ifdef COLI_VULKAN
++        vkt_predict_phase(gen);
++        if(flow_on()){uint64_t now=flow_ns();flow_emit("token",now,now,0,gen);}
++#endif
+         lo = q38_spec_step(m, &spec, tk, np+s, q->max_tok-1-s);
+         picked = lo ? spec.next_tok : -1;
+     }
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index 07858f70276d9b9a1a8b67821ab2c710375d4eae..77c9972bfd35946d5a699b1983c61fc7a8678bac 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -12,6 +12,7 @@
+  * frame opens with that barrier (it orders the frame after everything submitted before
+  * it on the queue) and closes with one to the host. Weights are never written, so they
+  * never cause one. */
++#include "q38_flow.h"
+ #include "vk_chain.h"
+ #include "vk_tier.h"
+ #include "vk_alloc.h"
+@@ -982,14 +983,17 @@ static int frame_wait(VkcFrame *f) {
+     for (long spin = chain_spin_us(); spin > 0 && r == VK_NOT_READY && (vkc_now_ms() - t0) * 1000.0 < spin; )
+         r = vkGetFenceStatus(KC.dev, f->fence);
+     if (r == VK_NOT_READY) r = vkWaitForFences(KC.dev, 1, &f->fence, VK_TRUE, KC.fence_ns);
++    if(flow_on())flow_emit("compute_fence_host",(uint64_t)(t0*1000000.0),flow_ns(),0,0);
+     KC.st.wait_ms += vkc_now_ms() - t0; KC.st.waits++;
+     f->inflight = 0;
+     if (r != VK_SUCCESS) { lose("fence wait", r); return 0; }
+     if (f->gq_set) {
+         uint64_t ts[2];
+         f->gq_set = 0;
+-        if (vkGetQueryPoolResults(KC.dev, f->gq, 0, 2, sizeof ts, ts, sizeof ts[0], VK_QUERY_RESULT_64_BIT) == VK_SUCCESS)
++        if (vkGetQueryPoolResults(KC.dev, f->gq, 0, 2, sizeof ts, ts, sizeof ts[0], VK_QUERY_RESULT_64_BIT) == VK_SUCCESS) {
++            if(flow_on())flow_emit("compute_gpu",ts[0],ts[1],0,0);
+             frame_gov(f, (double)((ts[1] - ts[0]) & KC.gq_mask) * KC.gq_period / 1e6);
++        }
+     }
+     if (KC.prof && f->qp && f->nq > 1) {
+         uint64_t ts[VKC_PROF_Q];
+diff --git a/c/vk_pred_async.inc b/c/vk_pred_async.inc
+new file mode 100644
+index 0000000000000000000000000000000000000000..83db959fb2b41c6563a43c2276bff20da595a492
+--- /dev/null
++++ b/c/vk_pred_async.inc
+@@ -0,0 +1,93 @@
++/* The producer only writes a private plan. The serving thread alone owns tier state. */
++enum { AF_L=48, AF_E=512, AF_N=AF_L*AF_E };
++typedef struct {
++    PredRank rank[AF_N];
++    unsigned char top[AF_N], top10[AF_N], live[AF_N], used[AF_N];
++    int target;
++} AfPlan;
++static AfPlan *af_mail, *af_plan;
++static unsigned char af_pending[AF_N];
++static int af_cursor, af_enqueued, af_failed, af_deferred, af_missed, af_phase=-1, af_last_phase=-3, af_this_phase;
++static uint64_t af_admit_ns,af_max_ns,af_bytes;
++int vkt_predict_capacity(void) {return T.on && T.full && !T.ppart && !T.sync && T.th_on ? T.dmax[0] : 0;}
++int vkt_predict_post(const float *p,int target) {
++    if(target<1 || target>AF_N)return 0;
++    AfPlan *a=calloc(1,sizeof *a);
++    if(!a)return 0;
++    a->target=target;
++    for(int l=0;l<AF_L;l++) {
++        double sum=0;
++        for(int e=0;e<AF_E;e++){
++            int i=l*AF_E+e;float prob=p[i];
++            if(!(prob>=0.f && prob<=1.f)){free(a);return 0;}
++            a->rank[i]=(PredRank){i,prob};sum+=prob;
++        }
++        if(!(sum>0.999 && sum<1.001)){free(a);return 0;}
++    }
++    qsort(a->rank,AF_N,sizeof a->rank[0],pred_order);
++    int layer_rank[AF_L]={0};
++    for(int i=0;i<AF_N;i++){
++        int id=a->rank[i].id;
++        if(i<target)a->top[id]=1;
++        if(layer_rank[id/AF_E]++<10)a->top10[id]=1;
++    }
++    __atomic_store_n(&af_mail,a,__ATOMIC_RELEASE);
++    return 1;
++}
++static int af_upload_id(int id) {
++    return id>=0 && id<AF_N && __atomic_load_n(af_pending+id,__ATOMIC_ACQUIRE) ? id+1 : 0;
++}
++static void af_published(int id,int ok,uint64_t bytes) {
++    if(!af_upload_id(id))return;
++    __atomic_store_n(af_pending+id,0,__ATOMIC_RELEASE);
++    if(ok){
++        af_plan->live[id]=1;pred_copies++;af_bytes+=bytes;
++    }else af_failed++;
++    uint64_t now=flow_ns();
++    flow_emit(ok?"pred_ready":"pred_failed",now,now,id+1,af_phase);
++}
++void vkt_predict_phase(int gen){af_phase=gen;}
++static void af_safe_point(void) {
++    if(!af_plan) {
++        af_plan=__atomic_load_n(&af_mail,__ATOMIC_ACQUIRE);
++        if(!af_plan)return;
++        pred_top=af_plan->top;pred_top10=af_plan->top10;pred_live=af_plan->live;pred_used=af_plan->used;
++        pred_decode=af_phase>=0;
++        uint64_t now=flow_ns(); flow_emit("plan_adopted",now,now,0,af_phase);
++    }
++    if(T.inflight || T.sync || af_cursor>=af_plan->target)return;
++    if(af_phase!=af_last_phase){af_last_phase=af_phase;af_this_phase=0;}
++    int phase_budget=af_phase<0?128:8;
++    if(af_this_phase>=phase_budget || T.upromos>=T.promote_rate)return;
++    if(pthread_mutex_trylock(&T.mx)!=0){af_deferred++;return;}
++    int room=4-T.qn-T.busy;
++    pthread_mutex_unlock(&T.mx);
++    if(room<=0){af_deferred++;return;}
++    uint64_t start=flow_ns();
++    /* Bound work on the serving thread. Leave capacity for observed routes.
++     * Retain the native heat; compare a proposal's forecast with it for admission only. */
++    for(int scanned=0;scanned<32 && af_cursor<af_plan->target && room>0 &&
++            af_this_phase<phase_budget && T.upromos<T.promote_rate;scanned++){
++        const PredRank v=af_plan->rank[af_cursor++];
++        VSlot *s=T.s+v.id;
++        if(!s->host || s->up || !s->hex)continue;
++        uint32_t heat=s->heat;
++        uint32_t prior=(uint32_t)(0.5+v.probability*T.c.topk*128);
++        if(prior>heat)s->heat=prior;
++        __atomic_store_n(af_pending+v.id,1,__ATOMIC_RELEASE);
++        promote(v.id/AF_E,v.id%AF_E);
++        s->heat=heat;
++        if(s->up){
++            af_enqueued++;af_this_phase++;room--;
++            uint64_t now=flow_ns();flow_emit("pred_queued",now,now,v.id+1,af_phase);
++        } else __atomic_store_n(af_pending+v.id,0,__ATOMIC_RELEASE);
++    }
++    uint64_t end=flow_ns(),cost=end-start;
++    af_admit_ns+=cost;if(cost>af_max_ns)af_max_ns=cost;
++    flow_emit("admission_host",start,end,0,af_phase);
++}
++static void af_report(void){
++    if(af_plan)fprintf(stderr,"[VK] M40 async: selected %d of %d, queued %d, published %d, failed %d, bytes %llu, deferrals %d, RAM uses while pending %d, serving admission %.3f ms total %.3f ms max\n",
++            af_cursor,af_plan->target,af_enqueued,pred_copies,af_failed,(unsigned long long)af_bytes,
++            af_deferred,af_missed,af_admit_ns/1.e6,af_max_ns/1.e6);
++}
+diff --git a/c/vk_pred_start.inc b/c/vk_pred_start.inc
+index c4f63788e5b57130590e520dbbfcab47b68a065a..647fb00f016e5a84cf3e82fbc097054196585242 100644
+--- a/c/vk_pred_start.inc
++++ b/c/vk_pred_start.inc
+@@ -70,14 +70,22 @@ int vkt_predict_start(const float *p, int layers, int experts, int horizon) {
+     free(rank);
+     return 1;
+ }
+-void vkt_predict_decode_begin(void) { pred_decode = pred_live != NULL; }
++#include "vk_pred_async.inc"
++void vkt_predict_decode_begin(void) {
++    af_phase=0; pred_decode=pred_live!=NULL;
++    uint64_t now=flow_ns();flow_emit("prefill_end",now,now,0,0);
++}
+ static void pred_route(int layer, int e, int rows, const VSlot *v) {
+     if (!pred_decode || rows != 1 || layer >= T.main_layers) return;
+     int id = layer * T.c.experts + e;
++    if(af_plan && v->host && af_upload_id(id))af_missed++;
+     ++pred_choices; pred_top_hits += pred_top[id]; pred_top10_hits += pred_top10[id];
+     if (!v->host && pred_live[id]) {
+         ++pred_copy_hits;
+-        if (!pred_used[id]) { pred_used[id] = 1; ++pred_unique; }
++        if (!pred_used[id]) {
++            pred_used[id]=1;++pred_unique;
++            if(af_plan){uint64_t t=flow_ns();flow_emit("first_used",t,t,id+1,af_phase);}
++        }
+     }
+ }
+ static void pred_report(void) {
+diff --git a/c/vk_tier.c b/c/vk_tier.c
+index 56d710a7674f3e07cc2501a85286d4fc16f8124b..25d52d8b051ce9830caa758d303a2551eb07623c 100644
+--- a/c/vk_tier.c
++++ b/c/vk_tier.c
+@@ -246,7 +246,21 @@ static struct {
+     int pool_copy; uint8_t *bpool;
+     unsigned long long pc_experts; double pc_bytes;
+     int lost;                     /* the device stopped answering (issue): vkt_lost */
+-} T;
++ } T;
++#include "q38_flow.h"
++static void af_tier_lock(void){
++    uint64_t ts=flow_on()?flow_ns():0;
++    pthread_mutex_lock(&T.mx);
++    if(ts)flow_emit("tier_mutex",ts,flow_ns(),flow_copy_id,0);
++}
++static int af_cond_wait(pthread_cond_t *cond,pthread_mutex_t *mx){
++    uint64_t ts=flow_on()?flow_ns():0;
++    int r=pthread_cond_wait(cond,mx);
++    if(ts)flow_emit("tier_cond",ts,flow_ns(),flow_copy_id,cond==&T.cv_done?1:cond==&T.cv_room?2:0);
++    return r;
++}
++static int af_upload_id(int id);
++static void af_published(int id,int ok,uint64_t bytes);
+ 
+ /* "2.31 GiB", "35.0 MiB", "9.5 KiB": the budget lines read on a 24 GB card and a tiny fixture alike */
+ static const char *human(double b, char *buf, size_t n) {
+@@ -461,6 +475,8 @@ static void push_done_v(int layer, int eid, int ok, int copy_failed, ColiVkTenso
+  * copy engine. Refused for room, it waits for the victim's free as an upload does. */
+ static void promote_copy(const VQ *e) {
+     ColiVkTensor *src[3], *t[3] = {NULL, NULL, NULL};
++    flow_copy_id=af_upload_id(e->layer*T.c.experts+e->eid);
++    const uint64_t flow_begin_copy=flow_on()?flow_ns():0;
+     coli_vk_xb_expert_tensors(e->src, &src[0], &src[1], &src[2]);
+     int ok = 0, copy_failed = 0;
+     for (int frees = 0, waited = 0; ; ) {
+@@ -469,7 +485,7 @@ static void promote_copy(const VQ *e) {
+         if (k == 3) { ok = 1; break; }
+         for (int j = 0; j < k; j++) { coli_vk_tensor_free(t[j]); t[j] = NULL; }
+         if (!src[k] || frees >= 3 || waited >= 600 || T.sync) break;
+-        pthread_mutex_lock(&T.mx);
++        af_tier_lock();
+         unsigned long gen = T.room_gen;
+         while (T.room_gen == gen && !T.stop && !T.giving && waited < 600) {
+             struct timespec until; clock_gettime(CLOCK_REALTIME, &until);
+@@ -486,13 +502,15 @@ static void promote_copy(const VQ *e) {
+         for (int k = 0; k < 3; k++) { coli_vk_tensor_free(t[k]); t[k] = NULL; }
+         ok = 0; copy_failed = 1;
+     }
++    if(flow_begin_copy)flow_emit("copy_host",flow_begin_copy,flow_ns(),flow_copy_id,ok);
++    flow_copy_id=0;
+     push_done_v(e->layer, e->eid, ok, copy_failed, t, NULL, e->victim1);
+ }
+ static void push_done(int layer, int eid, int ok, int copy_failed, ColiVkTensor *t[3], ColiVkTensor *h[3]) {
+     push_done_v(layer, eid, ok, copy_failed, t, h, 0);
+ }
+ static void push_done_v(int layer, int eid, int ok, int copy_failed, ColiVkTensor *t[3], ColiVkTensor *h[3], int victim1) {
+-    pthread_mutex_lock(&T.mx);
++    af_tier_lock();
+     if (T.ndone == T.cdone) {
+         int nc = T.cdone ? 2 * T.cdone : 64;
+         VDone *n = realloc(T.done, (size_t)nc * sizeof(*n));
+@@ -515,13 +533,13 @@ static void *uploader(void *arg) {
+     (void)arg;
+     coli_team_unpin_self();   /* not its starter's pinned core (coli_team_pin.h) */
+     for (;;) {
+-        pthread_mutex_lock(&T.mx);
+-        while (!T.qn && !T.stop) pthread_cond_wait(&T.cv, &T.mx);
++        af_tier_lock();
++        while (!T.qn && !T.stop) af_cond_wait(&T.cv, &T.mx);
+         /* COLI_VK_TIER_SYNC=1: a victim chosen while a batch is in flight is freed at that
+          * batch's join, before the join waits for the uploads staged so far: wait for
+          * that free here, so the promotion that displaced it finds its room. Uploading
+          * first would meet the full pool, and a refusal is final in this mode. */
+-        while (T.sync && T.evict_pending && !T.stop) pthread_cond_wait(&T.cv_room, &T.mx);
++        while (T.sync && T.evict_pending && !T.stop) af_cond_wait(&T.cv_room, &T.mx);
+         if (T.stop) { pthread_mutex_unlock(&T.mx); return NULL; }
+         VQ e = T.q[T.qh]; T.qh = (T.qh + 1) % VKT_QCAP; T.qn--; T.busy = 1;
+         pthread_mutex_unlock(&T.mx);
+@@ -530,7 +548,7 @@ static void *uploader(void *arg) {
+             coli_vk_xb_expert_tensors(e.dst, &dt[0], &dt[1], &dt[2]);
+             coli_vk_xb_expert_tensors(e.src, &st[0], &st[1], &st[2]);
+             const int ok = dt[0] && dt[1] && dt[2] && st[0] && st[1] && st[2] && coli_vk_tensor_copy(dt, st, 3);
+-            pthread_mutex_lock(&T.mx);
++            af_tier_lock();
+             if (T.ndone == T.cdone) {
+                 int nc = T.cdone ? 2 * T.cdone : 64;
+                 VDone *n = realloc(T.done, (size_t)nc * sizeof(*n));
+@@ -565,7 +583,7 @@ static void *uploader(void *arg) {
+              * on us, not we on it: the pool is full for real. A failed copy is no question
+              * of room: no waiting for one. */
+             if (ok || r < 0 || frees >= 3 || waited >= 600 || T.sync) break;
+-            pthread_mutex_lock(&T.mx);
++            af_tier_lock();
+             unsigned long gen = T.room_gen;
+             while (T.room_gen == gen && !T.stop && !T.giving && waited < 600) {
+                 struct timespec until; clock_gettime(CLOCK_REALTIME, &until);
+@@ -621,7 +639,7 @@ static void free_victims(void) {
+     if (T.inflight || !T.ndfree) return;
+     for (int i = 0; i < T.ndfree; i++) coli_vk_xb_expert_free(T.dfree[i]);
+     T.ndfree = 0;
+-    pthread_mutex_lock(&T.mx);
++    af_tier_lock();
+     T.room_gen++; T.evict_pending = T.nevict;
+     pthread_cond_broadcast(&T.cv_room);
+     pthread_mutex_unlock(&T.mx);
+@@ -643,7 +661,7 @@ static void quiesce(void) {
+     for (int i = 0; i < T.ndfree; i++) { coli_vk_xb_expert_free(T.dfree[i]); freed = 1; }
+     T.ndfree = 0;
+     if (had) {   /* room made: an upload may be waiting for it */
+-        pthread_mutex_lock(&T.mx);
++        af_tier_lock();
+         if (freed) T.room_gen++;
+         T.evict_pending = 0;
+         pthread_cond_broadcast(&T.cv_room);
+@@ -652,8 +670,8 @@ static void quiesce(void) {
+     /* finished uploads become resident; COLI_VK_TIER_SYNC=1 waits for every staged one
+      * first, so what is resident depends on the routing alone, not on thread timing
+      * (tests: a fixture's whole run can be over before the uploader is scheduled) */
+-    pthread_mutex_lock(&T.mx);
+-    if (T.sync && T.th_on) while ((T.qn || T.busy) && !T.stop) pthread_cond_wait(&T.cv_done, &T.mx);
++    af_tier_lock();
++    if (T.sync && T.th_on) while ((T.qn || T.busy) && !T.stop) af_cond_wait(&T.cv_done, &T.mx);
+     int n = T.ndone; VDone *d = n ? malloc((size_t)n * sizeof(*d)) : NULL;
+     if (d) { memcpy(d, T.done, (size_t)n * sizeof(*d)); T.ndone = 0; } else n = 0;
+     pthread_mutex_unlock(&T.mx);
+@@ -674,7 +692,7 @@ static void quiesce(void) {
+                 coli_vk_xb_expert_free(gone);
+                 T.pp_downs++; T.up_victims++; T.evictions++;
+                 note_change(d[i].layer * T.c.experts + d[i].eid);
+-                pthread_mutex_lock(&T.mx); T.room_gen++; pthread_cond_broadcast(&T.cv_room); pthread_mutex_unlock(&T.mx);
++                af_tier_lock(); T.room_gen++; pthread_cond_broadcast(&T.cv_room); pthread_mutex_unlock(&T.mx);
+             } else {   /* the copy failed: the victim stays on the device, the place is free again */
+                 if (v->down == 2) v->down = 0;
+                 coli_vk_xb_expert_free(d[i].dx); T.dres[2]--; T.pp_fail++;
+@@ -692,7 +710,7 @@ static void quiesce(void) {
+                 T.uploads++; T.upload_bytes += coli_vk_tensor_bytes(d[i].g) + coli_vk_tensor_bytes(d[i].u) + coli_vk_tensor_bytes(d[i].d);
+                 int queued = 0;
+                 if (w && w->down == 1 && w->state == VS_RESIDENT && !w->host && !w->dev && w->ex && left) {
+-                    pthread_mutex_lock(&T.mx);
++                    af_tier_lock();
+                     if (T.qn < VKT_QCAP) {
+                         const int wi = (int)(w - T.s);
+                         T.q[(T.qh + T.qn) % VKT_QCAP] = (VQ){wi / T.c.experts, wi % T.c.experts, 0, NULL, w->ex, left, 0, {0}, NULL, NULL}; T.qn++;
+@@ -713,11 +731,14 @@ static void quiesce(void) {
+             if (T.ppart) v->hex = NULL;   /* the promotion failed: it stays in the pool, its tensors its own */
+             if (e) {
+                 v->ex = e; v->host = 0; T.dres[0]++; T.dres[2]--; T.ups++;
++                af_published(d[i].layer*T.c.experts+d[i].eid,1,
++                    coli_vk_tensor_bytes(d[i].g)+coli_vk_tensor_bytes(d[i].u)+coli_vk_tensor_bytes(d[i].d));
+                 note_change(d[i].layer * T.c.experts + d[i].eid);
+                 T.uploads++; T.upload_bytes += coli_vk_tensor_bytes(d[i].g) + coli_vk_tensor_bytes(d[i].u) + coli_vk_tensor_bytes(d[i].d);
+                 continue;
+             }
+             for (int k = 0; k < 3; k++) { ColiVkTensor *t = k == 0 ? d[i].g : k == 1 ? d[i].u : d[i].d; if (t) coli_vk_tensor_free(t); }
++            af_published(d[i].layer*T.c.experts+d[i].eid,0,0);
+             if (d[i].copy_failed == 2) { T.gave_up++; continue; }   /* for a give-back: it may come again, the budget stands */
+             T.failed++;
+             if (d[i].ok) T.f_sets++; else if (d[i].copy_failed) T.f_copy++; else T.f_pool++;
+@@ -757,7 +778,7 @@ static void quiesce(void) {
+         }
+     }
+     if (kept) {   /* back in front of what finished meanwhile, in the order they finished */
+-        pthread_mutex_lock(&T.mx);
++        af_tier_lock();
+         if (T.ndone + kept > T.cdone) {
+             VDone *g = realloc(T.done, (size_t)(T.ndone + kept) * sizeof(*g));
+             if (g) { T.done = g; T.cdone = T.ndone + kept; }
+@@ -973,7 +994,7 @@ static int note_in(int layer, int eid, const VktExpertSrc *src, void (*rel)(void
+     /* T.full: the device's residents give way to promote's, which keeps their host pool copy */
+     if (dev < 0 && (T.full || !v->heat || (victim = pick_victim(layer, score(v), &vc)) < 0)) return 0;
+     if (victim >= 0) dev = place_of(&T.s[victim]);   /* the newcomer takes its place, on its device or in the host pool */
+-    pthread_mutex_lock(&T.mx);
++    af_tier_lock();
+     int qfull = T.qn >= VKT_QCAP;
+     pthread_mutex_unlock(&T.mx);
+     if (qfull) { T.qfull++; return 0; }
+@@ -998,11 +1019,11 @@ static int note_in(int layer, int eid, const VktExpertSrc *src, void (*rel)(void
+             T.evict = n; T.cevict = nc;
+         }
+         T.evict[T.nevict++] = victim;
+-        pthread_mutex_lock(&T.mx); T.evict_pending = T.nevict; pthread_mutex_unlock(&T.mx);
++        af_tier_lock(); T.evict_pending = T.nevict; pthread_mutex_unlock(&T.mx);
+         quiesce();   /* nothing in flight: free it right away; else at the join */
+     }
+     v->state = VS_QUEUED; set_place(v, dev); T.queued++; if (kd) T.xque++; else T.dque[dev]++; T.promos[kd]++;
+-    pthread_mutex_lock(&T.mx);
++    af_tier_lock();
+     T.q[(T.qh + T.qn) % VKT_QCAP] = (VQ){layer, eid, dev, buf, NULL, NULL, 0, rel ? *src : (VktExpertSrc){0}, rel, relc}; T.qn++;
+     pthread_cond_signal(&T.cv);
+     pthread_mutex_unlock(&T.mx);
+@@ -1016,7 +1037,7 @@ int vkt_wants(int layer, int eid) {
+     if (v->state != VS_NONE || T.promos[kind_of(layer)] >= T.promo_cap) return 0;
+     int from;
+     if (room_dev_note(layer) < 0 && (T.full || !v->heat || pick_victim(layer, score(v), &from) < 0)) return 0;
+-    pthread_mutex_lock(&T.mx);
++    af_tier_lock();
+     int qfull = T.qn >= VKT_QCAP;
+     pthread_mutex_unlock(&T.mx);
+     return !qfull;
+@@ -1037,7 +1058,7 @@ static void promote(int layer, int e) {
+     if (!T.full || v->state != VS_RESIDENT || !v->host || v->up || !v->hex || kind_of(layer) || T.upromos >= T.promote_rate) return;
+     int victim = -1, from = vcls_of(layer);
+     if (T.dres[0] + T.dque[0] >= T.dmax[0] && (victim = pick_victim(layer, score(v), &from)) < 0) return;
+-    pthread_mutex_lock(&T.mx);
++    af_tier_lock();
+     int qfull = T.qn >= VKT_QCAP;
+     pthread_mutex_unlock(&T.mx);
+     if (qfull) { T.qfull++; return; }
+@@ -1054,11 +1075,11 @@ static void promote(int layer, int e) {
+         T.dfree[T.ndfree++] = w->ex;
+         w->ex = w->hex; w->host = 1; T.dres[0]--; T.dres[2]++; T.evictions++; T.up_victims++;
+         note_change(victim);   /* published at the next quiescent point: a chain's frame start (vkt_settle) */
+-        pthread_mutex_lock(&T.mx); T.evict_pending = T.nevict + T.ndfree; pthread_mutex_unlock(&T.mx);
++        af_tier_lock(); T.evict_pending = T.nevict + T.ndfree; pthread_mutex_unlock(&T.mx);
+         free_victims();   /* nothing in flight: freed right away; else at the join */
+     }
+     v->up = 1; T.queued++; T.dque[0]++; T.upromos++;
+-    pthread_mutex_lock(&T.mx);
++    af_tier_lock();
+     T.q[(T.qh + T.qn) % VKT_QCAP] = (VQ){layer, e, 0, NULL, v->hex, NULL, 0, {0}, NULL, NULL}; T.qn++;
+     pthread_cond_signal(&T.cv);
+     pthread_mutex_unlock(&T.mx);
+@@ -1107,17 +1128,17 @@ static void promote_part(int layer, int e) {
+         }
+         w->state = VS_EVICT; T.resident--; T.dres[0]--; T.evictions++; T.pp_drops++;
+         T.evict[T.nevict++] = victim;
+-        pthread_mutex_lock(&T.mx); T.evict_pending = T.nevict + T.ndfree; pthread_mutex_unlock(&T.mx);
++        af_tier_lock(); T.evict_pending = T.nevict + T.ndfree; pthread_mutex_unlock(&T.mx);
+         quiesce();   /* nothing in flight: freed now; else at the join, and the next forward promotes */
+         return;
+     }
+-    pthread_mutex_lock(&T.mx);
++    af_tier_lock();
+     int qfull = T.qn >= VKT_QCAP;
+     pthread_mutex_unlock(&T.mx);
+     if (qfull) { T.qfull++; return; }
+     T.s[victim].down = 1;
+     v->hex = v->ex; v->up = 1; T.queued++; T.dque[0]++; T.upromos++;
+-    pthread_mutex_lock(&T.mx);
++    af_tier_lock();
+     T.q[(T.qh + T.qn) % VKT_QCAP] = (VQ){layer, e, 0, NULL, v->hex, NULL, victim + 1, {0}, NULL, NULL}; T.qn++;
+     pthread_cond_signal(&T.cv);
+     pthread_mutex_unlock(&T.mx);
+@@ -3576,7 +3597,7 @@ size_t vkt_stage_room(void) { return vkt_host_pool_on() ? T.stage_room : 0; }
+ int vkt_holds_all(void) {
+     if (!T.on || !T.s) return 0;
+     const long long all = (long long)T.main_layers * T.c.experts;
+-    pthread_mutex_lock(&T.mx);
++    af_tier_lock();
+     const int held = (long long)T.dmax[0] >= all && (long long)T.dres[0] >= all;
+     pthread_mutex_unlock(&T.mx);
+     return held;
+@@ -3607,9 +3628,9 @@ size_t vkt_give_back(size_t bytes) {
+     /* the uploader's queue drains first; an upload refused for room would wait (a minute an
+      * entry) for a free only this thread makes, at a quiescent point it cannot reach while it
+      * waits here (#2705): told so, it gives such an upload up at once, its expert back on the CPU */
+-    pthread_mutex_lock(&T.mx);
++    af_tier_lock();
+     T.giving = 1; pthread_cond_broadcast(&T.cv_room);
+-    while ((T.qn || T.busy) && T.th_on && !T.stop) pthread_cond_wait(&T.cv_done, &T.mx);
++    while ((T.qn || T.busy) && T.th_on && !T.stop) af_cond_wait(&T.cv_done, &T.mx);
+     T.giving = 0;
+     pthread_mutex_unlock(&T.mx);
+     quiesce();
+@@ -3664,7 +3685,7 @@ size_t vkt_give_back(size_t bytes) {
+     free(hp);
+     const int drop = T.dmax[0] - (T.dres[0] + T.dque[0]);
+     if (drop > 0) { T.dmax[0] -= drop; T.max_resident -= drop; T.gb_owed += drop; }
+-    pthread_mutex_lock(&T.mx); T.evict_pending = T.nevict + T.ndfree; pthread_mutex_unlock(&T.mx);
++    af_tier_lock(); T.evict_pending = T.nevict + T.ndfree; pthread_mutex_unlock(&T.mx);
+     quiesce();   /* nothing in flight: the device copies freed, the changes published */
+     ColiVkPoolStats st; coli_vk_pool_stats(1, &st);
+     const uint64_t base = st.limit ? st.limit : st.total;
+@@ -3682,7 +3703,7 @@ size_t vkt_give_back(size_t bytes) {
+     if (gave < got) coli_vk_tier_pool_limit(base > gave + 4096 ? (size_t)(base - gave) : 4096);
+     if (stay > drop) stay = drop > 0 ? drop : 0;
+     if (stay > 0) {
+-        pthread_mutex_lock(&T.mx);
++        af_tier_lock();
+         T.dmax[0] += stay; T.max_resident += stay; T.gb_owed -= stay;
+         pthread_mutex_unlock(&T.mx);
+     }
+@@ -3713,7 +3734,7 @@ size_t vkt_take_back(size_t bytes) {
+     if (ex > T.gb_owed) ex = T.gb_owed;
+     if (ex < 1) return 0;
+     const size_t b = ex == T.gb_owed ? T.gb_owed_bytes : (size_t)ex * per;
+-    pthread_mutex_lock(&T.mx);
++    af_tier_lock();
+     T.dmax[0] += ex; T.max_resident += ex; T.budget += b;
+     T.gb_owed -= ex; T.gb_owed_bytes -= b;
+     pthread_mutex_unlock(&T.mx);
+@@ -4009,7 +4030,8 @@ int vkt_init(const VktConfig *cfg, uint32_t *const *heat) {
+ }
+ 
+ void vkt_report(const char *scope, unsigned long long ram_hits, unsigned long long disk_loads) {
+-    pred_report();
++    pred_report(); af_report();
++    if(scope && !strcmp(scope,"turn")) flow_dump();
+     if (!T.s) return;
+     ColiVkPoolStats ps; coli_vk_pool_stats(1, &ps);
+     unsigned long long r = T.routed - T.rep_routed, sv = T.served - T.rep_served;
+@@ -4202,7 +4224,13 @@ void vkt_dev_count(int layer, int S, int K, const int *idx) {
+ }
+ /* T.full: the promotions that landed into the slot table, at a frame's start (vk_dmoe.h)
+  * where nothing reads the experts: the table read next has them. */
+-void vkt_settle(void) { if (T.on && T.full) quiesce(); }
++void vkt_settle(void) {
++    if(T.on && T.full){
++        uint64_t ts=flow_on()?flow_ns():0;
++        af_safe_point();quiesce();
++        if(ts)flow_emit("settle_host",ts,flow_ns(),0,af_phase);
++    }
++}
+ int vkt_layers(void) { return T.on ? T.c.layers : 0; }
+ static VSlot *g_old_slots;   /* the slot table of the tier shut down last (vkt_shutdown) */
+ static uint32_t *g_old_routed, *g_old_seq;
+@@ -4225,7 +4253,7 @@ void vkt_ram_gave(void) { __atomic_add_fetch(&T.ram_gave, 1, __ATOMIC_RELAXED);
+ void vkt_shutdown(void) {
+     if (!T.s) return;
+     if (T.th_on) {
+-        pthread_mutex_lock(&T.mx); T.stop = 1; pthread_cond_broadcast(&T.cv); pthread_cond_broadcast(&T.cv_room); pthread_cond_broadcast(&T.cv_done); pthread_mutex_unlock(&T.mx);
++        af_tier_lock(); T.stop = 1; pthread_cond_broadcast(&T.cv); pthread_cond_broadcast(&T.cv_room); pthread_cond_broadcast(&T.cv_done); pthread_mutex_unlock(&T.mx);
+         pthread_join(T.th, NULL);
+         T.th_on = 0;
+     }
+diff --git a/c/vk_tier.h b/c/vk_tier.h
+index 1e2419520ee19ad22a5cd41058ace7cd1cfe8e95..910f0e588a8bf90de8155ea19d8f84833cc078e0 100644
+--- a/c/vk_tier.h
++++ b/c/vk_tier.h
+@@ -268,6 +268,9 @@ int  vkt_ready(void);
+ int  vkt_lost(void);   /* the device stopped answering under the tier (issue): it is off for the process */
+ void vkt_shutdown(void);
+ int  vkt_plan(int *layers, int *eids, int max);
++int vkt_predict_capacity(void);
++int vkt_predict_post(const float *p,int target);
++void vkt_predict_phase(int gen);
+ int vkt_predict_start(const float *p, int layers, int experts, int horizon);
+ void vkt_predict_decode_begin(void);
+ /* The warm start's line ("[VK] tier <engine>: warm start, N experts in Xs (...)"): what

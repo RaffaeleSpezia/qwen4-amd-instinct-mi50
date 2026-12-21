@@ -1,0 +1,44 @@
+diff --git a/c/qwen38.c b/c/qwen38.c
+index 89c92f85fa7137ec5774f7b8bddbe964204b7753..49e02efff0176fc5f7728880f12d5cd8f3b781d2 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -1388,6 +1388,11 @@ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out)
+             fprintf(stderr, "teacher-forced audit requires the native context\n"); exit(2);
+         }
+         m->max_t = c->max_positions;
++        const char *route_path = getenv("COLI_LAB_TF_ROUTE");
++        if (route_path) {
++            lab_routes = fopen(route_path, "wbx");
++            if (!lab_routes) { perror("teacher-forced routes"); exit(2); }
++        }
+         trace = fopen(path, "wbx");
+         if (!trace) { perror("teacher-forced logits"); exit(2); }
+         fprintf(stderr, "TF audit: ctx=%d vocab=%d prompt=%d rows=%d\n",
+@@ -1412,6 +1417,7 @@ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out)
+         logit = q38_tf_forward(m, &full[i], 1, i);
+     }
+     if (logit) free(logit);
++    if (lab_routes) { if (fclose(lab_routes)) { perror("teacher-forced routes"); exit(2); } lab_routes = NULL; }
+     if (trace && fclose(trace)) { perror("teacher-forced logits"); exit(2); }
+     *nll_out = nll / scored;
+     return scored;
+diff --git a/c/qwen38_cuda_chain.h b/c/qwen38_cuda_chain.h
+index 84211010568b849b74cb7873038da3d165e5e416..0df828ff2dad0fc132adafc1d4e49eca1840e7af 100644
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -3891,6 +3891,7 @@ static void q38cc_dm_books(Q38CChain *ch, Model *m, int n, int pb) {
+         if (ch->mx_rows) q38cc_kv_down_mx(ch, m, i, n, 0);   /* each row into its own conversation (one chunk) */
+         else q38cc_kv_down(ch, m, i, n, pb);
+         const int *ids = (const int *)cc_ptr(ch->dm_idsd) + (size_t)i * ch->rows * K;
++        lab_route_record(i,n,K,ids);
+         for (int s = 0; s < n; s++) { rt_count(i, ids + s * K, K); if (!ch->own) qt_chain_count(i, ids + s * K, K); }
+         for (int j = 0; j < n * K; j++) if (ids[j] >= 0) {
+             q38_ehit_mark(m, i, ids[j]);
+@@ -4245,6 +4246,7 @@ static int q38cc_forward_lm_run(Model *m, Q38CChain *ch, const int *ids, int S,
+                 if (want_streams && i == L - 1) memcpy(hyper_h + (size_t)c0 * W, cc_ptr(ch->hypd), (size_t)n * W * 4);   /* the frame is done */
+                 /* layer i's books for these rows (q38cc_dm_books' for one layer; its K/V rows went down after the first pass) */
+                 const int *idv = (const int *)cc_ptr(ch->dm_idsd) + (size_t)i * ch->rows * K;
++                lab_route_record(i,n,K,idv);
+                 for (int s = 0; s < n; s++) { rt_count(i, idv + s * K, K); if (!ch->own) qt_chain_count(i, idv + s * K, K); }
+                 for (int j = 0; j < n * K; j++) if (idv[j] >= 0) {
+                     q38_ehit_mark(m, i, idv[j]);

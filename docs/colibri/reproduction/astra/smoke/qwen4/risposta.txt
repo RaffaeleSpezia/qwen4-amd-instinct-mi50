@@ -1,0 +1,35 @@
+## Dati del problema
+
+- Numero di scatole: **8**
+- Rondelle per ogni scatola: **7**
+- Rondelle utilizzate: **9**
+
+## Primo passo: quante rondelle ci sono in totale
+
+Le scatole sono tutte uguali, quindi si moltiplica:
+
+$$8 \times 7 = 56$$
+
+*Verifica con la scomposizione (comodissima a memoria):*
+$8 \times 7 = (8 \times 5) + (8 \times 2) = 40 + 16 = 56$
+
+In totale in officina ci sono **56 rondelle**.
+
+## Secondo passo: quante restano dopo l'uso
+
+Si sottrae ciò che è stato usato:
+
+$$56 - 9 = 47$$
+
+*Scomposizione del sottrarre:*
+$56 - 9 = 56 - 6 - 3 = 50 - 3 = 47$
+(si sottrae prima 6 per arrivare al numero tondo 50, poi i 3 rimasti)
+
+## Risposta
+
+**Restano 47 rondelle.**
+
+## Controllo del risultato
+
+47 rondelle corrispondono a **6 scatole piene** ($6 \times 7 = 42$) più **5 rondelle** in una settima scatola: $42 + 5 = 47$. ✔
+E controllando il totale: $47 + 9 = 56 = 8 \times 7$. ✔

@@ -1,0 +1,71 @@
+diff --git a/c/backend_vulkan.c b/c/backend_vulkan.c
+index b1b0742b4fe1c80135853f851d4daa5efe5e0f41..dd65ab73bccbeec94c344f10c981ceb41290fceb 100644
+--- a/c/backend_vulkan.c
++++ b/c/backend_vulkan.c
+@@ -5964,6 +5964,17 @@ static int xb_grp_record(XbCtx *X, VkCommandBuffer cmd, int slot, ColiVkExpert *
+     if (mode == 1) X->grp_batches++; else X->gv_batches++;
+     return 1;
+ }
++static _Thread_local int xb_stable_prefill;
++static _Thread_local unsigned xb_stable_skips;
++
++void coli_vk_xb_prefill_stable_begin(void) {
++    xb_stable_prefill = 1;
++    xb_stable_skips = 0;
++}
++unsigned coli_vk_xb_prefill_stable_end(void) {
++    xb_stable_prefill = 0;
++    return xb_stable_skips;
++}
+ /* Record one batch laid out at off[] (its x rows already written) into cmd, with its
+  * timestamps in qp when the device has them, and submit it with fence on the tier queue.
+  * *ngemm: how many experts took the GEMM route. 0 = nothing was submitted. */
+@@ -5995,8 +6006,12 @@ static int xb_record_submit(XbCtx *X, VkCommandBuffer cmd, VkFence fence, VkQuer
+         if ((bd_fmt(ex[c]->g->fmt) && !X->p_gu_bd) || (bd_fmt(ex[c]->d->fmt) && !X->p_mv_bd)) { vkEndCommandBuffer(cmd); free(route); return 0; }
+     int ngemm = 0, cooperative = 0, grouped = 0;
+     /* a decode step's GGUF experts on the chain's kernel (xb_cbd_record), else the routes below */
+-    if (!amap && xb_cbd_takes(X, ex, rows, count, v4) && xb_cbd_record(X, cmd, slot, ex, rows, count, off, x0, y0, v4))
+-        goto recorded;
++    if (!amap && xb_cbd_takes(X, ex, rows, count, v4)) {
++        if (xb_stable_prefill && (slot == 1 || slot == 2))
++            xb_stable_skips++;
++        else if (xb_cbd_record(X, cmd, slot, ex, rows, count, off, x0, y0, v4))
++            goto recorded;
++    }
+     grouped = xb_grp_record(X, cmd, slot, ex, rows, count, off, x0, i0, y0, amap, v4);
+     if (grouped) ngemm = count;
+     else {
+diff --git a/c/backend_vulkan.h b/c/backend_vulkan.h
+index f5405b90c0dbe7b31453dcacc7ece7c6536d1a87..f489069a320b1319a46818dc70d874cc84365987 100644
+--- a/c/backend_vulkan.h
++++ b/c/backend_vulkan.h
+@@ -369,6 +369,9 @@ void  coli_vk_xb_step_end(void);
+ /* Largest sub-batch up to rows that can grow all five buffers within extra_budget
+  * and half each heap's free budget; does not allocate. Zero means no row fits. */
+ int  coli_vk_xb_sub_fit(int rows, int experts, size_t extra_budget);
++/* Single request thread: restrict the diagnostic to sub-batch recording during prefill. */
++void coli_vk_xb_prefill_stable_begin(void);
++unsigned coli_vk_xb_prefill_stable_end(void);
+ int  coli_vk_xb_sub_reserve(int rows, int experts);
+ int  coli_vk_xb_sub_issue(int h, ColiVkExpert *const *ex, const int *rows, int count, const float *const *xrows,
+                           const float *wrows);
+diff --git a/c/qwen38.c b/c/qwen38.c
+index f74bf32f2ee491bc03e1863a11d8bc550ede92d7..0ed9d323639547b478999a8fb7981fbe34c998ff 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -3346,7 +3346,14 @@ static int serve_one(Model *m, ServeReq *q){
+ }
+ static int serve_one_turn(Model *m, ServeReq *q){
+     int *ids=NULL, np=0; float *lo=NULL; Q38ReqClock clk;
+-    if(!q38_serve_start(m,q,&ids,&np,&lo,&clk,1)) return 0;
++    const char *stable = getenv("COLI_LAB_PREFILL_STABILE");
++    const int stable_prefill = stable && !strcmp(stable, "1");
++    if (stable_prefill) coli_vk_xb_prefill_stable_begin();
++    int started = q38_serve_start(m,q,&ids,&np,&lo,&clk,1);
++    if (stable_prefill)
++        fprintf(stderr,"[LAB prefill] eligible small sub-batches diverted=%u, decode policy restored\n",
++                coli_vk_xb_prefill_stable_end());
++    if (!started) return 0;
+     lab_placement_path=getenv("COLI_LAB_PLACEMENT_RAM");
+     if (lab_placement_path) memset(lab_placement,0,sizeof lab_placement);
+     const char *route_path=getenv("COLI_LAB_ROUTE_RAM");

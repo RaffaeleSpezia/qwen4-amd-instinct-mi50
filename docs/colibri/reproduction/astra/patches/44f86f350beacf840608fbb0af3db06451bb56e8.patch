@@ -1,0 +1,41 @@
+diff --git a/c/qwen38.c b/c/qwen38.c
+index b4ec117cfcb9c39d7a4891d0360321ed7ca10e4f..f8c6d5aa859b37a70a3b982a43a82a8f73a7e534 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -1354,6 +1354,18 @@ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out)
+         exit(1);
+     }
+     m->max_t = q38_context_total(c, np, nfull - np, "PPL");
++    const char *path = getenv("COLI_LAB_TF_LOGITS");
++    FILE *trace = NULL;
++    if (path && *path) {
++        if (qwen38_max_ctx() != c->max_positions || m->max_t > c->max_positions) {
++            fprintf(stderr, "teacher-forced audit requires the native context\n"); exit(2);
++        }
++        m->max_t = c->max_positions;
++        trace = fopen(path, "wbx");
++        if (!trace) { perror("teacher-forced logits"); exit(2); }
++        fprintf(stderr, "TF audit: ctx=%d vocab=%d prompt=%d rows=%d\n",
++                m->max_t, c->vocab, np, nfull-np);
++    }
+     q38_validate_ids(c, full, nfull, "full_ids");
+     reset_recurrent(m);
+     ensure_kv(m);
+@@ -1361,6 +1373,9 @@ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out)
+     double nll = 0; int scored = 0;
+     float *logit = step(m, full, np, 0);
+     for (int i = np; i < nfull; i++) {
++        if (trace && fwrite(logit, sizeof(*logit), c->vocab, trace) != (size_t)c->vocab) {
++            perror("teacher-forced logits"); exit(2);
++        }
+         float mx = logit[0]; for (int v = 1; v < c->vocab; v++) if (logit[v] > mx) mx = logit[v];
+         double Z = 0; for (int v = 0; v < c->vocab; v++) Z += exp((double)logit[v] - mx);
+         nll += -((double)logit[full[i]] - mx - log(Z));
+@@ -1370,6 +1385,7 @@ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out)
+         logit = step(m, &full[i], 1, i);
+     }
+     if (logit) free(logit);
++    if (trace && fclose(trace)) { perror("teacher-forced logits"); exit(2); }
+     *nll_out = nll / scored;
+     return scored;
+ }

@@ -1,0 +1,13 @@
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index bb2c392dd265df20b203ca3536632ca37ad97258..4cf015be77f61db47a8b8977e7e17b54cc08945b 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -3487,7 +3487,7 @@ int lab_flash_fetch_words(int pairs,unsigned *parts,unsigned long long *words) {
+     if(pairs<1 || pairs>40 || !flash_stage.ready || !flash_stage.dispatches)return 0;
+     size_t bytes=(size_t)pairs*3*16;
+     VkcBuf *readback=vkc_buf(bytes,VKC_DOWN);
+-    int ok=readback && vkc_begin() && vkc_copy(readback,0,flash_stage.regions,0,bytes) && vkc_submit(1);
++    int ok=readback && vkc_begin() && vkc_copy(readback,0,flash_stage.regions,0,bytes/sizeof(uint32_t)) && vkc_submit(1);
+     if(ok){
+         const uint32_t *r=vkc_ptr(readback);
+         *parts=0; *words=0;

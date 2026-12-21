@@ -1,0 +1,124 @@
+diff --git a/c/shaders/chain_flash_q8_stage.comp b/c/shaders/chain_flash_q8_stage.comp
+index d95125ec7b774d83c27981f98a37d6de9c423d07..a07f7b1b8d17eea111c0ed05abb3cf323fe75df1 100644
+--- a/c/shaders/chain_flash_q8_stage.comp
++++ b/c/shaders/chain_flash_q8_stage.comp
+@@ -5,7 +5,17 @@ layout(binding=0,std430) readonly buffer Ids { int ids[]; };
+ layout(binding=1,std430) readonly buffer Source { uint src[]; };
+ layout(binding=2,std430) writeonly buffer Table { uint chosen[]; };
+ layout(binding=3,std430) writeonly buffer Regions { uvec4 regions[]; };
+-layout(push_constant) uniform Push { int pairs,K,i_off,i_row,t_off,E; uint arena_lo,arena_hi,gate_words,down_words; } p;
++#ifdef COLI_FLASH_STAGE_CACHE_GU
++layout(binding=4,std430) buffer CacheTags { uvec4 tags[]; };
++shared uint previous_match;
++#endif
++layout(push_constant) uniform Push {
++    int pairs,K,i_off,i_row,t_off,E;
++    uint arena_lo,arena_hi,gate_words,down_words;
++#ifdef COLI_FLASH_STAGE_CACHE_GU
++    int cache_layer;
++#endif
++} p;
+ 
+ int expert(int j){ return ids[p.i_off+(j/p.K)*p.i_row+j%p.K]; }
+ void main(){
+@@ -28,9 +38,33 @@ void main(){
+     const bool stage_down=true;
+ #endif
+     uint start=uint(j)*(2u*p.gate_words+p.down_words);
++    bool copy_now=fetch;
++#ifdef COLI_FLASH_STAGE_CACHE_GU
++    // Immutable host weights. Only the first cold expert for this slot in the
++    // entire dispatch can read or update its tag. All contenders use scratch.
++    bool cache_owner=fetch && !stage_down && p.cache_layer>=0;
++    for(int h=0;h<j && cache_owner;h++){
++        int other=expert(h);
++        if(other<0 || other>=p.E || (other&7)!=(e&7))continue;
++        uint at=32u*(uint(p.t_off)+uint(other));
++        if(src[at+18u]!=0u && src[at+21u]==1u)cache_owner=false;
++    }
++    if(cache_owner){
++        uint slot=8u*uint(p.cache_layer)+(safe&7u);
++        if(lane==0u){
++            uvec4 sources=uvec4(src[base],src[base+1u],src[base+4u],src[base+5u]);
++            previous_match=uint(all(equal(tags[slot],sources)));
++            tags[slot]=sources;
++        }
++        // cache_owner is identical for all lanes in this workgroup.
++        barrier();
++        copy_now=previous_match==0u;
++        start=39936000u+slot*(2u*p.gate_words);
++    }
++#endif
+     if(lane<3u){
+         uint off=start+lane*p.gate_words, words=lane==2u?p.down_words:p.gate_words;
+-        regions[uint(j)*3u+lane]=fetch && (lane<2u || stage_down)?uvec4(src[base+4u*lane],src[base+4u*lane+1u],off,words):uvec4(0u);
++        regions[uint(j)*3u+lane]=copy_now && (lane<2u || stage_down)?uvec4(src[base+4u*lane],src[base+4u*lane+1u],off,words):uvec4(0u);
+     }
+     if(!owner)return;
+     uint val=src[base+lane];
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index ee571e96e13cc4813c2b3507687487cd9344c974..c58e96459871738aaa98159457b87824d960b307 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -3448,7 +3448,8 @@ static struct {
+     int wanted, tried, ready;
+     VkPipeline plan;
+     VkShaderModule module;
+-    VkcBuf *arena,*regions,*selected;
++    VkcBuf *arena,*regions,*selected,*cache_tags;
++    int cache_gu;
+     uint64_t address,dispatches;
+ } flash_stage;
+ static int flash_stage_init(void) {
+@@ -3458,9 +3459,18 @@ static int flash_stage_init(void) {
+     const int q8=(mode==2 || mode==3 || mode==4);
+     const char *module=q8?"chain_flash_q8_stage.spv":"chain_flash_route_stage.spv";
+     if(mode==4)module="chain_flash_mixed_stage.spv";
++    const char *reuse=getenv("COLI_FLASH_REUSE_GU");
++    flash_stage.cache_gu=(mode==4 && reuse && !strcmp(reuse,"1"));
++    if(flash_stage.cache_gu)module="chain_flash_cache_gu.spv";
+     flash_stage.module=load_module(KC.core.spv_path,module);
+     if(flash_stage.module)flash_stage.plan=make_pipe(flash_stage.module,NULL);
+-    const size_t bytes=(size_t)40*(q8?3993600:3072000);
++    const size_t extra=flash_stage.cache_gu?(size_t)43*8*1843200:0;
++    const size_t bytes=(size_t)40*(q8?3993600:3072000)+extra;
++    if(flash_stage.cache_gu){
++        // A device buffer starts zeroed. Valid host weights have nonzero addresses.
++        flash_stage.cache_tags=vkc_buf(43*8*16,VKC_DEV);
++        if(!flash_stage.cache_tags)return 0;
++    }
+     flash_stage.arena=vkc_buf_addr(bytes,&flash_stage.address);
+     flash_stage.regions=vkc_buf(40*3*16,VKC_DEV);
+     flash_stage.selected=vkc_buf(512*32*4,VKC_DEV);
+@@ -3474,12 +3484,17 @@ static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p) {
+     const int extended=(flash_stage.wanted==2 || flash_stage.wanted==4);
+     const uint32_t gate_words=p->gfmt==113 ? 281600 : 230400;
+     const uint32_t down_words=p->dfmt==108 ? 435200 : 307200;
+-    struct { int pairs,K,io,ir,to,E; uint32_t lo,hi,gate_words,down_words; } pc={
++    struct { int pairs,K,io,ir,to,E; uint32_t lo,hi,gate_words,down_words; int cache_layer; } pc={
+         p->S*p->K,p->K,p->i_off,p->i_row,p->t_off,p->E,(uint32_t)flash_stage.address,
+-        (uint32_t)(flash_stage.address>>32),gate_words,down_words};
+-    const size_t pc_bytes=extended?sizeof pc:sizeof pc - 2*sizeof(uint32_t);
+-    VkcBind binds[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1)};
+-    if(!vkc_barrier() || !record(flash_stage.plan,binds,4,&pc,pc_bytes,pc.pairs,1,1) ||
++        (uint32_t)(flash_stage.address>>32),gate_words,down_words,-1};
++    if(flash_stage.cache_gu && p->dfmt==107 && p->gfmt==112 && p->t_off%p->E==0){
++        int l=p->t_off/p->E;
++        if(l>=0 && l<48 && l!=2 && l!=4 && l!=30 && l!=46 && l!=47)
++            pc.cache_layer=l-(l>2)-(l>4)-(l>30)-(l>46);
++    }
++    const size_t pc_bytes=flash_stage.cache_gu?sizeof pc:(extended?40:32);
++    VkcBind binds[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1),B(flash_stage.cache_tags,1)};
++    if(!vkc_barrier() || !record(flash_stage.plan,binds,flash_stage.cache_gu?5:4,&pc,pc_bytes,pc.pairs,1,1) ||
+        !vkc_fetch(flash_stage.regions,0,pc.pairs*3,down_words,flash_stage.arena) || !vkc_barrier())return 0;
+     if (!flash_stage.dispatches)
+         fprintf(stderr,"[VK] Flash routed staging: first dispatch, rows=%d E=%d K=%d\n",p->S,p->E,p->K);
+@@ -4617,7 +4632,7 @@ void vkc_shutdown(void) {
+     else vkDeviceWaitIdle(KC.dev);
+     if(g_kd==0 && flash_stage.tried) {
+         fprintf(stderr,"[VK] Flash routed staging: %llu layer steps\n",(unsigned long long)flash_stage.dispatches);
+-        vkc_free(flash_stage.regions);vkc_free(flash_stage.selected);vkc_free(flash_stage.arena);
++        vkc_free(flash_stage.cache_tags);vkc_free(flash_stage.regions);vkc_free(flash_stage.selected);vkc_free(flash_stage.arena);
+         if(flash_stage.plan)vkDestroyPipeline(KC.dev,flash_stage.plan,NULL);
+         if(flash_stage.module)vkDestroyShaderModule(KC.dev,flash_stage.module,NULL);
+         memset(&flash_stage,0,sizeof flash_stage);

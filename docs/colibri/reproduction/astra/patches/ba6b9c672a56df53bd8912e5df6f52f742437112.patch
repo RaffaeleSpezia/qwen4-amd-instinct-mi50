@@ -1,0 +1,45 @@
+diff --git a/c/cu_xb.cu b/c/cu_xb.cu
+index 4cbcbbe585463dca26700084f6c9b305b333920c..6e9c9572899657f8dbc94a6191b1b9f50da45dd7 100644
+--- a/c/cu_xb.cu
++++ b/c/cu_xb.cu
+@@ -428,6 +428,18 @@ static int cu_tensor_refill_as(ColiVkTensor *t, int fmt, int I, int O, int gs, u
+     t->fmt = fmt; t->I = I; t->O = O; t->gs = gs; t->rowWords = rw; t->wbytes = wb; t->sbytes = sb;
+     return hand_out_refill(t, rows, stride, scales);
+ }
++/* Only registered host memory can be used as an asynchronous copy endpoint. */
++static bool cu_is_host_pointer(const void *p) {
++#if defined(__HIP_PLATFORM_AMD__) || defined(__HIP__)
++    hipPointerAttribute_t attributes;
++    if (hipPointerGetAttributes(&attributes, p) != hipSuccess) { (void)hipGetLastError(); return false; }
++    return attributes.type == hipMemoryTypeHost;
++#else
++    cudaPointerAttributes attributes;
++    if (cudaPointerGetAttributes(&attributes, p) != cudaSuccess) { (void)cudaGetLastError(); return false; }
++    return attributes.type == cudaMemoryTypeHost;
++#endif
++}
+ /* t refilled as fmt/I/O/gs straight from rows in page-locked host memory (a RAM cache slot the engine registered): a
+  * block format's O rows of cu_row_bytes each with no padding to a word, and its one scale (1, convert_par's), queued on
+  * the copy stream the commit that follows waits for (its stream sync); the caller keeps the rows until then. The bytes
+@@ -436,9 +448,7 @@ static int cu_tensor_refill_as(ColiVkTensor *t, int fmt, int I, int O, int gs, u
+ static int cu_tensor_upload_rows(ColiVkTensor *t, int fmt, int I, int O, int gs, const uint8_t *rows) {
+     static const float one = 1.0f;
+     if (!t || !rows || fmt < 100 || !cu_set() || !cu_fmt_ok(fmt, I, gs) || t->pool == 3 || C.pool[t->pool].host) return 0;
+-    cudaPointerAttributes pa;
+-    if (cudaPointerGetAttributes(&pa, rows) != cudaSuccess) { cudaGetLastError(); return 0; }
+-    if (pa.type != cudaMemoryTypeHost) return 0;
++    if (!cu_is_host_pointer(rows)) return 0;
+     if (!cu_grouped(fmt)) gs = 0;
+     const size_t rb = cu_row_bytes(fmt, I), sf = cu_scale_floats(fmt, I, O, gs);
+     if (rb % 4 || sf != 1) return 0;
+@@ -1320,9 +1330,7 @@ static void cu_host_unpin(void *p) { if (p && cu_set() && cudaHostUnregister(p)
+  * half busy), and the join copies as before. The same bytes. */
+ static int cu_xb_sub_out(int h, float *dst) {
+     if (h < 0 || h > 1 || !dst || g_sub[h].inflight) return 0;
+-    cudaPointerAttributes pa;
+-    if (cudaPointerGetAttributes(&pa, dst) != cudaSuccess) { cudaGetLastError(); return 0; }
+-    if (pa.type != cudaMemoryTypeHost) return 0;
++    if (!cu_is_host_pointer(dst)) return 0;
+     g_sub[h].out_next = dst;
+     return 1;
+ }

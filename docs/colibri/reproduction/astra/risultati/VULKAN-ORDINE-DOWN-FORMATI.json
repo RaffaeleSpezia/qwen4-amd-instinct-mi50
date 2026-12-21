@@ -1,0 +1,42 @@
+{
+  "id": "VULKAN-ORDINE-DOWN-FORMATI",
+  "inizio": "2026-12-20T21:37:36.686767+01:00",
+  "shader": "4871569522ee579b00fa38b194c5379860c84679f4fea0da731c5cd157466a4f",
+  "formati": {
+    "q4-q51": {
+      "exit_code": 0,
+      "atteso": {
+        "0": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+        "4": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f"
+      },
+      "osservato": {
+        "0": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f",
+        "4": "af01080c464b40f366eb51e8e7d9da74f80ed20871a662de8f8a5d955ff7743f"
+      }
+    },
+    "q4-q8": {
+      "exit_code": 0,
+      "atteso": {
+        "0": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268",
+        "4": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268"
+      },
+      "osservato": {
+        "0": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268",
+        "4": "00545c93290f95e151f461ff91d288d4d36b6716e45c950a647dc239b93c2268"
+      }
+    },
+    "q5-q8": {
+      "exit_code": 0,
+      "atteso": {
+        "0": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6",
+        "4": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6"
+      },
+      "osservato": {
+        "0": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6",
+        "4": "6c61724bb9d9afb0d1d9bfc56c39f1b5fb6e2e7ce43bcea6c035c0acaef9dec6"
+      }
+    }
+  },
+  "esito": "sei uscite a tre righe identiche al riferimento, due ulteriori a quattro righe nel confronto",
+  "fine": "2026-12-20T21:38:33.508749+01:00"
+}

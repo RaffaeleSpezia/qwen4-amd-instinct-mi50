@@ -1,0 +1,30 @@
+
+
+Ipotesi: all’inizio la giacenza è 0 pezzi.
+
+**Passaggi**
+
+1. Pezzi ricevuti:  
+   \(17 \times 23 = 391\) pezzi
+
+2. Dopo la vendita:  
+   \(391 - 148 = 243\) pezzi
+
+3. Dopo l’acquisto:  
+   \(243 + 35 = 278\) pezzi
+
+**Giacenza finale: 278 pezzi**
+
+**Verifica con un secondo calcolo**
+
+Calcoliamo il saldo totale:
+
+\[
+(17 \times 23) + 35 - 148
+\]
+
+\[
+391 + 35 - 148 = 426 - 148 = 278
+\]
+
+Il risultato corrisponde: **278 pezzi**.

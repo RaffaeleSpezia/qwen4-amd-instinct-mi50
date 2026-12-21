@@ -1,0 +1,41 @@
+diff --git a/c/backend_cuda.cu b/c/backend_cuda.cu
+index 783f26315cf9ea1f7d365ac9e2218b68474a4b2d..4ad412a15ebda1a5d6cb0ad1a6c8ba1e11334102 100644
+--- a/c/backend_cuda.cu
++++ b/c/backend_cuda.cu
+@@ -6931,7 +6931,15 @@ __global__ static void __launch_bounds__(256) moe_bd_gu_k(const CcExpert *__rest
+     uint4 *xq = bd_sm4 + TW / 4;
+     float *dx = reinterpret_cast<float *>(xq + qr);
+     int *xs = reinterpret_cast<int *>(dx + nb);
+-    if constexpr (!FloatInput) bdx_quant(x + p.x_off + (size_t)s * p.x_row, 1, p.D, xq, dx, xs);
++    // All gate and up rows in this group use the same unrounded activation.
++    // The existing barrier below also publishes it to the other lanes.
++    const float *activation = x + p.x_off + (size_t)s * p.x_row;
++    if constexpr (FloatInput && TG == 12) {
++        float *shared_activation = reinterpret_cast<float *>(xq);
++        for (int j = tid; j < p.D; j += blockDim.x) shared_activation[j] = activation[j];
++    } else if constexpr (!FloatInput) {
++        bdx_quant(activation, 1, p.D, xq, dx, xs);
++    }
+     if (tid < p.K) {
+         int e = ids[p.i_off + s * p.i_row + tid];
+         int on = e >= 0 && tab[p.t_off + e].g != nullptr;
+@@ -6956,7 +6964,8 @@ __global__ static void __launch_bounds__(256) moe_bd_gu_k(const CcExpert *__rest
+             const bd_u32 *wg = (const bd_u32 *)ke[k].g + (size_t)o * rw, *wu = (const bd_u32 *)ke[k].u + (size_t)o * rw;
+             for (int q = ql; q < nq; q += lpr) {
+                 if constexpr (FloatInput) {
+-                    const float *act=x+p.x_off+(size_t)s*p.x_row+32*q;
++                    const float *act = activation + 32*q;
++                    if constexpr (TG == 12) act = reinterpret_cast<const float *>(xq) + 32*q;
+                     g+=q38_float_step<TG>(wg,q,act,btab);
+                     uu+=q38_float_step<TG>(wu,q,act,btab);
+                 } else {
+@@ -7013,7 +7022,8 @@ __global__ static void __launch_bounds__(256) moe_bd_dn_k(const CcExpert *__rest
+ template<int TG, bool FloatInput=false>
+ static int moe_bd_gu_launch(const CcExpert *tab, const float *x, const int *ids, float *hid, const CcMoe *p, const bd_u32 *btab,
+                             size_t smem_max, const char *stg, size_t sslot, cudaStream_t st) {
+-    size_t sm = (size_t)bd_tab_words(TG) * 4 + bd_x_bytes(p->D, 1);
++    size_t sm = (size_t)bd_tab_words(TG) * 4 +
++                (FloatInput && TG == 12 ? sizeof(float) * p->D : bd_x_bytes(p->D, 1));
+     if (sm > smem_max) return 0;
+     static unsigned raised;
+     bd_smem_raise((const void *)moe_bd_gu_k<TG, FloatInput>, sm, smem_max, &raised);

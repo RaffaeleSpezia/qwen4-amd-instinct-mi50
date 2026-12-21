@@ -1,0 +1,15 @@
+diff --git a/c/qwen38_cuda_chain.h b/c/qwen38_cuda_chain.h
+index 479d56dc84df79e09017b6bf17dd7f79b4895a49..121ab88cd06e956ffe9bf44a26a65d33bbf3b886 100644
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -2085,6 +2085,10 @@ static void q38cc_pool_init(Model *m) {
+         }
+         if (!(ch->pool_buf[got] = cc_buf(bytes, pool_kind)) || !cc_dev_addr(ch->pool_buf[got])) { cc_free(ch->pool_buf[got]); ch->pool_buf[got] = NULL; break; }
+     }
++    if(pool_kind==CC_LAB_FIRST_TOUCH && got<nb && resident && !strcmp(resident,"1")) {
++        fprintf(stderr,"[host-pool] resident-only run stopped before reading a partial pool: %d/%d blocks allocated\n",got,nb);
++        exit(1);
++    }
+     if (lst) { long long k = 0; while (k < fit && pbi[k] < got) k++; fit = k; }   /* the places in the blocks it got */
+     else if ((long long)got * per < fit) fit = (long long)got * per;
+     free(bsz);

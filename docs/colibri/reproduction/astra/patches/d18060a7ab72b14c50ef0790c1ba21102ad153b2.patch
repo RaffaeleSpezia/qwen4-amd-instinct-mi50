@@ -1,0 +1,46 @@
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index ee571e96e13cc4813c2b3507687487cd9344c974..1bdd8d1d20b7f580186edbe75e1568c90c324360 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -1390,7 +1390,7 @@ int vkc_barrier(void) {
+ }
+ /* chain_fetch.comp: a workgroup per slice of a region, the regions along y */
+ #define VKC_FETCH_SLICE 65536   /* words a workgroup: 256 KiB */
+-int vkc_fetch(VkcBuf *reg, int first, int n, uint32_t max_words, VkcBuf *dst) {
++static int fetch_sliced(VkcBuf *reg, int first, int n, uint32_t max_words, VkcBuf *dst, uint32_t slice) {
+     if (!vkc_ready() || !KC.core.bda || !reg || !dst || first < 0 || n < 0) return 0;
+     if (!n) return 1;
+     if ((size_t)(first + n) * 16 > reg->bytes) return 0;
+@@ -1401,10 +1401,13 @@ int vkc_fetch(VkcBuf *reg, int first, int n, uint32_t max_words, VkcBuf *dst) {
+     if (!KC.fetch) return 0;
+     KC.kind = PK_COPY;
+     VkcBind bd[2] = {B(reg, 0), B(dst, 1)};
+-    struct { int first, n, slice; } pc = {first, n, VKC_FETCH_SLICE};
+-    uint32_t gx = (max_words + VKC_FETCH_SLICE - 1) / VKC_FETCH_SLICE;
++    struct { int first, n, slice; } pc = {first, n, slice};
++    uint32_t gx = (max_words + slice - 1) / slice;
+     return record(KC.fetch, bd, 2, &pc, sizeof pc, gx ? gx : 1, (uint32_t)n, 1);
+ }
++int vkc_fetch(VkcBuf *reg, int first, int n, uint32_t max_words, VkcBuf *dst) {
++    return fetch_sliced(reg, first, n, max_words, dst, VKC_FETCH_SLICE);
++}
+ int vkc_copy(VkcBuf *dst, size_t doff, VkcBuf *src, size_t soff, size_t n) {
+     return copy_bytes(dst, doff * 4, src, soff * 4, n * 4);
+ }
+@@ -3479,8 +3482,15 @@ static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p) {
+         (uint32_t)(flash_stage.address>>32),gate_words,down_words};
+     const size_t pc_bytes=extended?sizeof pc:sizeof pc - 2*sizeof(uint32_t);
+     VkcBind binds[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1)};
++    /* Small routed batches can leave most of gfx906 idle when a workgroup copies 256 KiB. */
++    static uint32_t slice;
++    if (!slice) {
++        const char *opt = getenv("COLI_LAB_FETCH_32K");
++        slice = opt && strcmp(opt, "1") == 0 ? 8192u : VKC_FETCH_SLICE;
++        fprintf(stderr, "[LAB] decode fetch bytes per workgroup: %u\n", 4u * slice);
++    }
+     if(!vkc_barrier() || !record(flash_stage.plan,binds,4,&pc,pc_bytes,pc.pairs,1,1) ||
+-       !vkc_fetch(flash_stage.regions,0,pc.pairs*3,down_words,flash_stage.arena) || !vkc_barrier())return 0;
++       !fetch_sliced(flash_stage.regions,0,pc.pairs*3,down_words,flash_stage.arena,slice) || !vkc_barrier())return 0;
+     if (!flash_stage.dispatches)
+         fprintf(stderr,"[VK] Flash routed staging: first dispatch, rows=%d E=%d K=%d\n",p->S,p->E,p->K);
+     flash_stage.dispatches++;

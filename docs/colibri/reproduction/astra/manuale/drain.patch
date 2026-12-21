@@ -1,0 +1,31 @@
+--- a/c/openai_server.py
++++ b/c/openai_server.py
+@@ -351,7 +351,7 @@
+         with self.condition:
+             return {"active": self.active, "queued": len(self.queue),
+                     "capacity": self.capacity,
+-                    "max_queue": self.max_queue, "queue_timeout_seconds": self.queue_timeout,
++                    "max_queue": self.max_queue, "queue_timeout_seconds": None if self.queue_timeout == float("inf") else self.queue_timeout,
+                     "admitted": self.admitted, "completed": self.completed, "failed": self.failed,
+                     "rejected": self.rejected, "timed_out": self.timed_out,
+                     "cancelled": self.cancelled}
+@@ -8804,7 +8804,7 @@
+ 
+ 
+ class APIServer(ThreadingHTTPServer):
+-    daemon_threads = True
++    daemon_threads = False
+ 
+     # SEC: ThreadingHTTPServer spawns one thread per TCP connection with no
+     # ceiling, and each carries a default 8 MiB stack. Opening connections and
+@@ -11635,8 +11635,9 @@
+         with server.engine_swap:
+             stopping.set()
+         signal.signal(signal.SIGTERM, previous_sigterm)
++        # Finish accepted connections before closing their admission queue or engine.
++        server.server_close()
+         server.scheduler.close()
+-        server.server_close()
+         # the engine running now: keep_engine may have replaced the first one
+         for running in {id(e): e for e in (server.engine, runtime) if e is not None}.values():
+             running.close()

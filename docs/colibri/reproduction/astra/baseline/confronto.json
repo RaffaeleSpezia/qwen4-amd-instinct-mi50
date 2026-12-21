@@ -1,0 +1,264 @@
+{
+  "id": "VULKAN-MODELLO-Q8-Q51-INTERO-GU-PROBABILITA-ORDINE-DOWN",
+  "baseline": "mtp-posti-decode",
+  "cases": {
+    "it-mele": {
+      "visible_tps": 13.920338098587491,
+      "intervals": 32,
+      "seconds": 2.298794739996083,
+      "ttft": 20.151948637001624,
+      "first_visible": 26.614810145001684,
+      "engine_physical_bytes": 0,
+      "device_physical_bytes": {
+        "8:32": 0,
+        "9:0": 0,
+        "8:16": 0,
+        "8:64": 0,
+        "8:48": 0
+      },
+      "kept": 7639,
+      "budget": 7671,
+      "hbm_decode_percent_cumulative": 69.2,
+      "promotions_cumulative": 1120,
+      "tokens_per_forward": 3.49,
+      "acceptance_percent": 89.7,
+      "request_sha256": "c66c68d06367e655e655528d45031d95117792677fa4d267ef7094120c320119",
+      "answer_sha256": "81d89b887effd6497df38ed1d46cf5ff599e011a07b0e33c79d209f1422d4511",
+      "automatic_pass": true,
+      "logical_cold_bytes": 50725990400,
+      "logical_q51_percent": 87.86142103595083
+    },
+    "it-magazzino": {
+      "visible_tps": 15.437676384720154,
+      "intervals": 195,
+      "seconds": 12.631434623996029,
+      "ttft": 6.682984072998806,
+      "first_visible": 30.442800666998664,
+      "engine_physical_bytes": 0,
+      "device_physical_bytes": {
+        "8:32": 0,
+        "9:0": 0,
+        "8:16": 0,
+        "8:64": 0,
+        "8:48": 0
+      },
+      "kept": 7639,
+      "budget": 7671,
+      "hbm_decode_percent_cumulative": 78.6,
+      "promotions_cumulative": 5934,
+      "tokens_per_forward": 2.77,
+      "acceptance_percent": 82.6,
+      "request_sha256": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb",
+      "answer_sha256": "838fbb03a91f8fe2fd595c20077b04cc21e22dd7c1da7d2b122b4944314f90f0",
+      "automatic_pass": true,
+      "logical_cold_bytes": 155841740800,
+      "logical_q51_percent": 85.21038286553842,
+      "client_p50_ms": 11.290984999504872,
+      "client_p95_ms": 233.74494199379114
+    },
+    "val-acqua": {
+      "visible_tps": 16.001486103490663,
+      "intervals": 152,
+      "seconds": 9.499117708000995,
+      "ttft": 6.783919426998182,
+      "first_visible": 19.343948356996407,
+      "engine_physical_bytes": 0,
+      "device_physical_bytes": {
+        "8:32": 0,
+        "9:0": 0,
+        "8:16": 0,
+        "8:64": 0,
+        "8:48": 0
+      },
+      "kept": 7649,
+      "budget": 7671,
+      "hbm_decode_percent_cumulative": 81.0,
+      "promotions_cumulative": 8651,
+      "tokens_per_forward": 2.59,
+      "acceptance_percent": 78.8,
+      "request_sha256": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6",
+      "answer_sha256": "89fd0bf5020d5b192dfc2650d030391ab192d4b4e589ac30c6d055c5a73e31e5",
+      "automatic_pass": true,
+      "logical_cold_bytes": 79985254400,
+      "logical_q51_percent": 83.31263618510164,
+      "client_p50_ms": 11.7586684973503,
+      "client_p95_ms": 205.08642200002214
+    },
+    "val-python": {
+      "visible_tps": 15.404654985730243,
+      "intervals": 330,
+      "seconds": 21.422096132999286,
+      "ttft": 7.045914713999082,
+      "first_visible": 26.597116381002706,
+      "engine_physical_bytes": 0,
+      "device_physical_bytes": {
+        "8:32": 0,
+        "9:0": 0,
+        "8:16": 0,
+        "8:64": 0,
+        "8:48": 0
+      },
+      "kept": 7639,
+      "budget": 7671,
+      "hbm_decode_percent_cumulative": 80.5,
+      "promotions_cumulative": 13884,
+      "tokens_per_forward": 2.65,
+      "acceptance_percent": 82.4,
+      "request_sha256": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03",
+      "answer_sha256": "04e505b0195dad042c346788605356ddb2aaa779b4b1785abdd72796354af48a",
+      "automatic_pass": true,
+      "logical_cold_bytes": 176574771200,
+      "logical_q51_percent": 85.50287845424658,
+      "client_p50_ms": 10.62590400033514,
+      "client_p95_ms": 231.07806000189157
+    },
+    "val-richiamo": {
+      "visible_tps": 14.758779761830409,
+      "intervals": 78,
+      "seconds": 5.28498976600531,
+      "ttft": 9.31625929800066,
+      "first_visible": 26.153627148996748,
+      "engine_physical_bytes": 0,
+      "device_physical_bytes": {
+        "8:32": 0,
+        "9:0": 0,
+        "8:16": 0,
+        "8:64": 0,
+        "8:48": 0
+      },
+      "kept": 7658,
+      "budget": 7671,
+      "hbm_decode_percent_cumulative": 80.2,
+      "promotions_cumulative": 16975,
+      "tokens_per_forward": 2.49,
+      "acceptance_percent": 82.6,
+      "request_sha256": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80",
+      "answer_sha256": "ebacafa359e1ab26256b8752ac418d1e6b656eb98dbf11ac43dccfb897cec7f6",
+      "automatic_pass": true,
+      "logical_cold_bytes": 97837875200,
+      "logical_q51_percent": 85.65929281342365,
+      "client_p50_ms": 60.76409650268033,
+      "client_p95_ms": 171.6507660021307
+    },
+    "val-verbale": {
+      "visible_tps": 13.165439014683104,
+      "intervals": 203,
+      "seconds": 15.419159192002553,
+      "ttft": 6.559274958999595,
+      "first_visible": 17.880293365997204,
+      "engine_physical_bytes": 0,
+      "device_physical_bytes": {
+        "8:32": 0,
+        "9:0": 0,
+        "8:16": 0,
+        "8:64": 0,
+        "8:48": 0
+      },
+      "kept": 7640,
+      "budget": 7671,
+      "hbm_decode_percent_cumulative": 81.4,
+      "promotions_cumulative": 20071,
+      "tokens_per_forward": 2.22,
+      "acceptance_percent": 62.8,
+      "request_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+      "answer_sha256": "559cfa241411cd0c4d5a8a9ff94a4744f94385a20366be5324fa8c5639a5c268",
+      "automatic_pass": true,
+      "logical_cold_bytes": 85629235200,
+      "logical_q51_percent": 83.49327870675646,
+      "client_p50_ms": 14.68702499551,
+      "client_p95_ms": 197.8890119935386
+    }
+  },
+  "paired": {
+    "it-magazzino": {
+      "reference_tps": 12.08588825508636,
+      "change_tps": 3.3517881296337944,
+      "same_answer": false,
+      "reference_intervals": 177,
+      "reference_acceptance": 78.1,
+      "reference_hbm_cumulative": 79.1
+    },
+    "val-acqua": {
+      "reference_tps": 12.740578909548244,
+      "change_tps": 3.260907193942419,
+      "same_answer": false,
+      "reference_intervals": 165,
+      "reference_acceptance": 75.1,
+      "reference_hbm_cumulative": 82.9
+    },
+    "val-python": {
+      "reference_tps": 11.656497532740056,
+      "change_tps": 3.7481574529901867,
+      "same_answer": false,
+      "reference_intervals": 390,
+      "reference_acceptance": 69.9,
+      "reference_hbm_cumulative": 82.6
+    },
+    "val-richiamo": {
+      "reference_tps": 11.829169035103785,
+      "change_tps": 2.929610726726624,
+      "same_answer": false,
+      "reference_intervals": 84,
+      "reference_acceptance": 71.8,
+      "reference_hbm_cumulative": 82.2
+    },
+    "val-verbale": {
+      "reference_tps": 12.836196769085092,
+      "change_tps": 0.32924224559801196,
+      "same_answer": false,
+      "reference_intervals": 181,
+      "reference_acceptance": 65.3,
+      "reference_hbm_cumulative": 82.9
+    }
+  },
+  "measured_cases": 5,
+  "median_tps": 15.404654985730243,
+  "minimum_tps": 13.165439014683104,
+  "pooled_tps": 14.90892852461135,
+  "files": {
+    "misure.json": "62c02efcf8446cd985f4a8809cf69e26a90a74f7453a94bc45220764adaf3fc4",
+    "motore.log": "94ff14f66d32faede2f92fce8953e03579346e89afabf92ed531ba4bac6e4b8f",
+    "manifest-lab.json": "849add057beb64acefaa4e638976f5e9d9b708f70869e233089733565657573e",
+    "tokens.tsv": "bebe80082a6bfac8ba8676baa1649a5153d1a300d65d9502729c1708bf904f36",
+    "scelti.usage": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444"
+  },
+  "scope": "I dati HBM e promozioni sono cumulativi. Accettazione MTP e byte fisici sono per l’intera richiesta. Il giudizio di fedeltà richiede revisione della risposta. Il confronto storico comprende anche la differenza di scratch e capienza HBM. I byte logici degli esperti sono deduplicati per frame e layer prima delle copie e non sono una misura del traffico PCIe.",
+  "cycle_trace": {
+    "status": "verificato",
+    "source_sha256": "18e3bcdd3e10cb216840c9f0dd82665f95d5413a866382ece7656cb5ac92da74",
+    "by_verify_rows": {
+      "1": {
+        "cycles": 4,
+        "native_intervals": 4,
+        "median_cycle_ms": 100.41976199863711,
+        "effective_tps": 9.892561220836392,
+        "avg_distinct_per_layer": 10.0,
+        "fraction_wall": 0.006359980309735803
+      },
+      "2": {
+        "cycles": 97,
+        "native_intervals": 160,
+        "median_cycle_ms": 133.2658069950412,
+        "effective_tps": 12.22179195812159,
+        "avg_distinct_per_layer": 16.006013745704468,
+        "fraction_wall": 0.20591577664866514
+      },
+      "3": {
+        "cycles": 53,
+        "native_intervals": 138,
+        "median_cycle_ms": 178.25226499553537,
+        "effective_tps": 14.330614010166252,
+        "avg_distinct_per_layer": 20.879716981132077,
+        "fraction_wall": 0.15146727567845997
+      },
+      "4": {
+        "cycles": 185,
+        "native_intervals": 638,
+        "median_cycle_ms": 212.36225200118497,
+        "effective_tps": 15.772213743576774,
+        "avg_distinct_per_layer": 27.442905405405405,
+        "fraction_wall": 0.6362569673631391
+      }
+    }
+  }
+}

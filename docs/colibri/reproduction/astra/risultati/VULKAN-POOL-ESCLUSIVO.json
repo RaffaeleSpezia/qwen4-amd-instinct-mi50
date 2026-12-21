@@ -1,0 +1,11 @@
+{
+  "id": "VULKAN-POOL-ESCLUSIVO",
+  "inizio": "2026-12-20T18:05:04.229364+01:00",
+  "ipotesi": "Evitare il duplicato host degli esperti in HBM conserva la copertura integrale riducendo il pool RAM. Le promozioni parziali riusano il posto lasciato in RAM.",
+  "binario": "fd3dfba43fc20c7128624699312cdd4f6508772f989ecdc2891eb1d9a3f9324a",
+  "shader": "96397acc7ff7dcaa1de2ad4b2fbab2d0c3569e42c35a74a846e2226b0c24f279",
+  "fine": "2026-12-20T18:08:45.170697+01:00",
+  "servizi_finali": true,
+  "inventario_completo": true,
+  "esito": "incompleto o non qualificato"
+}

@@ -1,0 +1,538 @@
+diff --git a/c/lab_m40_features.h b/c/lab_m40_features.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..1a95847e661e3a385803626dd1c1d50c37f5b1ff
+--- /dev/null
++++ b/c/lab_m40_features.h
+@@ -0,0 +1,123 @@
++/* One independent request. Record a route only after its token is confirmed.
++ * Buffered trace and the sidecar mailbox live in a private tmpfs. The model
++ * never waits for the sidecar. Missing input disables that forecast. */
++#include <stdint.h>
++#include <time.h>
++#include <sys/socket.h>
++#include <sys/un.h>
++#include <unistd.h>
++enum { PM_L=48, PM_K=10, PM_H=2560, PM_C=4, PM_LOOK=16, PM_BYTES=3072 };
++typedef struct {
++    uint64_t valid, start_ns;
++    uint16_t ids[PM_L][PM_K];
++    int pos;
++} PmRow;
++static PmRow *pm_prompt, pm_recent[PM_LOOK];
++static int pm_np,pm_turn,pm_mode,pm_last,pm_fd=-1;
++static int pm_hidden_pos[2]={-1,-1};
++static float pm_hidden[2][PM_H];
++static FILE *pm_out, *pm_times, *pm_all;
++static uint64_t pm_start_ns;
++static uint64_t pm_clock(void){
++    struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);
++    return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;
++}
++extern void vkt_pm_state(int turn,int mode,int sock);
++extern void vkt_pm_position(int pos);
++extern int vkt_pm_hold_enabled(void);
++extern void vkt_pm_forward(void);
++static int pm_hold_enabled;
++extern void vkt_pm_demand(int id);
++extern void vkt_pm_snapshot(unsigned char *mask);
++static PmRow *pm_row(int pos){
++    PmRow *r=pos<pm_np?pm_prompt+pos:pm_recent+pos%PM_LOOK;
++    if(r->pos!=pos){r->valid=0;r->pos=pos;}
++    return r;
++}
++static void pm_begin(int np) {
++    if(pm_out){fclose(pm_out);pm_out=NULL;}
++    free(pm_prompt);pm_prompt=NULL;
++    const char *mode=getenv("COLI_M40_SERIES");
++    if(!mode)return;
++    pm_mode=!strcmp(mode,"prefetch")?2:!strcmp(mode,"shadow")?1:0;
++    ++pm_turn;pm_np=np;pm_last=-1;
++    if(!pm_all)pm_all=fopen("/pilot/access.bin","ab");
++    if(!pm_times)pm_times=fopen("/pilot/prefill.tsv","a");
++    if(pm_times){fprintf(pm_times,"%d begin %llu\n",pm_turn,(unsigned long long)pm_clock());fflush(pm_times);}
++    pm_hidden_pos[0]=pm_hidden_pos[1]=-1;
++    memset(pm_recent,0,sizeof pm_recent);
++    pm_prompt=calloc(np,sizeof *pm_prompt);
++    char path[80];snprintf(path,sizeof path,"/pilot/turn-%03d.bin",pm_turn);
++    if(pm_prompt)pm_out=fopen(path,"wbx");
++    if(pm_mode && pm_fd<0){
++        pm_fd=socket(AF_UNIX,SOCK_DGRAM|SOCK_NONBLOCK|SOCK_CLOEXEC,0);
++        struct sockaddr_un addr={.sun_family=AF_UNIX};
++        strcpy(addr.sun_path,"/pilot/plans.sock");
++        if(pm_fd>=0 && bind(pm_fd,(struct sockaddr*)&addr,sizeof addr)){
++            close(pm_fd);pm_fd=-1;
++        }
++    }
++    vkt_pm_state(pm_turn,pm_mode,pm_fd);
++    pm_hold_enabled = vkt_pm_hold_enabled();
++    if(pm_out){
++        uint32_t h[3]={0x504d3430,pm_turn,np}; fwrite(h,sizeof h,1,pm_out);
++        fflush(pm_out);
++    }
++}
++static void pm_routes(int layer,int pb,int n,int k,const int *ids,const uint32_t *table,int stride){
++    if(!pm_out || layer<0 || layer>=PM_L || k!=PM_K)return;
++    if(pm_all){
++        uint32_t key[4]={(uint32_t)pm_turn,(uint32_t)pb,(uint32_t)layer,(uint32_t)n};
++        fwrite(key,sizeof key,1,pm_all);fwrite(&pm_start_ns,8,1,pm_all);
++    }
++    for(int s=0;s<n;s++){
++        PmRow *r=pm_row(pb+s);
++        for(int j=0;j<k;j++){
++            int e=ids[s*k+j];if(e<0 || e>=512) return;
++            if(pm_hold_enabled && pb+s>=pm_np)vkt_pm_demand(layer*512+e);
++            r->ids[layer][j]=e+(table?(table[e*stride+21]?512:0):1024);
++        }
++        if(pm_all)fwrite(r->ids[layer],sizeof r->ids[layer],1,pm_all);
++        r->valid|=UINT64_C(1)<<layer;
++        r->start_ns=pm_start_ns;
++    }
++}
++static int pm_selected(int pb,int n){
++    if(!pm_out||!pm_mode)return -1;
++    int pos=pm_np-1;
++    if(pos<pb)pos+=((pb-pos+15)/16)*16;
++    return pos<pb+n?pos:-1;
++}
++static void pm_save_hidden(int layer,int pos,const float *src){
++    int h=layer==16?0:1;
++    for(int j=0;j<PM_H;j++)
++        pm_hidden[h][j]=(src[j]+src[PM_H+j]+src[2*PM_H+j]+src[3*PM_H+j])*.25f;
++    pm_hidden_pos[h]=pos;
++}
++static void pm_commit(int pos){
++    if(!pm_out || pos!=pm_last+1 || pos<0)return;
++    PmRow *r=pm_row(pos);
++    if(r->valid!=((UINT64_C(1)<<48)-1)){
++        fprintf(stderr,"[M40] turn %d missing exact routes at position %d: normal routing continues\n",pm_turn,pos);
++        fclose(pm_out);pm_out=NULL;vkt_pm_state(pm_turn,0,-1);return;
++    }
++    int t=pos+1-pm_np,request=pm_mode && t>=0 && !(t%16);
++    uint32_t h[2]={pos,request && pm_hidden_pos[0]==pos && pm_hidden_pos[1]==pos};
++    fwrite(h,sizeof h,1,pm_out);fwrite(&r->start_ns,8,1,pm_out);fwrite(r->ids,sizeof r->ids,1,pm_out);
++    if(h[1]){
++        unsigned char mask[PM_BYTES];vkt_pm_snapshot(mask);
++        fwrite(pm_hidden,sizeof pm_hidden,1,pm_out);fwrite(mask,sizeof mask,1,pm_out);
++    }
++    if(t==0 && pm_times){fprintf(pm_times,"%d end %llu\n",pm_turn,(unsigned long long)pm_clock());fflush(pm_times);}
++    if(t>=0){fflush(pm_out);vkt_pm_position(t);}
++    pm_last=pos;
++}
++
++extern void vkt_pm_flush(void);
++static void pm_end(void){if(pm_all)fflush(pm_all);if(pm_out)fflush(pm_out);vkt_pm_flush();}
++
++static int pm_host_base=-1;
++static const uint32_t *pm_host_table;
++static void pm_host_row(int layer,int row,const int *ids,int k){
++    if(pm_host_base>=0)pm_routes(layer,pm_host_base+row,1,k,ids,pm_host_table,32);
++}
+diff --git a/c/lab_m40_residency.h b/c/lab_m40_residency.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..da802befcb61b3bc498e4d36ecfc48012cf4e025
+--- /dev/null
++++ b/c/lab_m40_residency.h
+@@ -0,0 +1,33 @@
++/* A prediction is a cache-placement hint. The exact router and its RAM
++ * fallback are independent of these temporary holds. Tier owner thread only. */
++#include <stdint.h>
++#include <string.h>
++
++enum { PM_EXPERT_COUNT = 48*512 };
++typedef struct {
++    uint64_t frame;
++    uint64_t expires[PM_EXPERT_COUNT];
++    unsigned frames;
++    unsigned long long issued, first_uses;
++} PmResidency;
++
++static void pm_residency_reset(PmResidency *r, unsigned frames) {
++    memset(r, 0, sizeof *r);
++    r->frames = frames;
++}
++static void pm_residency_issue(PmResidency *r, int id) {
++    if (r->frames && (unsigned)id < PM_EXPERT_COUNT) {
++        r->expires[id] = r->frame + r->frames;
++        r->issued++;
++    }
++}
++static int pm_residency_held(const PmResidency *r, int id) {
++    return r->frames && (unsigned)id < PM_EXPERT_COUNT && r->expires[id]
++        && r->frame <= r->expires[id];
++}
++static void pm_residency_demand(PmResidency *r, int id) {
++    if (pm_residency_held(r, id) && r->expires[id] - r->frame < r->frames) {
++        r->expires[id] = 0;
++        r->first_uses++;
++    }
++}
+diff --git a/c/lab_m40_tier.inc b/c/lab_m40_tier.inc
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf1401b76bed0925afac6c706375d8f0f9cbdc5e
+--- /dev/null
++++ b/c/lab_m40_tier.inc
+@@ -0,0 +1,92 @@
++/* Called only by the tier owner, outside in-flight work. The uploader remains
++ * the ordinary Colibri worker. No other thread changes placement or routes. */
++#include <sys/socket.h>
++typedef struct {uint32_t id;float score;} PmPick;
++typedef struct {uint32_t epoch, pos, n; PmPick picks[192];} PmPlan;
++static PmPlan pm_plan;
++static int pm_epoch,pm_action,pm_socket=-1,pm_pos,pm_cursor,pm_budget,pm_last_issue=-1,pm_issued;
++static int pm_pending[48*512],pm_live[48*512],pm_displaced[48*512];
++static FILE *pm_events;
++static void pm_event(char kind,int id,int related,uint64_t bytes){
++    if(pm_events)fprintf(pm_events,"%llu %d %d %c %d %d %llu\n",
++        (unsigned long long)flow_ns(),pm_epoch,pm_pos,kind,id,related,(unsigned long long)bytes);
++}
++void vkt_pm_state(int turn,int mode,int sock){
++    const char *grace = getenv("COLI_M40_HOLD_FRAMES");
++    pm_residency_reset(&pm_residency, mode == 2 && grace && !strcmp(grace, "8") ? 8 : 0);
++    pm_skipped_victims = 0;
++    pm_epoch=turn;pm_action=mode;pm_socket=sock;pm_pos=-1;pm_cursor=0;pm_budget=0;
++    pm_plan.n=0;pm_last_issue=-1;pm_issued=0;
++    if(!pm_events && mode)pm_events=fopen("/pilot/events.tsv","a");
++}
++void vkt_pm_position(int pos){pm_pos=pos;}
++int vkt_pm_hold_enabled(void){ return pm_residency.frames != 0; }
++void vkt_pm_forward(void){ pm_residency.frame++; }
++void vkt_pm_demand(int id){ pm_residency_demand(&pm_residency,id); }
++void vkt_pm_snapshot(unsigned char *mask){
++    memset(mask,0,3072);
++    if(!T.on || T.main_layers!=48 || T.c.experts!=512)return;
++    for(int i=0;i<48*512;i++)if(T.s[i].host)mask[i/8]|=(1u<<(i%8));
++}
++static void pm_publish(int id,int ok,uint64_t bytes){
++    if(id<0 || id>=48*512)return;
++    if(ok && pm_displaced[id]){pm_event('R',id,pm_displaced[id],0);pm_displaced[id]=0;}
++    if(!pm_pending[id])return;
++    pm_event(ok?'P':'F',id,pm_pending[id],bytes);
++    if(ok)pm_live[id]=pm_pending[id];
++    pm_pending[id]=0;
++}
++static int pm_protected(int victim){
++    if(victim<0)return 0;
++    VSlot *v=T.s+victim;
++    return T.tick-v->last<=16 || v->up || v->down;
++}
++static void pm_poll(void){
++    if(!pm_action || pm_socket<0 || !T.on || !T.full || T.sync || T.inflight || T.ppart || pm_pos<0)return;
++    PmPlan p;
++    for(int i=0;i<4;i++){
++        ssize_t got=recv(pm_socket,&p,sizeof p,MSG_DONTWAIT);
++        if(got<0)break;
++        if(got<12 || p.epoch!=(uint32_t)pm_epoch || p.n>192 || got!=(ssize_t)(12+8*p.n)
++           || p.pos>(uint32_t)pm_pos || pm_pos-(int)p.pos>=32)continue;
++        pm_plan=p;pm_cursor=0;pm_budget=32;pm_event('A',p.pos,p.n,0);
++    }
++    if(pm_action!=2 || !pm_budget || pm_pos-(int)pm_plan.pos>=32 || !pm_plan.n)return;
++    if(pm_last_issue!=pm_pos){pm_last_issue=pm_pos;pm_issued=0;}
++    if(pm_issued>=2 || T.upromos+4>=T.promote_rate || pthread_mutex_trylock(&T.mx))return;
++    int room=4-T.qn-T.busy;pthread_mutex_unlock(&T.mx);
++    for(int scan=0;room>0 && scan<32 && pm_cursor<(int)pm_plan.n && pm_issued<2 && pm_budget && T.upromos+4<T.promote_rate;scan++){
++        PmPick pick=pm_plan.picks[pm_cursor++];
++        if(pick.id>=48*512 || !(pick.score>0.f && pick.score<=1.f))continue;
++        VSlot *s=T.s+pick.id;
++        if(!s->host || s->up || !s->hex)continue;
++        uint32_t heat=s->heat;
++        uint32_t expected=(uint32_t)(pick.score*1280.f+.5f);
++        if(expected>heat)s->heat=expected;
++        int from=0,victim=-1;
++        int full=T.dres[0]+T.dque[0]>=T.dmax[0];
++        if(full)victim=pick_victim(pick.id/512,score(s),&from);
++        if(!full || (victim>=0 && !pm_protected(victim))){
++            pm_reserved_victim=-1;pm_registering=1;
++            promote(pick.id/512,pick.id%512);pm_registering=0;
++            if(s->up){
++                pm_residency_issue(&pm_residency, pick.id);
++                pm_pending[pick.id]=pm_epoch;
++                if(pm_reserved_victim>=0)pm_displaced[pm_reserved_victim]=pm_epoch;
++                pm_event('Q',pick.id,pm_reserved_victim,0);pm_issued++;pm_budget--;room--;
++            }
++        }
++        s->heat=heat;
++    }
++}
++
++static void pm_record_evict(int id){
++    if(id>=0 && id<48*512 && pm_live[id]){pm_event('E',id,pm_live[id],0);pm_live[id]=0;}
++}
++
++void vkt_pm_flush(void){
++    if(pm_events)fflush(pm_events);
++    if(pm_residency.frames) fprintf(stderr,
++        "[M40] turn %d: hold for %u frames, %llu queued, %llu with observed first demand, %llu held victims skipped at selection\n",
++        pm_epoch, pm_residency.frames, pm_residency.issued, pm_residency.first_uses, pm_skipped_victims);
++}
+diff --git a/c/qwen38.c b/c/qwen38.c
+index b4ec117cfcb9c39d7a4891d0360321ed7ca10e4f..f74bf32f2ee491bc03e1863a11d8bc550ede92d7 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -992,6 +992,9 @@ static void lab_route_record(int layer,int rows,int topk,const int *ids){
+         perror("route capture"); fclose(lab_routes); lab_routes=NULL;
+     }
+ }
++#ifdef COLI_VULKAN
++#include "lab_m40_features.h"
++#endif
+ #include "qwen38_core.h"
+ #ifdef COLI_SEGMENT_ADAPTER
+ #include "segment_runtime.h"
+@@ -3193,6 +3196,7 @@ static int q38_serve_start(Model *m, ServeReq *q, int **ids_out, int *np_out, fl
+     if(lone)q38_park_decide(m,ids,np,q->max_tok);   /* a conversation parked by the last request: back, kept or dropped */
+     clk->started=now_s(); clk->hits=m->hits; clk->misses=m->miss; clk->timers=m->timers; qt_counters(&clk->qt);
+ #ifdef COLI_VULKAN
++    pm_begin(np);
+     q38_pred_first_turn(m, ids, np);
+ #endif
+     /* Prima gli scatti CHIESTI, e il piu profondo: sono punti di ritorno che
+@@ -3326,6 +3330,7 @@ static int q38_serve_start(Model *m, ServeReq *q, int **ids_out, int *np_out, fl
+     /* the prompt has been read: what follows is the decode's share of the request */
+ #ifdef COLI_VULKAN
+     if (getenv("Q38_PROFILE_DECODE") && vkc_ready()) vkc_prof_begin_decode();
++    for(int p=0;pm_out && p<np;p++)pm_commit(p);
+     vkt_predict_decode_begin();
+ #endif
+     clk->prefill_hits=m->hits; clk->prefill_misses=m->miss; clk->prefill_timers=m->timers;
+@@ -3421,7 +3426,13 @@ static int serve_one_turn(Model *m, ServeReq *q){
+ #endif
+         lo = q38_spec_step(m, &spec, tk, np+s, q->max_tok-1-s);
+         picked = lo ? spec.next_tok : -1;
++#ifdef COLI_VULKAN
++        if(lo)pm_commit(np+s);
++#endif
+     }
++#ifdef COLI_VULKAN
++    pm_end();
++#endif
+     if(lab_routes){fclose(lab_routes);lab_routes=NULL;}
+     if (lab_placement_path) {
+         FILE *f=fopen(lab_placement_path,"a");
+diff --git a/c/qwen38_chain.h b/c/qwen38_chain.h
+index 0eb2ce9056f414900818fad4a30ff68dbed58b7b..c3ccc53675541b67455168b2aaf4988708a0b4be 100644
+--- a/c/qwen38_chain.h
++++ b/c/qwen38_chain.h
+@@ -1358,6 +1358,20 @@ static int q38c_dmoe(Q38Chain *ch, Model *m, int rows, int S) {
+     return ok;
+ }
+ static void q38c_kv_down_mx(Q38Chain *ch, Model *m, int i, int n, int c0);   /* below: a multiplexed step's */
++static VkcBuf *pm_down[2];
++static int pm_mapped[2]={-1,-1};
++static void pm_reserve(int pb,int n){
++    pm_start_ns=pm_clock();
++    if (pm_hold_enabled && pb >= pm_np) vkt_pm_forward();
++    if(pm_selected(pb,n)<0)return;
++    for(int h=0;h<2;h++)q38c_res(&pm_down[h],PM_C*PM_H,VKC_DOWN);
++}
++static void pm_layer(VkcBuf *hyper,int layer,int pb,int n,int w){
++    if(!pm_mode || (layer!=16 && layer!=32) || w!=PM_C*PM_H)return;
++    int pos=pm_selected(pb,n),h=layer==16?0:1;
++    pm_mapped[h]=-1;
++    if(pos>=0 && pm_down[h] && vkc_copy(pm_down[h],0,hyper,(size_t)(pos-pb)*w,w))pm_mapped[h]=pos;
++}
+ static void q38c_dmoe_done(Q38Chain *ch, Model *m, int from, int to, int n, int pb) {
+     Cfg *c = &m->c; int K = c->topk;
+     for (int i = from; i < to; i++) {
+@@ -1367,6 +1381,15 @@ static void q38c_dmoe_done(Q38Chain *ch, Model *m, int from, int to, int n, int
+         lab_route_record(i,n,K,ids);
+         if (ch->dm.tabh && ch->dm.E==512)
+             lab_observe_placement(i,n,K,ids,ch->dm.tabh+(size_t)(i-ch->dm.lo)*512*COLI_VK_XB_ENTRY,c->hidden,c->inter);
++        if(pm_out && ch->dm.tabh){
++            pm_routes(i,pb,n,K,ids,ch->dm.tabh+(size_t)(i-ch->dm.lo)*512*COLI_VK_XB_ENTRY,COLI_VK_XB_ENTRY);
++            if(i==16 || i==32){
++                int h=i==16?0:1;
++                if(pm_mapped[h]>=pb && pm_mapped[h]<pb+n){
++                    pm_save_hidden(i,pm_mapped[h],vkc_ptr(pm_down[h]));pm_mapped[h]=-1;
++                }
++            }
++        }
+         for (int s = 0; s < n; s++) rt_count(i, ids + s * K, K);
+         for (int j = 0; j < n * K; j++) if (ids[j] >= 0) q38_ehit_mark(m, i, ids[j]);
+         vkt_dev_count(i, n, K, ids);
+@@ -1435,9 +1458,11 @@ static int q38c_lm_layers(Model *m, Q38Chain *ch, const int *ids, int S, int pos
+             Layer *l = &m->L[i];
+             for (int c0 = g0; c0 < g0 + gn; c0 += rows) {
+                 int n = g0 + gn - c0 < rows ? g0 + gn - c0 : rows, pb = pos_base + c0;
++                if(pm_out)pm_reserve(pb,n);
+                 if (!vkc_begin() || !vkc_dmoe_upload(&ch->dm)) return -1;
+                 if (half) memcpy(vkc_ptr(ch->cs), cs_all + (size_t)c0 * half * 2, (size_t)n * half * 2 * sizeof(float));
+                 int ok = vkc_copy(ch->hyper, 0, ch->hyper_all, (size_t)(c0 - g0) * W, (size_t)n * W);
++                if(ok)pm_layer(ch->hyper,i,pb,n,W);
+                 if (ok && i == c->ple_layer) { q38c_ple_rows(m, ids, c0, n, ch->host_emb); ok = q38c_ple(ch, m, n, c0, 0); }
+                 ok = ok && q38c_gr_read(ch, m, &l->attn_gr, ch->o_an[i], n, ch->inj_a);
+                 ok = ok && (c->is_attn[i] ? q38c_attention(ch, m, l, i, n, pb) : q38c_deltanet(ch, m, l, i, n, c0, 0));
+@@ -1455,7 +1480,18 @@ static int q38c_lm_layers(Model *m, Q38Chain *ch, const int *ids, int S, int pos
+                          q38c_shared(ch, m, l, i, n) && vkc_submit(1);
+                     if (!ok) return -1;
+                     q38c_kv_down(ch, m, i, n, pb);
+-                    q38_moe_ex(m, l, i, (const float *)vkc_ptr(ch->mixd), n, ch->host_routed, (const float *)vkc_ptr(ch->lgd), 1);
++                    if(pm_out){
++                pm_host_base=pb;
++                pm_host_table=ch->dm.tabh?ch->dm.tabh+(size_t)(i-ch->dm.lo)*512*COLI_VK_XB_ENTRY:NULL;
++                if(i==16 || i==32){
++                    int h=i==16?0:1;
++                    if(pm_mapped[h]>=pb && pm_mapped[h]<pb+n){
++                        pm_save_hidden(i,pm_mapped[h],vkc_ptr(pm_down[h]));pm_mapped[h]=-1;
++                    }
++                }
++            }
++            q38_moe_ex(m, l, i, (const float *)vkc_ptr(ch->mixd), n, ch->host_routed, (const float *)vkc_ptr(ch->lgd), 1);
++            pm_host_base=-1;pm_host_table=NULL;
+                     memcpy(vkc_ptr(ch->routed), ch->host_routed, (size_t)n * H * sizeof(float));
+                     ok = vkc_begin() && vkc_dmoe_upload(&ch->dm) && q38c_moe_apply(ch, m, n, ch->routed);
+                 }
+@@ -1964,6 +2000,7 @@ static int q38c_forward_seg(Model *m, Q38Chain *ch, const int *ids, int S, int p
+         int ns = m->snap_rows - c0 < n ? m->snap_rows - c0 : n;   /* the rows of this chunk a verify copies */
+         if (ns < 0) ns = 0;
+         if (ns) snapped = c0 + ns;
++        if(pm_out)pm_reserve(pb,n);
+         if (!vkc_begin() || !vkc_write(ch->hyper, 0, hyper_h + (size_t)c0 * W, (size_t)n * W * 4) ||
+             !(mx ? q38c_mux_push(ch, m, c0, n) : q38c_push_state(ch, m, pb, n))) goto lost;
+         if (dmoe && !vkc_dmoe_upload(&ch->dm)) goto lost;   /* the tier's residents changed: the table again */
+@@ -1980,6 +2017,7 @@ static int q38c_forward_seg(Model *m, Q38Chain *ch, const int *ids, int S, int p
+         for (int i = lo; i < hi && ok; i++) {
+             Layer *l = &m->L[i];
+             if (pending) ok = q38c_moe_apply(ch, m, n, prev_dev ? ch->dm.y : ch->routed);
++            if(ok && !mx)pm_layer(ch->hyper,i,pb,n,W);
+             if (ok && i == c->ple_layer) ok = mx ? q38c_ple_mx(ch, m, n, c0) : q38c_ple(ch, m, n, c0, ns);
+             ok = ok && q38c_gr_read(ch, m, &l->attn_gr, ch->o_an[i], n, ch->inj_a);
+             ok = ok && (c->is_attn[i] ? (mx ? q38c_attention_mx(ch, m, l, i, n, c0) : q38c_attention(ch, m, l, i, n, pb))
+@@ -2010,7 +2048,18 @@ static int q38c_forward_seg(Model *m, Q38Chain *ch, const int *ids, int S, int p
+             if (mx) q38c_kv_down_mx(ch, m, i, n, c0); else q38c_kv_down(ch, m, i, n, pb);
+             ok = vkc_begin() && q38c_shared(ch, m, l, i, n) && vkc_submit(0);   /* A2 */
+             double t1 = now_s();
++            if(pm_out){
++                pm_host_base=pb;
++                pm_host_table=ch->dm.tabh?ch->dm.tabh+(size_t)(i-ch->dm.lo)*512*COLI_VK_XB_ENTRY:NULL;
++                if(i==16 || i==32){
++                    int h=i==16?0:1;
++                    if(pm_mapped[h]>=pb && pm_mapped[h]<pb+n){
++                        pm_save_hidden(i,pm_mapped[h],vkc_ptr(pm_down[h]));pm_mapped[h]=-1;
++                    }
++                }
++            }
+             q38_moe_ex(m, l, i, (const float *)vkc_ptr(ch->mixd), n, ch->host_routed, (const float *)vkc_ptr(ch->lgd), 1);
++            pm_host_base=-1;pm_host_table=NULL;
+             memcpy(vkc_ptr(ch->routed), ch->host_routed, (size_t)n * H * sizeof(float));
+             ch->host_ms += (now_s() - t1) * 1e3;
+             ok = ok && vkc_begin();
+diff --git a/c/qwen38_core.h b/c/qwen38_core.h
+index a023bbef79ad2cc75e2f8ee6a5b3f04d297827e1..eeda68962c822376300433033307c9ebf55389d0 100644
+--- a/c/qwen38_core.h
++++ b/c/qwen38_core.h
+@@ -5493,6 +5493,9 @@ static int q38_moe_decode_grouped(Model *m,Layer *l,int layer,const float *x,int
+         for(int z=0;z<K;z++){int best=-1;float bv=-1.f;for(int e=0;e<E;e++){int used=0;for(int j=0;j<z;j++)if(ix[j]==e)used=1;if(!used&&lg[e]>bv){bv=lg[e];best=e;}}ix[z]=rt_router_pick(best,z,E,layer);val[z]=lg[ix[z]];}
+         double top=0;for(int z=0;z<K;z++)top+=val[z];double den=c->norm_topk?top:all;
+         for(int z=0;z<K;z++)gates[s*K+z]=(float)(val[z]/den);
++#ifdef COLI_VULKAN
++        pm_host_row(layer,row0+s,ix,K);
++#endif
+         rt_route(layer,row0+s,ix,gates+(int64_t)s*K,K);
+     }
+     /* the CUDA tier's residents of the row run on the device from here on (qt_take adds them
+@@ -5680,6 +5683,9 @@ static void q38_moe_decode_ex(Model *m,Layer *l,int layer,const float *x,int S,f
+         double top=0;for(int z=0;z<K;z++)top+=val[z];double den=c->norm_topk?top:all;
+         float route_gates[Q38_MAX_TOPK];
+         for(int z=0;z<K;z++) route_gates[z]=(float)(val[z]/den);
++#ifdef COLI_VULKAN
++        pm_host_row(layer,s,idx,K);
++#endif
+         rt_route(layer,s,idx,route_gates,K); /* shared counts + post-normalization trace */
+         if(g_q38_dump)q38_dump_add(layer,xs,idx,route_gates,K,H);
+         /* Resident experts run on the GPU from here on (asynchronously); the
+@@ -5886,6 +5892,9 @@ static void q38_moe_prefill(Model *m,Layer *l,int layer,const float *x,
+                 routes[assignment]=(Q38RouteAssignment){selected[rank],gates[rank]};
+                 group_counts[selected[rank]]++;
+             }
++#ifdef COLI_VULKAN
++            pm_host_row(layer,base+s,selected,K);
++#endif
+             rt_route(layer,base+s,selected,gates,K);
+             if(g_q38_dump)q38_dump_add(layer,x+(int64_t)(base+s)*H,selected,gates,K,H);
+         }
+diff --git a/c/vk_tier.c b/c/vk_tier.c
+index 2349514d95783bdb59821779f5ef62f5adc93926..cc3614a8a6cbab7596ffaaa306fae164e9d53c9b 100644
+--- a/c/vk_tier.c
++++ b/c/vk_tier.c
+@@ -261,6 +261,11 @@ static int af_cond_wait(pthread_cond_t *cond,pthread_mutex_t *mx){
+ }
+ static int af_upload_id(int id);
+ static void af_published(int id,int ok,uint64_t bytes);
++static void pm_publish(int id,int ok,uint64_t bytes);
++static int pm_registering, pm_reserved_victim;
++#include "lab_m40_residency.h"
++static PmResidency pm_residency;
++static unsigned long long pm_skipped_victims;
+ 
+ /* "2.31 GiB", "35.0 MiB", "9.5 KiB": the budget lines read on a 24 GB card and a tiny fixture alike */
+ static const char *human(double b, char *buf, size_t n) {
+@@ -744,6 +749,7 @@ static void quiesce(void) {
+             if (T.ppart) v->hex = NULL;   /* the promotion failed: it stays in the pool, its tensors its own */
+             if (e) {
+                 v->ex = e; v->host = 0; T.dres[0]++; T.dres[2]--; T.ups++;
++                pm_publish(d[i].layer*T.c.experts+d[i].eid,1,coli_vk_tensor_bytes(d[i].g)+coli_vk_tensor_bytes(d[i].u)+coli_vk_tensor_bytes(d[i].d));
+                 af_published(d[i].layer*T.c.experts+d[i].eid,1,
+                     coli_vk_tensor_bytes(d[i].g)+coli_vk_tensor_bytes(d[i].u)+coli_vk_tensor_bytes(d[i].d));
+                 note_change(d[i].layer * T.c.experts + d[i].eid);
+@@ -751,6 +757,7 @@ static void quiesce(void) {
+                 continue;
+             }
+             for (int k = 0; k < 3; k++) { ColiVkTensor *t = k == 0 ? d[i].g : k == 1 ? d[i].u : d[i].d; if (t) coli_vk_tensor_free(t); }
++            pm_publish(d[i].layer*T.c.experts+d[i].eid,0,0);
+             af_published(d[i].layer*T.c.experts+d[i].eid,0,0);
+             if (d[i].copy_failed == 2) { T.gave_up++; continue; }   /* for a give-back: it may come again, the budget stands */
+             T.failed++;
+@@ -875,6 +882,7 @@ static void refresh_candidates(void) {
+     for (size_t i = 0; i < n; i++) {
+         VSlot *v = &T.s[i];
+         if (v->state != VS_RESIDENT || (T.full && (v->host || !v->hex))) continue;
++        if (pm_residency_held(&pm_residency, (int)i)) continue;
+         int k = vcls_of((int)(i / (size_t)T.c.experts)), *c = T.cand[k];
+         uint64_t sc = score(v), *cs = T.cand_score[k];
+         if (T.ncand[k] == VKT_CAND && sc >= cs[VKT_CAND - 1]) continue;
+@@ -896,6 +904,11 @@ static int peek_victim(int k, uint64_t hs) {
+         int i = T.cand[k][0];
+         VSlot *v = &T.s[i];
+         if (v->state != VS_RESIDENT || (T.full && v->host) || v->up || v->down) { drop_victim(k); continue; }
++        if (pm_residency_held(&pm_residency, i)) {
++            drop_victim(k);
++            pm_skipped_victims++;
++            continue;
++        }
+         uint64_t cs = score(v);
+         /* T.full: a swap copies nothing back and no CPU time goes into it, so any hotter one wins */
+         return hs > (T.full ? cs + ((uint64_t)VKT_UP_MARGIN << 8) : cs + (cs >> 2) + (4u << 8)) ? i : -1;
+@@ -1063,6 +1076,7 @@ int vkt_wants(int layer, int eid) {
+  * while the engine goes on; the expert keeps its host pool entry until they landed (quiesce).
+  * Only where the victim's device copy is read by nothing in flight before it is freed: the
+  * dense chain's books after its frame (vkt_dev_count), or a batch's step after its issue. */
++static void pm_record_evict(int id);
+ static void pred_evict(int id);
+ static void promote_part(int layer, int e);
+ static void promote(int layer, int e) {
+@@ -1085,6 +1099,8 @@ static void promote(int layer, int e) {
+             T.dfree = n; T.cdfree = nc;
+         }
+         drop_victim(from);
++        if(pm_registering)pm_reserved_victim=victim;
++        pm_record_evict(victim);
+         pred_evict(victim);
+         if(!T.inflight && (!T.per_layer || rooms_hold(T.lcls[victim/T.c.experts],T.lcls[layer]))) {
+             coli_vk_xb_expert_take_tensors(w->ex,reuse);
+@@ -1165,6 +1181,7 @@ static void promote_part(int layer, int e) {
+     pthread_mutex_unlock(&T.mx);
+ }
+ 
++#include "lab_m40_tier.inc"
+ #include "vk_pred_start.inc"
+ static void pred_evict(int id) { if (pred_live && id >= 0 && id < T.main_layers*T.c.experts) pred_live[id] = 0; }
+ 
+@@ -4255,7 +4272,7 @@ void vkt_dev_count(int layer, int S, int K, const int *idx) {
+ void vkt_settle(void) {
+     if(T.on && T.full){
+         uint64_t ts=flow_on()?flow_ns():0;
+-        af_safe_point();quiesce();
++        af_safe_point();pm_poll();quiesce();
+         if(ts)flow_emit("settle_host",ts,flow_ns(),0,af_phase);
+     }
+ }

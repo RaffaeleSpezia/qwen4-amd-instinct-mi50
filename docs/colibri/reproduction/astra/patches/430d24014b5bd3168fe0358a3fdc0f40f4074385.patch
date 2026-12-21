@@ -1,0 +1,147 @@
+diff --git a/c/qwen38.c b/c/qwen38.c
+index b4ec117cfcb9c39d7a4891d0360321ed7ca10e4f..db66612873d401bf45e5fa18411806ac8c746d5a 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -3516,7 +3516,16 @@ static size_t q38_state_later(Model *m){
+         else dn+=((size_t)c->dn_vheads*c->dn_kdim*c->dn_vdim+(size_t)c->dn_conv_dim*(c->dn_convk-1))*sizeof(float);
+     int n=g_q38_mux_slots>1?g_q38_mux_slots:1;
+     size_t mtp=q38_layer_rows(m)>c->layers&&n==1?t*((size_t)2*c->kv_heads*c->head_dim+(size_t)c->idx_dim)*sizeof(float):0;
+-    return kv*(size_t)n+dn*(size_t)(n-1)+mtp;
++    size_t host_mirrors=0;
++#ifdef COLI_CUDA
++    if(q38cc_mirror_kind()==CC_DOWN){
++        size_t layers=0;
++        for(int i=0;i<c->layers;i++)layers+=!!c->is_attn[i];
++        layers=layers*(size_t)n+(q38cc_mtp_planned(m)&&n==1);
++        host_mirrors=layers*q38cc_mirror_layer_bytes(c,t,q38cc_kvh());
++    }
++#endif
++    return kv*(size_t)n+dn*(size_t)(n-1)+mtp+host_mirrors;
+ }
+ 
+ 
+diff --git a/c/qwen38_cuda_chain.h b/c/qwen38_cuda_chain.h
+index 837f38d9b28311647a29a1b895650f059428b912..9627959f4d1b5bc29e110bff686b4c3595db3fef 100644
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -467,6 +467,16 @@ static size_t q38cc_head_card_stride(const Cfg *c) {
+ /* the K/V mirrors in float16: the rows rounded to it (q38_kv16) and a backend that reads such a
+  * cache (cc_attn_h); a mirror holds their values exactly, in half the device memory */
+ static int q38cc_kvh(void) { return q38_kv16() && cc_kvh_ready(); }
++/* Host-mapped active KV and index pages. Scratch, weights and recurrent state keep their existing placement. */
++static int q38cc_mirror_kind(void) {
++    const char *v = getenv("COLI_CUDA_CHAIN_KV_HOST");
++    return v && !strcmp(v, "1") ? CC_DOWN : CC_DEV;
++}
++static size_t q38cc_mirror_layer_bytes(const Cfg *c, size_t cap, int kvh) {
++    const size_t nb = cap / (c->idx_ratio > 0 ? c->idx_ratio : 1) + 1;
++    return 2 * (size_t)c->kv_heads * c->head_dim * cap * (kvh ? 2 : 4)
++           + (cap + nb) * (size_t)c->idx_dim * 4;
++}
+ /* a row's floats in the chain's buffers (q38cc_bufs), positions up to cap */
+ static size_t q38cc_row_floats(const Cfg *c, size_t cap) {
+     size_t W = c->hc_width, H = c->hidden, QH = c->q_heads, D = c->head_dim, V = (size_t)c->dn_vheads * c->dn_vdim, E = c->experts;
+@@ -493,9 +503,8 @@ static size_t q38cc_reserve_plan(Model *m, const Q38CCPlan *p) {
+     for (int i = 0; i < L; i++) n_attn += c->is_attn[i] != 0;
+     n_attn += head;   /* the head's K/V mirror */
+     const int ctx = p->ctx;
+-    size_t F = 4, cap = (size_t)(ctx > 0 ? ctx : 1), kvo = (size_t)c->kv_heads * c->head_dim, idx = (size_t)c->idx_dim;
+-    size_t nb = cap / (c->idx_ratio > 0 ? c->idx_ratio : 1) + 1, b = 0;
+-    b += (size_t)n_attn * (2 * kvo * cap * (p->kvh ? 2 : F) + (idx * cap + idx * nb) * F);
++    size_t F = 4, cap = (size_t)(ctx > 0 ? ctx : 1), b = 0;
++    if (q38cc_mirror_kind() == CC_DEV) b += (size_t)n_attn * q38cc_mirror_layer_bytes(c, cap, p->kvh);
+     b += (size_t)(L + head - n_attn) * ((size_t)c->dn_vheads * c->dn_kdim * c->dn_vdim + (size_t)c->dn_conv_dim * (c->dn_convk - 1)) * F;
+     size_t W = c->hc_width, H = c->hidden, E = c->experts;
+     b += (size_t)p->rows * q38cc_row_floats(c, cap) * F + 2 * (size_t)c->vocab * F;
+@@ -894,17 +903,23 @@ static int q38cc_mirror(Q38CChain *ch, Model *m) {
+     Cfg *c = &m->c; int kvo = c->kv_heads * c->head_dim;
+     int nbmax = m->kv_cap / (c->idx_ratio > 0 ? c->idx_ratio : 1) + 1;
+     if (ch->cap != m->kv_cap) {
++        const int kind = q38cc_mirror_kind();
++        int allocated = 0;
+         for (int i = 0; i < c->layers + (ch->mtp_on ? 1 : 0); i++) {
+             if (!q38cc_attn_at(c, i)) continue;
+             cc_free(ch->kc[i]); cc_free(ch->vc[i]); cc_free(ch->ik[i]); cc_free(ch->pk[i]);
+             ch->kv_valid[i] = ch->pk_valid[i] = 0;
+-            ch->kc[i] = cc_buf((size_t)kvo * m->kv_cap * (ch->kvh ? 2 : 4), CC_DEV);
+-            ch->vc[i] = cc_buf((size_t)kvo * m->kv_cap * (ch->kvh ? 2 : 4), CC_DEV);
+-            ch->ik[i] = cc_buf((size_t)c->idx_dim * m->kv_cap * 4, CC_DEV);
+-            ch->pk[i] = cc_buf((size_t)c->idx_dim * nbmax * 4, CC_DEV);
++            ch->kc[i] = cc_buf((size_t)kvo * m->kv_cap * (ch->kvh ? 2 : 4), kind);
++            ch->vc[i] = cc_buf((size_t)kvo * m->kv_cap * (ch->kvh ? 2 : 4), kind);
++            ch->ik[i] = cc_buf((size_t)c->idx_dim * m->kv_cap * 4, kind);
++            ch->pk[i] = cc_buf((size_t)c->idx_dim * nbmax * 4, kind);
++            allocated++;
+             if (!ch->kc[i] || !ch->vc[i] || !ch->ik[i] || !ch->pk[i]) { q38cc_mirror_free(ch, c); return 0; }
+         }
+         ch->cap = m->kv_cap;
++        if (kind == CC_DOWN)
++            fprintf(stderr, "[chain] mapped host KV/index: %d layers, %d positions, KV %s, %zu bytes, host-pinned device mapping\n",
++                    allocated, ch->cap, ch->kvh ? "FP16" : "FP32", (size_t)allocated * q38cc_mirror_layer_bytes(c, ch->cap, ch->kvh));
+     }
+     return 1;
+ }
+@@ -4575,12 +4590,11 @@ static void q38cc_pd_end(Q38CChain *ch, int S, int pd, double sec) {
+ static int g_q38cc_places = -1;   /* the planned places (q38cc_places_reserve), -1 unplanned */
+ static size_t q38cc_conv_bytes(const Q38CChain *ch, Model *m) {
+     Cfg *c = &m->c;
+-    const size_t kvo = (size_t)c->kv_heads * c->head_dim, cap = (size_t)m->kv_cap;
+-    const size_t nb = cap / (c->idx_ratio > 0 ? c->idx_ratio : 1) + 1;
++    const size_t cap = (size_t)m->kv_cap;
+     const size_t nr = (size_t)c->dn_vheads * c->dn_kdim * c->dn_vdim, nc = (size_t)c->dn_conv_dim * (c->dn_convk - 1);
+     size_t b = 0;
+     for (int i = 0; i < c->layers; i++)
+-        b += c->is_attn[i] ? 2 * kvo * cap * (ch->kvh ? 2 : 4) + ((size_t)c->idx_dim * cap + (size_t)c->idx_dim * nb) * 4
++        b += c->is_attn[i] ? (q38cc_mirror_kind() == CC_DEV ? q38cc_mirror_layer_bytes(c, cap, ch->kvh) : 0)
+                            : (nr + nc) * 4;
+     if (ch->ple_ring) b += (size_t)ch->ple_nslots * q38cc_ple_cells(c) * 4;
+     return b;
+@@ -4637,10 +4651,11 @@ static int q38cc_conv_new(Q38CChain *ch, Model *m) {
+     const size_t kvo = (size_t)c->kv_heads * c->head_dim, cap = (size_t)m->kv_cap;
+     const size_t nb = cap / (c->idx_ratio > 0 ? c->idx_ratio : 1) + 1;
+     const size_t nr = (size_t)c->dn_vheads * c->dn_kdim * c->dn_vdim, nc = (size_t)c->dn_conv_dim * (c->dn_convk - 1);
++    const int kind = q38cc_mirror_kind();
+     for (int i = 0; i < L && ok; i++) {
+         if (c->is_attn[i])
+-            ok = (v.kc[i] = cc_buf(kvo * cap * (ch->kvh ? 2 : 4), CC_DEV)) && (v.vc[i] = cc_buf(kvo * cap * (ch->kvh ? 2 : 4), CC_DEV)) &&
+-                 (v.ik[i] = cc_buf((size_t)c->idx_dim * cap * 4, CC_DEV)) && (v.pk[i] = cc_buf((size_t)c->idx_dim * nb * 4, CC_DEV));
++            ok = (v.kc[i] = cc_buf(kvo * cap * (ch->kvh ? 2 : 4), kind)) && (v.vc[i] = cc_buf(kvo * cap * (ch->kvh ? 2 : 4), kind)) &&
++                 (v.ik[i] = cc_buf((size_t)c->idx_dim * cap * 4, kind)) && (v.pk[i] = cc_buf((size_t)c->idx_dim * nb * 4, kind));
+         else ok = (v.rec[i] = cc_buf(nr * 4, CC_DEV)) && (v.ring[i] = cc_buf(nc * 4, CC_DEV));
+     }
+     if (ok && ch->ple_ring) ok = (v.ple_ring = cc_buf((size_t)ch->ple_nslots * q38cc_ple_cells(c) * 4, CC_DEV)) != NULL;
+@@ -4699,12 +4714,11 @@ static Model *g_q38cc_plan_model;
+ static size_t q38cc_place_bytes_est(Model *m) {   /* q38cc_conv_bytes before the chain exists: its element's guess */
+     Cfg *c = &m->c;
+     const int ctx = m->kv_cap > 0 ? m->kv_cap : m->max_t > 0 ? m->max_t : qwen38_max_ctx();
+-    const size_t kvo = (size_t)c->kv_heads * c->head_dim, cap = (size_t)(ctx > 0 ? ctx : 1);
+-    const size_t nb = cap / (c->idx_ratio > 0 ? c->idx_ratio : 1) + 1;
++    const size_t cap = (size_t)(ctx > 0 ? ctx : 1);
+     const size_t nr = (size_t)c->dn_vheads * c->dn_kdim * c->dn_vdim, nc = (size_t)c->dn_conv_dim * (c->dn_convk - 1);
+     size_t b = 0;
+     for (int i = 0; i < c->layers; i++)
+-        b += c->is_attn[i] ? 2 * kvo * cap * (q38cc_kvh() ? 2 : 4) + ((size_t)c->idx_dim * cap + (size_t)c->idx_dim * nb) * 4
++        b += c->is_attn[i] ? (q38cc_mirror_kind() == CC_DEV ? q38cc_mirror_layer_bytes(c, cap, q38cc_kvh()) : 0)
+                            : (nr + nc) * 4;
+     if (c->ple_layer >= 0) b += 2 * q38cc_ple_cells(c) * 4;
+     return b;
+diff --git a/c/tests/test_qwen38_cuda_chain.c b/c/tests/test_qwen38_cuda_chain.c
+index 9445408143d2f60553571ce22849179f7ce3199a..99dcf6836a6496de05606ae6d7251d4780009788 100644
+--- a/c/tests/test_qwen38_cuda_chain.c
++++ b/c/tests/test_qwen38_cuda_chain.c
+@@ -643,6 +643,15 @@ int main(void) {
+         for (int i = 0; i < 4; i++) none = none && !kc[i] && !vc[i] && !ik[i] && !pk[i];
+         tk(placed && r4 == 0 && rc.cap == 0 && none && fake_chain_dev_bytes == b0, "a refused growth leaves no mirror on the card");
+         fake_chain_dev_cap = 0; rm.kv_cap = 32;
++        setenv("COLI_CUDA_CHAIN_KV_HOST", "1", 1);
++        int host_mirrors = q38cc_mirror(&rc, &rm) && rc.cap == 32 && fake_chain_dev_bytes == b0;
++        for (int i = 0; i < 4; i++) if (i != 1)
++            host_mirrors = host_mirrors && kc[i] && vc[i] && ik[i] && pk[i] &&
++                kc[i]->kind == CC_DOWN && vc[i]->kind == CC_DOWN && ik[i]->kind == CC_DOWN && pk[i]->kind == CC_DOWN &&
++                kc[i]->bytes + vc[i]->bytes + ik[i]->bytes + pk[i]->bytes == lay;
++        tk(host_mirrors, "every attention layer and the MTP head use host-mapped KV and indexes at the full capacity");
++        q38cc_mirror_free(&rc, &rm.c);
++        unsetenv("COLI_CUDA_CHAIN_KV_HOST");
+         g_cuda_chain = chain0;
+     }
+ 

@@ -1,0 +1,51 @@
+diff --git a/c/tests/test_qwen38_cuda_chain.c b/c/tests/test_qwen38_cuda_chain.c
+index 99dcf6836a6496de05606ae6d7251d4780009788..c6e62e9062b6802b3e4f24a0e683fe09942ea156 100644
+--- a/c/tests/test_qwen38_cuda_chain.c
++++ b/c/tests/test_qwen38_cuda_chain.c
+@@ -507,7 +507,30 @@ static void plan_table(void) {
+     free(m->L); free(c->is_attn); free(m);
+ }
+ 
++static void t_mapped_kv(void) {
++        static Model rm; static Q38CChain rc;
++        static uint8_t att[3] = {1, 0, 1};
++        static CcBuf *kc[4], *vc[4], *ik[4], *pk[4]; static int kvv[4], pkv[4];
++        rm.c.layers = 3; rm.c.is_attn = att; rm.c.kv_heads = 2; rm.c.head_dim = 8; rm.c.idx_dim = 4; rm.c.idx_ratio = 4;
++        rm.c.hc_width = 64; rm.kv_cap = 32; rm.cchain = &rc;
++        rc.kc = kc; rc.vc = vc; rc.ik = ik; rc.pk = pk; rc.kv_valid = kvv; rc.pk_valid = pkv;
++        rc.ok = 1; rc.mtp_on = 1; rc.kvh = 1;
++        const size_t lay = 2 * (2 * 8 * 32 * 2) + 4 * 32 * 4 + 4 * (32 / 4 + 1) * 4;   /* kc and vc in halves, ik, pk */
++        const size_t b0 = fake_chain_dev_bytes;
++        setenv("COLI_CUDA_CHAIN_KV_HOST", "1", 1);
++        int host_mirrors = q38cc_mirror(&rc, &rm) && rc.cap == 32 && fake_chain_dev_bytes == b0;
++        for (int i = 0; i < 4; i++) if (i != 1)
++            host_mirrors = host_mirrors && kc[i] && vc[i] && ik[i] && pk[i] &&
++                kc[i]->kind == CC_DOWN && vc[i]->kind == CC_DOWN && ik[i]->kind == CC_DOWN && pk[i]->kind == CC_DOWN &&
++                kc[i]->bytes + vc[i]->bytes + ik[i]->bytes + pk[i]->bytes == lay;
++        tk(host_mirrors, "every attention layer and the MTP head use host-mapped KV and indexes at the full capacity");
++        q38cc_mirror_free(&rc, &rm.c);
++        unsetenv("COLI_CUDA_CHAIN_KV_HOST");
++}
++
+ int main(void) {
++    t_mapped_kv();
++    if (getenv("COLI_TEST_ONLY_MAPPED_KV")) return t_fails != 0;
+     t_df_policy();
+     t_df_capture();
+     t_host_share();
+@@ -643,15 +666,6 @@ int main(void) {
+         for (int i = 0; i < 4; i++) none = none && !kc[i] && !vc[i] && !ik[i] && !pk[i];
+         tk(placed && r4 == 0 && rc.cap == 0 && none && fake_chain_dev_bytes == b0, "a refused growth leaves no mirror on the card");
+         fake_chain_dev_cap = 0; rm.kv_cap = 32;
+-        setenv("COLI_CUDA_CHAIN_KV_HOST", "1", 1);
+-        int host_mirrors = q38cc_mirror(&rc, &rm) && rc.cap == 32 && fake_chain_dev_bytes == b0;
+-        for (int i = 0; i < 4; i++) if (i != 1)
+-            host_mirrors = host_mirrors && kc[i] && vc[i] && ik[i] && pk[i] &&
+-                kc[i]->kind == CC_DOWN && vc[i]->kind == CC_DOWN && ik[i]->kind == CC_DOWN && pk[i]->kind == CC_DOWN &&
+-                kc[i]->bytes + vc[i]->bytes + ik[i]->bytes + pk[i]->bytes == lay;
+-        tk(host_mirrors, "every attention layer and the MTP head use host-mapped KV and indexes at the full capacity");
+-        q38cc_mirror_free(&rc, &rm.c);
+-        unsetenv("COLI_CUDA_CHAIN_KV_HOST");
+         g_cuda_chain = chain0;
+     }
+ 

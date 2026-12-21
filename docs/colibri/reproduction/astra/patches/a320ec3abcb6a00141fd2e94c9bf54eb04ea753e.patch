@@ -1,0 +1,153 @@
+diff --git a/c/lab_osserva_layer.h b/c/lab_osserva_layer.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..0c56efc1e35dfc0e4f25defdaf8e6ed22eb262bb
+--- /dev/null
++++ b/c/lab_osserva_layer.h
+@@ -0,0 +1,73 @@
++/* Diagnostic readback for one teacher-forced prefill. Each region is written once
++ * in the existing command stream. The host reads it only after the forward. */
++#if defined(COLI_CUDA)
++#define LAB_GPU(op) cc_##op
++typedef CcBuf LabBuffer;
++#define LAB_DOWN CC_DOWN
++#else
++#define LAB_GPU(op) vkc_##op
++typedef VkcBuf LabBuffer;
++#define LAB_DOWN VKC_DOWN
++#endif
++
++enum LabStage { RESIDUAL, ATTN_INPUT, ATTN_OUTPUT, MLP_INPUT,
++                Q_RAW, K_RAW, V_RAW, Q_READY, K_READY, V_READY, CONTEXT, LAB_STAGES };
++static struct { size_t offset; int width, written; } lab_slice[4][LAB_STAGES];
++static LabBuffer *lab_checkpoint;
++static int lab_prefill_rows;
++static FILE *lab_data;
++
++static void lab_prefill_begin(const Cfg *c, int rows) {
++    const char *path = getenv("COLI_LAB_TF_LAYERS");
++    if (!path) return;
++    lab_data = fopen(path, "wbx");
++    if (!lab_data) { perror("open layer trace"); exit(2); }
++    int qw = 2*c->q_heads*c->head_dim, kw = c->kv_heads*c->head_dim;
++    int widths[] = {c->hc_width, c->hidden, c->hidden, c->hidden,
++                    qw, kw, kw, qw, kw, kw, qw/2};
++    size_t cells = 0;
++    lab_prefill_rows = rows;
++    for (int l = 0; l < 4; ++l)
++        for (int p = 0; p < (l == 3 ? LAB_STAGES : Q_RAW); ++p) {
++            lab_slice[l][p].width = widths[p];
++            lab_slice[l][p].offset = cells;
++            cells += (size_t)rows * widths[p];
++        }
++    if (!LAB_GPU(reserve)(&lab_checkpoint, cells * sizeof(float), LAB_DOWN)) {
++        fprintf(stderr, "layer trace allocation failed\n"); exit(2);
++    }
++}
++static int lab_tap(int l, enum LabStage p, int pos, int n, LabBuffer *src, size_t offset) {
++    if (!lab_data || l >= 4) return 1;
++    int width = lab_slice[l][p].width;
++    if (pos != lab_slice[l][p].written || n > lab_prefill_rows-pos || width <= 0) {
++        fprintf(stderr, "unexpected layer trace layout l=%d stage=%d pos=%d rows=%d\n",l,p,pos,n);
++        exit(2);
++    }
++    lab_slice[l][p].written += n;
++    return LAB_GPU(copy)(lab_checkpoint, lab_slice[l][p].offset + (size_t)pos*width,
++                         src, offset, (size_t)n*width);
++}
++static void lab_prefill_end(void) {
++    if (!lab_data) return;
++    const float *data = LAB_GPU(ptr)(lab_checkpoint);
++    if (!data) { fprintf(stderr, "layer trace mapping failed\n"); exit(2); }
++    for (int l=0; l<4; ++l)
++        for (int p=0; p<LAB_STAGES; ++p) {
++            int w = lab_slice[l][p].width;
++            if (!w) continue;
++            uint32_t header[4] = {l,p,lab_prefill_rows,w};
++            size_t cells = (size_t)lab_prefill_rows*w;
++            if (lab_slice[l][p].written != lab_prefill_rows ||
++                fwrite(header,sizeof(*header),4,lab_data)!=4 ||
++                fwrite(data+lab_slice[l][p].offset,sizeof(float),cells,lab_data)!=cells) {
++                fprintf(stderr, "incomplete layer trace %d %d\n",l,p); exit(2);
++            }
++        }
++    if (fclose(lab_data)) { perror("close layer trace"); exit(2); }
++    lab_data = NULL;
++    LAB_GPU(free)(lab_checkpoint);
++    lab_checkpoint = NULL;
++}
++#undef LAB_DOWN
++#undef LAB_GPU
+diff --git a/c/qwen38.c b/c/qwen38.c
+index 2e153bb2bce7eb813e738540b55bdb5dd579d87a..c3ddb3c72eafd87478ad3bdb404522e7db0e2832 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -1383,7 +1383,9 @@ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out)
+     ensure_kv(m);
+     m->kv_len = 0;
+     double nll = 0; int scored = 0;
++    lab_prefill_begin(c, np);
+     float *logit = step(m, full, np, 0);
++    lab_prefill_end();
+     for (int i = np; i < nfull; i++) {
+         if (trace && fwrite(logit, sizeof(*logit), c->vocab, trace) != (size_t)c->vocab) {
+             perror("teacher-forced logits"); exit(2);
+diff --git a/c/qwen38_chain.h b/c/qwen38_chain.h
+index 0eb2ce9056f414900818fad4a30ff68dbed58b7b..8caa63f058f94f521479fa9c068608610e4a73e0 100644
+--- a/c/qwen38_chain.h
++++ b/c/qwen38_chain.h
+@@ -1111,12 +1111,14 @@ static int q38c_identity_prefix(const VkcKvSplit *ks, int li, int pb, int n) {
+     for (int b = 0; b <= last; ++b) if (t->bt[b] != b) return 0;
+     return 1;
+ }
++#include "lab_osserva_layer.h"
+ static int q38c_attention(Q38Chain *ch, Model *m, Layer *l, int i, int n, int pb) {
+     Cfg *c = &m->c;
+     int QH = c->q_heads, KVH = c->kv_heads, D = c->head_dim, kvo = KVH * D, qo = QH * 2 * D, half = c->rotary_dim / 2;
+     int IQ = c->idx_qheads, ID = c->idx_dim, R = c->idx_ratio, ipw = (IQ + 1) * ID;
+     int ok = vkc_matmul(q38c_t(&l->q), ch->mixed, 0, ch->q, 0, n) && vkc_matmul(q38c_t(&l->k), ch->mixed, 0, ch->k, 0, n) &&
+              vkc_matmul(q38c_t(&l->v), ch->mixed, 0, ch->v, 0, n) && vkc_matmul(q38c_t(&l->idx_qk), ch->mixed, 0, ch->ip, 0, n);
++    if (ok && i == 3) ok = lab_tap(i, Q_RAW, pb, n, ch->q, 0) && lab_tap(i, K_RAW, pb, n, ch->k, 0) && lab_tap(i, V_RAW, pb, n, ch->v, 0);
+     VkcNorm kn = {n * KVH, D, KVH, 0, kvo, D, 0, kvo, D, (int)ch->o_kn[i], 0, VKC_NORM_ADD1, c->eps, 1.f};
+     VkcNorm qn = {n * QH, D, QH, 0, qo, 2 * D, 0, qo, 2 * D, (int)ch->o_qn[i], 0, VKC_NORM_ADD1, c->eps, 1.f};
+     VkcNorm in = {n * IQ, ID, IQ, 0, ipw, ID, 0, ipw, ID, (int)ch->o_iqn[i], 0, VKC_NORM_ADD1, c->eps, 1.f};
+@@ -1130,6 +1132,7 @@ static int q38c_attention(Q38Chain *ch, Model *m, Layer *l, int i, int n, int pb
+         VkcEw r = {VKC_EW_F16, n * kvo, kvo, 0, 0, 0, 0, 0, 0, 0, 0, 1.f};
+         ok = vkc_ew(ch->k, ch->k, NULL, NULL, NULL, &r) && vkc_ew(ch->v, ch->v, NULL, NULL, NULL, &r);
+     }
++    if (ok && i == 3) ok = lab_tap(i, Q_READY, pb, n, ch->q, 0) && lab_tap(i, K_READY, pb, n, ch->k, 0) && lab_tap(i, V_READY, pb, n, ch->v, 0);
+     if (!ok) return 0;
+     /* the rows into the device caches and the host's */
+     VkcRegion *rg = malloc(sizeof *rg * (size_t)n * (KVH > 1 ? KVH : 1));
+@@ -1175,13 +1178,15 @@ static int q38c_attention(Q38Chain *ch, Model *m, Layer *l, int i, int n, int pb
+                       0, 0, 0, 0, qo, 2 * D, 1, D, qo, 2 * D, QH * D, 0, q38c_selrow(c), 1.f / sqrtf((float)D),
+                       m->K[i], m->V[i], (size_t)m->kv_cap * D, (size_t)D, (size_t)m->kv_cap * D, (size_t)D, 0};
+         return ok && vkc_qsa(ch->ip, NULL, ch->pk[i], NULL, ch->qsc, ch->sel, &ps) && vkc_kv_gqa(&a) &&
+-               vkc_matmul(q38c_t(&l->o), ch->ctx, 0, ch->blk, 0, n);
++               (i != 3 || lab_tap(i, CONTEXT, pb, n, ch->ctx, 0)) &&
++           vkc_matmul(q38c_t(&l->o), ch->ctx, 0, ch->blk, 0, n);
+     }
+     VkcAttn at = {n, QH, KVH, D, pb, ch->dev_rows, 0, qo, 2 * D, D, qo, 2 * D, 1, 0, QH * D, 0, q38c_selrow(c),
+                   1.f / sqrtf((float)D), 0, 0};
+     return ok && vkc_qsa(ch->ip, NULL, ch->pk[i], NULL, ch->qsc, ch->sel, &ps) &&
+            (ch->kvh ? vkc_attn_h(ch->q, ch->kc[i], ch->vc[i], ch->ctx, ch->q, ch->sel, &at)
+                     : vkc_attn(ch->q, ch->kc[i], ch->vc[i], ch->ctx, ch->q, ch->sel, &at)) &&
++           (i != 3 || lab_tap(i, CONTEXT, pb, n, ch->ctx, 0)) &&
+            vkc_matmul(q38c_t(&l->o), ch->ctx, 0, ch->blk, 0, n);
+ }
+ /* ns: the chunk's rows whose state a verify copies (rows 0..ns-1, into slots c0..c0+ns-1).
+@@ -1981,11 +1986,15 @@ static int q38c_forward_seg(Model *m, Q38Chain *ch, const int *ids, int S, int p
+             Layer *l = &m->L[i];
+             if (pending) ok = q38c_moe_apply(ch, m, n, prev_dev ? ch->dm.y : ch->routed);
+             if (ok && i == c->ple_layer) ok = mx ? q38c_ple_mx(ch, m, n, c0) : q38c_ple(ch, m, n, c0, ns);
++            ok = ok && lab_tap(i, RESIDUAL, pb, n, ch->hyper, 0);
+             ok = ok && q38c_gr_read(ch, m, &l->attn_gr, ch->o_an[i], n, ch->inj_a);
++            ok = ok && lab_tap(i, ATTN_INPUT, pb, n, ch->mixed, 0);
+             ok = ok && (c->is_attn[i] ? (mx ? q38c_attention_mx(ch, m, l, i, n, c0) : q38c_attention(ch, m, l, i, n, pb))
+                                       : (mx ? q38c_deltanet_mx(ch, m, l, i, n, c0) : q38c_deltanet(ch, m, l, i, n, c0, ns)));
++            ok = ok && lab_tap(i, ATTN_OUTPUT, pb, n, ch->blk, 0);
+             ok = ok && q38c_gr_apply(ch, m, ch->inj_a, n);
+             ok = ok && q38c_gr_read(ch, m, &l->mlp_gr, ch->o_mn[i], n, ch->inj_m);
++            ok = ok && lab_tap(i, MLP_INPUT, pb, n, ch->mixed, 0);
+             if (ok && dmoe && vkc_dmoe_on(&ch->dm, i)) {   /* everything here, and on to the next layer */
+                 VkcRoute rp = {.kind = 0, .n_group = 1, .topk_group = 1, .norm = c->norm_topk ? 1 : 0, .temp = 1.f, .scale = 1.f};
+                 VkcMoe mp = {.D = H, .I = c->inter, .act = 0, .blocks = g_q38_gguf};

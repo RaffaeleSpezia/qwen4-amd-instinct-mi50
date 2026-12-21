@@ -1,0 +1,129 @@
+diff --git a/c/lab_osserva_layer.h b/c/lab_osserva_layer.h
+index 0c56efc1e35dfc0e4f25defdaf8e6ed22eb262bb..48248733ea700bd8af09110a635713edae3e8c26 100644
+--- a/c/lab_osserva_layer.h
++++ b/c/lab_osserva_layer.h
+@@ -37,7 +37,9 @@ static void lab_prefill_begin(const Cfg *c, int rows) {
+         fprintf(stderr, "layer trace allocation failed\n"); exit(2);
+     }
+ }
++#include "lab_osserva_proiezione.h"
+ static int lab_tap(int l, enum LabStage p, int pos, int n, LabBuffer *src, size_t offset) {
++    if (!lab_last_copy(l,p,pos,n,src,offset)) return 0;
+     if (!lab_data || l >= 4) return 1;
+     int width = lab_slice[l][p].width;
+     if (pos != lab_slice[l][p].written || n > lab_prefill_rows-pos || width <= 0) {
+diff --git a/c/lab_osserva_proiezione.h b/c/lab_osserva_proiezione.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..dcf20e28587c34c49839c3b17a41abdc84da4be6
+--- /dev/null
++++ b/c/lab_osserva_proiezione.h
+@@ -0,0 +1,65 @@
++/* Capture one actual token row per forced forward without reading it mid-frame.
++ * Included by lab_osserva_layer.h where the backend buffer API is defined. */
++static struct {
++    FILE *file;
++    LabBuffer *buffer;
++    int position, layers, hidden, hyper, active;
++    unsigned char *seen;
++} lab_last;
++
++static size_t lab_last_stride(void) { return lab_last.hyper + 3u * lab_last.hidden; }
++
++static void lab_last_begin(const Cfg *c, int position) {
++    const char *path = getenv("COLI_LAB_TF_ULTIMA");
++    if (!path) return;
++    if (!lab_last.file) {
++        lab_last.file = fopen(path, "wbx");
++        if (!lab_last.file) { perror("open last-row capture"); exit(2); }
++        lab_last.layers = c->layers;
++        lab_last.hidden = c->hidden;
++        lab_last.hyper = c->hc_width;
++        lab_last.seen = calloc(4u * c->layers + 2, 1);
++        size_t cells = c->layers * lab_last_stride() + c->hc_width + c->hidden;
++        if (!lab_last.seen || !LAB_GPU(reserve)(&lab_last.buffer, cells * sizeof(float), LAB_DOWN)) {
++            fprintf(stderr, "cannot allocate last-row capture\n"); exit(2);
++        }
++    }
++    memset(lab_last.seen, 0, 4u * lab_last.layers + 2);
++    lab_last.position = position;
++    lab_last.active = 1;
++}
++
++static int lab_last_copy(int layer, int stage, int first, int rows, LabBuffer *src, size_t offset) {
++    if (!lab_last.active || stage > 3 || lab_last.position < first ||
++        lab_last.position >= first + rows) return 1;
++    int key = 4 * layer + stage;
++    int width = stage == 0 ? lab_last.hyper : lab_last.hidden;
++    size_t dst = layer * lab_last_stride();
++    if (stage) dst += lab_last.hyper + (stage - 1) * lab_last.hidden;
++    if (lab_last.seen[key]++) { fprintf(stderr, "duplicate last-row capture\n"); exit(2); }
++    return LAB_GPU(copy)(lab_last.buffer, dst, src,
++                         offset + (size_t)(lab_last.position-first) * width, width);
++}
++
++static void lab_last_end(void) {
++    if (!lab_last.active) return;
++    for (int i = 0; i < 4 * lab_last.layers + 2; ++i) {
++        if (lab_last.seen[i] != 1) { fprintf(stderr, "missing last-row stage %d\n", i); exit(2); }
++    }
++    uint32_t header[] = {lab_last.position, lab_last.layers, lab_last.hyper, lab_last.hidden};
++    size_t cells = lab_last.layers * lab_last_stride() + lab_last.hyper + lab_last.hidden;
++    const float *data = LAB_GPU(ptr)(lab_last.buffer);
++    if (!data || fwrite(header,sizeof(header),1,lab_last.file)!=1 ||
++        fwrite(data,sizeof(*data),cells,lab_last.file)!=cells || fflush(lab_last.file)) {
++        perror("write last-row capture"); exit(2);
++    }
++    lab_last.active = 0;
++}
++
++static void lab_last_close(void) {
++    if (!lab_last.file) return;
++    if (fclose(lab_last.file)) { perror("close last-row capture"); exit(2); }
++    LAB_GPU(free)(lab_last.buffer);
++    free(lab_last.seen);
++    memset(&lab_last,0,sizeof(lab_last));
++}
+diff --git a/c/qwen38.c b/c/qwen38.c
+index 521df30b6d6d3343a8e50a503f18943a5f7bf2e9..c699cf63b5ea6475eec2008607888da564a8f75c 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -1404,8 +1404,10 @@ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out)
+     m->kv_len = 0;
+     double nll = 0; int scored = 0;
+     lab_prefill_begin(c, np);
++    lab_last_begin(c, np-1);
+     float *logit = q38_tf_forward(m, full, np, 0);
+     lab_prefill_end();
++    lab_last_end();
+     for (int i = np; i < nfull; i++) {
+         if (trace && fwrite(logit, sizeof(*logit), c->vocab, trace) != (size_t)c->vocab) {
+             perror("teacher-forced logits"); exit(2);
+@@ -1416,11 +1418,14 @@ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out)
+         scored++;
+         free(logit); logit = NULL;
+         if (i == nfull - 1) break;
++        lab_last_begin(c, i);
+         logit = q38_tf_forward(m, &full[i], 1, i);
++        lab_last_end();
+     }
+     if (logit) free(logit);
+     if (lab_routes) { if (fclose(lab_routes)) { perror("teacher-forced routes"); exit(2); } lab_routes = NULL; }
+     if (trace && fclose(trace)) { perror("teacher-forced logits"); exit(2); }
++    lab_last_close();
+     *nll_out = nll / scored;
+     return scored;
+ }
+diff --git a/c/qwen38_cuda_chain.h b/c/qwen38_cuda_chain.h
+index 164baa875f229ed58261595bf3e35bb8f957b29b..6c287c958ed391844f9cc826c669fbb258ba9f4d 100644
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -5302,7 +5302,9 @@ static int q38cc_forward(Model *m, const int *ids, int S, int pos_base, int nlog
+         if (ok && want_streams) ok = cc_copy(ch->hypd, 0, ch->hyper, 0, (size_t)n * W);
+         int lo0 = S - nlogits > c0 ? S - nlogits - c0 : 0, lo_n = n - lo0;   /* this chunk's logit rows */
+         int need_final = mixed_h || (lo0 < n && c0 + n > S - nlogits);
++        if (ok && need_final) ok = lab_last_copy(c->layers,0,pb,n,q38cc_hb(ch), q38cc_ho(ch,W));
+         if (ok && need_final) ok = q38cc_gr_read(ch, m, &m->final_gr, ch->o_fn, n, NULL);
++        if (ok && need_final) ok = lab_last_copy(c->layers,1,pb,n,ch->mixed,0);
+         if (ok && mixed_h) ok = cc_copy(ch->find, 0, ch->mixed, 0, (size_t)n * H);
+         if (ok && need_final && lo_n > 0 && c0 + n > S - nlogits) {
+             int dst = c0 + lo0 - (S - nlogits);

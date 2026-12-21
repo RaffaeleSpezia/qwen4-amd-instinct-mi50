@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "arch": "qwen38",
+  "scheduler": {
+    "active": 0,
+    "queued": 0,
+    "capacity": 1,
+    "max_queue": 8,
+    "queue_timeout_seconds": null,
+    "admitted": 0,
+    "completed": 0,
+    "failed": 0,
+    "rejected": 0,
+    "timed_out": 0,
+    "cancelled": 0
+  },
+  "engine_restarts": 0,
+  "kv_slots": 1,
+  "input_modalities": [
+    "text",
+    "image"
+  ],
+  "continue_assistant": true,
+  "context_compaction": true,
+  "context_tokens": 262144,
+  "max_tokens": 262144,
+  "capabilities": [
+    "chat",
+    "systemone"
+  ],
+  "live": [],
+  "system": {
+    "ram_total_gb": 168.85,
+    "ram_avail_gb": 46.95,
+    "load1": 10.28,
+    "cores": 24,
+    "engine_rss_gb": 33.95,
+    "engine_threads": 13
+  }
+}

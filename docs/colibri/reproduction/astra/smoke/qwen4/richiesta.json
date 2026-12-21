@@ -1,0 +1,1 @@
+{"model": "qwen4-35b-a3b-abliterated", "messages": [{"role": "user", "content": "In officina ci sono 8 scatole contenenti 7 rondelle ciascuna. Ne vengono usate 9. Spiega il conto e indica quante rondelle restano."}], "stream": true, "stream_options": {"include_usage": true}}

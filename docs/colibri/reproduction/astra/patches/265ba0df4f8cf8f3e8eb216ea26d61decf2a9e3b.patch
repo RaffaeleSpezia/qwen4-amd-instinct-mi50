@@ -1,0 +1,74 @@
+diff --git a/c/cu_tier.c b/c/cu_tier.c
+index f53525f2a56967a76b23b22df52147ca9b5d79dd..a865dc58f78cf3399a3e7d97a296308699bcb8a8 100644
+--- a/c/cu_tier.c
++++ b/c/cu_tier.c
+@@ -163,5 +163,7 @@ static const CuTierOps *cut_ops(void) {
+ #define COLI_VULKAN 1   /* vk_tier.c's body */
+ #define CUT_VULKAN_DEFINED 1
+ #endif
++#define COLI_CU_TIER_EMBED 1
+ #include "vk_tier.c"
++#undef COLI_CU_TIER_EMBED
+ #endif /* COLI_CUDA */
+diff --git a/c/vk_tier.c b/c/vk_tier.c
+index 2349514d95783bdb59821779f5ef62f5adc93926..5fa3343ee469ac3909e392828524db2fb2061065 100644
+--- a/c/vk_tier.c
++++ b/c/vk_tier.c
+@@ -479,6 +479,7 @@ static void promote_copy(const VQ *e) {
+     flow_copy_id=af_upload_id(e->layer*T.c.experts+e->eid);
+     const uint64_t flow_begin_copy=flow_on()?flow_ns():0;
+     coli_vk_xb_expert_tensors(e->src, &src[0], &src[1], &src[2]);
++#ifndef COLI_CU_TIER_EMBED
+     if(e->reuse[0]) {
+         memcpy(t,e->reuse,sizeof t);
+         int copied=coli_vk_tensor_copy_as(t,src,3);
+@@ -491,6 +492,7 @@ static void promote_copy(const VQ *e) {
+         push_done_v(e->layer,e->eid,copied,!copied,t,NULL,e->victim1);
+         return;
+     }
++#endif
+     int ok = 0, copy_failed = 0;
+     for (int frees = 0, waited = 0; ; ) {
+         int k = 0;
+@@ -1086,10 +1088,14 @@ static void promote(int layer, int e) {
+         }
+         drop_victim(from);
+         pred_evict(victim);
++        /* The CUDA/HIP ops table owns its tensor lifetime and has no Vulkan buffer handoff. */
++#ifndef COLI_CU_TIER_EMBED
+         if(!T.inflight && (!T.per_layer || rooms_hold(T.lcls[victim/T.c.experts],T.lcls[layer]))) {
+             coli_vk_xb_expert_take_tensors(w->ex,reuse);
+             lab_reuse_submitted++;
+-        } else {
++        } else
++#endif
++        {
+             T.dfree[T.ndfree++] = w->ex;
+         }
+         w->ex = w->hex; w->host = 1; T.dres[0]--; T.dres[2]++; T.evictions++; T.up_victims++;
+@@ -1635,11 +1641,15 @@ static int host_view_share(int layer, int e, VktHostExpert *hx, int share);   /*
+ static int grow_hy(int n, int np);
+ static int grow_hyx(int S);
+ static const float *hy_keep_x(const float *src);
++#ifndef COLI_CU_TIER_EMBED
+ extern void lab_trace_expert_submit(int on);
++#endif
+ static int issue_big(int layer, const float *x, int S, int K, const int *idx, const float *w, uint8_t *taken) {
+     int trace_layer = getenv("Q38_TRACE_PREFILL") != NULL;
+     if (trace_layer) {
++#ifndef COLI_CU_TIER_EMBED
+         lab_trace_expert_submit(layer == 0);
++#endif
+         fprintf(stderr, "[VK] trace layer=%d issue_big enter rows=%d ms=%.3f\n", layer, S, vkt_now_ms());
+     }
+     const int E = T.c.experts, H = T.c.hidden, n = S * K;
+@@ -1967,7 +1977,9 @@ static int issue_big(int layer, const float *x, int S, int K, const int *idx, co
+     free(order); free(bex); free(brows); free(bx); free(bw); free(bidx); free(eslot);
+     if (trace_layer) {
+         fprintf(stderr, "[VK] trace layer=%d sub-batches issued ms=%.3f\n", layer, vkt_now_ms());
++#ifndef COLI_CU_TIER_EMBED
+         lab_trace_expert_submit(0);
++#endif
+     }
+     total += d2_taken;
+     T.big_taken = total;

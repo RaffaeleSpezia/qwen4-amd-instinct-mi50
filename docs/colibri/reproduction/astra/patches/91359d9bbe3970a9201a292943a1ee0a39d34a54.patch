@@ -1,0 +1,524 @@
+diff --git a/c/backend_vulkan.c b/c/backend_vulkan.c
+index 9aa5c7011e6b1b0293fde0cfa1f4d014acc84fe8..53988a273a03ad0b34db7ae353eceaa028aee38b 100644
+--- a/c/backend_vulkan.c
++++ b/c/backend_vulkan.c
+@@ -719,6 +719,7 @@ static struct {
+     /* VK_KHR_shader_integer_dot_product on (COLI_VK_IDOT=0 leaves it off): 1, 2 with the
+      * packed 4 x 8 signed dot accelerated (coli_vk_idot) */
+     int has_idot;
++    int has_push_descriptors;
+     int has_tsem;                /* timelineSemaphore on: the dense chain's hybrid steps (vk_chain.c) */
+     int compute_units;           /* VK_AMD_shader_core_properties2: the active ones, 0 when not reported */
+     float prio;                  /* priority applied to the NEXT allocations (class knob) */
+@@ -1701,7 +1702,7 @@ int coli_vk_init(const char *spv_path) {
+     /* Pressure-proofing extensions (both optional, detected at runtime):
+      * memory_priority ranks allocations for the kernel's eviction order,
+      * memory_budget exposes how much VRAM a new allocation can still take. */
+-    const char *dext[6]; uint32_t ndext = 0;
++    const char *dext[7]; uint32_t ndext = 0;
+     int has_cm = 0, has_ssc = 0;
+     {
+         uint32_t ne = 0;
+@@ -1713,6 +1714,18 @@ int coli_vk_init(const char *spv_path) {
+ #ifdef VK_EXT_memory_priority
+                 if (!strcmp(ep[i].extensionName, VK_EXT_MEMORY_PRIORITY_EXTENSION_NAME)) G.has_prio = 1;
+ #endif
++#ifdef VK_KHR_push_descriptor
++                if (!strcmp(ep[i].extensionName, VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME)) {
++                    const char *enabled = getenv("COLI_VK_PUSH_DESCRIPTORS");
++                    if (enabled && !strcmp(enabled, "1")) {
++                        VkPhysicalDevicePushDescriptorPropertiesKHR pd = {
++                            .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES_KHR};
++                        VkPhysicalDeviceProperties2 props = {.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2, .pNext = &pd};
++                        vkGetPhysicalDeviceProperties2(G.phys, &props);
++                        G.has_push_descriptors = pd.maxPushDescriptors >= 8;
++                    }
++                }
++#endif
+ #ifdef VK_EXT_memory_budget
+                 if (!strcmp(ep[i].extensionName, VK_EXT_MEMORY_BUDGET_EXTENSION_NAME)) G.has_budget = 1;
+ #endif
+@@ -1875,13 +1888,16 @@ int coli_vk_init(const char *spv_path) {
+     /* host memory the device reads in place (no copy): measured by the harness
+      * (COLI_VK_TEST_HOSTMEM), see docs/vulkan.md on integrated GPUs */
+     if (G.has_hostmem) dext[ndext++] = VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME;
++#endif
++#ifdef VK_KHR_push_descriptor
++    if (G.has_push_descriptors) dext[ndext++] = VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME;
+ #endif
+     di.enabledExtensionCount = ndext; di.ppEnabledExtensionNames = ndext ? dext : NULL;
+     G.prio = 0.75f;                              /* default class: dense/resident weights */
+ #ifdef VK_KHR_cooperative_matrix
+     if (G.has_coop) {   /* a device that refuses the extra features still comes up without them */
+         VkDeviceCreateInfo dc = di;
+-        const char *cext[8]; uint32_t nc = 0;
++        const char *cext[9]; uint32_t nc = 0;
+         for (uint32_t i = 0; i < ndext; i++) cext[nc++] = dext[i];
+         cext[nc++] = VK_KHR_COOPERATIVE_MATRIX_EXTENSION_NAME;
+         cext[nc++] = VK_EXT_SUBGROUP_SIZE_CONTROL_EXTENSION_NAME;
+@@ -6948,7 +6964,7 @@ int coli_vk_core(ColiVkCore *o) {
+     o->memtype_host = g_up[0].on ? g_up[0].mt_stage : G.memtype;
+     o->memtype_cached = G.memtype_cached; o->memtype_dev = G.memtype_dev;
+     o->ssbo_align = G.ssbo_align; o->ssbo_range = G.ssbo_range; o->spv_path = G.spv_path;
+-    o->has_prio = G.has_prio;
++    o->has_prio = G.has_prio; o->has_push_descriptors = G.has_push_descriptors;
+     for (int k = 0; k < VK_GEMM_SLOTS && k < 4; k++) {
+         if (!G.pipe_gemm[k]) break;
+         VkGemmTile t = G.gemm_t[k];
+@@ -6985,7 +7001,7 @@ int coli_vk_core_dev(int d, ColiVkCore *o) {
+     o->memtype_host = g_up[1].on ? g_up[1].mt_stage : G2.memtype;
+     o->memtype_cached = G2.memtype_cached; o->memtype_dev = G2.memtype_dev;
+     o->ssbo_align = G2.ssbo_align; o->ssbo_range = G2.ssbo_range;
+-    o->has_prio = 0;
++    o->has_prio = 0; o->has_push_descriptors = 0;
+     o->integrated = G2.integrated; o->shares_ram = G2.shares_ram;
+     o->coop_sg = 0;   /* the second device's cooperative matrices are not probed: its chain keeps the plain shaders */
+     o->pin_sg = G2.pin_sg;
+diff --git a/c/backend_vulkan.h b/c/backend_vulkan.h
+index 31d59c6c0139b36d7572c3660b442c04b8c4f505..259c24f695292aaca46bcf789c8ab7ea38a14ac3 100644
+--- a/c/backend_vulkan.h
++++ b/c/backend_vulkan.h
+@@ -530,7 +530,7 @@ typedef struct {
+     const char *spv_path;
+     int gemm_tiles, gemm_tile[4][6];      /* bm, bn, bk, tm, tn, pf */
+     int gemm_min_s, gemm_min_so;
+-    int has_prio, integrated, shares_ram;
++    int has_prio, has_push_descriptors, integrated, shares_ram;
+     int coop_sg;                          /* subgroup size the cooperative-matrix shaders run at; 0 = none */
+     int pin_sg;                           /* the subgroup size every chain pipeline requires; 0 = the driver's */
+     int bda;                              /* bufferDeviceAddress on: the chain reads the tier's experts by address */
+diff --git a/c/qwen38.c b/c/qwen38.c
+index 1f1582fc1ed5880ba54a63e69acf4de467fd3795..db95940a5a7dcf0d5830479570fd23eed90a9f14 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -1542,6 +1542,56 @@ static void serve_sample_cleanup(void){
+     free(g_serve_samp_head); g_serve_samp_head = NULL;
+     g_serve_samp_cap = 0;
+ }
++/* Optional token sampler for the lab reference. TOPK in coli refers to
++ * expert routing in a different engine. Keep the two settings independent. */
++static int q38_sample_k(int vocab) {
++    static int k = -1;
++    if (k < 0) {
++        const char *s = getenv("Q38_SAMPLE_TOP_K");
++        char *end = NULL;
++        long v = s ? strtol(s, &end, 10) : 0;
++        if (s && (s == end || *end || v < 0 || v > INT_MAX)) {
++            fprintf(stderr, "invalid Q38_SAMPLE_TOP_K\n");
++            exit(1);
++        }
++        k = (int)v;
++        if (k) fprintf(stderr, "[qwen38] token sampler: top_k=%d, then top_p, then temperature\n", k);
++    }
++    return k > vocab ? vocab : k;
++}
++
++static int q38_sample_top_k(const float *lo, int vocab, int k, float temp, float top_p, SampleProb *head) {
++    int count = k <= 64 ? k : vocab;
++    for (int i = 0; i < count; ++i) head[i] = (SampleProb){lo[i], i};
++    qsort(head, (size_t)count, sizeof(*head), sample_prob_desc);
++    for (int i = count; i < vocab; ++i) {
++        if (lo[i] <= head[k - 1].p) continue;
++        int j = k - 1;
++        while (j > 0 && lo[i] > head[j - 1].p) {
++            head[j] = head[j - 1];
++            --j;
++        }
++        head[j] = (SampleProb){lo[i], i};
++    }
++    float mx = head[0].p;
++    double sum = 0;
++    for (int j = 0; j < k; ++j) sum += expf(head[j].p - mx);
++    double mass = 0, target = top_p > 0 && top_p < 1 ? top_p * sum : sum;
++    int n = 0;
++    do { mass += expf(head[n++].p - mx); } while (n < k && mass < target);
++    if (temp != 1.f) {
++        mass = 0;
++        for (int j = 0; j < n; ++j) mass += expf((head[j].p - mx) / temp);
++    }
++    const double draw = ((double)rand() / RAND_MAX) * mass;
++    double cumulative = 0;
++    for (int j = 0; j < n; ++j) {
++        cumulative += expf((head[j].p - mx) / temp);
++        if (cumulative >= draw) return head[j].id;
++    }
++    return head[n - 1].id;
++}
++
+ static int serve_sample(const float *lo, int V, float temp, float top_p){
+     coli_logit_dump(lo, V);
+     if(temp<=0.f) return argmax_first(lo, V);
+@@ -1552,6 +1602,8 @@ static int serve_sample(const float *lo, int V, float temp, float top_p){
+         if(!np || !nh){ fprintf(stderr,"OOM sampling\n"); exit(1); }
+         g_serve_samp_p = np; g_serve_samp_head = nh; g_serve_samp_cap = V;
+     }
++    int k = q38_sample_k(V);
++    if (k) return q38_sample_top_k(lo, V, k, temp, top_p, g_serve_samp_head);
+     float *p=g_serve_samp_p; SampleProb *head=g_serve_samp_head; float mx=lo[0];
+     for(int i=1;i<V;i++) if(lo[i]>mx) mx=lo[i];
+     double sum=0;
+diff --git a/c/qwen38_chain.h b/c/qwen38_chain.h
+index 46654806e279817c2b5f17ac0c243e6a2eee593b..2a3596f8d450a21f6e51f6b06acb01f0a502894f 100644
+--- a/c/qwen38_chain.h
++++ b/c/qwen38_chain.h
+@@ -92,6 +92,7 @@ typedef struct {
+     VkcBuf *gseg, *nseg;              /* a deep verify's PLE rows past its first copy (q38c_ple) */
+     float *host_routed, *host_emb;
+     unsigned long long forwards, drafts;   /* drafts: the MTP head's logits computed here (q38c_draft_logits) */
++    unsigned long long prefix_attn_steps;
+     unsigned long long lm_forwards;            /* prompts run layer by layer (q38c_forward_lm) */
+     double host_ms;
+     VkcDmoe dm;                                /* the routed experts in the frame (vk_dmoe.h) */
+@@ -242,12 +243,25 @@ static size_t q38c_late_bytes(Model *m, int ctx) {
+     g_q38c_count = -1; ch->rows = keep; m->kv_cap = cap;
+     return kv + 512 * (size_t)(b2 - b1);
+ }
++/* Optional host-visible system-memory placement for the QSA indices.
++ * Both buffers are shader storage with the original float32 layout.
++ * The K/V row cache and the expert tier keep their own placement. */
++static int q38c_host_kv(void) {
++    return vkc_kv_env("COLI_Q38_VK_HOST_KV", 0) != 0;
++}
++static int q38c_index_kind(void) {
++    return vkc_kv_env("COLI_Q38_VK_HOST_INDEX", 0) ? VKC_DOWN : VKC_DEV;
++}
++
+ /* Plan and allocate the KV mirror before sizing a prompt chunk. */
+ static int q38c_mirror(Q38Chain *ch, Model *m) {
+     Cfg *c = &m->c; int kvo = c->kv_heads * c->head_dim;
+     int nbmax = m->kv_cap / (c->idx_ratio > 0 ? c->idx_ratio : 1) + 1;
+     if (ch->cap != m->kv_cap) {   /* the host cache is new: mirror it again (K/V whole, or split past the budget) */
+         size_t row = (size_t)kvo * 2 * 4;
++        const int index_kind = q38c_index_kind();
++        if (index_kind != VKC_DEV)
++            fprintf(stderr, "[VK] qwen38 chain: QSA index buffers in host-visible RAM, %d positions per layer\n", m->kv_cap);
+         /* The index keys and the pooled keys are sized by the cache's capacity and take no
+          * part in the split, so they go up before the plan: vkc_kv_plan budgets K/V from the
+          * device memory that is left, and its margin (a fifth) stays free for the prompt
+@@ -258,14 +272,23 @@ static int q38c_mirror(Q38Chain *ch, Model *m) {
+             if (!q38c_attn_at(c, i)) continue;
+             vkc_free(ch->ik[i]); vkc_free(ch->pk[i]);
+             ch->kv_valid[i] = ch->pk_valid[i] = 0;
+-            ch->ik[i] = vkc_buf((size_t)c->idx_dim * m->kv_cap * 4, VKC_DEV);
+-            ch->pk[i] = vkc_buf((size_t)c->idx_dim * nbmax * 4, VKC_DEV);
++            ch->ik[i] = vkc_buf((size_t)c->idx_dim * m->kv_cap * 4, index_kind);
++            ch->pk[i] = vkc_buf((size_t)c->idx_dim * nbmax * 4, index_kind);
+             if (!ch->ik[i] || !ch->pk[i]) { ch->cap = 0; return 0; }
+         }
+         const size_t held = (size_t)ch->n_attn * ch->dev_rows * row * (ch->kvh ? 1 : 2) / 2;
+         ch->kvh = q38c_kvh_want() && c->head_dim % 2 == 0;
+         if (ch->kvh) row /= 2;   /* halves */
+-        int plan = ch->n_attn ? vkc_kv_plan(&ch->ks, q38c_name(ch), ch->n_attn, row, m->kv_cap, 1, 1, held) : 1;
++        /* A full, GPU-addressable system-memory mirror is already backed by
++         * host RAM. It does not need the device/CPU split or its per-layer
++         * synchronization. Keep the same rows and the model's FP16 policy. */
++        const int host_kv = q38c_host_kv();
++        if (host_kv) {
++            vkc_kv_free(&ch->ks);
++            fprintf(stderr, "[VK] qwen38 chain: full K/V mirror in GPU-addressable RAM, %d positions, %d bytes/value\n",
++                    m->kv_cap, ch->kvh ? 2 : 4);
++        }
++        int plan = ch->n_attn && !host_kv ? vkc_kv_plan(&ch->ks, q38c_name(ch), ch->n_attn, row, m->kv_cap, 1, 1, held) : 1;
+         if (plan && ch->ks.on && ch->kvh) {   /* the split reads float32: planned again at it */
+             vkc_kv_free(&ch->ks); ch->kvh = 0; row *= 2;
+             plan = vkc_kv_plan(&ch->ks, q38c_name(ch), ch->n_attn, row, m->kv_cap, 1, 1, held);
+@@ -276,8 +299,8 @@ static int q38c_mirror(Q38Chain *ch, Model *m) {
+             if (!q38c_attn_at(c, i)) continue;
+             vkc_free(ch->kc[i]); vkc_free(ch->vc[i]);
+             ch->kv_valid[i] = 0;
+-            ch->kc[i] = vkc_buf((size_t)kvo * ch->dev_rows * (ch->kvh ? 2 : 4), VKC_DEV);
+-            ch->vc[i] = vkc_buf((size_t)kvo * ch->dev_rows * (ch->kvh ? 2 : 4), VKC_DEV);
++            ch->kc[i] = vkc_buf((size_t)kvo * ch->dev_rows * (ch->kvh ? 2 : 4), host_kv ? VKC_DOWN : VKC_DEV);
++            ch->vc[i] = vkc_buf((size_t)kvo * ch->dev_rows * (ch->kvh ? 2 : 4), host_kv ? VKC_DOWN : VKC_DEV);
+             if (!ch->kc[i] || !ch->vc[i]) { ch->cap = 0; return 0; }
+         }
+         ch->cap = m->kv_cap;
+@@ -1060,6 +1083,22 @@ static int q38c_gr_apply(Q38Chain *ch, Model *m, VkcBuf *inj, int n) {
+     VkcEw ap = {VKC_EW_HC_APPLY, n * c->hc_width, c->hidden, c->hc_count, 0, 1, 0, 0, 0, 0, 0, 1.f};
+     return vkc_ew(ch->hyper, inj, ch->blk, NULL, NULL, &ap);
+ }
++/* Before the split window fills, a layer can have an ordinary, head-major
++ * prefix in its original physical slots. Only use ordinary attention if
++ * the complete causal prefix is present in exactly that layout. A rewind,
++ * a non-identity placement, read-pinning, or an older host row keeps the
++ * regular split code and its full history. */
++static int q38c_identity_prefix(const VkcKvSplit *ks, int li, int pb, int n) {
++    static int enabled = -1;
++    if (enabled < 0) enabled = vkc_kv_env("COLI_Q38_VK_PREFIX_ATTN", 0) != 0;
++    if (!enabled || !ks->on || ks->np || pb < 0 || n <= 0 ||
++        ks->B <= 0 || n > ks->rows || pb > ks->rows - n) return 0;
++    const VkcKvTab *t = &ks->t[li];
++    const int last = (pb + n - 1) / ks->B;
++    if (last > ks->anchor || last >= t->nblk || t->wb0 != 0 || last > t->wb1) return 0;
++    for (int b = 0; b <= last; ++b) if (t->bt[b] != b) return 0;
++    return 1;
++}
+ static int q38c_attention(Q38Chain *ch, Model *m, Layer *l, int i, int n, int pb) {
+     Cfg *c = &m->c;
+     int QH = c->q_heads, KVH = c->kv_heads, D = c->head_dim, kvo = KVH * D, qo = QH * 2 * D, half = c->rotary_dim / 2;
+@@ -1117,7 +1156,9 @@ static int q38c_attention(Q38Chain *ch, Model *m, Layer *l, int i, int n, int pb
+     }
+     int nbmax = (int)(vkc_bytes(ch->qsc) / 4 / (size_t)ch->rows);
+     VkcQsa ps = {1, ID, R, 0, 0, n, pb, c->idx_budget, IQ, 0, ipw, nbmax, q38c_selrow(c), c->eps, 0, 0, 0, 0};
+-    if (ch->ks.on) {   /* the split: the selection's listed positions in two parts */
++    const int contiguous = q38c_identity_prefix(&ch->ks, ch->attn_ord[i], pb, n);
++    ch->prefix_attn_steps += contiguous;
++    if (ch->ks.on && !contiguous) {   /* the split: the selection's listed positions in two parts */
+         VkcKvGqa a = {&ch->ks, ch->attn_ord[i], ch->q, ch->kc[i], ch->vc[i], ch->q, ch->sel, NULL, ch->ctx, n, QH, KVH, D, D, pb,
+                       0, 0, 0, 0, qo, 2 * D, 1, D, qo, 2 * D, QH * D, 0, q38c_selrow(c), 1.f / sqrtf((float)D),
+                       m->K[i], m->V[i], (size_t)m->kv_cap * D, (size_t)D, (size_t)m->kv_cap * D, (size_t)D, 0};
+@@ -1527,8 +1568,8 @@ static int q38c_conv_new(Q38Chain *ch, Model *m) {
+     const size_t nr = (size_t)c->dn_vheads * c->dn_kdim * c->dn_vdim, nc = (size_t)c->dn_conv_dim * (c->dn_convk - 1);
+     for (int i = 0; i < L && ok; i++) {
+         if (c->is_attn[i])
+-            ok = (v.kc[i] = vkc_buf(kvo * cap * (ch->kvh ? 2 : 4), VKC_DEV)) && (v.vc[i] = vkc_buf(kvo * cap * (ch->kvh ? 2 : 4), VKC_DEV)) &&
+-                 (v.ik[i] = vkc_buf((size_t)c->idx_dim * cap * 4, VKC_DEV)) && (v.pk[i] = vkc_buf((size_t)c->idx_dim * nb * 4, VKC_DEV));
++            ok = (v.kc[i] = vkc_buf(kvo * cap * (ch->kvh ? 2 : 4), q38c_host_kv() ? VKC_DOWN : VKC_DEV)) && (v.vc[i] = vkc_buf(kvo * cap * (ch->kvh ? 2 : 4), q38c_host_kv() ? VKC_DOWN : VKC_DEV)) &&
++                 (v.ik[i] = vkc_buf((size_t)c->idx_dim * cap * 4, q38c_index_kind())) && (v.pk[i] = vkc_buf((size_t)c->idx_dim * nb * 4, q38c_index_kind()));
+         else ok = (v.rec[i] = vkc_buf(nr * 4, VKC_DEV)) && (v.ring[i] = vkc_buf(nc * 4, VKC_DEV));
+     }
+     if (ok && ch->ple_ring) ok = (v.ple_ring = vkc_buf((size_t)ch->ple_nslots * q38c_ple_cells(c) * 4, VKC_DEV)) != NULL;
+@@ -2215,6 +2256,7 @@ static void q38c_report(Model *m) {
+             fprintf(stderr, "[VK] %s chain: %llu prompts' host pool experts on the CPU, %llu staged (the measures: the staging %.1f GB/s, "
+                             "%.2f GB a chunk, %.1f us a pair on the CPU; COLI_VK_CHAIN_POOL_CPU_ROWS=0 stages every prompt)\n",
+                     q38c_name(ch), ch->pc_took, ch->pc_staged, ch->dm.pc_bus_gbs, ch->dm.pc_stage_bytes / 1e9, ch->dm.pc_pair_us);
++        if (ch->prefix_attn_steps) fprintf(stderr, "[VK] qwen38 chain: ordinary attention over %llu fully resident contiguous layer steps\n", ch->prefix_attn_steps);
+         vkc_prof_print();
+         vkc_device(was);
+     }
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index cb4ecc50602d6b2c6e3b17cecd49a1acf3f0a107..0e655c55eb80a78676e23eb4f845af5552fd08c9 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -113,6 +113,7 @@ typedef struct {
+     uint64_t fence_ns;                /* a frame's wait before the device counts as lost (vkc_init) */
+     int gov_on, gov_shrink, gov_fast; double gov_ms, gov_max_ms;   /* the frame governor (COLI_VK_FRAME_MS) */
+     float gq_period; uint64_t gq_mask;
++    PFN_vkCmdPushDescriptorSetKHR push_set;
+     VkDescriptorSetLayout dsl;
+     VkPipelineLayout pl;
+     VkShaderModule mod[P_NPIPE], mod_gemm, mod_dnrec;
+@@ -226,6 +227,8 @@ static struct { char what[160]; size_t bytes; unsigned long long n; } g_kc_ref;
+ static void kc_refused(const char *what, size_t bytes) {
+     snprintf(g_kc_ref.what, sizeof g_kc_ref.what, "%s", what);
+     g_kc_ref.bytes = bytes; g_kc_ref.n++;
++    if (getenv("COLI_VK_LOG_ALLOCATION_FAILURE"))
++        fprintf(stderr, "[VK] allocation refused: %s (%zu bytes)\n", what, bytes);
+ }
+ static const char *kc_kind_name(int kind) { return kind == VKC_UP ? "host-written" : kind == VKC_DOWN ? "host-read" : "device"; }
+ 
+@@ -289,6 +292,41 @@ static int hyb_load(VkDevice dev) {
+ }
+ static void zero_now(VkcBuf *b);
+ 
++/* Some discrete devices advertise their CPU-visible VRAM window and the
++ * rest of HBM as different heaps. A full pool on one heap says nothing
++ * about the other. Try a compatible device-local allocation on that heap
++ * before declining the entire chain. Ordinary uploads and reads still use
++ * the staged path. This allocation belongs to the buffer until its last
++ * frame is complete, as for a dedicated buffer from vkc_buf_addr(). */
++static int bind_other_local_heap(VkcBuf *b, const VkMemoryRequirements *req, uint32_t first_type) {
++    if (!getenv("COLI_VK_SECOND_HBM_HEAP")) return 0;
++    VkPhysicalDeviceMemoryProperties mp;
++    vkGetPhysicalDeviceMemoryProperties((VkPhysicalDevice)KC.core.phys, &mp);
++    uint32_t first_heap = mp.memoryTypes[first_type].heapIndex;
++    for (uint32_t t = 0; t < mp.memoryTypeCount; ++t) {
++        VkMemoryType mt = mp.memoryTypes[t];
++        if (!(req->memoryTypeBits & (1u << t)) || mt.heapIndex == first_heap ||
++            !(mt.propertyFlags & VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT) ||
++            (mt.propertyFlags & (VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT | VK_MEMORY_PROPERTY_PROTECTED_BIT)))
++            continue;
++        VkMemoryAllocateInfo ai = {.sType=VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO,
++                                   .allocationSize=req->size, .memoryTypeIndex=t};
++        VkDeviceMemory mem = VK_NULL_HANDLE;
++        if (vkAllocateMemory(KC.dev, &ai, NULL, &mem) != VK_SUCCESS) continue;
++        if (vkBindBufferMemory(KC.dev, b->buf, mem, 0) != VK_SUCCESS) {
++            vkFreeMemory(KC.dev, mem, NULL);
++            continue;
++        }
++        b->mem = mem;
++        KC.st.dev_bytes += b->bytes;
++        zero_now(b);
++        fprintf(stderr, "[VK] alternate device-local heap %u, type %u: %zu bytes (primary heap %u)\n",
++                mt.heapIndex, t, b->bytes, first_heap);
++        return 1;
++    }
++    return 0;
++}
++
+ VkcBuf *vkc_buf(size_t bytes, int kind) {
+     if (!vkc_ready() || kind < 0 || kind > 2) return NULL;
+     if (!bytes) bytes = 4;
+@@ -319,6 +357,7 @@ VkcBuf *vkc_buf(size_t bytes, int kind) {
+     if (!(req.memoryTypeBits & (1u << P->memtype)) ||
+         (!vka_alloc(&P->p, req.size, align, &b->r) &&
+          !(pool_grow(P, req.size + align) && vka_alloc(&P->p, req.size, align, &b->r)))) {
++        if (kind == VKC_DEV && bind_other_local_heap(b, &req, P->memtype)) return b;
+         snprintf(why, sizeof why, "a %s buffer (memory type %u: the driver gave no block for it)", kc_kind_name(kind), P->memtype);
+         kc_refused(why, bytes);
+         vkDestroyBuffer(KC.dev, b->buf, NULL); free(b); return NULL;
+@@ -339,7 +378,7 @@ VkcBuf *vkc_buf(size_t bytes, int kind) {
+ 
+ static void buf_release(VkcBuf *b) {
+     if (b->kind == VKC_HOST) { coli_vk_host_buffer_free((void *)b->buf, (void *)b->mem, b->bytes); free(b); return; }
+-    if (b->kind == VKC_ADDR) {
++    if (b->kind == VKC_ADDR || (b->kind == VKC_DEV && b->mem != VK_NULL_HANDLE)) {
+         vkDestroyBuffer(KC.dev, b->buf, NULL); vkFreeMemory(KC.dev, b->mem, NULL);
+         KC.st.dev_bytes -= b->bytes; free(b); return;
+     }
+@@ -619,6 +658,12 @@ int vkc_init(void) {
+         .bindingCount = VKC_BIND, .pBindings = b};
+     VkPushConstantRange pr = {.stageFlags = VK_SHADER_STAGE_COMPUTE_BIT, .offset = 0, .size = 128};
+     VkResult r;
++    if (KC.core.has_push_descriptors)
++        KC.push_set = (PFN_vkCmdPushDescriptorSetKHR)vkGetDeviceProcAddr(KC.dev, "vkCmdPushDescriptorSetKHR");
++    if (KC.push_set) {
++        li.flags |= VK_DESCRIPTOR_SET_LAYOUT_CREATE_PUSH_DESCRIPTOR_BIT_KHR;
++        fprintf(stderr, "[VK] chain: push descriptors active for direct and indirect dispatches\n");
++    }
+     if ((r = vkCreateDescriptorSetLayout(KC.dev, &li, NULL, &KC.dsl)) != VK_SUCCESS)
+         return init_off("its descriptor set layout was refused (%d)", (int)r);
+     VkPipelineLayoutCreateInfo pi = {.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO,
+@@ -1247,6 +1292,17 @@ static VkDescriptorSet alloc_set(VkcFrame *f) {
+     }
+ }
+ 
++/* All eight storage bindings have identical contents with either API.
++ * The push path records them in the command buffer and needs no per-op set. */
++static void bind_dispatch_buffers(VkcFrame *f, VkDescriptorSet set, const VkWriteDescriptorSet *writes) {
++    if (KC.push_set) {
++        KC.push_set(f->cmd, VK_PIPELINE_BIND_POINT_COMPUTE, KC.pl, 0, VKC_BIND, writes);
++    } else {
++        vkUpdateDescriptorSets(KC.dev, VKC_BIND, writes, 0, NULL);
++        vkCmdBindDescriptorSets(f->cmd, VK_PIPELINE_BIND_POINT_COMPUTE, KC.pl, 0, 1, &set, 0, NULL);
++    }
++}
++
+ /* One dispatch. bufs[i] NULL: the dummy; offs/ranges in bytes (range 0 = to the end). */
+ typedef struct { VkBuffer buf; VkDeviceSize off, range; int written; } VkcBind;
+ static int record(VkPipeline pipe, const VkcBind *bd, int n, const void *pc, size_t pcb,
+@@ -1258,8 +1314,8 @@ static int record(VkPipeline pipe, const VkcBind *bd, int n, const void *pc, siz
+     VkBuffer rd[VKC_BIND], wr[VKC_BIND]; int nr = 0, nw = 0;
+     VkDescriptorBufferInfo bi[VKC_BIND];
+     VkWriteDescriptorSet w[VKC_BIND];
+-    VkDescriptorSet set = alloc_set(f);
+-    if (!set) { fprintf(stderr, "[VK] chain: out of descriptor sets\n"); kc_refused("a descriptor set (the frame's pools are full)", 0); return 0; }
++    VkDescriptorSet set = KC.push_set ? VK_NULL_HANDLE : alloc_set(f);
++    if (!KC.push_set && !set) { fprintf(stderr, "[VK] chain: out of descriptor sets\n"); kc_refused("a descriptor set (the frame's pools are full)", 0); return 0; }
+     for (int i = 0; i < VKC_BIND; i++) {
+         if (i < n && bd[i].buf) {
+             bi[i] = (VkDescriptorBufferInfo){bd[i].buf, bd[i].off, bd[i].range ? bd[i].range : VK_WHOLE_SIZE};
+@@ -1269,10 +1325,9 @@ static int record(VkPipeline pipe, const VkcBind *bd, int n, const void *pc, siz
+             .dstBinding = (uint32_t)i, .descriptorCount = 1, .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+             .pBufferInfo = &bi[i]};
+     }
+-    vkUpdateDescriptorSets(KC.dev, VKC_BIND, w, 0, NULL);
+     hazard(f, rd, nr, wr, nw);
+     if (KC.bound != pipe) { vkCmdBindPipeline(f->cmd, VK_PIPELINE_BIND_POINT_COMPUTE, pipe); KC.bound = pipe; }
+-    vkCmdBindDescriptorSets(f->cmd, VK_PIPELINE_BIND_POINT_COMPUTE, KC.pl, 0, 1, &set, 0, NULL);
++    bind_dispatch_buffers(f, set, w);
+     if (pcb) vkCmdPushConstants(f->cmd, KC.pl, VK_SHADER_STAGE_COMPUTE_BIT, 0, (uint32_t)pcb, pc);
+     vkCmdDispatch(f->cmd, gx, gy, gz);
+     KC.st.ops++;
+@@ -1777,6 +1832,48 @@ static VkPipeline bdg_pipe(int t, int rowWords) {
+     }
+     return KC.bdg[t];
+ }
++/* Optional, measured GEMV lane counts for individual raw GGUF shapes.
++ * A table entry is "fmt/out/in/rows=lanes". Unlisted shapes keep the backend
++ * default. The operator supplies a separate table per hardware profile. */
++typedef struct { int fmt, out, in, rows, lanes; } VkcLaneShape;
++static VkcLaneShape *g_lane_shapes;
++static size_t g_lane_count;
++static void kc_release_lane_shapes(void) { free(g_lane_shapes); }
++static int kc_measured_lanes(const ColiVkTensorInfo *ti, int rows, int fallback) {
++    static int loaded;
++    if (!loaded) {
++        loaded = 1;
++        const char *entry = getenv("COLI_VK_GEMV_SHAPES");
++        if (entry && *entry) {
++            size_t entries = 1;
++            for (const char *p = entry; *p; ++p) if (*p == ',') ++entries;
++            g_lane_shapes = calloc(entries, sizeof(*g_lane_shapes));
++            if (!g_lane_shapes) return fallback;
++            atexit(kc_release_lane_shapes);
++            while (*entry) {
++                VkcLaneShape sh;
++                int used = 0;
++                if (sscanf(entry, "%d/%d/%d/%d=%d%n", &sh.fmt, &sh.out, &sh.in, &sh.rows, &sh.lanes, &used) != 5 ||
++                    !used || (entry[used] && entry[used] != ',') || sh.out < 1 || sh.in < 1 || sh.rows < 1 ||
++                    sh.lanes < 1 || sh.lanes > 64 || (sh.lanes & (sh.lanes-1))) {
++                    fprintf(stderr, "[VK] chain: invalid COLI_VK_GEMV_SHAPES; default lanes active\n");
++                    g_lane_count = 0;
++                    return fallback;
++                }
++                g_lane_shapes[g_lane_count++] = sh;
++                entry += used;
++                if (*entry) ++entry;
++            }
++            fprintf(stderr, "[VK] chain: %zu measured GGUF GEMV shapes loaded\n", g_lane_count);
++        }
++    }
++    for (size_t j=0; j<g_lane_count; ++j) {
++        const VkcLaneShape *s = &g_lane_shapes[j];
++        if (s->fmt == ti->fmt && s->out == ti->O && s->in == ti->I && s->rows == rows) return s->lanes;
++    }
++    return fallback;
++}
++
+ static int matmul_bd(const ColiVkTensorInfo *ti, VkcBuf *x, size_t xb, VkcBuf *y, size_t yb, int S) {
+     VkBuffer tab = (VkBuffer)coli_vk_block_table_dev(g_kd);
+     if (!KC.bd || !tab) return 0;
+@@ -1816,13 +1913,27 @@ static int matmul_bd(const ColiVkTensorInfo *ti, VkcBuf *x, size_t xb, VkcBuf *y
+          * for one row, 108 -> 82 us for three; 2560 x 6144 stays at 32 lanes, 31 us */
+         const char *e = getenv("COLI_VK_CHAIN_GEMV_LPR");
+         int steps = ti->I / 32, lpr = 1;
+-        if (e && *e) lpr = atoi(e); else while (lpr < 32 && lpr * 6 < steps) lpr *= 2;
++        if (e && *e) lpr = atoi(e);
++        else {
++            while (lpr < 32 && lpr * 6 < steps) lpr *= 2;
++            lpr = kc_measured_lanes(ti, nr, lpr);
++        }
+         if (lpr < 1) lpr = 1;
+         struct { int fmt, S, I, O, rowWords, gs, lpr, nr; } pc = {ti->fmt, S, ti->I, ti->O, ti->rowWords, ti->gs, lpr, nr};
+         /* at most 256 workgroups, the rest by grid-stride: each stages x once for more rows
+          * (an RTX PRO 4000: Q4_K 10240 x 2560 65 -> 57 us, IQ2_S 116 -> 95) */
+         int rows_wg = 256 / lpr, wg = (ti->O + rows_wg - 1) / rows_wg;
+-        if (wg > 256) wg = 256;
++        /* The vocabulary head streams hundreds of MiB per row. Its
++         * grid-stride shader can spread that same work across more groups
++         * on devices with many compute units, without changing any reduction. */
++        static int vocab_groups;
++        if (!vocab_groups) {
++            const char *opt = getenv("COLI_VK_VOCAB_GROUPS");
++            long groups = opt ? strtol(opt, NULL, 10) : 0;
++            vocab_groups = groups >= 1 && groups <= 65535 ? (int)groups : 256;
++        }
++        int limit = ti->O >= 65536 ? vocab_groups : 256;
++        if (wg > limit) wg = limit;
+         ok = record(v, bd, 4, &pc, sizeof pc, (uint32_t)wg, (uint32_t)((S + nr - 1) / nr), 1);
+     } else {
+         struct VkcPC pc = {ti->fmt, S, ti->I, ti->O, ti->rowWords, ti->gs};
+@@ -3487,8 +3598,8 @@ static int record_indirect(VkPipeline pipe, const VkcBind *bd, int n, const void
+     vkCmdPipelineBarrier(f->cmd, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT, 0, 1, &mb, 0, NULL, 0, NULL);
+     KC.st.barriers++;
+     /* record's own work with an empty grid, then the indirect dispatch in its place */
+-    VkDescriptorSet set = alloc_set(f);
+-    if (!set) { fprintf(stderr, "[VK] chain: out of descriptor sets\n"); kc_refused("a descriptor set (the frame's pools are full)", 0); return 0; }
++    VkDescriptorSet set = KC.push_set ? VK_NULL_HANDLE : alloc_set(f);
++    if (!KC.push_set && !set) { fprintf(stderr, "[VK] chain: out of descriptor sets\n"); kc_refused("a descriptor set (the frame's pools are full)", 0); return 0; }
+     VkBuffer rd[VKC_BIND], wr[VKC_BIND]; int nr = 0, nw = 0;
+     VkDescriptorBufferInfo bi[VKC_BIND];
+     VkWriteDescriptorSet w[VKC_BIND];
+@@ -3502,10 +3613,9 @@ static int record_indirect(VkPipeline pipe, const VkcBind *bd, int n, const void
+             .pBufferInfo = &bi[i]};
+     }
+     rd[nr++] = args->buf;
+-    vkUpdateDescriptorSets(KC.dev, VKC_BIND, w, 0, NULL);
+     hazard(f, rd, nr, wr, nw);
+     if (KC.bound != pipe) { vkCmdBindPipeline(f->cmd, VK_PIPELINE_BIND_POINT_COMPUTE, pipe); KC.bound = pipe; }
+-    vkCmdBindDescriptorSets(f->cmd, VK_PIPELINE_BIND_POINT_COMPUTE, KC.pl, 0, 1, &set, 0, NULL);
++    bind_dispatch_buffers(f, set, w);
+     if (pcb) vkCmdPushConstants(f->cmd, KC.pl, VK_SHADER_STAGE_COMPUTE_BIT, 0, (uint32_t)pcb, pc);
+     vkCmdDispatchIndirect(f->cmd, args->buf, off);
+     args->last_frame = KC.serial;

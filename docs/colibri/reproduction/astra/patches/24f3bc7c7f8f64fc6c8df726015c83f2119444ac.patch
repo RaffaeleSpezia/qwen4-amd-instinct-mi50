@@ -1,0 +1,110 @@
+diff --git a/c/shaders/chain_flash_q8_stage.comp b/c/shaders/chain_flash_q8_stage.comp
+index d95125ec7b774d83c27981f98a37d6de9c423d07..df54c6dc6308a73345792eeb7a4241c76426d0ec 100644
+--- a/c/shaders/chain_flash_q8_stage.comp
++++ b/c/shaders/chain_flash_q8_stage.comp
+@@ -28,9 +28,17 @@ void main(){
+     const bool stage_down=true;
+ #endif
+     uint start=uint(j)*(2u*p.gate_words+p.down_words);
+-    if(lane<3u){
++#ifdef COLI_FLASH_STAGE_COMPACT_Q51
++#ifndef COLI_FLASH_STAGE_GATE_ONLY_Q51
++#error Compact descriptor layout requires gate/up-only staging.
++#endif
++    uint parts=stage_down?3u:2u;
++#else
++    const uint parts=3u;
++#endif
++    if(lane<parts){
+         uint off=start+lane*p.gate_words, words=lane==2u?p.down_words:p.gate_words;
+-        regions[uint(j)*3u+lane]=fetch && (lane<2u || stage_down)?uvec4(src[base+4u*lane],src[base+4u*lane+1u],off,words):uvec4(0u);
++        regions[uint(j)*parts+lane]=fetch && (lane<2u || stage_down)?uvec4(src[base+4u*lane],src[base+4u*lane+1u],off,words):uvec4(0u);
+     }
+     if(!owner)return;
+     uint val=src[base+lane];
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index ee571e96e13cc4813c2b3507687487cd9344c974..dac4074f232e81170a957b0aee38e072deef33a5 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -3268,6 +3268,7 @@ static int flash_stage_mode(void) {
+     const char *value=getenv("COLI_FLASH_DECODE_STAGE");
+     if (value && !strcmp(value,"q8")) return 2;
+     if (value && !strcmp(value,"q8-q51")) return 4;
++    if (value && !strcmp(value,"q8-q51-gu-compact")) return 5;
+     if (value && !strcmp(value,"q8-reserve")) return 3; /* Match Q8 scratch without dispatch. */
+     return value && value[0]=='1' ? 1 : -1;
+ }
+@@ -3446,6 +3447,9 @@ int vkc_moe_ready(void) { return vkc_ready() && moe_build(); }
+  * on the device. Sources are immutable until the frame is complete. */
+ static struct {
+     int wanted, tried, ready;
++#ifdef COLI_LAB_VERIFY_FETCH
++    int last_parts;
++#endif
+     VkPipeline plan;
+     VkShaderModule module;
+     VkcBuf *arena,*regions,*selected;
+@@ -3455,9 +3459,10 @@ static int flash_stage_init(void) {
+     if(flash_stage.tried)return flash_stage.ready;
+     flash_stage.tried=1;
+     const int mode=flash_stage_mode();
+-    const int q8=(mode==2 || mode==3 || mode==4);
++    const int q8=(mode>=2 && mode<=5);
+     const char *module=q8?"chain_flash_q8_stage.spv":"chain_flash_route_stage.spv";
+     if(mode==4)module="chain_flash_mixed_stage.spv";
++    if(mode==5)module="chain_flash_mixed_compact.spv";
+     flash_stage.module=load_module(KC.core.spv_path,module);
+     if(flash_stage.module)flash_stage.plan=make_pipe(flash_stage.module,NULL);
+     const size_t bytes=(size_t)40*(q8?3993600:3072000);
+@@ -3471,7 +3476,9 @@ static int flash_stage_init(void) {
+     return flash_stage.ready;
+ }
+ static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p) {
+-    const int extended=(flash_stage.wanted==2 || flash_stage.wanted==4);
++    const int compact_q51=(flash_stage.wanted==5 && p->dfmt==107);
++    const int extended=(flash_stage.wanted==2 || flash_stage.wanted==4 || flash_stage.wanted==5);
++    const int parts=compact_q51 ? 2 : 3;
+     const uint32_t gate_words=p->gfmt==113 ? 281600 : 230400;
+     const uint32_t down_words=p->dfmt==108 ? 435200 : 307200;
+     struct { int pairs,K,io,ir,to,E; uint32_t lo,hi,gate_words,down_words; } pc={
+@@ -3479,8 +3486,11 @@ static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p) {
+         (uint32_t)(flash_stage.address>>32),gate_words,down_words};
+     const size_t pc_bytes=extended?sizeof pc:sizeof pc - 2*sizeof(uint32_t);
+     VkcBind binds[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1)};
++#ifdef COLI_LAB_VERIFY_FETCH
++    flash_stage.last_parts=parts;
++#endif
+     if(!vkc_barrier() || !record(flash_stage.plan,binds,4,&pc,pc_bytes,pc.pairs,1,1) ||
+-       !vkc_fetch(flash_stage.regions,0,pc.pairs*3,down_words,flash_stage.arena) || !vkc_barrier())return 0;
++       !vkc_fetch(flash_stage.regions,0,pc.pairs*parts,compact_q51 ? gate_words : down_words,flash_stage.arena) || !vkc_barrier())return 0;
+     if (!flash_stage.dispatches)
+         fprintf(stderr,"[VK] Flash routed staging: first dispatch, rows=%d E=%d K=%d\n",p->S,p->E,p->K);
+     flash_stage.dispatches++;
+@@ -3490,13 +3500,13 @@ static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p) {
+ /* Used only by the standalone fixture after completing its frame. */
+ int lab_flash_fetch_words(int pairs,unsigned *parts,unsigned long long *words) {
+     if(pairs<1 || pairs>40 || !flash_stage.ready || !flash_stage.dispatches)return 0;
+-    size_t bytes=(size_t)pairs*3*16;
++    size_t bytes=(size_t)pairs*flash_stage.last_parts*16;
+     VkcBuf *readback=vkc_buf(bytes,VKC_DOWN);
+     int ok=readback && vkc_begin() && vkc_copy(readback,0,flash_stage.regions,0,bytes/sizeof(uint32_t)) && vkc_submit(1);
+     if(ok){
+         const uint32_t *r=vkc_ptr(readback);
+         *parts=0; *words=0;
+-        for(int i=0;i<3*pairs;i++){*parts+=r[4*i+3]!=0; *words+=r[4*i+3];}
++        for(int i=0;i<flash_stage.last_parts*pairs;i++){*parts+=r[4*i+3]!=0; *words+=r[4*i+3];}
+     }
+     vkc_free(readback);return ok;
+ }
+@@ -3504,8 +3514,9 @@ int lab_flash_fetch_words(int pairs,unsigned *parts,unsigned long long *words) {
+ int vkc_moe(VkcBuf *x, VkcBuf *ids, VkcBuf *w, VkcBuf *table, VkcBuf *hid, VkcBuf *y, const VkcMoe *p) {
+     VkcMoe spec;
+     if(!flash_stage.wanted) flash_stage.wanted=flash_stage_mode();
+-    const int enable_q51=(flash_stage.wanted==1 || flash_stage.wanted==4);
+-    const int enable_q8=(flash_stage.wanted==2 || flash_stage.wanted==4);
++    const int mixed=(flash_stage.wanted==4 || flash_stage.wanted==5);
++    const int enable_q51=(flash_stage.wanted==1 || mixed);
++    const int enable_q8=(flash_stage.wanted==2 || mixed);
+     const int stage_form=(enable_q51 && p->gfmt==112 && p->dfmt==107) ||
+                          (enable_q8 && (p->gfmt==112 || p->gfmt==113) && p->dfmt==108);
+     if(stage_form && g_kd==0 && p->blocks &&

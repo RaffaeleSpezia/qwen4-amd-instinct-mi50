@@ -1,0 +1,76 @@
+diff --git a/c/qwen38_chain.h b/c/qwen38_chain.h
+index 2a3596f8d450a21f6e51f6b06acb01f0a502894f..a725c4e076799e920c43d7f8f1e391a2c263a9c6 100644
+--- a/c/qwen38_chain.h
++++ b/c/qwen38_chain.h
+@@ -219,6 +219,10 @@ static int q38c_kvh_want(void) {
+     if (on < 0) { const char *e = getenv("COLI_VK_KV16"); on = !(e && *e == '0'); }
+     return on && q38_kv16() && vkc_kvh_ready();
+ }
++static int q38c_host_kv(void) {
++    return vkc_kv_env("COLI_Q38_VK_HOST_KV", 0) != 0;
++}
++
+ /* What the chain allocates at its first forward, after the tier has filled the device:
+  * the KV mirror whole at the context's capacity (at most a quarter of the device's free
+  * memory, past which vkc_kv_plan splits it anyway) and a prompt chunk of 512 rows. The
+@@ -233,8 +237,15 @@ static size_t q38c_late_bytes(Model *m, int ctx) {
+     size_t kvo = (size_t)c->kv_heads * c->head_dim, idx = (size_t)c->idx_dim;
+     size_t nb = (size_t)ctx / (c->idx_ratio > 0 ? c->idx_ratio : 1) + 1;
+     const size_t es = q38c_kvh_want() ? 2 : sizeof(float);   /* the K/V mirrors' element; the index keys stay float32 */
+-    size_t kv = (size_t)ch->n_attn * ((2 * kvo * es + idx * sizeof(float)) * (size_t)ctx + idx * nb * sizeof(float)), q = vkc_dev_avail() / 4;
+-    if (kv > q) kv = q;
++    const size_t index_bytes = (size_t)ch->n_attn * idx * sizeof(float) * ((size_t)ctx + nb);
++    size_t kv = index_bytes;
++    if (!q38c_host_kv() || !vkc_host_read_on_system_heap()) {
++        kv += (size_t)ch->n_attn * 2 * kvo * es * (size_t)ctx;
++        const size_t limit = vkc_dev_avail() / 4;
++        if (kv > limit) kv = limit;
++    }
++    /* The full host K/V allocation uses the system heap. Keep the index and
++     * scratch reserves on the device even when the K/V rows live in RAM. */
+     /* a row's scratch counted as q38c_chunk_rows counts it, at this context's capacity */
+     int keep = ch->rows, cap = m->kv_cap;
+     m->kv_cap = ctx;
+@@ -246,9 +257,6 @@ static size_t q38c_late_bytes(Model *m, int ctx) {
+ /* Optional host-visible system-memory placement for the QSA indices.
+  * Both buffers are shader storage with the original float32 layout.
+  * The K/V row cache and the expert tier keep their own placement. */
+-static int q38c_host_kv(void) {
+-    return vkc_kv_env("COLI_Q38_VK_HOST_KV", 0) != 0;
+-}
+ static int q38c_index_kind(void) {
+     return vkc_kv_env("COLI_Q38_VK_HOST_INDEX", 0) ? VKC_DOWN : VKC_DEV;
+ }
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index 77c9972bfd35946d5a699b1983c61fc7a8678bac..d863dc00b640fd8fdf467f93a75d0bc62ba019ad 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -271,6 +271,16 @@ static int pool_grow(VkcPool *P, uint64_t need) {
+ static uint32_t memtype_of(int kind) {
+     return kind == VKC_UP ? KC.core.memtype_host : kind == VKC_DOWN ? KC.core.memtype_cached : KC.core.memtype_dev;
+ }
++/* A cached, host-visible Vulkan type can still be on a device-local heap. */
++int vkc_host_read_on_system_heap(void) {
++    if (!vkc_ready()) return 0;
++    VkPhysicalDeviceMemoryProperties mp;
++    vkGetPhysicalDeviceMemoryProperties((VkPhysicalDevice)KC.core.phys, &mp);
++    const uint32_t type = memtype_of(VKC_DOWN);
++    if (type >= mp.memoryTypeCount) return 0;
++    const uint32_t heap = mp.memoryTypes[type].heapIndex;
++    return heap < mp.memoryHeapCount && !(mp.memoryHeaps[heap].flags & VK_MEMORY_HEAP_DEVICE_LOCAL_BIT);
++}
+ static int memtype_host_visible(uint32_t t) {
+     VkPhysicalDeviceMemoryProperties mp;
+     vkGetPhysicalDeviceMemoryProperties((VkPhysicalDevice)KC.core.phys, &mp);
+diff --git a/c/vk_chain.h b/c/vk_chain.h
+index c59f12a99fd931494febc1a38404d84536eba0a0..743f84500243151c2ce9cc93faac1b2aa756e931 100644
+--- a/c/vk_chain.h
++++ b/c/vk_chain.h
+@@ -70,6 +70,7 @@ int  vkc_device(int d);
+ int  vkc_device_now(void);
+ void vkc_shutdown_all(void);   /* both devices' contexts: what an engine registers with atexit */
+ 
++int     vkc_host_read_on_system_heap(void);
+ VkcBuf *vkc_buf(size_t bytes, int kind);                 /* zero-filled; NULL when out of memory */
+ void    vkc_free(VkcBuf *b);                             /* waits for the frames that may read it */
+ int     vkc_reserve(VkcBuf **b, size_t bytes, int kind); /* at least `bytes`; growing drops the contents */

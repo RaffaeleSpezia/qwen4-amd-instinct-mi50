@@ -1,0 +1,46 @@
+diff --git a/c/qwen38.c b/c/qwen38.c
+index 1fcac57c87615a455a97c445ef867a8dc55132b0..2e153bb2bce7eb813e738540b55bdb5dd579d87a 100644
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -82,6 +82,8 @@ static int qwen38_max_ctx(void) {
+ #include "quant.h"
+ #undef matmul
+ #undef matmul_q
++static void q38_tf_record_host_route(int layer, const int *ids, int k);
++#define RT_OBSERVE_HOST_ROUTE(layer,ids,k) q38_tf_record_host_route(layer,ids,k)
+ #include "route_trace.h"             /* shared ROUTE_TRACE + .coli_usage contract */
+ #include "serve_codec.h"             /* shared SUBMIT/STOP/CANCEL framing */
+ #include "pin_pool.h"                /* piu scatti annidati dello stato */
+@@ -992,6 +994,10 @@ static void lab_route_record(int layer,int rows,int topk,const int *ids){
+         perror("route capture"); fclose(lab_routes); lab_routes=NULL;
+     }
+ }
++static int q38_tf_host_routes;
++static void q38_tf_record_host_route(int layer,const int *ids,int k){
++    if(q38_tf_host_routes) lab_route_record(layer,1,k,ids);
++}
+ #include "qwen38_core.h"
+ #ifdef COLI_SEGMENT_ADAPTER
+ #include "segment_runtime.h"
+@@ -1363,6 +1369,7 @@ static int tf_nll(Model *m, const int *full, int nfull, int np, double *nll_out)
+         m->max_t = c->max_positions;
+         const char *route_path = getenv("COLI_LAB_TF_ROUTE");
+         if (route_path) {
++            q38_tf_host_routes=1;
+             lab_routes = fopen(route_path, "wbx");
+             if (!lab_routes) { perror("teacher-forced routes"); exit(2); }
+         }
+diff --git a/c/route_trace.h b/c/route_trace.h
+index 12d187d88dcc9078c6c18bff24c52c14999460c3..2cc7c4a1b3a781fdb938d596a66ff0dff9821778 100644
+--- a/c/route_trace.h
++++ b/c/route_trace.h
+@@ -161,6 +161,9 @@ static void rt_trace_end(void){ if(rt_fp) rt_call++; }
+ 
+ /* both, for an engine that does not need them at separate points in its router */
+ static void rt_route(int layer, int row, const int *ids, const float *gates, int k){
++#ifdef RT_OBSERVE_HOST_ROUTE
++    RT_OBSERVE_HOST_ROUTE(layer,ids,k);
++#endif
+     rt_count(layer, ids, k);
+     rt_trace(layer, row, ids, gates, k);
+ }
