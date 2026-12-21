@@ -1,0 +1,38 @@
+{
+  "base": {
+    "median_us": {
+      "0": 1102.3056,
+      "4": 1719.8736
+    },
+    "median_gpu_ms_cold_per_call": {}
+  },
+  "otto": {
+    "median_us": {
+      "0": 1087.57,
+      "4": 1741.7949
+    },
+    "median_gpu_ms_cold_per_call": {}
+  },
+  "prof-base": {
+    "median_us": {
+      "0": 1095.8565,
+      "4": 1747.3551
+    },
+    "median_gpu_ms_cold_per_call": {
+      "copy": 0.625,
+      "gate_up": 0.3125,
+      "down": 0.6625
+    }
+  },
+  "prof-otto": {
+    "median_us": {
+      "0": 1089.3716,
+      "4": 1718.917
+    },
+    "median_gpu_ms_cold_per_call": {
+      "copy": 0.6,
+      "gate_up": 0.3125,
+      "down": 0.6625
+    }
+  }
+}

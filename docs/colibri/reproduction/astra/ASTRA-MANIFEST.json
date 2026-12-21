@@ -4303,6 +4303,146 @@
       "path": "verifica-serie.json",
       "kind": "source_or_patch_series",
       "sha256": "5edc2d53f64de46d76f4d1ea8aa0db09c94d2fd10bee423d385c4a432c4f9c06"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/README.md",
+      "kind": "reproduction",
+      "sha256": "38595df8d4710b10ff0493018d52e0f29189a956f1064b025d6eafb96e94290b"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/base/gpu.log",
+      "kind": "raw_results",
+      "sha256": "0c8b059479d161d85dcbb8fae558ec19d11ab207ab635103f3fd93976c59e998"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/base/out-0.f32",
+      "kind": "raw_results",
+      "sha256": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/base/out-4.f32",
+      "kind": "raw_results",
+      "sha256": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/base/result.json",
+      "kind": "raw_results",
+      "sha256": "40cf4420292277e6ea71f284ed6a543b9f5e84983b6bfa3657f69680220c5e31"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/build.sh",
+      "kind": "reproduction",
+      "sha256": "3d639056f8b42780575674ff7ea686593223374c08ed844bebcfb85ff51359fa"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/costo-miss-vulkan.c",
+      "kind": "reproduction",
+      "sha256": "61dce03ed85fe3714cd34522e2c71523e1c9de840e1c048829bf3c231f87ff3e"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/fetch8.patch",
+      "kind": "reproduction",
+      "sha256": "145a260d7621380bf202baa3dc127405b7bb3b14d68e36215bbc09370997c70e"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/frame.json",
+      "kind": "reproduction",
+      "sha256": "b86aa1071dc54429af0ec49c02ace850d9278c47200e18a3f7351c4c49433ce1"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/oracolo-attivazioni.c",
+      "kind": "reproduction",
+      "sha256": "7deb6ebee53fb8626df3f37d5bf9391574e7b64ff8260823387325e3de81ef88"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/oracolo-moe.c",
+      "kind": "reproduction",
+      "sha256": "ee608f6d58545bc7314b9f753d24339d9a03cedd1d2a916069c80db9a7944f62"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/otto/gpu.log",
+      "kind": "raw_results",
+      "sha256": "db22436405692d27d9e0abb91492a95f85246df82a714f9b336b802837592b76"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/otto/out-0.f32",
+      "kind": "raw_results",
+      "sha256": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/otto/out-4.f32",
+      "kind": "raw_results",
+      "sha256": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/otto/result.json",
+      "kind": "raw_results",
+      "sha256": "061a4b688431cfba4a8c9610ada641663963607907ff22f2fe57620af19655f3"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/prepare-frame.py",
+      "kind": "reproduction",
+      "sha256": "13bdeb6549798a6a100e6cd8c3b2b2574350f535bae2ce8a491f18a57d8c7a65"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/prof-base/gpu.log",
+      "kind": "raw_results",
+      "sha256": "b1219b4d0dbb294701922e1d9d234922a64654278185c515b936484d33486cd5"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/prof-base/out-0.f32",
+      "kind": "raw_results",
+      "sha256": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/prof-base/out-4.f32",
+      "kind": "raw_results",
+      "sha256": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/prof-base/result.json",
+      "kind": "raw_results",
+      "sha256": "73d963bc9eb5a0a3daa9febb666f2642ff629e5e59c05d147f7a7f356d85abe3"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/prof-otto/gpu.log",
+      "kind": "raw_results",
+      "sha256": "68820bdfd1392bb82fc97993001e1a1cd35fa130778957b4c68ff0a48de84936"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/prof-otto/out-0.f32",
+      "kind": "raw_results",
+      "sha256": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/prof-otto/out-4.f32",
+      "kind": "raw_results",
+      "sha256": "146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/prof-otto/result.json",
+      "kind": "raw_results",
+      "sha256": "69126e067eeb5d32dbb53497dc21146e872fa40ad9fe88de173e5954cadf689e"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/rotte.txt",
+      "kind": "reproduction",
+      "sha256": "28aa0621717e27d2ddc02d222232336c8180c8436c2d51de701b71bdf78da608"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/run.sh",
+      "kind": "reproduction",
+      "sha256": "5fe22214bc79a2ca1ffbe65bc4d13beed1ae9cc60bbc17e1c3976a35b24b8962"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/summary.json",
+      "kind": "raw_results",
+      "sha256": "8c4abfe08c3fad41b64aeccad87d4d1648ff28defbf90bb55168e0d0ea06516c"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/vulkan-profilo-stage.patch",
+      "kind": "reproduction",
+      "sha256": "827d375195bd7099e20557bce538d30a7b862fd1d42ee10ac95f7d409398ea3b"
     }
   ],
   "pending": [

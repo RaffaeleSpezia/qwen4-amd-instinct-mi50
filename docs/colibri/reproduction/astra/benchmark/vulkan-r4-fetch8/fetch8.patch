@@ -1,0 +1,35 @@
+--- a/c/shaders/chain_fetch.comp
++++ b/c/shaders/chain_fetch.comp
+@@ -33,18 +33,21 @@
+     if (al) {
+         Src4 s4 = Src4(g.xy);
+         uint q0 = lo >> 2, q1 = hi >> 2, d0 = dst >> 2;
+-        // four steps in flight a lane: 256 lanes, 4 apart
+-        for (uint q = q0 + tid; q < q1; q += 1024u) {
+-            uint qa = q, qb = q + 256u, qc = q + 512u, qd = q + 768u;
+-            uvec4 a = s4.v[qa];
+-            uvec4 b = qb < q1 ? s4.v[qb] : uvec4(0u);
+-            uvec4 c = qc < q1 ? s4.v[qc] : uvec4(0u);
+-            uvec4 d = qd < q1 ? s4.v[qd] : uvec4(0u);
+-            d4[d0 + qa] = a;
+-            if (qb < q1) d4[d0 + qb] = b;
+-            if (qc < q1) d4[d0 + qc] = c;
+-            if (qd < q1) d4[d0 + qd] = d;
++        // A whole stripe is shared by the workgroup. Issue eight independent
++        // reads before writing any result, with a single bounds check per stripe.
++        uint base = q0;
++        for (; q1 - base >= 2048u; base += 2048u) {
++            uint q = base + tid;
++            uvec4 a = s4.v[q],         b = s4.v[q + 256u];
++            uvec4 c = s4.v[q + 512u],  d = s4.v[q + 768u];
++            uvec4 e = s4.v[q + 1024u], f = s4.v[q + 1280u];
++            uvec4 g4 = s4.v[q + 1536u], h = s4.v[q + 1792u];
++            d4[d0 + q] = a;         d4[d0 + q + 256u] = b;
++            d4[d0 + q + 512u] = c;  d4[d0 + q + 768u] = d;
++            d4[d0 + q + 1024u] = e; d4[d0 + q + 1280u] = f;
++            d4[d0 + q + 1536u] = g4; d4[d0 + q + 1792u] = h;
+         }
++        for (uint q = base + tid; q < q1; q += 256u) d4[d0 + q] = s4.v[q];
+         lo = q1 << 2;   // the words past the last whole step
+     }
+     Src1 s1 = Src1(g.xy);
