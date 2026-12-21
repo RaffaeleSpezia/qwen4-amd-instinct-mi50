@@ -11,7 +11,9 @@ trovato.**
 
 🇬🇧 *English version: [README.md](README.md)*
 
-**Laboratorio Colibrì (Qwen3.8-Flash-Next):** [registro sperimentale, ottimizzazioni e risultati sulla MI50](docs/colibri/README.md) — progetto distinto dai benchmark Qwen4-35B-A3B descritti qui.
+**[Ottimizzazione autonoma guidata dalle misure](docs/agent-optimization/LEGGIMI.md)** · [Scheda di prova](docs/agent-optimization/experiment.json)
+
+[Caso Colibrì](docs/colibri/CASO.md) · Qwen3.8-Flash-Next su hardware di recupero · 15,09 → **16,05 token visibili/s** (mediana su cinque prompt, 4/5 fedeli). [Registro](docs/colibri/README.md)
 
 [Avvio, utilizzo e arresto dei due profili](docs/colibri/MANUALE-OPERATIVO.md)
 
