@@ -1,6 +1,8 @@
 # Colibrì su AMD Instinct MI50: Vulkan e ROCm/HIP
 
-**Stato: 20 dicembre 2026, 22:06 CET. Registro preliminare e specifica di riproducibilità.**
+**Stato: 21 dicembre 2026, 08:37 CET. Registro sperimentale, confronti diagnostici e riproducibilità.**
+
+Il riepilogo storico qui sotto è seguito dal [checkpoint aggiornato del 21 dicembre](#aggiornamento-21-dicembre--hip-e-confronto-controllato), che distingue configurazione di servizio, fixture numeriche e benchmark diagnostici.
 
 Colibrì è stato compilato ed eseguito sulla MI50 con entrambi i backend: Vulkan/RADV e ROCm/HIP gfx906 (ROCm 6.3.3 in ambiente isolato). Il port HIP ha eseguito tutti i 48 layer del modello sulla GPU, con MTP disattivata. Il confronto numerico completo ha evidenziato scarti; sono state isolate due fonti concrete di divergenza (attivazioni MoE e router), e le verifiche successive documentano 755 insiemi di esperti concordi su 768 sulla fixture del modello intero (HIP-07). Il pool compatto GTT ha permesso di completare due forward con la correzione delle attivazioni. Non è stato ancora validato un confronto di velocità a configurazione identica.
 
@@ -372,3 +374,40 @@ Una MI50, stessi quattro shard UD-Q4_K_XL, testa MTP Q8_0, KV FP16 in RAM, conte
 Token nativi/s fra primo e ultimo testo visibile. Tutte le cinque risposte cambiano fra i bracci. Sul prompt Python il nuovo testo ha 392 intervalli visibili contro 330. Nei soli cicli speculativi interamente compresi nel testo Python il rapporto fra emissioni e cicli scende da 329/106 (3,10) a 388/147 (2,64). Questo contribuisce alla differenza osservata. Non permette di attribuire l’intero calo a una regressione del kernel di decode.
 
 La funzione supera tutte e sei le chiamate. Il richiamo breve identifica reparto, responsabile e contrassegno. Il verbale attribuisce alla riunione anche un cambio di sede, assente dalla fonte. La variante supera 15 su due risposte. Il riferimento storico resta a tre su cinque. In 1.009 campioni della variante tutti gli undici servizi sono attivi, con zero swap del banco, zero nuovi OOM/page-out e zero byte fisici letti nelle sei richieste. Si conserva il prefill stabile come controllo numerico per prove che cambiano la residenza degli esperti. La qualificazione su cinque risposte corrette e il richiamo lungo rimangono aperti. [Misure, latenze e fedeltà](EVIDENZE-SERIE-PREFILL-STABILE.json) · [Patch del prefill](patches/prefill-stabile.diff)
+
+
+## Aggiornamento 21 dicembre — HIP e confronto controllato
+
+### NUM-Q8-01 e AB-HBM-01: precisione e residenza
+
+Due forward forzati, MTP OFF e KV FP16 RAM. La proiezione Vulkan Q8_0 arrotondava le attivazioni a INT8 per blocchi da 32 mentre HIP le manteneva float; CPU indipendente riproduce i due calcoli. La patch sperimentale Vulkan cambia solo GEMV Q8_0, lasciando pesi e router intatti. Coincidenza degli insiemi di esperti: 755/768 → 768/768; al decode 35/48 → 48/48 anche nell'ordine. Scarto L2 relativo decode 3,366% → 0,1693%; non è parità numerica completa. Primo token scelto identico. [Rapporto e sorgenti](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7902639775).
+
+Con promozioni spente, pareggiata esattamente la maschera dei 24.576 esperti: 5.875 residenti HBM, 18.405.068.800 byte, 18.701 in RAM; stessi 3.852 hit prefill / 202 decode sulla fixture e 768/768 insiemi top-10. Allocatore e staging rimangono diversi. [Controllo HBM](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903040978).
+
+### AB-OFF-01 e AB-ON-02: risposte libere, confronto diagnostico
+
+| Configurazione | HBM esperti principali | HIP tok/s visibili | Vulkan tok/s visibili | Esito |
+|---|---:|---:|---:|---|
+| MTP OFF, stessa maschera, n-grammi attivi | 5.875 | 6,49 | 6,75 | Verbale non fedele su entrambi |
+| MTP ON originale Q8_0, stessa maschera e vocabolario intero | 4.864 | 7,17 | 6,23 | Verbale non fedele su entrambi |
+
+Un turno per backend/condizione, non una suite qualificata. MTP OFF: TTFT HIP 34,32 / Vulkan 20,62 s, decode complessivo 7,24 / 7,22 tok/s. Entrambi aggiungono nuova sede, Vulkan anche voto unanime. Il controllo MTP ON usa una residenza diversa da OFF, quindi le due righe non isolano l'effetto MTP. Il dato HIP 6,87 con candidati MTP (TTFT 34,73 s, decode 6,51) non è direttamente comparabile con Vulkan a vocabolario intero. Le configurazioni sono scartate per servizio, conservate per diagnosi. [MTP OFF](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903197387) · [HIP MTP candidati](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903686819) · [Vulkan MTP](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903811503) · [AB-ON-02 e decisione](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903927905).
+
+### HIP-MTP-LOC-01 / ROWS-01 / E2E-01: sblocco MTP Q8_0
+
+Primo tentativo con testa originale in HBM (512 esperti, 2,49 GiB) interrotto per fallback CPU dopo un token di ragionamento. Il primo rifiuto della catena era `cc_matmul_rows`: backend GGUF float esatto non supportava la proiezione indicizzata dei candidati. Esteso il kernel di proiezione completa agli ID richiesti, preservando somme e pesi. Fixture 79×2.560: 9/9 punteggi validi bit-identici alla proiezione completa, ID fuori intervallo a meno infinito, errore max 0,000012334 rispetto a CPU FP64. Modello completo: 547 righe MTP su MI50, 175/248 proposte accettate, turno concluso; testo uguale a HIP MTP OFF con lo stesso errore di fedeltà. Nessun nuovo OOM o page-out. [Blocco](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903350376) · [Localizzazione](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903482169) · [Fixture](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903603494) · [E2E](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903686819).
+
+### HIP-MTP-PROJ-02: matrice reale
+
+Q8_0 originale 248.320 × 2.560 in HBM, input mixer reale a posizione 15, sei coppie alternate dopo warmup. 64.001 candidati: 0,968 ms mediani (0,960–0,973) vs 3,556 ms (3,547–3,590) per vocabolario intero, tutti i punteggi selezionati bit-identici alle posizioni corrispondenti. Risparmio 2,588 ms per proiezione, circa 72,8%; **non** è un incremento end-to-end di token/s. [Fixture e comandi](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7904113494).
+
+### VK-COMB-Q8-01: precisione combinata, variante non adottata
+
+Lo shader Q8 a maggiore precisione combinato con ricetta Vulkan ha misurato 11,84 tok/s visibili sul verbale, ancora con voto unanime inventato. Il riferimento storico aveva cache iniziale diversa: non attribuire il calo alla sola patch. Il riferimento di servizio rimane 7.671 posti, MTP Q8_0, KV FP16 in RAM, contesto 262.144, M40 OFF, mediana 15,40 / minimo 13,17 / aggregata 14,91 su cinque prompt e smoke 14,47 corretto. [Decisione Vulkan](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7904280286).
+
+### Riproducibilità e prossimo obiettivo
+
+- REPRO-C01: 154 voci verificate su nuovo clone; 65 patch applicate in ordine su 33 varianti; alberi C confrontati con checkpoint. [Primo lotto](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7902492129).
+- REPRO-C02: build pulite Vulkan e HIP diagnostico con impronte identiche sul banco (GCC 13.3 per backend Vulkan, resto GCC 14.2, data UTC di firma nel link HIP). [Secondo lotto](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7902799128).
+- 325 artefatti verificati da checkout pulito al checkpoint 07:37; manuale operativo e manifest collegati. Non ancora bootstrap esterno da macchina vuota, replica indipendente o riavvio fisico. [Bundle](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/colibri/repro-v0.1) · [Manuale](MANUALE-OPERATIVO.md).
+- Obiettivo aspirazionale 20 token nativi/s durante il testo visibile. Tappe: (HIP-1) profiling percorso critico, (HIP-2) recupero capacità e ottimizzazioni compatibili con fixture, (HIP-3) prova E2E a pari precisione e qualità, (HIP-4) combinazione e confronto. Rapporto autonomo per step. Nessun cambio driver, nessun downgrade di precisione, nessun impiego concorrente della MI50. [Mandato approvato](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7905132038). Non confondere le misure diagnostiche con il profilo di velocità o con il traguardo futuro.
