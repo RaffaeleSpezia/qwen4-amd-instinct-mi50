@@ -4508,6 +4508,71 @@
       "path": "benchmark/port-vulkan-hip/PORT-SUITE-Q8-DOWN-01/confronto.csv",
       "kind": "raw_results",
       "sha256": "5c85725d55e028d3957a4eaa3a6e2052c8a34abc12ab0cba1b4e3ec61df3be69"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/README.md",
+      "kind": "documentation",
+      "sha256": "18d78f3e311adb3ae7fb13ddd461f4bb22318b0247312346f34ec2ed7429461b"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/build.sh",
+      "kind": "reproduction",
+      "sha256": "dd67be603f7ade16194190052fab767c65cd4b18abc28a62c818a7d0ba57e75d"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/fixture/base/gpu.log",
+      "kind": "raw_results",
+      "sha256": "38f41a5d8651443e83d4ae431ed62177df7b665640ee8534150197eb4856e095"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/fixture/base/result.json",
+      "kind": "raw_results",
+      "sha256": "7ca3ffd3bcfe1fdea468844380bc5403abc6395fd1b8fa46a342699a21183368"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/fixture/prof-base/gpu.log",
+      "kind": "raw_results",
+      "sha256": "f02e1cd29d670392bfa79a3eb02afa8c0e44996cf6fcbdadf3109d766e3ea0e9"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/fixture/prof-base/result.json",
+      "kind": "raw_results",
+      "sha256": "fe2c0798c0e7ba6ef8c57f251c8aae1128759ec04c03aef69e3cefbbb81c07b4"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/fixture/prof-wave/gpu.log",
+      "kind": "raw_results",
+      "sha256": "3d998acef09bbe66753409249727b4165f3b0434945e6f0c8543ecc9bcc603e3"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/fixture/prof-wave/result.json",
+      "kind": "raw_results",
+      "sha256": "65d18e446950210ecf5067cd0dc7203d2bfb760ab0dec7bcd29213d1aa8fce0c"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/fixture/wave/gpu.log",
+      "kind": "raw_results",
+      "sha256": "cb0679f83ca2c989c495dd209ef9aafc6fc008586ced4e84ab4025375b34528f"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/fixture/wave/result.json",
+      "kind": "raw_results",
+      "sha256": "77343f4436b7b93cf29b9430506ffd9ace1f4a6a07fc083f6d288381000cad7f"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/fixture.json",
+      "kind": "raw_results",
+      "sha256": "4fdee63c74a3a9a93c7d33d6fcdccc0756743e180d98ce6cbdb1d4d627180892"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/fixture.sh",
+      "kind": "reproduction",
+      "sha256": "943553196f87c0ee4d450a2dbd5d0663aa3378474eed863e80a58887623dab1a"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/wave32.patch",
+      "kind": "reproduction",
+      "sha256": "66914001c2c8031d6ae8effd74c96f9ba4edc3f8f7e2a7b1c50e82b7088c4ea5"
     }
   ],
   "pending": [

@@ -1,0 +1,26 @@
+--- a/c/shaders/chain_moe.comp
++++ b/c/shaders/chain_moe.comp
+@@ -512,6 +512,23 @@
+         }
+         return;
+     }
++    // A native Q5_1 row has twenty 32-weight blocks. Assign each half of a
++    // wave64 its own output row, keeping the original dot for each block.
++    if (p.mode == 1 && BD != 0 && BTG == 13 && BTD == 8 &&
++        p.D == 2560 && n == 640 && rws == 120 && g_staged &&
++        p.K == 10 && p.S >= 1 && p.S <= 4 && rpw == 32 && sgs == 64 && nsg == 4) {
++        uint at = eb + 8u;
++        WRef weights = WRef(addr(at));
++        SRef scales = SRef(addr(at + 2u));
++        int half_lane = lane & 31;
++        for (int row = sg * 2 + (lane >> 5); row < rpw; row += nsg * 2) {
++            int o = t * rpw + row;
++            float contribution = rowdot(weights, scales, 107, rws, gs, o, half_lane, 32);
++            float result = subgroupClusteredAdd(contribution, 32u);
++            if (half_lane == 0) hid[yko + j * p.D + o] = result;
++        }
++        return;
++    }
+     for (int r = sg; r < rpw; r += nsg) {
+         int o = t * rpw + r;
+         if (o >= O) break;                              // uniform in the subgroup
