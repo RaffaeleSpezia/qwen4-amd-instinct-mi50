@@ -1,0 +1,25 @@
+--- a/c/shaders/chain_gemv_bd.comp
++++ b/c/shaders/chain_gemv_bd.comp
+@@ -103,7 +103,8 @@
+     staged = nr * i4 + (nr * i4) / 8 <= XS;
+     xrow = uint(s0 * i4);
+ #ifdef IDOT
+-    quant_rows(s0, nr, tid);   /* the host checks I <= 16 XQ */
++    if (T != 8) quant_rows(s0, nr, tid);
++    else if (staged) for (int k = tid; k < nr * i4; k += 256) xs[bs_xs(uint(k))] = x4[s0 * i4 + k];   /* the host checks I <= 16 XQ */
+ #else
+     if (staged) for (int k = tid; k < nr * i4; k += 256) xs[bs_xs(uint(k))] = x4[s0 * i4 + k];
+ #endif
+@@ -120,7 +121,11 @@
+         uint rb = uint(min(o, p.O - 1)) * uint(p.rowWords) * 4u, n = live ? steps : 0u;
+         [[unroll]] for (int r = 0; r < NR; r++) g_acc[r] = 0.0;
+ #ifdef IDOT
+-        for (uint q = uint(lane); q < n; q += uint(lpr)) bsi_step(T, rb, min(q, steps - 1u));
++        if (T == 8) {
++            for (uint q = uint(lane); q < n; q += uint(lpr)) bs_step(T, rb, min(q, steps - 1u));
++        } else {
++            for (uint q = uint(lane); q < n; q += uint(lpr)) bsi_step(T, rb, min(q, steps - 1u));
++        }
+ #else
+         for (uint q = uint(lane); q < n; q += uint(lpr)) bs_step(T, rb, min(q, steps - 1u));
+ #endif

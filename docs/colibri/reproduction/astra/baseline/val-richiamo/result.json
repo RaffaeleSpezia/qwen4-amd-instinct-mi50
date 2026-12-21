@@ -1,0 +1,19 @@
+{
+  "case": "val-richiamo",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 142,
+    "completion_tokens": 309,
+    "total_tokens": 451
+  },
+  "timings": {},
+  "request_start_monotonic": 44208.688140113,
+  "http": 200,
+  "done": true,
+  "issues": [],
+  "passed": true,
+  "first_text_s": 26.153627148996748,
+  "first_output_delta_s": 9.31625929800066,
+  "last_output_delta_s": 31.438616915002058,
+  "elapsed_s": 31.61083747899829
+}

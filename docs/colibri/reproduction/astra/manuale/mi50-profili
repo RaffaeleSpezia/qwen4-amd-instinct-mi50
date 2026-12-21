@@ -125,13 +125,28 @@ def start_flash(trace):
     args += [record['immagine'],'flock','-n','-F','/run/mi50.lock','c/coli','serve','--model','/lab/modelli/flash.colibri',
              '--host','127.0.0.1','--port','18199','--gpu','0','--ctx','262144','--cap','10','--effort','high','--temp','1',
              '--topk','20','--topp','0.95','--no-tune-profile','--queue-timeout','inf']
+    def warmup_stats():
+        mem = Path('/proc/meminfo').read_text()
+        vm = dict(line.split() for line in Path('/proc/vmstat').read_text().splitlines())
+        psi = Path('/proc/pressure/memory').read_text()
+        return (int(vm['pswpout']),int(vm['oom_kill']),
+                int(re.search(r'^MemAvailable:\s*(\d+)',mem,re.M)[1])*1024,
+                float(re.search(r'^full avg10=([\d.]+)',psi,re.M)[1]))
+    pages,oom,_,_ = warmup_stats()
     ident = output(*args)
     with (directory/'avvio.log').open('wb') as log:
         sp.Popen(['docker','logs','-f',ident],stdout=log,stderr=sp.STDOUT,start_new_session=True)
     while container() == ident:
+        sw, killed, available, pressure = warmup_stats()
+        if (sw-pages)*os.sysconf('SC_PAGE_SIZE') >= 2**20 or killed>oom or available<8*2**30 or pressure>=5:
+            sp.run(['docker','stop','--time','-1',ident],check=True,stdout=sp.DEVNULL)
+            raise SystemExit('Caricamento Flash fermato per pressione della memoria. Consultare il log di avvio.')
         try:
             h = api('flash','/health',timeout=2)
-            if h.get('status')=='ok' and h['context_tokens']==h['max_tokens']==262144:
+            if h.get('status')=='ok':
+                if h.get('context_tokens')!=262144 or h.get('max_tokens')!=262144:
+                    sp.run(['docker','stop','--time','-1',ident],check=True,stdout=sp.DEVNULL)
+                    raise SystemExit('Il runner ha dichiarato un contesto o un budget inatteso.')
                 print('Flash pronto. Contesto 262144.');return
         except (urllib.error.URLError,ConnectionError):
             pass
@@ -145,12 +160,24 @@ def main():
     p.add_argument('--trace-tokens',action='store_true',help='Solo smoke sintetico, trace temporanea in RAM.')
     a=p.parse_args()
     if a.profile=='stato':
+        present=bool(container())
+        flash={'stato':'spento'}
+        if present:
+            try:
+                h=api('flash','/health',timeout=2)
+                flash={'stato':h.get('status'),'richieste':h.get('scheduler',{}).get('active'),
+                       'in_coda':h.get('scheduler',{}).get('queued'),'contesto':h.get('context_tokens')}
+            except (OSError,ValueError):
+                flash={'stato':'avvio o arresto in corso'}
         print(json.dumps({'mi50_riservata':busy(),'qwen4':api('qwen4','/internal/mi50'),
-                          'flash_container':bool(container()),'VRAM_MiB':int((drm/'mem_info_vram_used').read_text())//2**20}))
+                          'flash_container':present,'flash':flash,'VRAM_MiB':int((drm/'mem_info_vram_used').read_text())//2**20}))
         return
     if a.action=='chat' or (a.profile=='qwen4' and a.action=='start'):
-        if a.profile=='qwen4' and container():
-            raise SystemExit('Flash sta usando la MI50.')
+        if a.profile=='qwen4':
+            if container(): raise SystemExit('Flash sta usando la MI50.')
+            if busy():
+                state=api('qwen4','/internal/mi50')
+                if not state['pid']: raise SystemExit('La MI50 è riservata a un altro runner.')
         payload=json.load(sys.stdin)
         if a.profile=='qwen4': model_id=qwen
         else: model_id=api('flash','/v1/models')['data'][0]['id']

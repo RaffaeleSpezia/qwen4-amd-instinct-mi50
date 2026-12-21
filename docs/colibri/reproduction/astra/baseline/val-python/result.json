@@ -1,0 +1,19 @@
+{
+  "case": "val-python",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 101,
+    "completion_tokens": 580,
+    "total_tokens": 681
+  },
+  "timings": {},
+  "request_start_monotonic": 44157.726609858,
+  "http": 200,
+  "done": true,
+  "issues": [],
+  "passed": true,
+  "first_text_s": 26.597116381002706,
+  "first_output_delta_s": 7.045914713999082,
+  "last_output_delta_s": 48.01921251400199,
+  "elapsed_s": 48.0302641399976
+}

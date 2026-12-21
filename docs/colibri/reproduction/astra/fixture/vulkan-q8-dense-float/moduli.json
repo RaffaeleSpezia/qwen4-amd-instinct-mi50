@@ -1,0 +1,6 @@
+{
+  "chain_gemv_bd_i8.spv": "d42a095e646bbc6589648773c99ce61afe2f30a199ca4d4b7cbae83a55ada9af",
+  "controllo.spv": "d42a095e646bbc6589648773c99ce61afe2f30a199ca4d4b7cbae83a55ada9af",
+  "variante.spv": "53377765339045015ac301448f0de63c3eadf58e01c841df3038904b3acec515",
+  "q8-act-float.patch": "1c89ca999b10c5f168fd5244ea10fce9b4933c9ad203a528fac320f457cfedc3"
+}

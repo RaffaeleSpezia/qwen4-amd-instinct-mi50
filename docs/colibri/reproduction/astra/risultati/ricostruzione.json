@@ -1,0 +1,26 @@
+{
+  "vulkan": {
+    "binario": "a06b8b7a9340dcf5d68ac271c0717cd9fc9b49e0d1bf51e4933428bff23aa932",
+    "shader": "4871569522ee579b00fa38b194c5379860c84679f4fea0da731c5cd157466a4f",
+    "shader_gu": "e92213c3df2c9b77390be7c6f805fe795a5963a507a945771711ac0049227008"
+  },
+  "hip": {
+    "qwen38": "72fed09cad205a231b3d1edcf06a6d66d9d35dd4f8ab9aa49ace1dd8d86c2c91",
+    "backend_cuda.o": "b03d021d260f3d6ba19c4610b4f20b90b69f1934e9f683d82c8e23c2223b6154",
+    "cu_tier.o": "d03ecc889899c29635dc7a4773054c4a7abb5063c37d2ac12399bfaaf23fa422",
+    "cu_xb.o": "5529b4ebef35fb4402116bd2af1e752370881dc907358750d718c1867265be13",
+    "cuda_chain.o": "4dfff26df4b4556d1f6c049b381318f536afca711119ba1e750255dcf93fa9cf",
+    "hip_lab_gtt.o": "20908ecbc03223b7b174aa36fc920ad74db73f4113140452c2880a744e93d441",
+    "qwen36_tier.o": "5be3e3049e930bf32c8168c199f03fae4a103c04f4289391805d0376a27db6ef"
+  },
+  "controls": {
+    "all_gcc14": "44006cf2b79bdb5d9c0812d1b31eeb24427865dd2ef45407706bf96ceed5755e",
+    "hip_unpinned_build_timestamp": "99d675c2c8ed7afee6805a202dd1b3f4c8af5502a3a5869ddfda5e113b1fe0c7"
+  },
+  "vulkan_compilers": [
+    "GCC 13.3 backend_vulkan.o",
+    "GCC 14.2 vk_tier.o, vk_chain.o, qwen38.c and final link"
+  ],
+  "same_host_clean_source": true,
+  "external_host_rebuild": "pending"
+}

@@ -12,7 +12,7 @@
     {
       "path": "MANUALE.md",
       "kind": "documentation",
-      "sha256": "67258496d6fa817cbc013bd0db9bfd3bb0742d0adefa0ffbdb01c70d8fd47d4c"
+      "sha256": "e61dfb3e9e69ef93e63b07956ed3161f0e4162e30dd1d0f6b7f6e0780d6ad913"
     },
     {
       "path": "NOTICE",
@@ -23,6 +23,11 @@
       "path": "PROFILES-STATUS.json",
       "kind": "operational_profile_inventory",
       "sha256": "fbef07a38061f64dc7ad2c7494650dd8f130ec1825958c9b5a57f4c0e3708dec"
+    },
+    {
+      "path": "RIPRODUZIONE.md",
+      "kind": "documentation",
+      "sha256": "0fec164c5a90ebf607c31388113938df84efe6b6bfeaa1cc456e88b383d309ea"
     },
     {
       "path": "baseline/confronto.json",
@@ -45,6 +50,11 @@
       "sha256": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb"
     },
     {
+      "path": "baseline/it-magazzino/result.json",
+      "kind": "raw_results",
+      "sha256": "97950b4993a400c17077a3181fcde42383a3571b565ad18b53b834259dc606cc"
+    },
+    {
       "path": "baseline/it-magazzino/stream.sse",
       "kind": "raw_results",
       "sha256": "297fe4bfa8e6928666382c05255f5ccfcdac2bd6cc6c41c732163683a4f8224c"
@@ -63,6 +73,11 @@
       "path": "baseline/it-mele/request.json",
       "kind": "test_fixtures",
       "sha256": "c66c68d06367e655e655528d45031d95117792677fa4d267ef7094120c320119"
+    },
+    {
+      "path": "baseline/it-mele/result.json",
+      "kind": "raw_results",
+      "sha256": "66a980a081f2e0377b8c5a9997eba7342642be61d3e6586eb3f119325a934ff0"
     },
     {
       "path": "baseline/it-mele/stream.sse",
@@ -105,6 +120,11 @@
       "sha256": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6"
     },
     {
+      "path": "baseline/val-acqua/result.json",
+      "kind": "raw_results",
+      "sha256": "5de169cbc0242afed2fc341edb6e8a06a0c0216c6c8e997a1d01d336c4a6b979"
+    },
+    {
       "path": "baseline/val-acqua/stream.sse",
       "kind": "raw_results",
       "sha256": "d485f7117c2a84406456444f119814e5e9bf4560d09d6f7d5d5cbfd539e951ca"
@@ -123,6 +143,11 @@
       "path": "baseline/val-python/request.json",
       "kind": "test_fixtures",
       "sha256": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03"
+    },
+    {
+      "path": "baseline/val-python/result.json",
+      "kind": "raw_results",
+      "sha256": "ea924d015289b164d26f98752f9453dc5b8377bdb99fbbb1ee72e2d119f4b4a5"
     },
     {
       "path": "baseline/val-python/stream.sse",
@@ -145,6 +170,11 @@
       "sha256": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80"
     },
     {
+      "path": "baseline/val-richiamo/result.json",
+      "kind": "raw_results",
+      "sha256": "65bb03d562e9668576406747fc5457bbb1ff3fa6152c14f31f8edbde8aff029a"
+    },
+    {
       "path": "baseline/val-richiamo/stream.sse",
       "kind": "raw_results",
       "sha256": "262f48b91bc7229c5d377066a3b8d3b710a9cd99ad0a40153c25eb98f0e6d268"
@@ -163,6 +193,11 @@
       "path": "baseline/val-verbale/request.json",
       "kind": "test_fixtures",
       "sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156"
+    },
+    {
+      "path": "baseline/val-verbale/result.json",
+      "kind": "raw_results",
+      "sha256": "b467d6604c1595f20671700dffbd006e9ea12f3fe6ca63617949f5d964e9d710"
     },
     {
       "path": "baseline/val-verbale/revisione-fedelta.json",
@@ -200,6 +235,46 @@
       "sha256": "ea54f6f940a2cf98a103549bd124fd84516cd8779928afbe3a6ce32e7f10a770"
     },
     {
+      "path": "fixture/vulkan-q8-dense-float/layer.bin",
+      "kind": "raw_results",
+      "sha256": "bd0ee6e5a2232ed5f68ba89c1f20ffb2c54116477a9a359eb6ad3c4d4736236b"
+    },
+    {
+      "path": "fixture/vulkan-q8-dense-float/logit.f32",
+      "kind": "raw_results",
+      "sha256": "006fb8b1283b73de0d16f818b5d7953c41611ce59e77c8ffac1e3db3d0b33a19"
+    },
+    {
+      "path": "fixture/vulkan-q8-dense-float/moduli.json",
+      "kind": "raw_results",
+      "sha256": "8bf7ca953b2c6e613cb123a02f1409af614dc11a1bc01b0fa9e07101c9d5979f"
+    },
+    {
+      "path": "fixture/vulkan-q8-dense-float/q8-act-float.patch",
+      "kind": "source_or_patch_series",
+      "sha256": "1c89ca999b10c5f168fd5244ea10fce9b4933c9ad203a528fac320f457cfedc3"
+    },
+    {
+      "path": "fixture/vulkan-q8-dense-float/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "4f0c1988085532fdfa713c7a993f608a4c4796a29f72b26a340504a88f5ae648"
+    },
+    {
+      "path": "fixture/vulkan-q8-dense-float/rotte.bin",
+      "kind": "raw_results",
+      "sha256": "428e5a7ca357cff29ab1347ae8409aab67a59cfcd7350fc60c7a1d6c4e41f926"
+    },
+    {
+      "path": "fixture/vulkan-q8-dense-float/ultima.bin",
+      "kind": "raw_results",
+      "sha256": "6731c612bccfec9282ec1e115b08ef4e45b64288afe717554b7655e28719432c"
+    },
+    {
+      "path": "fixture/vulkan-q8-dense-float/verdetto.json",
+      "kind": "raw_results",
+      "sha256": "13d9ced5084eba4f246ada11cde1e970b6064eac3cd5f78406c4c00f5a6b4216"
+    },
+    {
       "path": "fixture/vulkan/layer.bin",
       "kind": "raw_results",
       "sha256": "bd0ee6e5a2232ed5f68ba89c1f20ffb2c54116477a9a359eb6ad3c4d4736236b"
@@ -232,7 +307,7 @@
     {
       "path": "manuale/mi50-profili",
       "kind": "vulkan_run",
-      "sha256": "dff35f40e7acd7eef19f1a55591bbc1ce485751c4166c2935bec9fa2c6444f3b"
+      "sha256": "287761dc29286ab6bff02764d58bf7f075b330924b1268813d51888a9d04658a"
     },
     {
       "path": "manuale/prova-arresto.py",
@@ -585,14 +660,24 @@
       "sha256": "98255b286456c03b6912386ca3cc714c2195db8f152a49c4f377e7448f857abd"
     },
     {
+      "path": "ricette/build-hip-proiezione.sh",
+      "kind": "hip_build",
+      "sha256": "9a323d7bcebafa4f0e2cc4290989ce3c46a2e3d8bf46eef9d71069b50995e73b"
+    },
+    {
       "path": "ricette/build-hip.sh",
       "kind": "hip_build",
       "sha256": "e040baea0c0d6c9ec344ebf1d48432378c38be66563e980ea429fa16a683f6e0"
     },
     {
+      "path": "ricette/build-q8-fixture.sh",
+      "kind": "vulkan_build",
+      "sha256": "9f9f79c1f25df25900b6ae88a64fe27221630cf83a72cf4c2a793ba32a767bd1"
+    },
+    {
       "path": "ricette/build-vulkan.sh",
       "kind": "vulkan_build",
-      "sha256": "f540b8d24b40af2480e1330cb45e4f1b4aebad5857f1416e55e6d8a18b6ecfd8"
+      "sha256": "f5f6a48969e1d5bc7e33965d1d1ccfe589005148079851e36525daf9f0c20c53"
     },
     {
       "path": "ricette/catena-gtt.sh",
@@ -608,6 +693,11 @@
       "path": "ricette/confronta-proiezione.py",
       "kind": "correctness_test",
       "sha256": "8ce048782467cc806044d5d2227dcc8ac1040fd9432950c17d516f909ddc5afe"
+    },
+    {
+      "path": "ricette/confronto-fixture.py",
+      "kind": "correctness_test",
+      "sha256": "384be41c5d862ec1ed8367fa7d846d210c30ae2f8f2cab7ac7665baef9ed6dae"
     },
     {
       "path": "ricette/hip-tf-run.json",
@@ -630,6 +720,16 @@
       "sha256": "3ebd6c414e930a2b631c10d318cb5ee84f8dd4d7c50329e3a7f30fd765f5bd77"
     },
     {
+      "path": "ricette/oracolo-gemv.py",
+      "kind": "correctness_test",
+      "sha256": "b4b38cddce76571e77c63d77204ac0af9c76b46b15dc74b5ee361b09ebf0b6df"
+    },
+    {
+      "path": "ricette/punteggio.py",
+      "kind": "benchmark_test",
+      "sha256": "005f40844b2e332fca97b082c0cafb193d2fba814fb5a696672d742d6cf1491d"
+    },
+    {
       "path": "ricette/ripristina-serie.py",
       "kind": "documentation",
       "sha256": "dc8fd432bfce17b000de55969e69aa451d52e8a5665060be809c64c8a0dc4428"
@@ -643,6 +743,11 @@
       "path": "ricette/verifica-shader-down.sh",
       "kind": "vulkan_build",
       "sha256": "15585d4f9b99f5b141b60f7cbd632886d1417608e79e37dc9ca68f83c8a1d79c"
+    },
+    {
+      "path": "ricette/vulkan-q8-tf-run.json",
+      "kind": "vulkan_run",
+      "sha256": "f41f07aef69a73872bb49d77ac36704c7986c02dc6dd5f89eb5dd113f9eb63b0"
     },
     {
       "path": "ricette/vulkan-tf-run.json",
@@ -670,9 +775,44 @@
       "sha256": "a19f7bb192089a32b8b7bc854f8d416bb7a5c1c1c475c234d5889adca1453bd6"
     },
     {
+      "path": "risultati/oracolo-gemv.json",
+      "kind": "raw_results",
+      "sha256": "6a1e6e9bf7c2dece997e26ac4b08477a426eb4d3223a70386c5e5e5647af7e67"
+    },
+    {
+      "path": "risultati/oracolo-q8-float.json",
+      "kind": "raw_results",
+      "sha256": "982007b71d593edbc8216b83bc4467cf742a1345c2e382724dcd3443d3e9597d"
+    },
+    {
       "path": "risultati/proiezione-reale.json",
       "kind": "raw_results",
       "sha256": "316d8a64030b9090825915e8b642f6acf3bf35a6d4ce7f413f0b9ebfcb891e00"
+    },
+    {
+      "path": "risultati/residenza-hip.log",
+      "kind": "raw_results",
+      "sha256": "f703815bcc84267a5aa87b0991eb5dd105727dbd6de6ffd8d370c4525b449dc1"
+    },
+    {
+      "path": "risultati/residenza-vulkan.log",
+      "kind": "raw_results",
+      "sha256": "403ba60ddabe3e258008d0cdc7d3a770e5546b9a0bd01439309ca9ff982208be"
+    },
+    {
+      "path": "risultati/ricostruzione.json",
+      "kind": "raw_results",
+      "sha256": "368749107f82b75dfd905bfeefa5f56c3ab43373d045354cba66a9dc3c931d9a"
+    },
+    {
+      "path": "risultati/riproduzione-punteggi.json",
+      "kind": "raw_results",
+      "sha256": "668c551dc162f6402cb77d5f583752cc20340f6a493f4d6067fdceb3c0ef0d81"
+    },
+    {
+      "path": "risultati/rotte-q8-float.json",
+      "kind": "raw_results",
+      "sha256": "b4d7ffad5276acfb85b0e0a56bec4ae3011d0dc39638894bb121a1185f450fa5"
     },
     {
       "path": "risultati/vulkan-ordine-down.json",
@@ -776,8 +916,8 @@
     }
   ],
   "pending": [
-    "Full clean-machine build and model A/B for HIP and Vulkan",
-    "HIP layer-14 causality and matched numerical/quality gate",
+    "Externally provisioned toolchains and lab pack bootstrap on another machine",
+    "Free-generation quality, matched HBM placement and throughput A/B; MTP ON parity",
     "Historical runs beyond included raw samples"
   ]
 }

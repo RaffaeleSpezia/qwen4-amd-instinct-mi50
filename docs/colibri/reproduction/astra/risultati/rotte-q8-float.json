@@ -1,0 +1,103 @@
+{
+  "reference": "HIP, existing forced-token trace",
+  "tested_positions": [
+    14,
+    15
+  ],
+  "comparisons": {
+    "control": {
+      "equal_sets": 755,
+      "sets_total": 768,
+      "prefill_equal": 720,
+      "decode_equal": 35,
+      "decode_order_equal": 12,
+      "decode_first_different_layer": 14,
+      "decode_layer14": {
+        "overlap": 9,
+        "hip": [
+          157,
+          253,
+          216,
+          380,
+          73,
+          23,
+          392,
+          54,
+          161,
+          226
+        ],
+        "vulkan": [
+          157,
+          253,
+          216,
+          380,
+          73,
+          392,
+          23,
+          54,
+          161,
+          167
+        ]
+      },
+      "top1_gpu": [
+        77310,
+        11
+      ],
+      "top1_reference": [
+        77310,
+        11
+      ],
+      "relative_logit_l2": [
+        0.011791362494349394,
+        0.03366063896175589
+      ]
+    },
+    "candidate": {
+      "equal_sets": 768,
+      "sets_total": 768,
+      "prefill_equal": 720,
+      "decode_equal": 48,
+      "decode_order_equal": 48,
+      "decode_first_different_layer": null,
+      "decode_layer14": {
+        "overlap": 10,
+        "hip": [
+          157,
+          253,
+          216,
+          380,
+          73,
+          23,
+          392,
+          54,
+          161,
+          226
+        ],
+        "vulkan": [
+          157,
+          253,
+          216,
+          380,
+          73,
+          23,
+          392,
+          54,
+          161,
+          226
+        ]
+      },
+      "top1_gpu": [
+        77310,
+        11
+      ],
+      "top1_reference": [
+        77310,
+        11
+      ],
+      "relative_logit_l2": [
+        2.1680150215125606e-05,
+        0.001693333794992676
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[qwen38] native text weights: prefix=model, 48 layers, PLE=1, cache=10/layer, FP8=native, BF16=native (resident matrices 6.79 GiB)
+[qtier] dev 0: budget 17.21 GB for experts (~5873 experts) after trunk
+[qtier] qwen38 trunk: 493 of 493 offered matrices resident (int8, a GGUF's blocks as they are; 4.13 GiB; 0.00 GiB of BF16 released) in 2.0s; the rest answers from the CPU
+[audit] 48 layers: 5875 experts in HBM, 18701 GPU-addressable in pinned RAM. Disk and host expert fallback disabled.
+resident weights loaded in 16.7s | RSS after load: 34.34 GB
+[tf-io] pos=0 rows=15 seconds=49.630869 physical_read_bytes=0
+[tf-io] pos=15 rows=1 seconds=0.152265 physical_read_bytes=0
+[qtier] resident 5875/24576 experts | uploads 5875 | miss(CPU) 3626 | q_skips 0
+[qtier]   dev 0: hits 4054 | 809 tensors, 4.56 GB VRAM used (8.18 GB trunk + experts, budget 17.21 GB)
