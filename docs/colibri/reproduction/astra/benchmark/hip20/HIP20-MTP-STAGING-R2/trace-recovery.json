@@ -1,0 +1,22 @@
+{
+  "record_format": "rocprofv3 ROCm 6.3.3 little-endian ring, 3 uint64 header values, capacity in bytes, used rows only",
+  "kernel_records": 4686515,
+  "checked_native_csv_prefix": 3955061,
+  "kernel_names": 40,
+  "copy_records": 73728,
+  "kernel_first": 84918007297007,
+  "kernel_last": 85874238568441,
+  "first_visible_ns": 85816712306209,
+  "last_visible_ns": 85873901632602,
+  "original_sha256": {
+    "25-kernel_dispatch.dat": "d624102c65ee1ad876c26d3cde23068cb7ca6f0b7d31d3ac0e9f7d14fe1f0d91",
+    "25-memory_copy.dat": "7fe74af57d53afc71e908450851f724b4c94575619ee038582c24d40f47dfe2b",
+    "native_partial_kernel_trace.csv": "b155f3c346a6ba679c23693badde0221eac809092d224c444e8bc6e446f28493"
+  },
+  "normalized_sha256": {
+    "1_memory_copy_trace.csv": "6eeb8515979696e1875bb88f1acb138ce8b53a191466418e1c5354445f09cb64",
+    "kernel-names.json": "1782bac93eccc0643278c241fd62aa5d54009f82fa04042a0a54dc11e05a45e3",
+    "1_kernel_trace.csv": "ac618654afeb49b072ce5595a9c929cd76a03f09305ec1dc73c350628325d1ac"
+  },
+  "note": "Complete flushed kernel and copy records are exported with timestamps and correlations. Omitted private per-process and agent handles. The original binary buffers and incomplete native CSV are retained at the lab."
+}

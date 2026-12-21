@@ -1,0 +1,12 @@
+--- a/c/openai_server.py
++++ b/c/openai_server.py
+@@ -7828,7 +7828,8 @@
+         # before its stdin-EOF teardown (atexit -> HEAT_FILE save) can run.
+         spawn_flags = subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == "win32" else 0
+         self.process = subprocess.Popen(
+-            [str(executable), str(resolved_cap)], env=child_env,
++            ["/opt/rocm/bin/rocprofv3", "--kernel-trace", "--memory-copy-trace",
++             "--output-format", "csv", "-d", "/ram/trace", "--", str(executable), str(resolved_cap)], env=child_env,
+             stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0,
+             creationflags=spawn_flags,
+         )

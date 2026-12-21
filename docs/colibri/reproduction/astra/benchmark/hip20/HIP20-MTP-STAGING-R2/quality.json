@@ -1,0 +1,8 @@
+{
+  "case": "domanda-diretta-sala",
+  "legacy_result_case_label": "val-verbale",
+  "source_fidelity_passed": true,
+  "reason": "Identifica come indeterminata la sala precedente e distingue una possibilità dal fatto. La risposta su domanda diretta non annulla il controesempio del verbale.",
+  "time_to_completed_correct_answer_s": 827.5361178449966,
+  "decision": "diagnostic only; keep production profiles"
+}

@@ -1,0 +1,10 @@
+--gpu needs a GPU build: the engine binary has no CUDA or Vulkan backend
+E20261221 08:04:30.853534 137438381258112 output_file.cpp:102] Opened result file: /ram/trace/1f1979daebc2/11_agent_info.csv
+Traceback (most recent call last):
+  File "/turno.py", line 61, in <module>
+    run()
+  File "/turno.py", line 23, in run
+    if srv.poll() is not None:raise RuntimeError('server exited before admission')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: server exited before admission
+E20261221 08:04:31.035819 132194035959168 output_file.cpp:102] Opened result file: /ram/trace/1f1979daebc2/7_agent_info.csv

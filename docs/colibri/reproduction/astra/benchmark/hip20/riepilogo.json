@@ -274,6 +274,64 @@
       "host_pageouts_sampled_request": 0,
       "host_pageins_sampled_visible": 0,
       "host_pageouts_sampled_visible": 0
+    },
+    "HIP20-MTP-STAGING-R2": {
+      "telemetry": {
+        "peak_hbm_bytes": 33004527616,
+        "peak_gtt_bytes": 55765856256,
+        "min_host_available_bytes": 58944876544,
+        "max_gpu_temp_c": 32.0,
+        "pageouts": 0,
+        "oom_kills": 0,
+        "services_all_samples": true,
+        "pageins": 15
+      },
+      "main_slots": 6788,
+      "payload_bytes": 21269708800,
+      "mask_sha256": "2a412c7ff385485bb32807fea5ce1b998fbf68483c8a493e6fa67945dbe72a56",
+      "parameters": {
+        "id": "HIP20-MTP-STAGING-R2",
+        "mode": "turn",
+        "tier": 30,
+        "rows": 512,
+        "diagnosi_mtp": true,
+        "match_vulkan": null,
+        "trace": false,
+        "trace_v2": false
+      },
+      "visible": {
+        "intervals": 271,
+        "visible_s": 57.18932639301056,
+        "visible_native_tok_s": 4.738646476401241,
+        "visible_tokens": 272,
+        "ttft_s": 45.35247768700356,
+        "first_visible_s": 769.9964299169951,
+        "elapsed_s": 827.5361178449966,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 293.11507400416303,
+        "native_p95_ms": 481.235723986174,
+        "engine_decode_all_intervals_s": 4.985733227851491
+      },
+      "answer_sha256": "5eb456ecf1ae0e321eb5d635ff9190ddbfe3a43d94d531545f795aa0ecf9ecc8",
+      "request_sha256": "017c910705baa1a3d32b87466f9491661536be939440b561e42d9312fb9b92aa",
+      "quality": {
+        "case": "domanda-diretta-sala",
+        "legacy_result_case_label": "val-verbale",
+        "source_fidelity_passed": true,
+        "reason": "Identifica come indeterminata la sala precedente e distingue una possibilità dal fatto. La risposta su domanda diretta non annulla il controesempio del verbale.",
+        "time_to_completed_correct_answer_s": 827.5361178449966,
+        "decision": "diagnostic only; keep production profiles"
+      },
+      "acceptance": [
+        "61.6",
+        "1380",
+        "2239"
+      ],
+      "host_pageins_sampled_request": 9,
+      "host_pageouts_sampled_request": 0,
+      "host_pageins_sampled_visible": 0,
+      "host_pageouts_sampled_visible": 0
     }
   },
   "pcie_device_to_root": [
