@@ -1,0 +1,322 @@
+[env] unknown variable COLI_HIP_FLASH_KV_CPUS
+[env] unknown variable Q38_TOKEN_LOG
+[env] unknown variable COLI_CUDA_CHAIN_KV_HOST
+[env] unknown variable COLI_CUDA_CHAIN_MTP_ORIGINAL
+[env] unknown variable Q38_RESIDENT_EXPERTS
+[env] unknown variable COLI_HIP_FLASH_GEOMETRY
+[env] unknown variable Q38_LOCK_PLE_READ
+[env] unknown variable COLI_HIP_FLASH_TIER
+[env] unknown variable COLI_HIP_FLASH_COUNTERS
+[env] unknown variable COLI_LAB_QSA_GFX906
+[env] unknown variable COLI_LAB_Q38_PREFILL_Q8_FLOAT
+[env] unknown variable COLI_LAB_POOL_GTT
+[env] unknown variable COLI_COMPACT
+[env] unknown variable COLI_LAB_HBM_MASK
+[env] unknown variable COLI_HIP_FLASH_STAGE
+[env] unknown variable COLI_HIP_FLASH_DOWN_ORDER
+[env] unknown variable Q38_SAMPLE_TOP_K
+[env] unknown variable COLI_LAB_Q38_FP_ACT
+[env] unknown variable COLI_ENGINE
+[env] unknown variable COLI_LAB_NATIVE_TRUNK
+[env] unknown variable COLI_ENGINE_DECODE_STALL_TIMEOUT
+[env] unknown variable COLI_ENGINE_STALL_TIMEOUT
+[env] CUDA_DENSE is not read by qwen38 (it belongs to colibri) -- it will have no effect
+[gguf] MTP head /lab/modelli/flash-next/mtp-Qwen3.8-Flash-Next-Q8_0.gguf: 34 tensors
+[gguf] /lab/modelli/flash-next/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf: 4 file(s), 1224 tensors, read in place (native ggml types, no conversion)
+[gguf] mmproj /lab/modelli/flash-next/mmproj-BF16.gguf: 334 tensors
+== Qwen3.8-Flash-Next native text engine | cache=10/layer | CPU ==
+[tok] loaded 248320 base pieces + 33 added tokens (max id 248319) from /snap/tokenizer.json
+[qwen38] vision tower (mmproj): 27 blocks, hidden 1152, 16 heads, patch 16, merge 2
+[qwen38] native text weights: prefix=model, 48 layers, PLE=1, cache=10/layer, FP8=native, BF16=native (resident matrices 6.79 GiB)
+[qwen38] MTP head mtp.*: wiring b (a norm per stream, fc_hidden per stream), RoPE base 1e+07, 96.86 MiB resident; routed experts Q8_0 from the snapshot (its own GGUF), cache 10 (Q38_MTP_CAP) x 4.98 MiB = 0.05 GiB full
+[qwen38] MTP norm weights, mean: embedding -0.7642, hidden -0.3284, mixer 3.7881 (q38_rms0 scales by 1+w; a plain norm's weights would sit near 1)
+[qtier] qwen38: 4.81 GiB asked for the CUDA chain (its mirrors at 262144 positions, its scratch and own matrices)
+[qtier] RAM holds 10 of 512 experts a layer: the tier copies each expert it takes as it passes
+[CUDA] device 0: AMD Radeon Graphics, 34.3 GB VRAM, sm_90, PCI 0000:05:00
+[qtier] dev 0: 31.8 GB free, allowance 30.5 GB
+[place] auto: dev 0 holds 9158.9 MB of trunk (lmhead yes, 0 dnproj layers), 21.56 GB left for experts
+[qtier] dev 0: budget 21.56 GB for experts (~7357 experts) after trunk
+[qtier] dev 0: the GGUF experts' arena, 21.56 GB in slots of their layers' sizes (3 sizes, 2.94 to 3.82 MB; the largest layer's for every expert would hold 21% fewer)
+[qtier] CUDA VRAM expert tier active: 1 device(s), 3.82 MB/expert, copied as they pass
+[CUDA] mode: routed experts (qwen36 VRAM tier)
+[qtier] qwen38: the GGUF's experts on the CUDA tier as the file has them (RAM LRU 10/layer; experts go to VRAM as they get hot)
+[qtier] qwen38 trunk: 493 of 493 offered matrices resident (int8, a GGUF's blocks as they are; 4.13 GiB; 0.00 GiB of BF16 released) in 0.9s; the rest answers from the CPU
+[audit] native dense router layer=0 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=1 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=2 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=3 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=3 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=4 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=5 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=6 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=7 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=7 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=8 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=9 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=10 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=11 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=11 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=12 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=13 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=14 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=15 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=15 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=16 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=17 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=18 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=19 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=19 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=20 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=21 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=22 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=23 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=23 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=24 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=25 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=26 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=27 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=27 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=28 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=29 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=30 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=31 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=31 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=32 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=33 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=34 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=35 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=35 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=36 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=37 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=38 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=39 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=39 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=40 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=41 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=42 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=43 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=43 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=44 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=45 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=46 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense router layer=47 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=47 gpu_format=fp32 input=bf16 elements=1638400
+[audit] native dense router layer=48 gpu_format=fp32 input=fp32 elements=1310720
+[audit] native dense qsaidx layer=48 gpu_format=fp32 input=bf16 elements=1638400
+[chain] qwen38: the MTP head's layer on device 0 too (its routed experts the host's step; Q38_MTP_CHAIN=0: the head on the CPU)
+[chain] qwen38: the MTP head's 512 routed experts on the card in Q8_0/Q8_0 (2.49 GiB, from Q8_0 in 4.5 s; COLI_CUDA_CHAIN_MTP_CARD=0: in RAM)
+[chain] qwen38: a decode step's routed experts in the frame (the tier's residents by address, format 100 (a GGUF's blocks, by layer), group 0; COLI_CUDA_CHAIN_MOE=0: the host's step)
+[chain] qwen38: 48 layers on CUDA device 0 (13 QSA), the final mixer and lm_head too; 3.30 GiB of the tier's trunk, 489.2 MiB uploaded by the chain, 9.9 MiB of parameters
+[qwen38] MTP drafts per verify 3, the verify's depth by their probabilities 1 (the head on the card; Q38_MTP_DRAFTS, Q38_MTP_PSTEP set them)
+[qwen38] routed experts: GGUF Q4_K/Q4_K/Q5_1 (layer 0), 2.93 MiB per expert; cache 10/layer
+[USAGE] expert history: 1194240 selections (/ram/esperti.usage)
+[qtier] qwen38: warm start, 7359 of the GGUF's experts in VRAM, the history's most used first (.coli_usage) -- 27.8 s
+[host-pool] immutable GTT published 204 blocks 54300262400 bytes for 17313 off-card experts
+[chain] qwen38: host pool, 17313 of the 17217 experts the card leaves in 50.57 GiB of page-locked RAM the device reads over the bus, the history's most used first (1.1 s to allocate, 76.9 s to read; COLI_CUDA_CHAIN_POOL=0 off, COLI_CUDA_CHAIN_POOL_GB sets it)
+[chain] qwen38: a step's pooled experts copied to the device first (40 places, 152.3 MiB)
+[chain] qwen38: a prompt chunk's layer's pooled experts copied to the device while the layers before it run (33 to 43 places a layer, 128.0 MiB; the most a layer has: 411; each at its layer's size)
+[chain] qwen38: the card's 7359 slots are the chain's to fill (7311 held): up to 128 experts a forward promoted from the pool by this conversation's routes, none while the last 64 frames found 97 % or more of their routes on the card (COLI_CUDA_CHAIN_PROMOTE=0 keeps the warm start's set)
+[qwen38] RAM-only PLE: 28800138432 bytes locked by the engine before the first prompt
+[audit] 48 layers: 7311 experts in HBM, 17265 GPU-addressable in pinned RAM. Disk and host expert fallback disabled.
+resident weights loaded in 18.0s | RSS after load: 34.51 GB
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=32768 bytes=134217728
+[flash-kv-numa] node=0 pages=8193 bytes=33554944
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=32768 bytes=134217728
+[flash-kv-numa] node=0 pages=8193 bytes=33554944
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=32768 bytes=134217728
+[flash-kv-numa] node=0 pages=8193 bytes=33554944
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=32768 bytes=134217728
+[flash-kv-numa] node=0 pages=8193 bytes=33554944
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=32768 bytes=134217728
+[flash-kv-numa] node=0 pages=8193 bytes=33554944
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=32768 bytes=134217728
+[flash-kv-numa] node=0 pages=8193 bytes=33554944
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=32768 bytes=134217728
+[flash-kv-numa] node=0 pages=8193 bytes=33554944
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=32768 bytes=134217728
+[flash-kv-numa] node=0 pages=8193 bytes=33554944
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=32768 bytes=134217728
+[flash-kv-numa] node=0 pages=8193 bytes=33554944
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=32768 bytes=134217728
+[flash-kv-numa] node=0 pages=8193 bytes=33554944
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=32768 bytes=134217728
+[flash-kv-numa] node=0 pages=8193 bytes=33554944
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=1 pages=32768 bytes=134217728
+[flash-kv-numa] node=0 pages=8193 bytes=33554944
+[flash-kv-numa] node=0 pages=65536 bytes=268435456
+[flash-kv-numa] node=1 pages=65536 bytes=268435456
+[flash-kv-numa] node=0 pages=32768 bytes=134217728
+[flash-kv-numa] node=0 pages=8193 bytes=33554944
+[chain] mapped host KV/index: 13 layers, 262144 positions, KV FP16, 9160366592 bytes, host-pinned device mapping
+[chain] qwen38: a 512-row chunk's buffers reserved and the backend's kernels loaded before the first request (40017 ms)
+[gateway] input modalities: text, image
+OpenAI-compatible API listening on http://<local-endpoint>/v1
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - refused: per-address cap 8
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - refused: per-address cap 8
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - refused: per-address cap 8
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - refused: per-address cap 8
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[api] <local-endpoint> - "GET /health HTTP/1.1" 200 -
+[serve] max_tokens 262144 clamped to 262052 (context 262144 - prompt 92); raise Q38_MAXT for longer answers
+[PREFIX] store: up to 4096 MiB of the prompts read, kept by content for any later request (blocks of 256 tokens; COLI_PREFIX_STORE=0 off)
+[api] <local-endpoint> - "POST /v1/chat/completions HTTP/1.1" 200 -
+[flash-prefill] rows=92 reused=0 seconds=17.002847616 routes=960 host=230 copied=174 bytes=349798400
+[qwen38] token sampler: top_k=20, then top_p, then temperature
+[flash-visible] routes=48000 host=16616 copied=13137 bytes=26222694400
+[flash-turn] routes=72480 host=27278 copied=21634 bytes=43144806400
+[qwen38 MTP] turn 1: 3.35 tokens/forward (40 forwards per 134 tokens) | acceptance 86.2% (94/109 drafts) | wiring b | fixed depth, by position: 1 92.5% (37/40) 2 83.3% (30/36) 3 81.8% (27/33) | ended mid-verify
+[qwen38 spec gate] turn 1: T(1) 0.0 ms, rows 2:1.50 3:2.00 4:2.50, rho 0.50, acceptance by position 0.50 0.50 0.50 0.50 0.50
+[qwen38 lookup] turn 1: 3.35 tokens/forward (40 forwards per 134 tokens) | acceptance 0.0% (0/0 drafts in 0 verifies) | gate on, 11 declined, 2 probes
+[chain] qwen38: 42 forwards, 222 frames (89034 ops, 33402 matmuls), 37587.5 ms waiting for the device, 0.0 ms of routed experts on the host, 3917.9 MiB on the device; per decode step 557.48 ms waiting, 0.00 ms of experts (41 steps)
+[flash-exchange] completed=923 inflight=18 up_bytes=3051827200 down_bytes=3051827200
+[chain] qwen38: 2016 layer steps with the routed experts in the frame, 0 of them hybrid (0 slots on the host in 0.0 ms, 0.0 ms waiting for the device's routes), 42650 slots from the host pool
+[chain] qwen38: 298 MTP head rows with their routed experts on the card (Q8_0/Q8_0)
+[chain] qwen38: 48 prompt layer steps staged the host pool's experts (5.91 GB copied over the bus)
+[chain] qwen38: 298 MTP head rows and 114 drafts' logits on the card
+[chain] qwen38: 0 experts promoted to the card (0 residents back to the pool), 0 on their way; 0 frames braked, 63.1 % of the routes on the card
+turn_closed it-mele
+[serve] max_tokens 262144 clamped to 262044 (context 262144 - prompt 100); raise Q38_MAXT for longer answers
+[api] <local-endpoint> - "POST /v1/chat/completions HTTP/1.1" 200 -
+[flash-prefill] rows=100 reused=0 seconds=14.193343360 routes=73440 host=27434 copied=21756 bytes=43386163200
+[flash-visible] routes=262080 host=85579 copied=68972 bytes=137753395200
+[flash-turn] routes=428160 host=121021 copied=101328 bytes=203807436800
+[qwen38 MTP] turn 2: 2.06 tokens/forward (315 forwards per 650 tokens) | acceptance 81.3% (318/391 drafts) | wiring b | fixed depth, by position: 1 80.3% (220/274) 2 84.8% (56/66) 3 82.4% (42/51) | ended mid-verify
+[qwen38 spec gate] turn 2: T(1) 150.6 ms, rows 2:1.20 3:2.75 4:2.53 5:3.56 6:3.08, rho 0.19, acceptance by position 0.48 0.50 0.50 0.50 0.50
+[qwen38 lookup] turn 2: 2.06 tokens/forward (315 forwards per 650 tokens) | acceptance 38.6% (17/44 drafts in 37 verifies) | gate on, 47 declined, 8 probes
+[chain] qwen38: 359 forwards, 1310 frames (725700 ops, 276475 matmuls), 122019.3 ms waiting for the device, 0.0 ms of routed experts on the host, 4142.3 MiB on the device; per decode step 262.15 ms waiting, 0.00 ms of experts (357 steps)
+[flash-exchange] completed=6316 inflight=8 up_bytes=19940044800 down_bytes=19940044800
+[chain] qwen38: 17232 layer steps with the routed experts in the frame, 0 of them hybrid (0 slots on the host in 0.0 ms, 0.0 ms waiting for the device's routes), 151541 slots from the host pool
+[chain] qwen38: 1185 MTP head rows with their routed experts on the card (Q8_0/Q8_0)
+[chain] qwen38: 96 prompt layer steps staged the host pool's experts (11.81 GB copied over the bus)
+[chain] qwen38: 1185 MTP head rows and 526 drafts' logits on the card
+[chain] qwen38: 0 experts promoted to the card (0 residents back to the pool), 0 on their way; 0 frames braked, 71.1 % of the routes on the card
+turn_closed it-magazzino
+[serve] max_tokens 262144 clamped to 262043 (context 262144 - prompt 101); raise Q38_MAXT for longer answers
+[api] <local-endpoint> - "POST /v1/chat/completions HTTP/1.1" 200 -
+[flash-prefill] rows=101 reused=0 seconds=10.856056719 routes=429120 host=121231 copied=101479 bytes=204107878400
+[flash-visible] routes=616800 host=154555 copied=131050 bytes=265200230400
+[flash-turn] routes=761760 host=176482 copied=151699 bytes=308378726400
+[qwen38 MTP] turn 3: 2.02 tokens/forward (302 forwards per 609 tokens) | acceptance 78.7% (307/390 drafts) | wiring b | fixed depth, by position: 1 77.8% (231/297) 2 84.6% (44/52) 3 78.0% (32/41) | ended mid-verify
+[qwen38 spec gate] turn 3: T(1) 94.4 ms, rows 2:2.37 3:2.99 4:3.26, rho 1.18, acceptance by position 0.33 0.50 0.50 0.50 0.50
+[qwen38 lookup] turn 3: 2.02 tokens/forward (302 forwards per 609 tokens) | acceptance 0.0% (0/1 drafts in 1 verifies) | gate on, 106 declined, 10 probes
+[chain] qwen38: 663 forwards, 2337 frames (1335419 ops, 509382 matmuls), 180575.1 ms waiting for the device, 0.0 ms of routed experts on the host, 4142.3 MiB on the device; per decode step 215.06 ms waiting, 0.00 ms of experts (660 steps)
+[flash-exchange] completed=10196 inflight=17 up_bytes=32174182400 down_bytes=32174182400
+[chain] qwen38: 31824 layer steps with the routed experts in the frame, 0 of them hybrid (0 slots on the host in 0.0 ms, 0.0 ms waiting for the device's routes), 224484 slots from the host pool
+[chain] qwen38: 2012 MTP head rows with their routed experts on the card (Q8_0/Q8_0)
+[chain] qwen38: 144 prompt layer steps staged the host pool's experts (17.72 GB copied over the bus)
+[chain] qwen38: 2012 MTP head rows and 941 drafts' logits on the card
+[chain] qwen38: 0 experts promoted to the card (0 residents back to the pool), 0 on their way; 0 frames braked, 75.2 % of the routes on the card
+turn_closed val-acqua
+[serve] max_tokens 262144 clamped to 262043 (context 262144 - prompt 101); raise Q38_MAXT for longer answers
+[api] <local-endpoint> - "POST /v1/chat/completions HTTP/1.1" 200 -
+[flash-prefill] rows=101 reused=0 seconds=11.926845161 routes=762720 host=176782 copied=151918 bytes=308813619200
+[flash-visible] routes=907200 host=228103 copied=191474 bytes=388012032000
+[flash-turn] routes=1061280 host=261484 copied=221382 bytes=448557875200
+[qwen38 MTP] turn 4: 2.04 tokens/forward (273 forwards per 557 tokens) | acceptance 85.0% (256/301 drafts) | wiring b | fixed depth, by position: 1 82.8% (183/221) 2 89.4% (42/47) 3 93.9% (31/33)
+[qwen38 spec gate] turn 4: T(1) 129.4 ms, rows 2:1.52 3:2.66 4:3.89, rho 0.56, acceptance by position 0.54 0.50 0.50 0.50 0.50
+[qwen38 lookup] turn 4: 2.04 tokens/forward (273 forwards per 557 tokens) | acceptance 58.3% (28/48 drafts in 48 verifies) | gate on, 47 declined, 9 probes
+[chain] qwen38: 938 forwards, 3262 frames (1886181 ops, 719809 matmuls), 242181.6 ms waiting for the device, 0.0 ms of routed experts on the host, 4142.3 MiB on the device; per decode step 206.05 ms waiting, 0.00 ms of experts (934 steps)
+[flash-exchange] completed=14716 inflight=14 up_bytes=46355968000 down_bytes=46355968000
+[chain] qwen38: 45024 layer steps with the routed experts in the frame, 0 of them hybrid (0 slots on the host in 0.0 ms, 0.0 ms waiting for the device's routes), 332144 slots from the host pool
+[chain] qwen38: 2769 MTP head rows with their routed experts on the card (Q8_0/Q8_0)
+[chain] qwen38: 192 prompt layer steps staged the host pool's experts (23.63 GB copied over the bus)
+[chain] qwen38: 2769 MTP head rows and 1263 drafts' logits on the card
+[chain] qwen38: 0 experts promoted to the card (0 residents back to the pool), 0 on their way; 0 frames braked, 73.5 % of the routes on the card
+turn_closed val-python
+[serve] max_tokens 262144 clamped to 262002 (context 262144 - prompt 142); raise Q38_MAXT for longer answers
+[api] <local-endpoint> - "POST /v1/chat/completions HTTP/1.1" 200 -
+[flash-prefill] rows=142 reused=0 seconds=16.268941261 routes=1062240 host=261694 copied=221536 bytes=448870809600
+[flash-visible] routes=1145760 host=287323 copied=242559 bytes=490870272000
+[flash-turn] routes=1195200 host=296872 copied=250611 bytes=507130368000
+[qwen38 MTP] turn 5: 2.62 tokens/forward (94 forwards per 246 tokens) | acceptance 83.5% (152/182 drafts) | wiring b | fixed depth, by position: 1 78.3% (72/92) 2 86.5% (45/52) 3 92.1% (35/38) | ended mid-verify
+[qwen38 spec gate] turn 5: T(1) 106.9 ms, rows 2:1.60 3:2.61 4:3.61, rho 0.59, acceptance by position 0.50 0.50 0.50 0.50 0.50
+[qwen38 lookup] turn 5: 2.62 tokens/forward (94 forwards per 246 tokens) | acceptance 0.0% (0/1 drafts in 1 verifies) | gate on, 26 declined, 6 probes
+[chain] qwen38: 1034 forwards, 3659 frames (2084208 ops, 794830 matmuls), 279507.3 ms waiting for the device, 0.0 ms of routed experts on the host, 4142.3 MiB on the device; per decode step 208.07 ms waiting, 0.00 ms of experts (1029 steps)
+[flash-exchange] completed=16541 inflight=16 up_bytes=52159283200 down_bytes=52159283200
+[chain] qwen38: 49632 layer steps with the routed experts in the frame, 0 of them hybrid (0 slots on the host in 0.0 ms, 0.0 ms waiting for the device's routes), 400006 slots from the host pool
+[chain] qwen38: 3263 MTP head rows with their routed experts on the card (Q8_0/Q8_0)
+[chain] qwen38: 240 prompt layer steps staged the host pool's experts (29.53 GB copied over the bus)
+[chain] qwen38: 3263 MTP head rows and 1462 drafts' logits on the card
+[chain] qwen38: 0 experts promoted to the card (0 residents back to the pool), 0 on their way; 0 frames braked, 72.5 % of the routes on the card
+turn_closed val-richiamo
+[serve] max_tokens 262144 clamped to 262042 (context 262144 - prompt 102); raise Q38_MAXT for longer answers
+[api] <local-endpoint> - "POST /v1/chat/completions HTTP/1.1" 200 -
+[flash-prefill] rows=102 reused=0 seconds=8.932940763 routes=1196160 host=297016 copied=250726 bytes=507364044800
+[flash-visible] routes=1269120 host=314563 copied=264830 bytes=535644057600

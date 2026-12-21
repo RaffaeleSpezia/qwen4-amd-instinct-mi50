@@ -1,0 +1,51 @@
+
+
+Per prima cosa si aggiunge tutta l’acqua delle due cisterne:
+
+\[
+126 + 84 = 210 \text{ litri}
+\]
+
+Questa quantità totale viene divisa in parti uguali in 7 bidoni, quindi:
+
+\[
+210 : 7 = 30 \text{ litri}
+\]
+
+Ogni bidone riceve quindi **30 litri**.
+
+Si può spiegare anche dividendo separatamente l’acqua delle due cisterne:
+
+- dalla prima cisterna:
+
+\[
+126 : 7 = 18
+\]
+
+- dalla seconda cisterna:
+
+\[
+84 : 7 = 12
+\]
+
+Sommando le due quantità ricevute da ogni bidone:
+
+\[
+18 + 12 = 30
+\]
+
+Quindi ogni bidone riceve la stessa quantità perché tutta l’acqua viene distribuita equamente su 7 bidoni uguali.
+
+**Controllo del totale:**
+
+\[
+7 \times 30 = 210 \text{ litri}
+\]
+
+Il totale corrisponde a quello iniziale:
+
+\[
+126 + 84 = 210 \text{ litri}
+\]
+
+Tutto torna.

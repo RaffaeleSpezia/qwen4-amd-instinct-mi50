@@ -2005,6 +2005,246 @@
       "sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156"
     },
     {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/ESITO.md",
+      "kind": "documentation",
+      "sha256": "f9818ac50626e20bbfd3a9ac2c7fa06a02d5d22d0d4ca2865d8d104a3a292837"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-magazzino/answer.txt",
+      "kind": "raw_results",
+      "sha256": "dee522d587f6a5bda84ed790ba0e0a3e784f42173d29074e07699abd184a6385"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-magazzino/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "da8bfc16bd4ff9edc5ae1e963213016259d5dc3704b2b8f091fc843e5dd98a6b"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-magazzino/request.json",
+      "kind": "raw_results",
+      "sha256": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-magazzino/result.json",
+      "kind": "raw_results",
+      "sha256": "9796933f87a01ca2f4567fc37777997a741220a47d6be53e16e5bd92c42836ec"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-magazzino/stream.sse",
+      "kind": "raw_results",
+      "sha256": "61c0d0161b526f8001c1dd03abc58d120c832f3c2aa0fa2aec06bbcbf29c1ec8"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-magazzino/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "55aeaf874533252d4991989d13b1e725cbf997e81cdd5ab69645c7294be4de68"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-magazzino/velocita.json",
+      "kind": "raw_results",
+      "sha256": "e7408003758ef5b7f8feb21a341d777d06a4f336d29592d03c8f2ab148bf15fc"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-mele/answer.txt",
+      "kind": "raw_results",
+      "sha256": "52649272c8e70d4f41fff20c1d8274a5df0cf3665e1ea9bd8c5966ec0b429fae"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-mele/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "9b6dc3217c024e4387df416ea4d50e550c738bf5c6b9e53142561d69eec33570"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-mele/request.json",
+      "kind": "raw_results",
+      "sha256": "c66c68d06367e655e655528d45031d95117792677fa4d267ef7094120c320119"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-mele/result.json",
+      "kind": "raw_results",
+      "sha256": "5639e53d2ce80d0645b8f5c1f1102fe6491552a633cf883a8a3d331446e922e4"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-mele/stream.sse",
+      "kind": "raw_results",
+      "sha256": "680c653013bb6dcb77ea9e7b07dee0834323e8e21c9b72d8f34cc323bce4517f"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-mele/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "932b299bfdb2d8c64fe047875b1c12b3465d4e4b8075eeb9f6f0b3629357d874"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/it-mele/velocita.json",
+      "kind": "raw_results",
+      "sha256": "abdb17066ce6f60be970061d754d14d14d7b7c3dfbccb9c3efb19c027946c247"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/kv-pages.json",
+      "kind": "raw_results",
+      "sha256": "6eba7bbd7cbb61dbf83cc53bd6193ed7fe91968aa28283176ef793a89d042ec7"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/motore.log",
+      "kind": "raw_results",
+      "sha256": "d4448b7aac11659b72d9dcac96a01e948cd20b2cfaac69e66b21b522e3c44cb2"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/numa-observations.jsonl",
+      "kind": "raw_results",
+      "sha256": "e0e1df254ff62c3b4859553388e024ddac8aabd04a71c84d366f6f25b5dacde3"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/provenienza.json",
+      "kind": "raw_results",
+      "sha256": "fb9a4f36b1463f6772b65376ddd83c457eb0be11cbf9e2ea804471c3f87355e2"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/recipe.json",
+      "kind": "raw_results",
+      "sha256": "57bfde48ef83b5f13319b0a29af626d4c01af22d0c10c6f2f622c7d4bcfd4a63"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/residenza.bin",
+      "kind": "raw_results",
+      "sha256": "ef47359f7fc6af5d85c6f5ea6a6a39c6e249d44ac1605d8204e054db8edd4ba2"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "ea9d407a5e3ef579202490ae79ce92be0113a0ede2f826f64c5571ec79d0950b"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/run.json",
+      "kind": "raw_results",
+      "sha256": "d055726ba3da4c58e94af0e2151bd826d7306061192840df8d5124772c693763"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "ff38f833ac6129c825186084afd0743ac42b63bae5637b49c9f95f3488f46ee0"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-acqua/answer.txt",
+      "kind": "raw_results",
+      "sha256": "d9d3d97b1ad8c9445b435223dde564eacc5eae405b2de6c36bf19d011418d7d5"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-acqua/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "fa7d40ca5916f24ae1e470f051eea08a0593f086fc0ed4d31e8c9e5f901008b7"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-acqua/request.json",
+      "kind": "raw_results",
+      "sha256": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-acqua/result.json",
+      "kind": "raw_results",
+      "sha256": "102c5407f931c43739f913a06e182091eaff28631f55153cbdfc580213c2da3b"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-acqua/stream.sse",
+      "kind": "raw_results",
+      "sha256": "fc8289de37c47ad08ea66a1c97d6b51eaccadff5adbb5e65ef75d62c96f00d89"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-acqua/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "7261b21fe4da4bcc9e4379ca72b60f04243296cf07bc1f98e101f902f41beaea"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-acqua/velocita.json",
+      "kind": "raw_results",
+      "sha256": "b8e104ab34a302a4ac131e980b2c2f954e5f65958a866c2fc3e67f4ed7371976"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-python/answer.txt",
+      "kind": "raw_results",
+      "sha256": "dcca82251c07c0282cfc1d8393de05ea4e471fe12c6b49c85292ca6824dbbaf8"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-python/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "aa90de360ed0f19efe31c96fc012f4936d6e229b52c8c0212d9888c0124694ab"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-python/request.json",
+      "kind": "raw_results",
+      "sha256": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-python/result.json",
+      "kind": "raw_results",
+      "sha256": "d4b39de2257602a45d43c4eed6d890a1a3790b97083a799391842e906ce8d6fd"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-python/stream.sse",
+      "kind": "raw_results",
+      "sha256": "6995a783dca03e6e7792844b0b4a855cfbe85d839932b13a00a63bde5ecf49e6"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-python/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "2da018ccf8acf149ec6d814a784c2c6a88fc5e236bb8cdcf2b8e6a80a20f163d"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-python/velocita.json",
+      "kind": "raw_results",
+      "sha256": "5b761e7284d90edda8aad3c734c44526f051fe1b526e58aaedf32e71d1981c61"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-richiamo/answer.txt",
+      "kind": "raw_results",
+      "sha256": "71e24da86835ba755fe228daef9a06fa2b6e4fed0319b443a8dd5d17933c222d"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-richiamo/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "2e463e21739196057562842e1f22296a4679e87dadc3df688e702624d3372906"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-richiamo/request.json",
+      "kind": "raw_results",
+      "sha256": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-richiamo/result.json",
+      "kind": "raw_results",
+      "sha256": "e983604e6ff16e3ceb8b7a8e78290a9906560c47dc44b7cba91c80de21d7b7b7"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-richiamo/stream.sse",
+      "kind": "raw_results",
+      "sha256": "883d116b2461dc162bf6eae57609855d12c485c195d921c20de5aa1f949d3786"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-richiamo/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "71c29241bb24b89d7b658480775f19850be80049b6ca97446024d856de1d8fc9"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-richiamo/velocita.json",
+      "kind": "raw_results",
+      "sha256": "186517407c6c8e8ae5a52b3a850c14807b3d647f01a89b784330b16e45fb9034"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-verbale/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-verbale/request.json",
+      "kind": "raw_results",
+      "sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-02/val-verbale/stream.sse",
+      "kind": "raw_results",
+      "sha256": "4d4bdba0929dd04177d1c8735cabf35846112669cfde149a0faad56b2650ab52"
+    },
+    {
       "path": "benchmark/port-vulkan-hip/PORT-TF-01/layer.bin.gz",
       "kind": "raw_results",
       "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
@@ -2172,7 +2412,7 @@
     {
       "path": "benchmark/port-vulkan-hip/RIPRODUCI.md",
       "kind": "documentation",
-      "sha256": "b3dbf8efe1d72e3b23e703cc5e192f2806f400c5e4f30671f2094701be198ea4"
+      "sha256": "7bdb5e0adaa07af3e3cbbbec3ea4c9b71f819f3207148ef8535ea0525a8806c6"
     },
     {
       "path": "benchmark/port-vulkan-hip/build-backend.sh",
@@ -2360,6 +2600,26 @@
       "sha256": "9afc91208ca582a7371504a7e6ecdae95441d990f124ab5f2d221bcb25708713"
     },
     {
+      "path": "benchmark/port-vulkan-hip/monitor-laboratorio/kv-verificata.py",
+      "kind": "quality_checks",
+      "sha256": "30cb0b3a328b1c4a5bbf636a98962b0478478d9ad60e4dace6633d69a7c1990c"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/monitor-laboratorio/osserva-numa.py",
+      "kind": "quality_checks",
+      "sha256": "2ffdf26d32d093eaa7f006bff726bcfedc9ade78efee050e41a1b3094501aa95"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/monitor-laboratorio/prima-kv-numa.py",
+      "kind": "quality_checks",
+      "sha256": "90e39cff3f07d892dfd3f8999833f5d0a2e7b37126f619862949e649e5a8edd4"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/monitor-laboratorio/scambio.py",
+      "kind": "quality_checks",
+      "sha256": "b5f02713eacaa9a8eef36daec45e5f05616ec39700dddefd7687d4c3d6070142"
+    },
+    {
       "path": "benchmark/port-vulkan-hip/oracolo-attivazioni.c",
       "kind": "raw_results",
       "sha256": "7deb6ebee53fb8626df3f37d5bf9391574e7b64ff8260823387325e3de81ef88"
@@ -2403,6 +2663,11 @@
       "path": "benchmark/port-vulkan-hip/staging-cost.sh",
       "kind": "hip_build",
       "sha256": "0e735622a0bcc53fc68ed509f83c65d99c1921cecf56ba6b9642c8e1769ca98b"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/turno-profilato.py",
+      "kind": "quality_checks",
+      "sha256": "16a79e10bc43d5ff415ec18824af2ece6c4f4a3e314cb46a8a9c79771fd84ccc"
     },
     {
       "path": "benchmark/port-vulkan-hip/verifica-fixture.py",

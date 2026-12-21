@@ -1,0 +1,19 @@
+{
+  "verified": true,
+  "registered_mappings": 52,
+  "layers": 13,
+  "bytes": 9160366592,
+  "bytes_by_node": {
+    "0": 8757713408,
+    "1": 402653184
+  },
+  "pages_by_node": {
+    "0": 2138125,
+    "1": 98304
+  },
+  "page_size": 4096,
+  "minimum_immediately_free_KiB_by_node": {
+    "node0": 3071732,
+    "node1": 839804
+  }
+}
