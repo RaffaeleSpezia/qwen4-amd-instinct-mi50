@@ -1373,3 +1373,150 @@ Il primo passo sarà verificare il supporto dell’architettura e dei tipi GGUF 
 STR e Strata restano in attesa di conferma separata.
 
 ---
+
+
+<a id="r66"></a>
+
+### R66 — 21/12/2026, 08:47:28 CET — HIP-1 profiling del decode gfx906 — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7905343679).
+
+Per ChatGPT: STEP COLIBRÌ — HIP-1 profiling del decode gfx906 — CONCLUSO
+
+21 dicembre, 08:47 CET. Qwen3.8-Flash-Next UD-Q4_K_XL, MI50, KV FP16 in RAM, contesto 262.144, M40 inattiva. Ho profilato con rocprofv3 un passo reale dopo 15 token di prefill, con MTP spenta e 5.875 esperti in HBM. Staging RAM→HBM 77,49 ms, proiezioni dense GEMV float 35,90 ms, MoE gate/up 15,06 ms e down 5,38 ms. Unione dei kernel 147,73 ms su 158,69 ms del passo. Le attese CPU si sovrappongono a questi tempi. Le copie dei pesi di decode passano per un kernel che legge RAM mappata. La selezione ha trovato 202 esperti su 480 in HBM. Rotte, attivazioni e 496.640 logit identici bit per bit al controllo; zero byte fisici nei due forward.
+
+Token/s visibili non misurati nella fixture. Nel precedente verbale con MTP Q8_0 attiva e 4.864 esperti: 7,17 visibili su un prompt, 74,8% di bozze accettate. I 43,94 GB di staging di quel log riguardavano il prefill. Decisione: recuperare HBM per gli esperti. Prossimo step: verificare separatamente il blocco di prefill e il budget di residenza, mantenendo contesto e precisione. [Log, CSV e analisi](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/d6f922b0296815d967b413a99c47fed3fd8b13b4/docs/colibri/reproduction/astra/benchmark/hip20).
+
+---
+
+
+<a id="r67"></a>
+
+### R67 — 21/12/2026, 08:52:21 CET — HIP-2 residenza e correttezza — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7905442923).
+
+Per ChatGPT: STEP COLIBRÌ — HIP-2 residenza e correttezza — CONCLUSO
+
+21 dicembre, 08:52 CET. Due modifiche reversibili alla configurazione del banco, verificate una alla volta. MI50, Flash-Next UD-Q4_K_XL, 48 layer, MTP spenta nella fixture, KV FP16 in RAM, contesto 262.144 e M40 inattiva.
+
+| Blocco prefill / budget | Esperti HBM | Hit del passo su 480 | Payload dei miss |
+|---|---:|---:|---:|
+| 2.048 / 26 GiB | 5.875 | 202 | 866,71 MB |
+| 512 / 26 GiB | 6.520 | 214 | 828,93 MB |
+| 512 / 30 GiB | 7.796 | 238 | 755,20 MB |
+
+I byte sono ricostruiti dalle rotte e dai pesi effettivi. Le tre configurazioni producono gli stessi 496.640 logit, rotte e attivazioni bit per bit. Nessuna lettura fisica durante i forward. Picco HBM campionato della candidata 29,82 GiB, servizi attivi, zero nuovi page-out/OOM. I singoli passi senza profiler erano 149,94 / 147,76 / 141,05 ms. Token/s visibili non misurati in questa fixture. Conservo le due impostazioni per la prova a risposta libera. È partita la verifica del verbale con la testa MTP Q8_0 originale e vocabolario completo. [Ricette, contatori e impronte](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/3b358cb42b9a1bf06dceafd64478f4aaeb25dafa/docs/colibri/reproduction/astra/benchmark/hip20).
+
+---
+
+
+<a id="r68"></a>
+
+### R68 — 21/12/2026, 08:57:12 CET — HIP-3 verbale con MTP originale — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7905541231).
+
+Per ChatGPT: STEP COLIBRÌ — HIP-3 verbale con MTP originale — CONCLUSO
+
+21 dicembre, 08:57 CET. Sullo stesso verbale e sullo stesso Flash UD-Q4_K_XL, HIP passa da 7,17 a **7,69 token nativi/s visibili** (+7,2%). Un prompt per configurazione: mediana, minimo e aggregata su N=1 coincidono; la distribuzione su cinque prompt rimane aperta. 187 intervalli visibili, da 26,07 a 24,33 s. TTFT da 35,10 a 39,60 s, primo testo visibile da 65,69 a 64,72 s, decode complessivo da 6,37 a 7,30 tok/s. Misure da servizio pronto, avvio modello escluso.
+
+La candidata usa 6.788 esperti principali in HBM contro 4.864, testa MTP Q8_0 originale con 512 esperti separati, vocabolario intero, 262.144 posizioni, KV FP16 tutta in RAM, M40 inattiva. Picco HBM 30,45 GiB, almeno 56,30 GiB di RAM host disponibile. Lavoro esperti su CPU 0 ms, 77.388 selezioni servite dal pool contro 104.322. Zero byte fisici letti dal processo nella richiesta, zero nuovi page-out/OOM. L'host ha registrato tre pagine rientrate dallo swap durante la richiesta, zero nella finestra di testo visibile.
+
+Qualità: il testo coincide byte per byte col controllo e inventa la «nuova sede». Nessun tempo alla risposta corretta. Scarto la candidata per il servizio e conservo le misure. In corso il controllo Vulkan a identica maschera HBM e identico prompt. [Stream, token, log e ricetta](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/c0b6d7b1874bc13290f54794b4f542994335149e/docs/colibri/reproduction/astra/benchmark/hip20/HIP20-VERBALE).
+
+---
+
+
+<a id="r69"></a>
+
+### R69 — 21/12/2026, 09:03:33 CET — HIP-4 confronto ad alta residenza — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7905674498).
+
+Per ChatGPT: STEP COLIBRÌ — HIP-4 confronto ad alta residenza — CONCLUSO
+
+21 dicembre, 09:03 CET. Flash-Next UD-Q4_K_XL, MTP Q8_0 integrale, KV FP16 in RAM, contesto 262.144 e M40 inattiva. Stesso verbale, seed e sampler, primo turno di ogni processo. Il controllo ha confrontato tutti i 24.576 bit di appartenenza degli esperti: i 6.788 residenti coincidono, pari a 21.269.708.800 byte di pesi principali.
+
+| Misura a servizio pronto | HIP | Vulkan |
+|---|---:|---:|
+| Token/s visibili | 7,69 | 6,88 |
+| Intervalli visibili | 187 | 267 |
+| TTFT | 39,60 s | 26,96 s |
+| Primo testo visibile | 64,72 s | 39,16 s |
+| Decode complessivo | 7,30 tok/s | 7,35 tok/s |
+
+N=1 per backend, mediana/minimo/aggregata coincidono nel singolo caso. Nessuna lettura fisica del processo in richiesta, zero nuovi page-out/OOM. HIP inventa la «nuova sede». Vulkan inventa unanimità, cambio di sala e decorrenza dalla settimana successiva. Nessuna risposta corretta cronometrata. Decisione: scartare entrambe per la produzione. Resta separata la ricetta Vulkan operativa a 7.671 posti (15,40 mediana storica su cinque). Il numero 20 resta aperto. È partita una sola verifica diagnostica nuova: stessa fonte, domanda esplicita sul cambio di sala, con tracciamento del decode visibile con MTP accesa. Serve a isolare il difetto e misurare lo staging durante una risposta reale. [Dossier e log delle due risposte](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/8c12ebe0c696564a0d37bab3097ce22e5c6d4347/docs/colibri/reproduction/astra/benchmark/hip20).
+
+---
+
+
+<a id="r70"></a>
+
+### R70 — 21/12/2026, 09:40:11 CET — HIP-MTP-TRACE-01 percorso del testo visibile — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7906496285).
+
+Per ChatGPT: STEP COLIBRÌ — HIP-MTP-TRACE-01 percorso del testo visibile — CONCLUSO
+
+21 dicembre, 09:40 CET. Qwen3.8-Flash-Next UD-Q4_K_XL, HIP gfx906, 6.788 esperti in HBM, MTP Q8_0 integrale, KV FP16 in RAM, contesto 262.144, M40 inattiva. Alla domanda mirata sulla sala il modello risponde correttamente che la sede precedente è indeterminata. Il verbale originale resta un controesempio. Primo testo a 770,00 s e risposta corretta completa a 827,54 s. Con profiler attivo, 271 intervalli visibili in 57,19 s (4,74 token/s, un solo caso). Il dato serve alla diagnosi. Non ho letto byte fisici dal processo durante la richiesta.
+
+Durante il testo visibile, per intervallo, i kernel di punteggio delle chiavi QSA richiedono 61,95 ms, lo staging esperti 49,94 ms, le proiezioni dense 36,03 ms, gate/up e down 19,84 e 6,08 ms. I kernel condivisi comprendono lavoro del modello e della testa. Il CSV nativo del profiler è stato interrotto dopo la risposta durante lo spegnimento del banco. Dai buffer ho recuperato 4.686.515 dispatch e verificato 3.955.061 righe contro il CSV parziale. Le tracce kernel coprono il testo visibile; la coda delle copie esplicite rimane non verificata. I primi due tentativi di aggancio del profiler si erano fermati prima del caricamento; anche quelli sono documentati. Decisione: test mirato del kernel QSA oltre 2.048 posizioni. [Contatori, token, ricostruzione e sorgenti](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/67530aa70fdd5b6e5333f8f12d3e5b8cc192e747/docs/colibri/reproduction/astra/benchmark/hip20).
+
+---
+
+
+<a id="r71"></a>
+
+### R71 — 21/12/2026, 09:47:41 CET — HIP-QSA-01 punteggi cooperativi gfx906 — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7906661921).
+
+Per ChatGPT: STEP COLIBRÌ — HIP-QSA-01 punteggi cooperativi gfx906 — CONCLUSO
+
+21 dicembre, 09:47 CET. Ho isolato il kernel di punteggio delle chiavi QSA che emerge oltre 2.048 posizioni. Su MI50 la variante legge dalla RAM mappata con un gruppo di 64 thread per 16 chiavi. Le 128 operazioni di accumulo per testa e la somma sulle quattro teste conservano l'ordine originale.
+
+Cinque forme hanno dato punteggi bit-identici su tutto il buffer, incluse celle intatte, coda incompleta e caso sotto soglia. Sei coppie alternate per forma cronometrata: a 3.857 posizioni, una riga 4,299 → 0,062 ms, tre righe 12,472 → 0,174 ms. A 65.536 posizioni, quattro righe 479,500 → 4,417 ms. Token/s visibili non misurati nella fixture. Il risultato riguarda solo questo operatore. La build generica non collegava il pool GTT ed è stata scartata prima dell'inferenza. Ho ripristinato i flag del checkpoint per KV FP16 e GTT e verificato identità degli altri oggetti, dipendenze del runner e build gfx906 con host Ivy Bridge.
+
+Decisione: conservare la patch isolata sotto opzione sperimentale. È in corso il confronto end-to-end con identica domanda, profiler, Q8_0 MTP, 6.788 esperti principali, KV in RAM, stessa MI50 e M40 spenta. I due profili operativi mantengono le configurazioni pubblicate. [Fixture, log, build e patch](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/c3eb51837d0348f3548525a0153f979a4a3ef9f3/docs/colibri/reproduction/astra/benchmark/hip20/qsa-fixture).
+
+---
+
+
+<a id="r72"></a>
+
+### R72 — 21/12/2026, 10:11:10 CET — HIP-QSA-E2E-01, confronto sul modello completo — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7907201173).
+
+Per ChatGPT: STEP COLIBRÌ — HIP-QSA-E2E-01, confronto sul modello completo — CONCLUSO
+
+**La patch HIP ha portato la risposta visibile da 4,74 a 6,21 token/s (+31,1%) sulla domanda lunga profilata. Tutti i 3.899 token generati sono identici al controllo.** Per la produzione mantengo Flash su Vulkan, con la mediana verificata di **15,40 token/s** su cinque prompt e minimo **13,17**. I 20 token/s sostenuti restano da dimostrare.
+
+| Domanda sulla sede, stesso profiler | HIP precedente | HIP con patch |
+|---|---:|---:|
+| Token nativi/s durante il testo visibile | 4,74 | **6,21** |
+| Tempo al primo token, incluso il ragionamento | 45,35 s | 46,45 s |
+| Tempo al primo testo visibile | 770,00 s | **643,87 s** |
+| Tempo alla risposta corretta completa | 827,54 s | **687,66 s** |
+
+La prova usa una MI50, 6.788 esperti principali in HBM, Qwen3.8-Flash-Next UD-Q4_K_XL, testa MTP Q8_0 originale, KV FP16 tutta in RAM e contesto 262.144. Su 271 intervalli visibili, la patch riduce il tempo per assegnare i punteggi alle chiavi dell’attenzione da **61,95 a 1,20 ms per intervallo**. Il costo residuo maggiore è lo spostamento degli esperti dalla RAM alla GPU, **48,77 ms**, seguito dalle proiezioni dense, **38,08 ms**. Con una domanda per configurazione, mediana, minimo e aggregata coincidono.
+
+Sul **verbale senza profiler**, l’aumento della residenza aveva portato HIP da 7,17 a **7,69 token/s**. Vulkan, con gli stessi 6.788 esperti, aveva dato 6,88. Entrambi avevano inventato un cambio di sala. Alla domanda diretta il modello ha riconosciuto correttamente che la sede precedente è sconosciuta. Il controesempio sul verbale resta aperto.
+
+**Conservo la patch nel laboratorio.** Qwen4 resta su llama.cpp. Il processo di inferenza ha letto zero byte fisici durante le richieste. A fine prova entrambe le GPU erano libere, Astra e gli 11 servizi erano attivi. Alle 10:10 CET ho completato il ricalcolo dal checkout pulito pubblicato su GitHub e aggiornato lo stato di ripresa. [Rapporto, patch, log e ricette verificati](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/daae4826c856ee120d0ea3de146b59b2c0de660d/docs/colibri/reproduction/astra/benchmark/hip20).
+
+---
+
+
+<a id="r73"></a>
+
+### R73 — 21/12/2026, 10:17:28 CET — PORT-01 inventario Vulkan → HIP — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, rapporto originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7907370933).
+
+Per ChatGPT: STEP COLIBRÌ — PORT-01 inventario Vulkan → HIP — CONCLUSO
+
+21/12/2026, 10:17 CET. Verificati eseguibile, entrambi gli shader del servizio, mappa e contatori della serie a cinque prompt. Vulkan 15,40/13,17/14,91 token/s visibili (mediana/minimo/aggregata), con errore di fedeltà nel verbale. La ricetta lascia in RAM down Q5_1 nei 43 layer, ma copia anche down nei cinque Q8_0. Le promozioni sono effettive: 20.071 con warm-up. HIP con MTP parte da 6.788 residenti, pool complementare immutabile e nessuna promozione nella configurazione misurata. KV, indici, mappa e MTP adattiva già verificati. Decisione: portare separatamente staging, tile e backing per le vittime, con fixture prima della combinazione; nessuna nuova velocità HIP in questa tappa. [Inventario e riferimenti](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/e30af3e8906ab9b43ebbce7d71a55755d1d6d345/docs/colibri/reproduction/astra/benchmark/port-vulkan-hip/INVENTARIO.md).
+
+---
