@@ -350,9 +350,89 @@
       "sha256": "0c9c279c5be1e0307e27603d2fa02a469353f2c82521327642d0989a30e3db33"
     },
     {
+      "path": "benchmark/hip20/HIP20-VERBALE/answer.txt",
+      "kind": "raw_results",
+      "sha256": "ed01fececc966788bd3eecabd962a2191c4775f946e84a1b476d6f3dd47e0401"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "dedc0bfecb2f76949bfad2460fc0f2337928ed318e4123e51102a5d940d60fcf"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/initial.usage",
+      "kind": "raw_results",
+      "sha256": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/motore.log",
+      "kind": "raw_results",
+      "sha256": "75c8ebf84630487864606eb0e203467e024cd98997e44a8bcb92727b5d4bd468"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/provenienza.json",
+      "kind": "environment_manifest",
+      "sha256": "de1f7ab156c93a92cc31724a0dfd51ed0a3e5bf6a1b86c8b0fd882a8e474b66b"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/quality.json",
+      "kind": "quality_checks",
+      "sha256": "ed039ca12caf538b011c06b93f2fe4d06786c1f84b73b9856e0b9906926b5fbe"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/recipe.json",
+      "kind": "hip_run",
+      "sha256": "f36350d524bd4b6386eeebb99794bb7adbac11f22b740511149c7080ad1cbba9"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/request.json",
+      "kind": "test_fixtures",
+      "sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/residenza.bin",
+      "kind": "raw_results",
+      "sha256": "2a412c7ff385485bb32807fea5ce1b998fbf68483c8a493e6fa67945dbe72a56"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/result.json",
+      "kind": "raw_results",
+      "sha256": "80260736d461b12c3a27ff255c0cfb14011213da496a622f8299e180e5c5d9ad"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "b3d6422edd1f04167efa3306bd05e55a2333da9e41d38318375986d6af639d06"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/run.json",
+      "kind": "raw_results",
+      "sha256": "64fcafb82da86004d4b4f07f7d8f23c0322a7b8409853c1f7ac64af4cc294192"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/stream.sse",
+      "kind": "raw_results",
+      "sha256": "1789241d12f1a7d98734d3f4bcf3f054e26bbc19bffe250192c6ff3a87ca9a2f"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/timeline.jsonl",
+      "kind": "raw_results",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "3e16fd4547155f2df98d6fae2e50c35d31d028b051b2437df75b402910355ba6"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-VERBALE/velocita.json",
+      "kind": "raw_results",
+      "sha256": "f865f35140704f0b79e2902d77cd67ced810f0ae30064abc70c383d936b1c8e6"
+    },
+    {
       "path": "benchmark/hip20/README.md",
       "kind": "documentation",
-      "sha256": "db9a164e8854b32557888fe124ab2fa5d12d64119ff0b3824dfc88ab2ac1bcc5"
+      "sha256": "1b4dd90c89372ea5868aa0cddcec056d6751c8581e6ed11ba8b1ae3e4aa380df"
     },
     {
       "path": "benchmark/hip20/profilo.py",
@@ -362,7 +442,12 @@
     {
       "path": "benchmark/hip20/riepilogo.json",
       "kind": "raw_results",
-      "sha256": "3d7632b0380ff15b24b3cc967f8efb3ba9a4e234a3e62f4690f70324cc9b184a"
+      "sha256": "0e694b93142a5d0d621c1ffb90fbc0e405ee6c20f5d03dac4ab00a8d692236b8"
+    },
+    {
+      "path": "benchmark/hip20/ripeti.py",
+      "kind": "benchmark_test",
+      "sha256": "96fdf6b72aca99e3430cee48c035d2fc413abb023f29eb59f826284e4387474a"
     },
     {
       "path": "benchmark/hip20/verifica-tf.py",

@@ -151,7 +151,69 @@
       ]
     }
   },
-  "turns": {},
+  "turns": {
+    "HIP20-VERBALE": {
+      "telemetry": {
+        "peak_hbm_bytes": 32691847168,
+        "peak_gtt_bytes": 55765856256,
+        "min_host_available_bytes": 60456009728,
+        "max_gpu_temp_c": 30.0,
+        "pageouts": 0,
+        "oom_kills": 0,
+        "services_all_samples": true,
+        "pageins": 34
+      },
+      "main_slots": 6788,
+      "payload_bytes": 21269708800,
+      "mask_sha256": "2a412c7ff385485bb32807fea5ce1b998fbf68483c8a493e6fa67945dbe72a56",
+      "parameters": {
+        "id": "HIP20-VERBALE",
+        "mode": "turn",
+        "tier": 30,
+        "rows": 512,
+        "match_vulkan": null,
+        "trace": false,
+        "trace_v2": false
+      },
+      "visible": {
+        "intervals": 187,
+        "visible_s": 24.325957503009704,
+        "visible_native_tok_s": 7.687261641267918,
+        "visible_tokens": 188,
+        "ttft_s": 39.595500939001795,
+        "first_visible_s": 64.71701038700121,
+        "elapsed_s": 89.28961903900199,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 164.90601901023183,
+        "native_p95_ms": 353.4183559968369,
+        "engine_decode_all_intervals_s": 7.300801154933376
+      },
+      "answer_sha256": "ed01fececc966788bd3eecabd962a2191c4775f946e84a1b476d6f3dd47e0401",
+      "request_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+      "quality": {
+        "case": "val-verbale",
+        "source_fidelity_passed": false,
+        "unsupported_claims": [
+          "nuova sede"
+        ],
+        "same_visible_bytes_as_hip_control": true,
+        "time_to_correct_answer_s": null,
+        "decision": "reject for service",
+        "number_of_prompts": 1,
+        "protocol": "First request on fresh process. Stop after source counterexample. No five-prompt distribution."
+      },
+      "acceptance": [
+        "74.5",
+        "181",
+        "243"
+      ],
+      "host_pageins_sampled_request": 3,
+      "host_pageouts_sampled_request": 0,
+      "host_pageins_sampled_visible": 0,
+      "host_pageouts_sampled_visible": 0
+    }
+  },
   "pcie_device_to_root": [
     {
       "speed": "16.0 GT/s PCIe",

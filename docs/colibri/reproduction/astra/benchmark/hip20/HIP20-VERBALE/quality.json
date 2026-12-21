@@ -1,0 +1,12 @@
+{
+  "case": "val-verbale",
+  "source_fidelity_passed": false,
+  "unsupported_claims": [
+    "nuova sede"
+  ],
+  "same_visible_bytes_as_hip_control": true,
+  "time_to_correct_answer_s": null,
+  "decision": "reject for service",
+  "number_of_prompts": 1,
+  "protocol": "First request on fresh process. Stop after source counterexample. No five-prompt distribution."
+}
