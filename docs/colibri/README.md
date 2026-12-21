@@ -1,12 +1,18 @@
 # Laboratorio Colibrì — MI50 / Supermicro
 
+[Metodo per agenti](../agent-optimization/LEGGIMI.md) · [Agent method](../agent-optimization/README.md) · [Caso Colibrì](CASO.md) · [Case study](CASE.md) · [Hardware IT/EN](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/fa213913b7fb3e98e8833b584a768edd0a2d8724/docs/colibri/HARDWARE-IT-EN.md)
+
+**21 dicembre 2026 · Q51-WAVE32** · Mediana visibile su cinque prompt **15,09 → 16,05 tok/s** con controllo fresco. Minimo 14,97. Fedeltà 4/5. Profilo manuale collaudato. Le sezioni datate sotto conservano i risultati e le decisioni di ciascuna tappa.
+
+**21 December 2026 · Q51-WAVE32** · Five-prompt visible median **15.09 → 16.05 tok/s** against a fresh control. Minimum 14.97. Fidelity 4/5. Manual profile tested. Dated entries below preserve earlier decisions.
+
 [Manuale operativo di Qwen4 e Flash sulla MI50](MANUALE-OPERATIVO.md)
 
 **Registro sperimentale, stato al 21 dicembre 2026, ore 08:37 CET (rev. 0.9)**  
 Progetto Raffaele Spezia · sperimentazione di Astra (Codex sul server) · sintesi e revisione ChatGPT.  
 Upstream [JustVugg/colibri](https://github.com/JustVugg/colibri). Documento di lavoro **non ancora sottoposto al manutentore**.
 
-## Stato corrente — 21 dicembre 2026, 08:37 CET
+## Stato storico — 21 dicembre 2026, 08:37 CET
 
 **Due profili operativi indipendenti, una MI50 alla volta.** L'avvio e l'arresto manuali sono verificati; non occorre sviluppare ora un adattatore comune o uno switch automatico. I risultati si riferiscono al testo visibile, non all'attesa di caricamento né al decode complessivo.
 
