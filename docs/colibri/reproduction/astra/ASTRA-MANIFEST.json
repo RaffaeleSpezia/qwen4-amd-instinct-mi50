@@ -4512,7 +4512,7 @@
     {
       "path": "benchmark/vulkan-down-q51-wave32/README.md",
       "kind": "documentation",
-      "sha256": "18d78f3e311adb3ae7fb13ddd461f4bb22318b0247312346f34ec2ed7429461b"
+      "sha256": "13fbb4611e4639b70e0de2dc10335ebd7ee45b02003094a92814dd8475e07e4a"
     },
     {
       "path": "benchmark/vulkan-down-q51-wave32/build.sh",
@@ -4573,6 +4573,41 @@
       "path": "benchmark/vulkan-down-q51-wave32/wave32.patch",
       "kind": "reproduction",
       "sha256": "66914001c2c8031d6ae8effd74c96f9ba4edc3f8f7e2a7b1c50e82b7088c4ea5"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/casi.csv",
+      "kind": "raw_results",
+      "sha256": "e956163638e18d2bda17d0baca547d676aec1cebe20450ad37bf28c75a59f8ea"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/replay-suite.py",
+      "kind": "reproduction",
+      "sha256": "eed72f831f30ab66660bcdd4550cc3b0b09cf4afa517f5d254fcfc66a0d9b40a"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/serie.py",
+      "kind": "reproduction",
+      "sha256": "57f61c147d26c9c03664b8896d26a4bdac73f4e23851411c86a55738002da4f3"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/suite-base.tar.gz",
+      "kind": "raw_results",
+      "sha256": "b2171bba6ae88136dcf8893cec970ee30401fe35874ef9b9f6d0befef0ae7c65"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/suite-wave.tar.gz",
+      "kind": "raw_results",
+      "sha256": "5f790219b58e8176041e0104354057835cbb910458cbe753d8712c134a5e509f"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/suite.json",
+      "kind": "raw_results",
+      "sha256": "55c0d8f8544313f91355efd7965a24aa1c70510585fa6dfed8ca357ee0b9ca4a"
+    },
+    {
+      "path": "benchmark/vulkan-down-q51-wave32/verifica.py",
+      "kind": "reproduction",
+      "sha256": "dcb650fba558d009d450c45a519b9dd61ad8d8455d8cebec55d2841c241c3ba2"
     }
   ],
   "pending": [
