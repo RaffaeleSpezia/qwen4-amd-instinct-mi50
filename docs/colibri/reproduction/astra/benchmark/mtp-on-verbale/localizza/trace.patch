@@ -1,0 +1,64 @@
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -1032,6 +1032,7 @@
+     if (ok) ch->dn_where = Q38CC_BOTH;
+     return ok;
+ }
++#define q38cc_recover(...) (fprintf(stderr,"[diag] recovery %s line %d lost=%d\n", __func__,__LINE__,cc_lost()), q38cc_recover(__VA_ARGS__))
+ static void q38cc_sync_host(Model *m) {
+     if (!q38cc_sync_one(m, q38cc_of(m))) q38cc_recover(m, m->kv_len);
+ }
+@@ -5389,6 +5390,28 @@
+  * whole lm_head gives it) and the card picks (cc_pick: the best, the lowest place on a tie, and its
+  * probability): *pick and *pick_p, and 2 is returned; else 1 with logit. 0: not here (the CPU runs
+  * it); a frame that fails gives the device up, the state on the CPU (q38cc_recover), and the CPU runs it. */
++static int log_failed_mtp_step(int ok, const char *name, int line){
++    if (!ok) fprintf(stderr, "[diag] MTP %s line %d returned %d lost=%d\n",name,line,ok,cc_lost());
++    return ok;
++}
++#define cc_write(...) log_failed_mtp_step(cc_write(__VA_ARGS__), "cc_write", __LINE__)
++#define q38cc_frame_begin(...) log_failed_mtp_step(q38cc_frame_begin(__VA_ARGS__), "q38cc_frame_begin", __LINE__)
++#define q38cc_hyper_in(...) log_failed_mtp_step(q38cc_hyper_in(__VA_ARGS__), "q38cc_hyper_in", __LINE__)
++#define q38cc_push_kv(...) log_failed_mtp_step(q38cc_push_kv(__VA_ARGS__), "q38cc_push_kv", __LINE__)
++#define cc_norm(...) log_failed_mtp_step(cc_norm(__VA_ARGS__), "cc_norm", __LINE__)
++#define cc_matmul(...) log_failed_mtp_step(cc_matmul(__VA_ARGS__), "cc_matmul", __LINE__)
++#define cc_ew(...) log_failed_mtp_step(cc_ew(__VA_ARGS__), "cc_ew", __LINE__)
++#define q38cc_gr_read(...) log_failed_mtp_step(q38cc_gr_read(__VA_ARGS__), "q38cc_gr_read", __LINE__)
++#define q38cc_attention(...) log_failed_mtp_step(q38cc_attention(__VA_ARGS__), "q38cc_attention", __LINE__)
++#define q38cc_gr_apply(...) log_failed_mtp_step(q38cc_gr_apply(__VA_ARGS__), "q38cc_gr_apply", __LINE__)
++#define cc_route(...) log_failed_mtp_step(cc_route(__VA_ARGS__), "cc_route", __LINE__)
++#define q38cc_shared(...) log_failed_mtp_step(q38cc_shared(__VA_ARGS__), "q38cc_shared", __LINE__)
++#define cc_moe(...) log_failed_mtp_step(cc_moe(__VA_ARGS__), "cc_moe", __LINE__)
++#define q38cc_moe_apply(...) log_failed_mtp_step(q38cc_moe_apply(__VA_ARGS__), "q38cc_moe_apply", __LINE__)
++#define cc_copy(...) log_failed_mtp_step(cc_copy(__VA_ARGS__), "cc_copy", __LINE__)
++#define cc_submit(...) log_failed_mtp_step(cc_submit(__VA_ARGS__), "cc_submit", __LINE__)
++#define cc_pick(...) log_failed_mtp_step(cc_pick(__VA_ARGS__), "cc_pick", __LINE__)
++#define cc_matmul_rows(...) log_failed_mtp_step(cc_matmul_rows(__VA_ARGS__), "cc_matmul_rows", __LINE__)
+ static int q38cc_mtp_rows(Model *m, const float *streams, const int *next, int S, int pos_base, float *logit,
+                           float *hidden, int settle, int *pick, float *pick_p) {
+     Q38CChain *ch = q38cc_of(m);
+@@ -5525,6 +5548,24 @@
+     q38cc_recover(m, m->kv_len);
+     return 0;
+ }
++#undef cc_write
++#undef q38cc_frame_begin
++#undef q38cc_hyper_in
++#undef q38cc_push_kv
++#undef cc_norm
++#undef cc_matmul
++#undef cc_ew
++#undef q38cc_gr_read
++#undef q38cc_attention
++#undef q38cc_gr_apply
++#undef cc_route
++#undef q38cc_shared
++#undef cc_moe
++#undef q38cc_moe_apply
++#undef cc_copy
++#undef cc_submit
++#undef cc_pick
++#undef cc_matmul_rows
+ static void q38cc_report(Model *m) {
+     Q38CChain *ch = m ? q38cc_of(m) : NULL;
+     if (!ch || !ch->ok || !ch->forwards) return;

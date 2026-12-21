@@ -445,6 +445,61 @@
       "sha256": "5aa719ca15682fd391ed3265e881e82503cd779f71015a037cd9ab7d0d2f54c4"
     },
     {
+      "path": "benchmark/mtp-on-verbale/localizza/README.md",
+      "kind": "documentation",
+      "sha256": "c47bf50929bdfd823c4719438edfa9e554f2a409a4e0d9e2a2271a4cd972c472"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/localizza/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "870158c1ef7d076185aeb0ac45ed54f705b3f4b75513f60d4e42a1aa1643a3f5"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/localizza/build.sh",
+      "kind": "hip_build",
+      "sha256": "b11d8b594717464d517b066409028e6045f8a14b706c2a7f53b38339dcbe86a6"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/localizza/esecuzione.json",
+      "kind": "raw_results",
+      "sha256": "a95702b621c09ff8e55e0c388f2afdf66a24c405b762a2cfcadda8634d530b5d"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/localizza/motore.log",
+      "kind": "raw_results",
+      "sha256": "e9fefd6da3f924dcb222424cdf9c01f81b76cdf2e642bac02b317388ea7c9503"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/localizza/provenienza.json",
+      "kind": "raw_results",
+      "sha256": "093ad53f1f4d8b2fc896ef48d90fea18f3317513e8b25f91a57098594e51ec8b"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/localizza/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "0b5fc39088f30399a9726df48a3d44c2c0cb5bcab87606fa044011aad0273e25"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/localizza/run.json",
+      "kind": "hip_run",
+      "sha256": "0abd9754a40689512e3f3fed92822a9239b867dd5d3a7b2a562632fb0a97fb0f"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/localizza/stream.sse",
+      "kind": "raw_results",
+      "sha256": "30f563fd30d25fd1224ef65f68f401d2dcf7cd748f53c744a3305002c23b6e55"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/localizza/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "4fbb051a32e532abba2a11df776b1f79bc49f5848ec26357d233f0053221366e"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/localizza/trace.patch",
+      "kind": "source_or_patch_series",
+      "sha256": "b777cbac1702f317c26b5a23b2e8c94764622b7634b07ca482914fa39bfa5ae7"
+    },
+    {
       "path": "benchmark/mtp-on-verbale/velocita.py",
       "kind": "benchmark_test",
       "sha256": "7806c7a03eaf5f5df0e6eeed186aa9e11c8f694f7ed4636e6886d4dc11b62b55"

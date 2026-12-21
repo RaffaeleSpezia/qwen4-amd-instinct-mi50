@@ -1,0 +1,9 @@
+{
+  "original_engine_log_sha256": "3b17122fe97d5d47c1097c335d659ee35e6a3310674871ffce73c81c2cb3e2b0",
+  "runner_sha256": "748663405fa257432cc6321e25fdc95178fc5fbd6c8d61c642c4d8273176b363",
+  "common_inputs": {
+    "request.json": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+    "residenza.bin": "09e6ffcd633f19ea7fb8f05f0cccd175a4e1af502b3935334922391273751a2a",
+    "esperti.usage": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444"
+  }
+}
