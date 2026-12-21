@@ -1,5 +1,7 @@
 # Laboratorio Colibrì — MI50 / Supermicro
 
+**Proposta sperimentale · 21 dicembre 2026** · [Buffer circolare degli esperti con predittore attivo](BUFFER-CIRCOLARE-ESPERTI.md) — Due classifiche per frequenza futura, riciclo degli slot e prova A/B a parità di VRAM.
+
 [Metodo per agenti](../agent-optimization/LEGGIMI.md) · [Agent method](../agent-optimization/README.md) · [Caso Colibrì](CASO.md) · [Case study](CASE.md) · [Hardware IT/EN](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/fa213913b7fb3e98e8833b584a768edd0a2d8724/docs/colibri/HARDWARE-IT-EN.md)
 
 **21 dicembre 2026 · Q51-WAVE32** · Mediana visibile su cinque prompt **15,09 → 16,05 tok/s** con controllo fresco. Minimo 14,97. Fedeltà 4/5. Profilo manuale collaudato. Le sezioni datate sotto conservano i risultati e le decisioni di ciascuna tappa.
