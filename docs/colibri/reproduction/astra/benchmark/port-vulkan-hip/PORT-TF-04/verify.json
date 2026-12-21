@@ -1,0 +1,66 @@
+{
+  "control": {
+    "slots": 5875,
+    "payload_bytes": 18405068800,
+    "mask_sha256": "06cb297d5664088a129ee1dcf167e3bea51a64eb21c8333c49873918a215a3fe",
+    "hits": [
+      3852,
+      202
+    ],
+    "routes": [
+      7200,
+      480
+    ]
+  },
+  "candidate": {
+    "slots": 7533,
+    "payload_bytes": 23587123200,
+    "mask_sha256": "742f0d47d1b7f5fa7534cb11c5b5695f2120afa684f8b9c389ced08aa37fece4",
+    "hits": [
+      4310,
+      233
+    ],
+    "routes": [
+      7200,
+      480
+    ]
+  },
+  "arrays": {
+    "logit.f32": {
+      "control_sha256": "9d3d00494391ab157820478119eced06465a8f4a9ceecf04b3c8f6869ae4f66a",
+      "test_sha256": "9d3d00494391ab157820478119eced06465a8f4a9ceecf04b3c8f6869ae4f66a",
+      "identical": true
+    },
+    "rotte.bin": {
+      "control_sha256": "c20af3a528f81cc0734c321c31bac4a91e283aa10abaf9fbe7415425a453970f",
+      "test_sha256": "c20af3a528f81cc0734c321c31bac4a91e283aa10abaf9fbe7415425a453970f",
+      "identical": true
+    },
+    "ultima.bin": {
+      "control_sha256": "455cf7803ec570e5ec5ec5154cc2ddfd2154958b335fd1b5ed7dc4340b8aff75",
+      "test_sha256": "455cf7803ec570e5ec5ec5154cc2ddfd2154958b335fd1b5ed7dc4340b8aff75",
+      "identical": true
+    },
+    "layer.bin": {
+      "control_sha256": "5e9fdb1a18eb5fb6a42ddea31f752e877f4cbecee7a760a26ee7d81663460ac3",
+      "test_sha256": "5e9fdb1a18eb5fb6a42ddea31f752e877f4cbecee7a760a26ee7d81663460ac3",
+      "identical": true
+    }
+  },
+  "reads": [
+    [
+      "0",
+      "15",
+      "32.286353",
+      "0"
+    ],
+    [
+      "15",
+      "1",
+      "0.144089",
+      "0"
+    ]
+  ],
+  "finite": true,
+  "passes": true
+}

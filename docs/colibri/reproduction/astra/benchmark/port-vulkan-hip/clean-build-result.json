@@ -1,0 +1,25 @@
+{
+  "independent_source_restoration": true,
+  "fresh_compilation": true,
+  "pre_port_cu_xb_object_from_prior_clean_build": "5529b4ebef35fb4402116bd2af1e752370881dc907358750d718c1867265be13",
+  "first_rebuild_cu_xb_with_new_headers": "652dff9ff539f585a4f68de06506080c9c9a65c05bde12414eaec5374eb01f1a",
+  "expected_objects": {
+    "qwen36_tier.o": "5be3e3049e930bf32c8168c199f03fae4a103c04f4289391805d0376a27db6ef",
+    "cu_tier.o": "d03ecc889899c29635dc7a4773054c4a7abb5063c37d2ac12399bfaaf23fa422",
+    "cu_xb.o": "5529b4ebef35fb4402116bd2af1e752370881dc907358750d718c1867265be13",
+    "hip_lab_gtt.o": "20908ecbc03223b7b174aa36fc920ad74db73f4113140452c2880a744e93d441",
+    "backend_cuda.o": "ee5ad247b842659034c292786c3b50f22f3c90d301758de99d1b6f31c8f92f1e",
+    "cuda_chain.o": "adb2f448c5e27ef180cf1fa5894cfa8dc99ee59d818fbd11cc2aa950bd9a7475"
+  },
+  "actual_objects": {
+    "qwen36_tier.o": "5be3e3049e930bf32c8168c199f03fae4a103c04f4289391805d0376a27db6ef",
+    "cu_tier.o": "d03ecc889899c29635dc7a4773054c4a7abb5063c37d2ac12399bfaaf23fa422",
+    "cu_xb.o": "5529b4ebef35fb4402116bd2af1e752370881dc907358750d718c1867265be13",
+    "hip_lab_gtt.o": "20908ecbc03223b7b174aa36fc920ad74db73f4113140452c2880a744e93d441",
+    "backend_cuda.o": "ee5ad247b842659034c292786c3b50f22f3c90d301758de99d1b6f31c8f92f1e",
+    "cuda_chain.o": "adb2f448c5e27ef180cf1fa5894cfa8dc99ee59d818fbd11cc2aa950bd9a7475"
+  },
+  "expected_exchange_binary": "4ebff8603774130d0f49c6b71350c623031728c0f8932e86761b262247058ff2",
+  "actual_exchange_binary": "4ebff8603774130d0f49c6b71350c623031728c0f8932e86761b262247058ff2",
+  "identical": true
+}

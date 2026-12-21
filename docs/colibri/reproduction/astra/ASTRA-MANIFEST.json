@@ -2120,6 +2120,51 @@
       "sha256": "a4ff05f250ddf703df6c6f98ca6ce54c69c02ab2d2673ee9e1cff8a00254667b"
     },
     {
+      "path": "benchmark/port-vulkan-hip/PORT-TF-04/ESITO.md",
+      "kind": "documentation",
+      "sha256": "ca10c91d452dfaaed092fd8ebef04a831d7865c8134b746000d3035fd1865805"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-TF-04/kv-pages.json",
+      "kind": "raw_results",
+      "sha256": "682bde95cd3c0a456553295b20bf9ab2da2762e6aedc0c7ec6925b73284d2ed9"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-TF-04/motore.log",
+      "kind": "raw_results",
+      "sha256": "599b36f5427416e5faece596259a510aed18e85d6e74bc5e1acac9ba7b3299ed"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-TF-04/provenienza.json",
+      "kind": "raw_results",
+      "sha256": "cacbe09f0897d81c6e8ad953c1c4bd40c7e03ae59c4a84e74d29f36138f8c681"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-TF-04/recipe.json",
+      "kind": "raw_results",
+      "sha256": "dcdca84e3ed0c7667c289744374605a6d5eacc5b38372e1ffac0ecf827bd2ba3"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-TF-04/residenza.bin",
+      "kind": "raw_results",
+      "sha256": "742f0d47d1b7f5fa7534cb11c5b5695f2120afa684f8b9c389ced08aa37fece4"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-TF-04/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "0bb6f92514f6e6a2a406635b0cf2812720c4a2014ff04d5811d0262a9c0ab1d6"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-TF-04/run.json",
+      "kind": "raw_results",
+      "sha256": "152c7fbc01ed1b41ba10654a2f02a52fc863a94114123f11a39f4970497f111a"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-TF-04/verify.json",
+      "kind": "raw_results",
+      "sha256": "f9185bfe67f505ec94ae69d251d6451ba18fcc9cc59b99f1940c9cbf499b5f0c"
+    },
+    {
       "path": "benchmark/port-vulkan-hip/PORTING.md",
       "kind": "documentation",
       "sha256": "81616f0d83b0351c42f5000f3ba0e98b40bbdb64beff80a71112bb608cbf02cd"
@@ -2148,6 +2193,11 @@
       "path": "benchmark/port-vulkan-hip/casi.json",
       "kind": "raw_results",
       "sha256": "bb8b85e79d1c4b0c2aad785caaec44d281c73da55d3161dd4c464e7a8d674586"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/clean-build-result.json",
+      "kind": "raw_results",
+      "sha256": "b80ec922d5a327daafa3f74c52882e7d8df500486303635239dd26b7dc8e773c"
     },
     {
       "path": "benchmark/port-vulkan-hip/exchange-fixture.cpp",
@@ -2318,6 +2368,16 @@
       "path": "benchmark/port-vulkan-hip/oracolo-moe.c",
       "kind": "raw_results",
       "sha256": "ee608f6d58545bc7314b9f753d24339d9a03cedd1d2a916069c80db9a7944f62"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/placed-id.json",
+      "kind": "raw_results",
+      "sha256": "74ffa1bbe29821cba56b3d2a77949b9a6cfde5ff34cb4af9a428216ee08760dc"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/prepara-input.py",
+      "kind": "quality_checks",
+      "sha256": "54bc524e68d94b2237adbf68473e15cc5cf90aa802154d6f2bcf7d51372831a7"
     },
     {
       "path": "benchmark/port-vulkan-hip/relink.sh",

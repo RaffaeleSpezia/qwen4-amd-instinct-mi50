@@ -1,0 +1,16 @@
+{
+  "patch": "09-kv-placement-only-at-allocation.patch",
+  "parent_binary_sha256": "f5822dcc488dc0d97b90f39f83929bfc9669735550da25a41a2fcc765f530e0c",
+  "patched_files_sha256": {
+    "qwen38_cuda_chain.h": "2b1e3bdbdea45894048e2ccf8a694a17725aaf744d9553ff50608b098b3ed090",
+    "hip_lab_pool.h": "e643ed81a8ab04b38b9f36d5c148cac475a92293c0aa9d56883b97593427aaa0",
+    "cuda_chain.h": "3fdcd56d7ef741c37da10ebf94cf02cb9b494eead2cbdf27cdd3c302850949f6",
+    "cuda_chain.cu": "21a0b5301dc330eeb60dc4c7fed99a1308081f602d23fb877d548374876a5d79"
+  },
+  "patch_sha256": "3fde1610c6a7c5d5a4daf0cf4479075f48540a2768d41558d97b7011ac72af46",
+  "runner_sha256": "de155daa23fc4ba223fec8b0543d4800e94a98972b84f712d9636638958f2e5a",
+  "cuda_chain_object_sha256": "c87bac43b9c5def1ba60d368009e98acf3e187f7a74b9343b1cc790493fbdb1c",
+  "per_node_allocation_reserve_GiB": 3,
+  "host_node_sample_stop_floor_GiB": 1,
+  "placement": "Only four mapped buffers per attention layer. First-touch prefers the socket of the MI50, checks each registered VMA, restores original CPU affinity before inference."
+}
