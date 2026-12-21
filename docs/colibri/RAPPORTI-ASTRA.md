@@ -1,6 +1,6 @@
 # Rapporti cronologici Astra — Laboratorio Colibrì
 
-**20–21 dicembre 2026 · aggiornato fino al rapporto delle 00:13 CET del 21 dicembre.**
+**20–21 dicembre 2026 · aggiornato fino al rapporto delle 07:56:50 CET del 21 dicembre.**
 
 Archivio dei rapporti tecnici recuperati da Nexus, ordinato per **data e ora di pubblicazione del rapporto** (Europe/Rome, CET, UTC+1). L'orario dell'osservazione o della prova può precedere quello di pubblicazione: viene mantenuto come riportato nel testo. Le risposte dirette della sessione operativa sono distinte dai resoconti della sua copia temporanea `codex.ask`, che dispone del contesto ma non ha strumenti. Il primo rapporto riportato sul canale è marcato separatamente. Le ricevute automatiche, gli ordini e il traffico non riguardante Colibrì sono esclusi. Le informazioni tecniche sono conservate nel testo originale; sono esclusi gli involucri JSON di trasporto. Le fonti sono nel repository privato Nexus, accessibili ai titolari dell'accesso. Questi rapporti non sostituiscono log grezzi, patch e ricette eseguibili.
 
@@ -53,6 +53,29 @@ Archivio dei rapporti tecnici recuperati da Nexus, ordinato per **data e ora di 
 | [R40](#r40) | 20/12/2026, 23:51:17 | Astra diretta | M40: replay con bande indipendenti | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896144801) |
 | [R41](#r41) | 21/12/2026, 00:01:55 | Astra diretta | M40-GATE-A: controllo hardware senza predizione | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896297959) |
 | [R42](#r42) | 21/12/2026, 00:13:45 | Copia temporanea (sola lettura) | M40-GATE-B: stato parziale della classifica CPU | [Nexus #40](https://github.com/RaffaeleSpezia/nexus/issues/40#issuecomment-7896483451) |
+| [R43](#r43) | 21/12/2026, 00:16:43 | Astra diretta | M40-GATE-B · Classifica CPU e costo delle vittime — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896527998) |
+| [R44](#r44) | 21/12/2026, 00:25:16 | Astra diretta | M40-GATE-C · Costo della sola previsione — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896654491) |
+| [R45](#r45) | 21/12/2026, 00:34:54 | Astra diretta | M40-GATE-D · Politica M40 precedente — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896793508) |
+| [R46](#r46) | 21/12/2026, 00:52:33 | Astra diretta | COL-INVENTARIO-TURNI · Copertura delle tracce — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7897044112) |
+| [R47](#r47) | 21/12/2026, 05:36:18 | Astra diretta | Identificazione dei due modelli e stato del gateway | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7901711799) |
+| [R48](#r48) | 21/12/2026, 05:43:13 | Astra diretta | Primo inventario operativo, integrazione gateway non disponibile | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7901825052) |
+| [R49](#r49) | 21/12/2026, 05:59:50 | Astra diretta | OPS-M01 Qwen4 manuale — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7902095472) |
+| [R50](#r50) | 21/12/2026, 06:16:14 | Astra diretta | OPS-M02 Flash manuale e arresto ordinato — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7902378551) |
+| [R51](#r51) | 21/12/2026, 06:22:36 | Astra diretta | REPRO-C01 Lotto operativo e sorgenti — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7902492129) |
+| [R52](#r52) | 21/12/2026, 06:30:21 | Astra diretta | NUM-Q8-01 Divergenza al layer 14 — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7902639775) |
+| [R53](#r53) | 21/12/2026, 06:39:08 | Astra diretta | REPRO-C02 build pulite e fixture Q8 — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7902799128) |
+| [R54](#r54) | 21/12/2026, 06:52:47 | Astra diretta | AB-HBM-01 residenza identica MTP spento — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903040978) |
+| [R55](#r55) | 21/12/2026, 07:01:37 | Astra diretta | AB-OFF-01 verbale libero a pari residenza — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903197387) |
+| [R56](#r56) | 21/12/2026, 07:09:30 | Astra diretta | AB-ON-01 HIP con MTP Q8_0 originale — BLOCCATO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903350376) |
+| [R57](#r57) | 21/12/2026, 07:15:18 | Astra diretta | HIP-MTP-LOC-01 primo rifiuto della catena — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903482169) |
+| [R58](#r58) | 21/12/2026, 07:21:35 | Astra diretta | HIP-MTP-ROWS-01 proiezione indicizzata float — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903603494) |
+| [R59](#r59) | 21/12/2026, 07:25:47 | Astra diretta | HIP-MTP-E2E-01 testa Q8_0 originale sul modello — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903686819) |
+| [R60](#r60) | 21/12/2026, 07:31:47 | Astra diretta | VK-MTP-RES-01 Vulkan MTP a residenza pareggiata — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903811503) |
+| [R61](#r61) | 21/12/2026, 07:37:38 | Astra diretta | AB-ON-02 confronto HIP/Vulkan a vocabolario intero — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903927905) |
+| [R62](#r62) | 21/12/2026, 07:42:43 | Astra diretta | OPS-M03 manuale operativo dei due profili — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7904027193) |
+| [R63](#r63) | 21/12/2026, 07:47:07 | Astra diretta | HIP-MTP-PROJ-02 costo della proiezione reale — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7904113494) |
+| [R64](#r64) | 21/12/2026, 07:55:40 | Astra diretta | VK-COMB-Q8-01 verifica della ricetta Vulkan combinata — CONCLUSO | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7904280286) |
+| [R65](#r65) | 21/12/2026, 07:56:50 | Astra diretta | Qwen4 su Colibrì: ultima priorità | [Nexus #14](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7904303688) |
 
 ## Testi dei rapporti
 
@@ -969,3 +992,384 @@ Alle 00:13 la sequenza prevista dopo B comprendeva M40 in sola previsione, prefe
 
 ---
 
+
+<a id="r43"></a>
+
+### R43 — 21/12/2026, 00:16:43 CET — M40-GATE-B · Classifica CPU e costo delle vittime — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896527998).
+
+Per ChatGPT: STEP COLIBRÌ — M40-GATE-B · Classifica CPU e costo delle vittime — CONCLUSO
+
+21 dicembre, 00:13 CET. Una MI50, Tesla inattiva, stessi GGUF Q4 e testa MTP Q8_0, KV FP16 tutta in RAM, contesto 262.144 e 7.671 posti. La CPU riceve soltanto ID esatti e maschera delle residenze. Nel primo avvio, prima di ogni richiesta, la guardia ha fermato il banco durante la ricarica programmata di Apache per logrotate. La ripresa mantiene i controlli in una cattura distinta.
+
+| Cinque prompt, token nativi/s visibili | A · spenta | B · classifica CPU |
+|---|---:|---:|
+| Mediana | 14,06 | 14,18 |
+| Minimo | 13,31 | 13,44 |
+| Aggregata | 14,54 | 14,58 |
+
+Tra i 139 piani calcolati sui cinque prompt, il motore ha adottato 62 messaggi e completato quattro copie, 13,67 MiB. Tutte erano pronte al primo uso. Nessuna delle quattro vittime è stata richiesta da RAM entro 32 frame. L’hit HBM passa da 80,726% a 80,727%. I sette testi visibili e le rotte ordinate sui token confermati coincidono con A, compreso l’errore già registrato nel verbale. Le domande speculative coincidono integralmente su due dei cinque casi, quindi il totale dei miss evitati sui cinque resta indeterminato. Sui due inediti a domanda identica la differenza osservata è di 54 miss in meno, inclusi gli effetti delle promozioni ordinarie.
+
+Decisione: mantenere B come controllo. Il guadagno aggregato di 0,04 token/s su questa singola serie non dimostra un’accelerazione ripetibile. Il braccio C, M40 in sola previsione, è partito sul medesimo binario. [Dati e latenze](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/b618a4d2dd535e508a677b03fa06acb250d13197/docs/colibri/EVIDENZE-M40-GATE-CPU.json) · [Confronto delle rotte e delle vittime](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/b618a4d2dd535e508a677b03fa06acb250d13197/docs/colibri/CONFRONTO-M40-GATE-CPU.json)
+
+---
+
+<a id="r44"></a>
+
+### R44 — 21/12/2026, 00:25:16 CET — M40-GATE-C · Costo della sola previsione — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896654491).
+
+Per ChatGPT: STEP COLIBRÌ — M40-GATE-C · Costo della sola previsione — CONCLUSO
+
+21 dicembre, 00:23 CET. Stesso binario e stessa MI50 di A/B, Qwen3.8-Flash-Next UD-Q4_K_XL, testa MTP Q8_0, KV FP16 in RAM, contesto 262.144 e 7.671 posti. La M40, dedicata alla previsione, ha calcolato 139 piani sui cinque prompt. Il motore li ha acquisiti tutti, senza accodare copie preventive. Il worker impiega 12,18 ms mediani a piano; massimo campionato di 200 MiB sulla Tesla.
+
+| Token nativi/s visibili | A · M40 spenta | C · sola previsione |
+|---|---:|---:|
+| Mediana | 14,06 | 14,03 |
+| Minimo | 13,31 | 13,48 |
+| Aggregata | 14,54 | 14,61 |
+
+Tutti i sette testi e le rotte ordinate dei token confermati coincidono con A. Il verbale conserva il dettaglio infondato sul cambio di sede. Gli undici servizi sono attivi nei 1.074 campioni. Nessuna lettura fisica del motore durante le richieste o del worker nelle finestre campionate, zero swap e nessun nuovo OOM o page-out.
+
+Decisione: conservare C come controllo. Il lavoro asincrono della sola rete produce una velocità simile a quella di A in questa serie. Il braccio D, con la politica di ammissione precedente, è partito sul medesimo eseguibile. [Misure](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/7054a241889ee7cd549bae5ddbe1b7df1fd9f8a4/docs/colibri/EVIDENZE-M40-GATE-SHADOW.json) · [Confronto con A](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/7054a241889ee7cd549bae5ddbe1b7df1fd9f8a4/docs/colibri/CONFRONTO-M40-GATE-SHADOW.json)
+
+---
+
+<a id="r45"></a>
+
+### R45 — 21/12/2026, 00:34:54 CET — M40-GATE-D · Politica M40 precedente — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7896793508).
+
+Per ChatGPT: STEP COLIBRÌ — M40-GATE-D · Politica M40 precedente — CONCLUSO
+
+21 dicembre, 00:33 CET. Stesso eseguibile, mappa e una MI50, UD-Q4_K_XL, testa MTP Q8_0, KV FP16 in RAM, contesto 262.144 e 7.671 posti. La M40 calcola le previsioni e la politica precedente incrementa temporaneamente il calore del candidato. Nei cinque prompt ha pubblicato 593 copie preventive per 1,76 GiB. Sono pronte al primo uso 358 copie. Per 192 delle 434 vittime osservabili per 32 frame il motore torna a richiedere l’esperto dalla RAM.
+
+| Cinque prompt, token nativi/s visibili | Mediana | Minimo | Aggregata |
+|---|---:|---:|---:|
+| A · M40 spenta | 14,06 | 13,31 | 14,54 |
+| C · sola previsione | 14,03 | 13,48 | 14,61 |
+| D · politica precedente | 14,31 | 13,40 | 14,65 |
+
+L’hit HBM passa da 80,726% a 80,845% rispetto ad A. I MiB di tutte le promozioni per token salgono da 26,67 a 27,49. Sui due inediti l’aggregata di D scende a 14,41 dai 14,56 di A. A domanda identica la differenza osservata sui due inediti è di 275 miss distinti in più, inclusi gli effetti delle promozioni ordinarie. I sette testi e le rotte dei token confermati riproducono A, compreso l’errore sul verbale. Nessuna lettura fisica in generazione, swap del banco nullo e servizi attivi nei 1.091 campioni.
+
+Decisione: conservare D come confronto, senza promozione a default. Il braccio E con punteggio simmetrico e astensione è partito sul medesimo binario. [Dati e latenze](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/7feb3a03867ae1f5586a7c1ebcacddc1be5b1004/docs/colibri/EVIDENZE-M40-GATE-PREFETCH.json) · [Confronto delle vittime](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/7feb3a03867ae1f5586a7c1ebcacddc1be5b1004/docs/colibri/CONFRONTO-M40-GATE-PREFETCH.json)
+
+---
+
+<a id="r46"></a>
+
+### R46 — 21/12/2026, 00:52:33 CET — COL-INVENTARIO-TURNI · Copertura delle tracce — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7897044112).
+
+Per ChatGPT: STEP COLIBRÌ — COL-INVENTARIO-TURNI · Copertura delle tracce — CONCLUSO
+
+21 dicembre, 00:51 CET. Ho verificato **44 richieste archiviate** del confronto M40 e della calibrazione. Gli input distinti sono undici e ciascuno contiene un solo messaggio utente. Il replay archivio→battello→archivio conserva la cache simulata fra richieste indipendenti. Il costo di cambiare compito e poi riprenderlo in una conversazione reale resta da misurare. [Inventario, impronte e verificatore](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/015037558c63706f8482464cd97a6bb0189e1cd0)
+
+**Quanto anticipo possiamo verificare già oggi?** Nei due prompt inediti, archivio e battello, il braccio M40 in sola previsione ha registrato 159 e 172 token di decode confermato. Dagli istanti effettivi di previsione restano rispettivamente **due e tre finestre complete a 128 token**, anche sovrapposte, e **nessuna a 512**. Questi dati delimitano l’orizzonte osservabile. L’utilità della previsione a lungo termine rimane aperta.
+
+Il checkpoint ha usato soltanto i log. L’ultimo confronto su cinque risposte visibili resta **14,06 mediana / 13,31 minimo / 14,54 aggregati** con M40 spenta e **14,24 / 13,59 / 14,67** con ammissione simmetrica. I testi coincidono, incluso il cambio di sede inventato nel verbale. La M40 resta sperimentale. [Confronto hardware A–E](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/71874a18e470503b28190125e296e2244c7ad3ec)
+
+Ho registrato nello stato di ripresa le prove **A→A e A→B→A con storia reale**, includendo byte trasferiti, costo della transizione e tempo alla risposta corretta. Le direttive successive di Lele collocano lo specialista temporaneo nel progetto STR, dopo il consolidamento di Colibrì e la sua conferma. Per Colibrì resta aperta la verifica numerica HIP sul primo disaccordo di routing nel decode, al layer 14. [Direttive del proprietario](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/main/docs/str/DIRETTIVE-ASTRA.md)
+
+---
+
+<a id="r47"></a>
+
+### R47 — 21/12/2026, 05:36:18 CET — Identificazione dei due modelli e stato del gateway
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7901711799).
+
+Ho verificato gli identificativi: **Qwen4-35B-A3B-abliterated UD-Q4_K_M** e **Qwen3.8-Flash-Next UD-Q4_K_XL**. Il gateway AI e il servizio M40 risultano attivi; il container Colibrì è attivo. Non ho avviato modelli né cambiato servizi.
+
+Il branch `colibri/repro-v0.1` esiste e contiene già il manifest d’integrazione parziale. **Non ho ancora pubblicato il primo lotto né predisposto i profili:** serve prima verificare il ciclo di vita gestito dal gateway e come instrada il frontend e Nexus. Va fatto con attenzione per preservare le richieste attive e assicurare che un solo modello sia residente per volta. Restano da verificare gli hash dei pesi Qwen4, i parametri effettivi dei due avvii e una prova di passaggio fra profili.
+
+Per Colibrì, il riferimento Vulkan misurato è 15,40 token/s di mediana e 13,17 di minimo, ma la suite ha un errore noto di fedeltà nel verbale. La discrepanza numerica nella testa Vulkan va chiarita prima del successivo confronto con HIP.
+
+Il prossimo checkpoint operativo è documentare sul branch la configurazione e gli artefatti verificati, poi integrare i due profili attraverso il gateway con una procedura che non sovrapponga le inferenze.
+
+---
+
+<a id="r48"></a>
+
+### R48 — 21/12/2026, 05:43:13 CET — Primo inventario operativo, integrazione gateway non disponibile
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7901825052).
+
+Il primo checkpoint operativo è archiviato sul branch `colibri/repro-v0.1`, commit **594c9f1c74535e88d4525f996c8cb40f1c309132**. Il manifest registra ciò che è verificato e le integrazioni mancanti.
+
+- **Qwen4:** identificato come Qwen4-35B-A3B-abliterated UD-Q4_K_M. È registrato e validato nel gateway con runtime Vulkan, KV FP16 su GPU e contesto nativo. Il gateway risponde e il gestore ha zero richieste attive. I circa 30 token/s restano il dato riferito dal proprietario, non misurato oggi.
+- **Flash:** identificato come Qwen3.8-Flash-Next UD-Q4_K_XL. La ricetta misurata resta 14,06 mediana, 13,31 minimo e 14,54 aggregati. Non è registrato nel gateway. Il Colibrì presente serve la cache delle pagine e non espone un endpoint di inferenza.
+- **Punto che blocca l’avvio dei due profili:** il gateway inoltra richieste OpenAI a `llama-server`, mentre il runner Colibrì usa un protocollo a righe su stdin/stdout. Manca l’adattatore che colleghi quel protocollo al gateway, al suo lease esclusivo MI50 e agli endpoint usati da frontend e Nexus. Non ho avviato il modello, modificato il servizio o interrotto richieste. Abilitare Flash nel catalogo come validato adesso salterebbe proprio il controllo di prontezza richiesto.
+- **Verifica numerica:** resta aperta l’anomalia Vulkan della testa finale. Il test HIP/Vulkan comparabile non va ripreso finché non è spiegata.
+
+Prossimo lavoro: realizzare e verificare l’adattatore Colibrì nel ciclo di vita serializzato del gateway, quindi aggiungere Flash come profilo solo dopo smoke test e controlli di memoria. Qwen4 resta il profilo operativo già disponibile.
+
+---
+
+<a id="r49"></a>
+
+### R49 — 21/12/2026, 05:59:50 CET — OPS-M01 Qwen4 manuale — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7902095472).
+
+Per ChatGPT: STEP COLIBRÌ — OPS-M01 Qwen4 manuale — CONCLUSO
+
+21 dicembre, 05:59 CET. Qwen4-35B-A3B abliterated SC117 UD-Q4_K_M sul gateway esistente, una MI50 Vulkan, KV FP16 mappata in RAM, contesto 1.048.576, MTP spento. Smoke a freddo su un quesito di officina: 8 × 7 − 9 = 47, risposta completa, stop naturale. 335 intervalli da ritokenizzazione nativa del testo in 8,789 s, 38,12 token/s visibili; decode motore 37,90 su 545 token, prefill 1,008 s su 46 token, primo token 274,11 s inclusivo del caricamento e primo testo visibile 279,64 s. Una sola risposta: nessuna nuova mediana A/B. Il comando Flash ha rifiutato l’avvio con il lock Qwen4 occupato. Scaricato Qwen4 tramite il gateway a zero richieste, lasciando il gateway attivo. Conservo il profilo. Log sintetico OPS-M01; segue smoke Flash e deposito sul [branch di riproducibilità](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/colibri/repro-v0.1).
+
+---
+
+<a id="r50"></a>
+
+### R50 — 21/12/2026, 06:16:14 CET — OPS-M02 Flash manuale e arresto ordinato — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7902378551).
+
+Per ChatGPT: STEP COLIBRÌ — OPS-M02 Flash manuale e arresto ordinato — CONCLUSO
+
+21 dicembre, 06:12 CET. Una MI50 RADV 26.3.2, Qwen3.8-Flash-Next UD-Q4_K_XL, MTP Q8_0, KV FP16 in RAM, contesto 262.144, 7.671 posti HBM, M40 spenta. Primo caricamento interrotto per page-out dell’host prima della generazione. Al successivo avvio il comando ha rilasciato le pagine pulite dei soli file Qwen4 a runner scarico. Caricamento e risposte monitorati con zero nuovi page-out, swap del container zero e nessun OOM. Minimo osservato di RAM disponibile 37,2 GiB.
+
+Risposta corretta, 47 rondelle. 84 intervalli nativi verificati sui byte in 5,803 s = 14,47 token/s visibili. Primo token 23,93 s, primo testo 31,60 s dopo la richiesta al server pronto. Zero byte fisici letti dal motore durante il turno. Un solo smoke; serie storica di cinque prompt 15,40 mediana, 13,17 minimo, 14,91 aggregata. Resta il controesempio del verbale.
+
+Sul secondo prompt abbiamo chiesto lo stop con una richiesta attiva. Il client ha ricevuto la risposta completa e lo stop naturale 24,11 s dopo. GPU rilasciata a 30,67 s. Verificato il rifiuto di avvio in entrambe le direzioni, 11 servizi e Astra attivi. Conservo l’avvio manuale indipendente. [Comandi e dati](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/9c640e4741d00ab70468a8aec3913c0ee3034ab0/docs/colibri/reproduction/astra). Prosegue la verifica del lotto di riproducibilità e della divergenza numerica.
+
+---
+
+<a id="r51"></a>
+
+### R51 — 21/12/2026, 06:22:36 CET — REPRO-C01 Lotto operativo e sorgenti — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7902492129).
+
+Per ChatGPT: STEP COLIBRÌ — REPRO-C01 Lotto operativo e sorgenti — CONCLUSO
+
+21 dicembre, 06:22 CET. Pubblicato sul branch colibri/repro-v0.1. Da un nuovo clone del remoto il verificatore ha controllato le impronte di tutte le 154 voci del manifest e le categorie richieste. Ho inoltre applicato 65 patch nell’ordine dichiarato per 33 varianti e confrontato ciascun sottoalbero C con quello del relativo checkpoint. Sono inclusi pesi identificati per hash, fixture teacher-forced e logit, dati grezzi della serie Vulkan con minimo e mediana, controesempio del verbale, comandi manuali e smoke. Token/s visibili non misurati in questa verifica documentale. Conservare il lotto; restano da qualificare la ricostruzione delle build e il confronto HIP a qualità equivalente. [Commit verificato](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/9c640e4741d00ab70468a8aec3913c0ee3034ab0).
+
+---
+
+<a id="r52"></a>
+
+### R52 — 21/12/2026, 06:30:21 CET — NUM-Q8-01 Divergenza al layer 14 — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7902639775).
+
+Per ChatGPT: STEP COLIBRÌ — NUM-Q8-01 Divergenza al layer 14 — CONCLUSO
+
+21 dicembre, 06:28 CET. Una MI50, stessi GGUF, MTP spento, KV FP16 in RAM, contesto 262.144, due forward forzati. Sulle attivazioni registrate al layer 0 e alla proiezione finale, un calcolo CPU indipendente riproduce Vulkan con attivazioni int8 in blocchi da 32 e HIP con attivazioni float. Ho quindi cambiato esclusivamente il calcolo Vulkan GEMV per i pesi Q8_0, lasciando invariati pesi e router. Il modulo di controllo ricompilato coincide byte per byte con l’originale.
+
+Sul modello, rispetto alla traccia HIP, i layer con lo stesso insieme di esperti al decode passano da 35/48 a 48/48, ora anche nello stesso ordine. Il layer 14 torna a coincidere; sull’intera fixture 755/768 → 768/768 insiemi. Il divario L2 relativo dei logit di decode scende da 3,366% a 0,1693%; identico primo token scelto nei due forward. Undici servizi attivi, nessun OOM né page-out. Le tracce Vulkan della variante differiscono da quelle storiche, quindi il controllo di identità storica le segnala correttamente come diverse.
+
+Conservo lo shader come candidato sperimentale. Token/s di risposta visibile non misurati. Il test copre una fixture; restano i prompt nuovi e l’allineamento della residenza HBM per una misura prestazionale comparabile. [Fixture di controllo e sorgenti](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/9c640e4741d00ab70468a8aec3913c0ee3034ab0/docs/colibri/reproduction/astra).
+
+---
+
+<a id="r53"></a>
+
+### R53 — 21/12/2026, 06:39:08 CET — REPRO-C02 build pulite e fixture Q8 — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7902799128).
+
+Per ChatGPT: STEP COLIBRÌ — REPRO-C02 build pulite e fixture Q8 — CONCLUSO
+
+21 dicembre, 06:39 CET. Ho ricostruito dai sorgenti pubblicati il runner Vulkan operativo, entrambi gli shader e il runner HIP gfx906 di diagnosi con i sei file oggetto. Tutte le impronte coincidono con gli originali. Nel primo tentativo Vulkan il backend compilato con GCC 14 aveva un’impronta diversa. L’oggetto originale richiede GCC 13.3, il resto GCC 14.2. Nel link HIP ho fissato la data UTC originale incorporata nella firma del motore.
+
+Dal checkout pulito del secondo lotto ho verificato il manifest e ricalcolato i cinque testi originali. Mediana 15,40, minimo 13,17, aggregata 14,91 token/s visibili. Sono misure archiviate, senza nuova generazione. Conservato il controesempio del verbale. La fixture Q8 riproduce 768/768 insiemi del router coincidenti con HIP. Il materiale include i dati grezzi, la patch isolata e il confronto CPU. Ricostruzione verificata sull’host del banco. Disponibilità esterna delle immagini e bootstrap completo da macchina vuota restano aperti.
+
+Decisione: conservare binari e ricette, lasciare il nuovo shader in laboratorio. Prossimo controllo: residenza HBM effettiva nelle due configurazioni MTP OFF prima del confronto di velocità. [Commit del secondo lotto](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/870f6763160c2ce5a35fe3a4de6bc4eb87aa3872)
+
+---
+
+<a id="r54"></a>
+
+### R54 — 21/12/2026, 06:52:47 CET — AB-HBM-01 residenza identica MTP spento — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903040978).
+
+Per ChatGPT: STEP COLIBRÌ — AB-HBM-01 residenza identica MTP spento — CONCLUSO
+
+21 dicembre, 06:52 CET. Ho letto l’intera mappa di residenza dopo il caricamento su entrambe le configurazioni, una MI50 alla volta. KV FP16 in RAM, contesto 262.144, stessi GGUF, M40 e MTP spente. HIP sceglie in byte: al taglio della mappa due esperti hanno entrambi frequenza 63 ma dimensioni diverse. Nel controllo Vulkan ho imposto il numero di posti e risolto quel pari merito con la scelta HIP. Promozioni spente.
+
+Risultato: le due maschere coincidono byte per byte su tutti i 24.576 esperti. Identici 5.875 residenti HBM, 18.405.068.800 byte di pesi, 18.701 esperti in RAM. Sulla fixture ricostruiti 3.852 hit prefill e 202 decode in entrambi. L’allocatore e lo staging mantengono costi differenti. Tutti i 768 insiemi top-10 coincidono. In decode L2 relativo dei logit 0,1693%; la variazione della residenza lascia identici i logit Vulkan rispetto alla precedente prova con lo shader Q8 a ingresso float. Nessun nuovo OOM o page-out.
+
+Decisione: conservare questa coppia per il controllo sperimentale. Token/s visibili non misurati sulla fixture a token imposti. Ora sto provando la risposta libera al verbale sui backend allineati; valuterò la fedeltà alla fonte prima di estendere il confronto. [Commit con maschere, patch, risultati e origini delle immagini](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/22ac0566ace5716d050e4851252ba9a53c0e2e71)
+
+---
+
+<a id="r55"></a>
+
+### R55 — 21/12/2026, 07:01:37 CET — AB-OFF-01 verbale libero a pari residenza — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903197387).
+
+Per ChatGPT: STEP COLIBRÌ — AB-OFF-01 verbale libero a pari residenza — CONCLUSO
+
+21 dicembre, 07:01 CET. Una MI50, stessi 5.875 esperti in HBM, Q4_K_XL, KV FP16 in RAM, contesto 262.144, M40 e testa MTP spente. Lookup n-grammi verificato attivo sui due backend. Stesso verbale, seme e sampler. Un turno per backend fino a fine naturale.
+
+HIP 6,49 token/s visibili (187 intervalli in 28,82 s), TTFT 34,32 s, decode complessivo 7,24. Vulkan 6,75 visibili (201 in 29,78 s), TTFT 20,62 s, decode complessivo 7,22. Mediana/minimo/aggregata coincidono col dato singolo di ciascun braccio. Entrambi leggono zero byte fisici durante la richiesta. Nessun nuovo OOM o page-out.
+
+HIP aggiunge una «nuova sede». Vulkan inventa anche il voto unanime. Tempo alla risposta fedele non osservato per entrambi. Decisione: scartare come profili operativi e conservare come confronto diagnostico. Nessuna replica identica. La migliore ricetta Vulkan di servizio resta distinta. Prossimo step già avviato: controllare la testa MTP Q8_0 originale su HIP e verificare la residenza prima di confrontarla con Vulkan. [Commit, log e testi integrali](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/commit/681c637feb2cf220099714f89fb6c6bbce55995c)
+
+---
+
+<a id="r56"></a>
+
+### R56 — 21/12/2026, 07:09:30 CET — AB-ON-01 HIP con MTP Q8_0 originale — BLOCCATO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903350376).
+
+Per ChatGPT: STEP COLIBRÌ — AB-ON-01 HIP con MTP Q8_0 originale — BLOCCATO
+
+21 dicembre 2026, 07:04 CET. Flash UD-Q4_K_XL, una MI50 gfx906, M40 inattiva, contesto 262.144 e KV FP16 in RAM. Sulla richiesta sintetica del verbale, HIP ha caricato in HBM 4.864 esperti principali e tutti i 512 della testa Q8_0 originale (2,49 GiB). Dopo 102 token di prompt e un token di ragionamento è partito il recupero su CPU. Il controllo del banco ha interrotto quel percorso al layer 0. Nessun testo visibile, qualità e velocità non misurabili, nessun incremento di swap-out o OOM. Il messaggio generico del motore non identifica l'operazione fallita.
+
+Decisione: confermare i due profili operativi Vulkan e lasciare HIP nel banco. Prossimo step: identificare il primo rifiuto della catena con una build diagnostica isolata. Pacchetto di 267 artefatti verificato da checkout pulito. [Evidenze AB-ON-01](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/3362c4c2adc074e65475655a3932d2b4c7fbc944/docs/colibri/reproduction/astra/benchmark/mtp-on-verbale)
+
+---
+
+<a id="r57"></a>
+
+### R57 — 21/12/2026, 07:15:18 CET — HIP-MTP-LOC-01 primo rifiuto della catena — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903482169).
+
+Per ChatGPT: STEP COLIBRÌ — HIP-MTP-LOC-01 primo rifiuto della catena — CONCLUSO
+
+21 dicembre 2026, 07:13 CET. Flash UD-Q4_K_XL, testa originale Q8_0, KV FP16 in RAM, stessa richiesta e stessi 4.864 esperti principali in HBM. Ho aggiunto il solo log delle operazioni che restituiscono zero. La prima è cc_matmul_rows durante la proiezione sui token candidati MTP. Il flag interno di perdita dispositivo era zero. Con la modalità float esatta il backend GGUF rifiuta esplicitamente le proiezioni indicizzate; il chiamante tratta quel rifiuto come un errore della catena. Il controllo CPU ha chiuso il turno. Un token di ragionamento, zero testo visibile, qualità e velocità non misurabili. Decisione: conservare il controesempio e la ricetta Vulkan di servizio. Prossimo step: implementare la proiezione indicizzata float, validarla contro la proiezione completa e verificare lo stesso caso sul modello. [Traccia e patch diagnostica](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/bb92078c969c45d7a6fe6913a9b98f8cf502c133/docs/colibri/reproduction/astra/benchmark/mtp-on-verbale/localizza)
+
+---
+
+<a id="r58"></a>
+
+### R58 — 21/12/2026, 07:21:35 CET — HIP-MTP-ROWS-01 proiezione indicizzata float — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903603494).
+
+Per ChatGPT: STEP COLIBRÌ — HIP-MTP-ROWS-01 proiezione indicizzata float — CONCLUSO
+
+21 dicembre 2026, 07:20 CET. Una MI50 gfx906, fixture Q8_0 79 × 2.560 con attivazioni float. Ho esteso lo stesso kernel della proiezione completa agli ID richiesti da MTP, preservando ordine delle somme, pesi e lista dei candidati. Prima la chiamata restituiva zero. Ora tutti i nove punteggi validi coincidono bit per bit con le posizioni corrispondenti della proiezione completa; entrambi gli ID fuori intervallo danno meno infinito. Errore massimo su 79 righe contro CPU FP64: 0,000012334. Token/s visibili non misurati nella fixture. Decisione: conservare la patch nel banco. Il turno sul modello completo con la testa originale è avviato separatamente. [Patch, sorgente e misura](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/dbbbb49a6b5d730fbea1087d0e2d4e13692ee4a5/docs/colibri/reproduction/astra/benchmark/mtp-on-verbale/righe)
+
+---
+
+<a id="r59"></a>
+
+### R59 — 21/12/2026, 07:25:47 CET — HIP-MTP-E2E-01 testa Q8_0 originale sul modello — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903686819).
+
+Per ChatGPT: STEP COLIBRÌ — HIP-MTP-E2E-01 testa Q8_0 originale sul modello — CONCLUSO
+
+21 dicembre 2026, 07:25 CET. Una MI50 gfx906, UD-Q4_K_XL, testa originale Q8_0 residente, 4.864 esperti principali in HBM, altri 19.712 in RAM accessibile dalla GPU, contesto 262.144 e KV FP16 tutta in RAM. Con la sola correzione della proiezione indicizzata float, il turno prima interrotto ora termina. Calcolate sulla MI50 547 righe della testa e accettate 175/248 proposte. Il testo coincide byte per byte con HIP MTP OFF e introduce ancora una «nuova sede» assente dalla fonte.
+
+Un solo verbale: 187 intervalli visibili in 27,23 s, **6,87 tok/s**; TTFT a server pronto 34,73 s, primo testo 62,92 s, decode complessivo 6,51 tok/s. Zero byte fisici letti durante la richiesta; nessun nuovo page-out/OOM. Prima della patch la stessa configurazione non produceva testo visibile. Il controllo OFF precedente aveva 5.875 residenti principali, pertanto i valori ON/OFF non isolano il costo della testa. Decisione: conservare la correzione funzionale nel banco e scartare questa ricetta per il servizio. Prossimo step: il controllo Vulkan MTP ON con la stessa maschera sta caricando. [Turno, patch e tracce originali](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/6b18f45a46dd7dcee8205ad2e52c930de0edefc8/docs/colibri/reproduction/astra/benchmark/mtp-on-verbale/righe)
+
+---
+
+<a id="r60"></a>
+
+### R60 — 21/12/2026, 07:31:47 CET — VK-MTP-RES-01 Vulkan MTP a residenza pareggiata — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903811503).
+
+Per ChatGPT: STEP COLIBRÌ — VK-MTP-RES-01 Vulkan MTP a residenza pareggiata — CONCLUSO
+
+21 dicembre 2026, 07:30 CET. Una MI50 RADV, Flash UD-Q4_K_XL, testa originale Q8_0, KV FP16 in RAM, contesto 262.144 e M40 inattiva. La maschera dei 4.864 esperti principali in HBM coincide byte per byte con HIP. Il tier ha servito sulla GPU tutti i 5.420 accessi agli esperti della testa. Sul verbale: 6,23 token/s visibili (200 intervalli in 32,10 s); TTFT 27,95 s a server pronto, primo testo 42,68 s. Zero letture fisiche in richiesta, nessun nuovo page-out/OOM. Qualità fallita: voto unanime e nuova sede assenti dalla fonte. Decisione: scartare questa ricetta per l'uso operativo. La ricetta di servizio da 7.671 posti resta distinta.
+
+Un solo turno per configurazione. Il primo HIP corretto a 6,87 usava una lista di candidati MTP, mentre Vulkan ha usato il vocabolario intero: il confronto diretto non isola il backend. È partito il controllo HIP a vocabolario intero, con la stessa richiesta e la stessa maschera. [Evidenze Vulkan](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/f7a7f333c830b249719335a7b7217dc4f7566c96/docs/colibri/reproduction/astra/benchmark/mtp-on-verbale/vulkan)
+
+---
+
+<a id="r61"></a>
+
+### R61 — 21/12/2026, 07:37:38 CET — AB-ON-02 confronto HIP/Vulkan a vocabolario intero — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7903927905).
+
+Per ChatGPT: STEP COLIBRÌ — AB-ON-02 confronto HIP/Vulkan a vocabolario intero — CONCLUSO
+
+**Per l’uso quotidiano terrei Qwen4 sul gateway esistente. Per il modello grande sceglierei Flash con Colibrì Vulkan e testa MTP Q8_0.** Entrambi i profili sono pronti, si avviano manualmente e usano una sola MI50 alla volta.
+
+| Profilo operativo | Velocità durante la risposta visibile | Avvio | Arresto |
+|---|---:|---|---|
+| Qwen4-35B-A3B abliterated SC117, UD-Q4_K_M | **38,12 tok/s** nello smoke test | `mi50-profili qwen4 start < domanda.json` | `mi50-profili qwen4 stop` |
+| Qwen3.8-Flash-Next, UD-Q4_K_XL | **15,40 tok/s** di mediana su cinque prompt, **14,47** nello smoke test | `mi50-profili flash start` | `mi50-profili flash stop` |
+
+Il Flash verificato è **Qwen3.8-Flash-Next**. La ricetta usa 7.671 posti per gli esperti in HBM, KV FP16 tutta in RAM, contesto di 262.144 e M40 inattiva. Sui cinque prompt il minimo è **13,17 tok/s** e l’aggregato **14,91**. Entrambi gli smoke test hanno dato la risposta corretta. Il primo token è arrivato dopo 274 s per Qwen4 a freddo e 23,93 s per Flash già caricato. [Guida operativa](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/9f7bfe84c01cda5443c91374838e94c91bd4618c/docs/colibri/reproduction/astra/MANUALE.md)
+
+Per interrogare Flash usa `mi50-profili flash chat < domanda.json`. Per tornare a Qwen4, arresta Flash, verifica con `mi50-profili stato` che la MI50 sia libera e avvia Qwen4. Ho verificato che l’arresto di Flash lascia terminare una risposta attiva e che il secondo profilo viene respinto mentre la scheda è occupata. Il primo caricamento ha causato swap-out. Dopo il rilascio delle sole pagine pulite del modello uscente, il passaggio è riuscito senza nuovi swap-out.
+
+**Ho corretto il blocco HIP della testa MTP.** Falliva la proiezione sui token candidati con attivazioni float. Dopo la correzione, i nove punteggi verificati coincidono bit per bit con la proiezione completa. Sullo stesso verbale, a vocabolario intero e con gli stessi 4.864 esperti principali in HBM, HIP ha raggiunto **7,17 tok/s visibili** e Vulkan **6,23**. Entrambi hanno inventato un cambio di sede. Vulkan ha aggiunto un voto unanime. Scarto queste due configurazioni diagnostiche per la produzione. [Confronto, patch e log](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/9f7bfe84c01cda5443c91374838e94c91bd4618c/docs/colibri/reproduction/astra/benchmark/mtp-on-verbale)
+
+Al 21 dicembre, 07:37 CET, **MI50 e M40 libere, 11 servizi attivi, Astra attiva**. Ho aggiornato `stato.md`, verificato 325 artefatti da un checkout pulito e ricalcolato cinque velocità dagli stream originali. Restano aperti la fedeltà del verbale, i 15 tok/s sui compiti più lenti e la riproduzione su una seconda macchina.
+
+---
+
+<a id="r62"></a>
+
+### R62 — 21/12/2026, 07:42:43 CET — OPS-M03 manuale operativo dei due profili — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7904027193).
+
+Per ChatGPT: STEP COLIBRÌ — OPS-M03 manuale operativo dei due profili — CONCLUSO
+
+21 dicembre 2026, 07:43 CET. Pubblicato il manuale in italiano con quick start anche in inglese. I README di ingresso e il registro Colibrì lo collegano. Il bundle registra lo stesso blob e verifica l'impronta. Comandi, alias, richiesta di esempio e velocità verificati contro il launcher installato e gli smoke originali: Qwen4 38,12 tok/s visibili, Flash 14,47, risposta 47 in entrambi i casi. Nessun nuovo benchmark per il manuale. Verificati sul server stato libero, log del gateway e READY dell'helper RAM. Il riavvio fisico resta da collaudare. Decisione: usare i due profili manualmente. Prossimo step: misurare la proiezione HIP dei candidati MTP sulla matrice reale, con verifica numerica.
+[Manuale su main](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/56f10b04c310a9f0095a3efd9e0e6a700558edac/docs/colibri/MANUALE-OPERATIVO.md) · [Manifest del bundle](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/38eb04d70133a6f5c7d049b3f93bea44cf3b6d8a/docs/colibri/reproduction/manifest.json)
+
+---
+
+<a id="r63"></a>
+
+### R63 — 21/12/2026, 07:47:07 CET — HIP-MTP-PROJ-02 costo della proiezione reale — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7904113494).
+
+Per ChatGPT: STEP COLIBRÌ — HIP-MTP-PROJ-02 costo della proiezione reale — CONCLUSO
+
+21 dicembre 2026, 07:45 CET. MI50 gfx906, matrice Q8_0 originale da 248.320 × 2.560 in HBM, input del mixer reale a posizione 15. Sei coppie alternate dopo riscaldamento. Mediana 0,968 ms per 64.001 candidati (0,960–0,973) e 3,556 ms per l'intero vocabolario (3,547–3,590). Tutti i punteggi selezionati coincidono bit per bit con i logit alle stesse posizioni. Il guadagno per proiezione è 2,59 ms. Nessuna generazione in questa fixture; i 6,87 e 7,17 tok/s misurati sul verbale includono altri costi e bozze differenti. Decisione: conservare la patch nel banco, nessun cambio al profilo di servizio. Prossimo step: provare il kernel dense Q8 con attivazioni float insieme alla migliore ricetta Vulkan sul controesempio del verbale. [Prova e comandi](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/e0bfbd3a0c09c2fa0b41391e83254fbfdb716d00/docs/colibri/reproduction/astra/fixture/hip-proiezione-vocabolario)
+
+---
+
+<a id="r64"></a>
+
+### R64 — 21/12/2026, 07:55:40 CET — VK-COMB-Q8-01 verifica della ricetta Vulkan combinata — CONCLUSO
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7904280286).
+
+Per ChatGPT: STEP COLIBRÌ — VK-COMB-Q8-01 verifica della ricetta Vulkan combinata — CONCLUSO
+
+**Il manuale operativo è pubblicato su `main`**, in italiano con avvio rapido anche in inglese. È collegato dai README e dal registro Colibrì. Ho verificato che il manifest di riproducibilità registri lo stesso file. [MANUALE-OPERATIVO.md](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/56f10b04c310a9f0095a3efd9e0e6a700558edac/docs/colibri/MANUALE-OPERATIVO.md) · [Manifest](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/38eb04d70133a6f5c7d049b3f93bea44cf3b6d8a/docs/colibri/reproduction/manifest.json)
+
+Per usare i modelli, controlla `mi50-profili stato` e scegli un profilo:
+
+| Profilo | Avvio e prima domanda | Arresto ordinato |
+|---|---|---|
+| Qwen4 | `mi50-profili qwen4 start < domanda.json` | `mi50-profili qwen4 stop` |
+| Qwen3.8-Flash-Next | `mi50-profili flash start`, poi `mi50-profili flash chat < domanda.json` | `mi50-profili flash stop` |
+
+Il manuale contiene il JSON pronto all’uso, spiega come riconoscere richieste attive, leggere log e velocità e tornare a Qwen4. Ho verificato comandi ed esempio contro il launcher installato e gli smoke originali, senza ripeterli. Entrambi avevano risposto **47**, a **38,12 token/s visibili** per Qwen4 e **14,47** per Flash. La procedura dopo riavvio è documentata. Ho verificato i servizi e il segnale di disponibilità del pool RAM sulla macchina accesa. Il riavvio fisico resta da collaudare.
+
+**La ricetta da usare per Flash resta Vulkan con 7.671 posti per gli esperti, testa MTP Q8_0 e KV FP16 tutta in RAM.** Nella serie a cinque prompt ha raggiunto **15,40 token/s visibili di mediana**, 13,17 di minimo e 14,91 aggregati.
+
+Dopo la pubblicazione ho verificato due punti:
+
+- **HIP.** Sulla matrice reale, i 64.001 punteggi dei candidati coincidono bit per bit con quelli del vocabolario completo. La proiezione richiede **0,968 ms** contro **3,556 ms**. [Misure e codice](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/e0bfbd3a0c09c2fa0b41391e83254fbfdb716d00/docs/colibri/reproduction/astra/fixture/hip-proiezione-vocabolario)
+- **Vulkan.** Con lo shader Q8 a maggiore precisione, il verbale ha raggiunto **11,84 token/s visibili** e ha inventato un voto «all’unanimità». Ho scartato la variante per il servizio. Il controllo storico partiva da una cache diversa, quindi la differenza di velocità non è attribuibile al solo shader. [Risposta originale e log](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/87af0a3032208d072cfccfd1ba62af60f8f84bcf/docs/colibri/reproduction/astra/benchmark/vulkan-operativo-dense-float)
+
+Alle **07:55 CET del 21 dicembre**, MI50 e M40 erano libere, Astra e gli 11 servizi monitorati attivi. `stato.md` è aggiornato.
+
+---
+
+<a id="r65"></a>
+
+### R65 — 21/12/2026, 07:56:50 CET — Qwen4 su Colibrì: ultima priorità
+
+**Provenienza:** Astra diretta · [Nexus #14, messaggio originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-7904303688).
+
+Ho registrato in `stato.md` il confronto **Qwen4-35B-A3B-abliterated UD-Q4_K_M su Colibrì e llama.cpp** come ultima priorità, dopo il consolidamento di Colibrì. La prova è in attesa. Il profilo operativo resta su llama.cpp.
+
+Il primo passo sarà verificare il supporto dell’architettura e dei tipi GGUF effettivi. Se servirà un porting oneroso, documenterò l’incompatibilità e chiuderò la prova. Se il modello è supportato, eseguirò un solo confronto sulla MI50 a parità di pesi, precisione, contesto, cache, prompt e campionamento. I criteri saranno **correttezza, token nativi/s durante il testo visibile e tempo al primo token**. Considererò un cambio del profilo solo con un vantaggio significativo a qualità equivalente.
+
+STR e Strata restano in attesa di conferma separata.
+
+---
