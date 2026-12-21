@@ -212,6 +212,68 @@
       "host_pageouts_sampled_request": 0,
       "host_pageins_sampled_visible": 0,
       "host_pageouts_sampled_visible": 0
+    },
+    "VK20-VERBALE": {
+      "telemetry": {
+        "peak_hbm_bytes": 30011641856,
+        "peak_gtt_bytes": 65553301504,
+        "min_host_available_bytes": 69864394752,
+        "max_gpu_temp_c": 29.0,
+        "pageouts": 0,
+        "oom_kills": 0,
+        "services_all_samples": true,
+        "pageins": 43
+      },
+      "main_slots": 6788,
+      "payload_bytes": 21269708800,
+      "mask_sha256": "2a412c7ff385485bb32807fea5ce1b998fbf68483c8a493e6fa67945dbe72a56",
+      "parameters": {
+        "id": "VK20-VERBALE",
+        "mode": "turn",
+        "tier": 26,
+        "rows": 512,
+        "match_vulkan": "residenza.bin",
+        "trace": false,
+        "trace_v2": false
+      },
+      "visible": {
+        "intervals": 267,
+        "visible_s": 38.796737816999666,
+        "visible_native_tok_s": 6.882021917910014,
+        "visible_tokens": 268,
+        "ttft_s": 26.961720439998317,
+        "first_visible_s": 39.15822192899941,
+        "elapsed_s": 77.96369014799711,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 10.581668000668287,
+        "native_p95_ms": 409.7575639898423,
+        "engine_decode_all_intervals_s": 7.353852300747316
+      },
+      "answer_sha256": "4d0b5a115e741489f7ccb97c1afe904e0cea9d7218b9b1265cab374d3d7b6fad",
+      "request_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+      "quality": {
+        "case": "val-verbale",
+        "source_fidelity_passed": false,
+        "unsupported_claims": [
+          "voto unanime",
+          "decorrenza dalla settimana successiva",
+          "rappresentanti del gruppo",
+          "cambio della sala"
+        ],
+        "time_to_correct_answer_s": null,
+        "decision": "reject for service",
+        "number_of_prompts": 1
+      },
+      "acceptance": [
+        "74.9",
+        "212",
+        "283"
+      ],
+      "host_pageins_sampled_request": 2,
+      "host_pageouts_sampled_request": 0,
+      "host_pageins_sampled_visible": 0,
+      "host_pageouts_sampled_visible": 0
     }
   },
   "pcie_device_to_root": [

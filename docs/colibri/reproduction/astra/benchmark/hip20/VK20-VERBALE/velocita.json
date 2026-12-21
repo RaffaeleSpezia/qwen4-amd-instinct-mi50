@@ -1,0 +1,14 @@
+{
+  "intervals": 267,
+  "visible_s": 38.796737816999666,
+  "visible_native_tok_s": 6.882021917910014,
+  "visible_tokens": 268,
+  "ttft_s": 26.961720439998317,
+  "first_visible_s": 39.15822192899941,
+  "elapsed_s": 77.96369014799711,
+  "bytes_verified": true,
+  "engine_physical_read_bytes": 0,
+  "native_p50_ms": 10.581668000668287,
+  "native_p95_ms": 409.7575639898423,
+  "engine_decode_all_intervals_s": 7.353852300747316
+}

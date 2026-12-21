@@ -1,0 +1,13 @@
+{
+  "case": "val-verbale",
+  "source_fidelity_passed": false,
+  "unsupported_claims": [
+    "voto unanime",
+    "decorrenza dalla settimana successiva",
+    "rappresentanti del gruppo",
+    "cambio della sala"
+  ],
+  "time_to_correct_answer_s": null,
+  "decision": "reject for service",
+  "number_of_prompts": 1
+}
