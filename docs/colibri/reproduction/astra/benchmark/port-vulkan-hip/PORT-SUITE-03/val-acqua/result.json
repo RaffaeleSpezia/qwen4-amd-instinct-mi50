@@ -1,0 +1,18 @@
+{
+  "case": "val-acqua",
+  "request_start_monotonic": 94455.848372502,
+  "elapsed_s": 70.02825796700199,
+  "first_text_s": 45.09303735899448,
+  "first_output_delta_s": 10.315545192992431,
+  "last_output_delta_s": 69.80701615998987,
+  "usage": {
+    "prompt_tokens": 101,
+    "completion_tokens": 609,
+    "total_tokens": 710
+  },
+  "finish": "stop",
+  "done": true,
+  "passed": null,
+  "issues": [],
+  "read_bytes": 0
+}

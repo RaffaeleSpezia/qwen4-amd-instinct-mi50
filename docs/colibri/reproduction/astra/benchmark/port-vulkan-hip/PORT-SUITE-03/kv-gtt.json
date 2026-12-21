@@ -1,0 +1,15 @@
+{
+  "verified": true,
+  "layers": 13,
+  "allocations": 52,
+  "payload_bytes": 9160366592,
+  "kv_bo_bytes": 9160413184,
+  "initial_driver_gtt": 14888960,
+  "expert_pool_bytes": 54300262400,
+  "driver_peak_gtt": 63478910976,
+  "driver_peak_minus_expected": 3346432,
+  "minimum_immediately_free_KiB_by_node": {
+    "node0": 11160828,
+    "node1": 8011836
+  }
+}

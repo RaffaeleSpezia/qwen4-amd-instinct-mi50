@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "issues": [],
+  "review": {
+    "answer_sha256": "dcca82251c07c0282cfc1d8393de05ea4e471fe12c6b49c85292ca6824dbbaf8",
+    "fidelity_issues": [],
+    "assessment": "Counter e scansione in ordine; esempio pepeo e sei chiamate controllate."
+  },
+  "finish": "stop"
+}

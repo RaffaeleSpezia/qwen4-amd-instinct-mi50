@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "issues": [],
+  "review": {
+    "answer_sha256": "52649272c8e70d4f41fff20c1d8274a5df0cf3665e1ea9bd8c5966ec0b429fae",
+    "fidelity_issues": [],
+    "assessment": "40−5−12+9=32."
+  },
+  "finish": "stop"
+}

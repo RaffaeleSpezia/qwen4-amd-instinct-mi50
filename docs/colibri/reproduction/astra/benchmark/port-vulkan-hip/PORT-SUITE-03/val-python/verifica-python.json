@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "stdout": "",
+  "stderr": "",
+  "returncode": 0,
+  "cases": {
+    "pepeo": "o",
+    "radar": "d",
+    "aabb": null,
+    "": null,
+    "aabccdez": "b",
+    "èèò": "ò"
+  }
+}

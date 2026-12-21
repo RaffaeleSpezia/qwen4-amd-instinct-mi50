@@ -1,0 +1,45 @@
+
+
+```python
+from collections import Counter
+
+def primo_unico(s):
+    """
+    Restituisce il primo carattere che compare una sola volta nella stringa s.
+    Se non esiste nessun carattere unico, restituisce None.
+    """
+    conteggi = Counter(s)
+
+    for carattere in s:
+        if conteggi[carattere] == 1:
+            return carattere
+
+    return None
+```
+
+**Perché funziona?**
+
+- `Counter(s)` costruisce un dizionario in cui ogni carattere della stringa è associato al numero di volte in cui compare.
+- Il ciclo `for carattere in s` scorre la stringa nell’ordine originale.
+- Il primo carattere il cui conteggio è uguale a `1` è esattamente il primo carattere che compare una sola volta.
+- Se il ciclo finisce senza trovare caratteri unici, la funzione restituisce `None`.
+
+**Esempio con `'pepeo'`:**
+
+```python
+print(primo_unico('pepeo'))
+```
+
+**Output:**
+
+```python
+o
+```
+
+In `'pepeo'`:
+
+- `p` compare 2 volte;
+- `e` compare 2 volte;
+- `o` compare 1 volta.
+
+Quindi il primo carattere unico è `o`.

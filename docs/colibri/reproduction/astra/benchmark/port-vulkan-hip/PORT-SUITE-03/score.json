@@ -1,0 +1,379 @@
+{
+  "summary": {
+    "Vulkan": {
+      "median": 15.404654985730243,
+      "minimum": 13.165439014683104,
+      "pooled": 14.90892852461135,
+      "median_ttft_s": 6.783919426998182,
+      "median_first_visible_s": 26.153627148996748,
+      "median_decode": 14.137774663117705,
+      "pooled_decode": 14.240255333704713,
+      "measured": 5,
+      "fidelity_passes": 4
+    },
+    "HIP": {
+      "median": 10.360753189859917,
+      "minimum": 9.3852713497693,
+      "pooled": 10.375276894947778,
+      "median_ttft_s": 10.315545192992431,
+      "median_first_visible_s": 43.0418264339969,
+      "median_decode": 9.052863748193655,
+      "pooled_decode": 9.282469066400475,
+      "measured": 5,
+      "fidelity_passes": 4
+    }
+  },
+  "cases": {
+    "Vulkan": {
+      "it-mele": {
+        "visible": 13.920338098587491,
+        "intervals": 32,
+        "visible_s": 2.298794739996083,
+        "ttft_s": 20.151948637001624,
+        "first_visible_s": 26.614810145001684,
+        "decode": 13.81009123796856,
+        "decode_intervals": 121,
+        "passes": true,
+        "reference_hbm_percent_cumulative": 69.2,
+        "logical_cold_bytes": 50725990400
+      },
+      "it-magazzino": {
+        "visible": 15.437676384720154,
+        "intervals": 195,
+        "visible_s": 12.631434623996029,
+        "ttft_s": 6.682984072998806,
+        "first_visible_s": 30.442800666998664,
+        "decode": 14.426485938562218,
+        "decode_intervals": 525,
+        "passes": true,
+        "reference_hbm_percent_cumulative": 78.6,
+        "logical_cold_bytes": 155841740800
+      },
+      "val-acqua": {
+        "visible": 16.001486103490663,
+        "intervals": 152,
+        "visible_s": 9.499117708000995,
+        "ttft_s": 6.783919426998182,
+        "first_visible_s": 19.343948356996407,
+        "decode": 15.335167735138612,
+        "decode_intervals": 338,
+        "passes": true,
+        "reference_hbm_percent_cumulative": 81.0,
+        "logical_cold_bytes": 79985254400
+      },
+      "val-python": {
+        "visible": 15.404654985730243,
+        "intervals": 330,
+        "visible_s": 21.422096132999286,
+        "ttft_s": 7.045914713999082,
+        "first_visible_s": 26.597116381002706,
+        "decode": 14.137774663117705,
+        "decode_intervals": 579,
+        "passes": true,
+        "reference_hbm_percent_cumulative": 80.5,
+        "logical_cold_bytes": 176574771200
+      },
+      "val-richiamo": {
+        "visible": 14.758779761830409,
+        "intervals": 78,
+        "visible_s": 5.28498976600531,
+        "ttft_s": 9.31625929800066,
+        "first_visible_s": 26.153627148996748,
+        "decode": 13.92687444458777,
+        "decode_intervals": 308,
+        "passes": true,
+        "reference_hbm_percent_cumulative": 80.2,
+        "logical_cold_bytes": 97837875200
+      },
+      "val-verbale": {
+        "visible": 13.165439014683104,
+        "intervals": 203,
+        "visible_s": 15.419159192002553,
+        "ttft_s": 6.559274958999595,
+        "first_visible_s": 17.880293365997204,
+        "decode": 13.500445922795938,
+        "decode_intervals": 361,
+        "passes": false,
+        "reference_hbm_percent_cumulative": 81.4,
+        "logical_cold_bytes": 85629235200
+      }
+    },
+    "HIP": {
+      "it-mele": {
+        "visible": 8.304691396416981,
+        "intervals": 44,
+        "visible_s": 5.298210120003205,
+        "ttft_s": 11.434681504004402,
+        "first_visible_s": 22.16187739900488,
+        "prefill_s": 11.424604763,
+        "decode": 8.29930496253053,
+        "decode_intervals": 133,
+        "end_s": 27.481449526007054,
+        "native_p50_ms": 0.9449019999010488,
+        "native_p95_ms": 491.97201200877316,
+        "passes": true,
+        "issues": [],
+        "time_to_correct_s": 27.481449526007054,
+        "forward_hbm_percent": 62.18120805369127,
+        "decode_counters": {
+          "routes": 71520,
+          "host": 27048,
+          "copied": 21460,
+          "bytes": 42795008000
+        },
+        "visible_boundary_counters": {
+          "routes": 24480,
+          "host": 10662,
+          "copied": 8497,
+          "bytes": 16922112000
+        },
+        "request_sha256": "c66c68d06367e655e655528d45031d95117792677fa4d267ef7094120c320119"
+      },
+      "it-magazzino": {
+        "visible": 10.647026400540149,
+        "intervals": 318,
+        "visible_s": 29.86749426899769,
+        "ttft_s": 8.132391999999527,
+        "first_visible_s": 49.035418051993474,
+        "prefill_s": 8.122364683,
+        "decode": 9.171493008118498,
+        "decode_intervals": 649,
+        "end_s": 79.09067631600192,
+        "native_p50_ms": 137.3152715023025,
+        "native_p95_ms": 222.16388100059703,
+        "passes": true,
+        "issues": [],
+        "time_to_correct_s": 79.09067631600192,
+        "forward_hbm_percent": 73.92250346740639,
+        "decode_counters": {
+          "routes": 346080,
+          "host": 90249,
+          "copied": 77801,
+          "bytes": 156996505600
+        },
+        "visible_boundary_counters": {
+          "routes": 157440,
+          "host": 32498,
+          "copied": 30216,
+          "bytes": 61959577600
+        },
+        "request_sha256": "252ba338b50044132f2b13a2269a7b8c6917601a8e193746b46aed055ba286bb"
+      },
+      "val-acqua": {
+        "visible": 11.410546325654453,
+        "intervals": 282,
+        "visible_s": 24.713978800995392,
+        "ttft_s": 10.315545192992431,
+        "first_visible_s": 45.09303735899448,
+        "prefill_s": 10.303737831,
+        "decode": 10.219948885608904,
+        "decode_intervals": 608,
+        "end_s": 70.02825796700199,
+        "native_p50_ms": 137.64827150589554,
+        "native_p95_ms": 178.4060159989167,
+        "passes": true,
+        "issues": [],
+        "time_to_correct_s": 70.02825796700199,
+        "forward_hbm_percent": 83.48184818481849,
+        "decode_counters": {
+          "routes": 339360,
+          "host": 56056,
+          "copied": 51313,
+          "bytes": 106532966400
+        },
+        "visible_boundary_counters": {
+          "routes": 153600,
+          "host": 23961,
+          "copied": 22621,
+          "bytes": 47192576000
+        },
+        "request_sha256": "e094fb2dabe3cc4839ae10bfe0867e59bd0335067982064ef0408e28c1603cc6"
+      },
+      "val-python": {
+        "visible": 9.3852713497693,
+        "intervals": 286,
+        "visible_s": 30.47327981700073,
+        "ttft_s": 12.098103601005278,
+        "first_visible_s": 43.0418264339969,
+        "prefill_s": 12.086938604,
+        "decode": 9.052863748193655,
+        "decode_intervals": 556,
+        "end_s": 73.52584905699769,
+        "native_p50_ms": 1.0008534954977222,
+        "native_p95_ms": 368.96662300569005,
+        "passes": true,
+        "issues": [],
+        "time_to_correct_s": 73.52584905699769,
+        "forward_hbm_percent": 70.67998633879782,
+        "decode_counters": {
+          "routes": 292800,
+          "host": 85849,
+          "copied": 68305,
+          "bytes": 137367552000
+        },
+        "visible_boundary_counters": {
+          "routes": 148320,
+          "host": 34824,
+          "copied": 28932,
+          "bytes": 58461900800
+        },
+        "request_sha256": "e5a58d0c1ba399cdf38ef4592feab7db1de262fdcae2351e2c6215392d0a0a03"
+      },
+      "val-richiamo": {
+        "visible": 10.360753189859917,
+        "intervals": 87,
+        "visible_s": 8.397072916006437,
+        "ttft_s": 15.255383573996369,
+        "first_visible_s": 34.790620372994454,
+        "prefill_s": 15.244302874,
+        "decode": 8.774598128331467,
+        "decode_intervals": 245,
+        "end_s": 43.37914546999673,
+        "native_p50_ms": 1.1040370009141043,
+        "native_p95_ms": 328.4919190045912,
+        "passes": true,
+        "issues": [],
+        "time_to_correct_s": 43.37914546999673,
+        "forward_hbm_percent": 73.44539711191335,
+        "decode_counters": {
+          "routes": 132960,
+          "host": 35307,
+          "copied": 29141,
+          "bytes": 58428108800
+        },
+        "visible_boundary_counters": {
+          "routes": 49440,
+          "host": 9773,
+          "copied": 8242,
+          "bytes": 16644505600
+        },
+        "request_sha256": "44134d7413529738b2d12e02b8c51d2966d00c62128e6605d5cadb776219ac80"
+      },
+      "val-verbale": {
+        "visible": 10.126739677581904,
+        "intervals": 139,
+        "visible_s": 13.726036653999472,
+        "ttft_s": 8.95257229100389,
+        "first_visible_s": 26.428796653999598,
+        "prefill_s": 8.942268174,
+        "decode": 8.653132990361737,
+        "decode_intervals": 270,
+        "end_s": 40.166238517995225,
+        "native_p50_ms": 145.5806269950699,
+        "native_p95_ms": 264.29189399641473,
+        "passes": false,
+        "issues": [
+          "Benefici qualitativi aggiunti alla motivazione del verbale senza riscontro nella fonte."
+        ],
+        "time_to_correct_s": null,
+        "forward_hbm_percent": 78.5101822079314,
+        "decode_counters": {
+          "routes": 149280,
+          "host": 32080,
+          "copied": 26209,
+          "bytes": 52555673600
+        },
+        "visible_boundary_counters": {
+          "routes": 76320,
+          "host": 14418,
+          "copied": 12018,
+          "bytes": 24126054400
+        },
+        "request_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156"
+      }
+    }
+  },
+  "paired_qualified_labels": [
+    "it-magazzino",
+    "val-acqua",
+    "val-python",
+    "val-richiamo"
+  ],
+  "paired_qualified_summary": {
+    "Vulkan": {
+      "median": 15.421165685225198,
+      "minimum": 14.758779761830409,
+      "pooled": 15.45938803241992,
+      "median_ttft_s": 6.914917070498632,
+      "median_first_visible_s": 26.375371764999727,
+      "median_decode": 14.282130300839961,
+      "pooled_decode": 14.403070924887077,
+      "measured": 4,
+      "fidelity_passes": 4
+    },
+    "HIP": {
+      "median": 10.503889795200033,
+      "minimum": 9.3852713497693,
+      "pooled": 10.411781595911442,
+      "median_ttft_s": 11.206824396998854,
+      "median_first_visible_s": 44.06743189649569,
+      "median_decode": 9.112178378156077,
+      "pooled_decode": 9.371893248426257,
+      "measured": 4,
+      "fidelity_passes": 4
+    }
+  },
+  "hip_resources": {
+    "min_available_bytes": 68036464640,
+    "peak_vram_bytes": 33328177152,
+    "peak_gtt_bytes": 63478910976,
+    "max_group_swap_bytes": 0,
+    "swapouts": 0,
+    "swapins": 7,
+    "oom": 0
+  },
+  "exchanges": [
+    {
+      "completed": 923,
+      "inflight": 18,
+      "up_bytes": 3051827200,
+      "down_bytes": 3051827200
+    },
+    {
+      "completed": 6326,
+      "inflight": 8,
+      "up_bytes": 19966873600,
+      "down_bytes": 19966873600
+    },
+    {
+      "completed": 10327,
+      "inflight": 6,
+      "up_bytes": 32550502400,
+      "down_bytes": 32550502400
+    },
+    {
+      "completed": 14512,
+      "inflight": 17,
+      "up_bytes": 45744742400,
+      "down_bytes": 45744742400
+    },
+    {
+      "completed": 16328,
+      "inflight": 17,
+      "up_bytes": 51516006400,
+      "down_bytes": 51516006400
+    },
+    {
+      "completed": 18610,
+      "inflight": 16,
+      "up_bytes": 58679603200,
+      "down_bytes": 58679603200
+    }
+  ],
+  "native_engine": [
+    "[chain] qwen38: the card's 7359 slots are the chain's to fill (7311 held): up to 128 experts a forward promoted from the pool by this conversation's routes, none while the last 64 frames found 97 % or more of their routes on the card (COLI_CUDA_CHAIN_PROMOTE=0 keeps the warm start's set)",
+    "[chain] qwen38: 48 prompt layer steps staged the host pool's experts (5.91 GB copied over the bus)",
+    "[chain] qwen38: 96 prompt layer steps staged the host pool's experts (11.81 GB copied over the bus)",
+    "[chain] qwen38: 144 prompt layer steps staged the host pool's experts (17.72 GB copied over the bus)",
+    "[chain] qwen38: 192 prompt layer steps staged the host pool's experts (23.63 GB copied over the bus)",
+    "[chain] qwen38: 240 prompt layer steps staged the host pool's experts (29.53 GB copied over the bus)",
+    "[chain] qwen38: 288 prompt layer steps staged the host pool's experts (35.44 GB copied over the bus)",
+    "[flash-stage] routes=1337760 host=327848 copied=275170 bytes=556563046400"
+  ],
+  "notes": [
+    "Warm-up excluded from summaries; cumulative counters include warm-up.",
+    "The Vulkan service comparison is historical. Each run uses backend-native kernels.",
+    "Staging and exchange counts are logical payloads and exclude direct reads.",
+    "Visible boundary is sampled at a verified MTP batch; accepted tokens can share a timestamp."
+  ]
+}

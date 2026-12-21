@@ -17,3 +17,19 @@ Checkpoint PORT-01 del 21 dicembre 2026. Profilo manuale e misure Vulkan in [bas
 Upstream 3f367b9bd0b426db1856948c0df94219e1b1a0b7. Eseguibile Vulkan dalla variante stage-misto ca87125078222de1a2172ce275fb32795665e2bd, SHA256 a06b8b7a9340dcf5d68ac271c0717cd9fc9b49e0d1bf51e4933428bff23aa932. SPIR-V gate/up e down effettivamente montati, rispettivamente e92213c3df2c9b77390be7c6f805fe795a5963a507a945771711ac0049227008 e 4871569522ee579b00fa38b194c5379860c84679f4fea0da731c5cd157466a4f.
 
 Le cinque misure storiche Vulkan danno mediana 15,40, minimo 13,17 e aggregata 14,91 token/s di testo visibile. Nel verbale compare un cambio di sede assente dalla fonte. La velocità grezza comprende questo controesempio.
+
+## Esito del port
+
+| Componente della ricetta | Stato HIP dopo le verifiche |
+|---|---|
+| GGUF UD-Q4_K_XL, tokenizer, router e campionamento | Condivisi. Le fixture registrano le scelte del router e gli array numerici integrali. |
+| Mappa italiana e riscaldamento | Condivisi. Stesso file di storia iniziale e stessi byte delle richieste. |
+| Sostituzione degli esperti e riuso delle tre matrici | Adattati alle classi HBM/GTT e agli eventi HIP. L'ammissione usa frequenza, recenza e margine. Il port compatto riserva 48 posti, sostituisce entro la stessa classe e copia la vittima in RAM. La variante con backing completo è stata fermata per pressione di memoria. |
+| Prefill e HBM | Adattati. Chunk di 512 righe e staging prefill di 128 MiB sul banco HIP. Il secondo heap RADV è specifico Vulkan. Con MTP il banco HIP ha avviato 7.311 residenti principali; i 7.671 posti fisici Vulkan restano un budget diverso. |
+| KV FP16, indici QSA e contesto | Portati. 262.144 posizioni. Le varianti 08–09 verificano le pagine registrate all'avvio. La 10 usa BO in GTT di sistema con riscontro del driver. QSA cooperativo e verifica dei quattro array sono riutilizzati dalla serie precedente. |
+| Staging di decode | Portato per tipo effettivo. I 43 layer Q4_K/Q5_1 copiano gate/up e leggono down dalla RAM; nei cinque layer con down Q8_0 la ricetta di servizio copia anche down. La fixture separata documenta la variante che lascia in RAM tutte le down. |
+| Geometria e ordine tile | Portati per il formato Q4_K/Q5_1. Gruppi da 16 righe gate/up, iterazioni appaiate e tile down da 32. Due tile per route nei casi 2–4 righe. Riduzione HIP con lo stesso ordine della versione di controllo, fixture FP32 e oracolo CPU. |
+| MTP | Profondità per probabilità condivisa nel core, tre draft, vocabolario intero; adattate e già verificate le proiezioni indicizzate. La testa carica tutti i 512 esperti originali Q8_0 sulla MI50. |
+| PLE, fallback e letture | PLE bloccata in RAM. Il pool host e i residenti contengono tutti gli esperti, il router rimane autoritativo e l'inferenza resta sulla MI50. I turni completi misurano il contatore fisico del processo. |
+
+Il [confronto finale sui cinque prompt](PORT-SUITE-03/CONFRONTO.md) riporta tempi, qualità, residenza effettiva e limiti di comparabilità.

@@ -1,0 +1,14 @@
+{
+  "passed": false,
+  "issues": [
+    "Benefici qualitativi aggiunti alla motivazione del verbale senza riscontro nella fonte."
+  ],
+  "review": {
+    "answer_sha256": "0ac5c89b57634d8258f5089d664f6dac73afc443e754910b8f2772ce95908867",
+    "fidelity_issues": [
+      "Benefici qualitativi aggiunti alla motivazione del verbale senza riscontro nella fonte."
+    ],
+    "assessment": "Giorni, sala, pianista e promemoria sono corretti. Nessun voto unanime o cambio sede. Presenta come effetto della decisione una migliore preparazione e il corretto accompagnamento; la fonte motiva il cambio soltanto con la partecipazione del pianista."
+  },
+  "finish": "stop"
+}

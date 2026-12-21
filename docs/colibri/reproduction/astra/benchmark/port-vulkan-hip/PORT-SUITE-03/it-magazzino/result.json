@@ -1,0 +1,18 @@
+{
+  "case": "it-magazzino",
+  "request_start_monotonic": 94376.754230245,
+  "elapsed_s": 79.09067631600192,
+  "first_text_s": 49.035418051993474,
+  "first_output_delta_s": 8.132391999999527,
+  "last_output_delta_s": 78.90291232099116,
+  "usage": {
+    "prompt_tokens": 100,
+    "completion_tokens": 650,
+    "total_tokens": 750
+  },
+  "finish": "stop",
+  "done": true,
+  "passed": null,
+  "issues": [],
+  "read_bytes": 0
+}

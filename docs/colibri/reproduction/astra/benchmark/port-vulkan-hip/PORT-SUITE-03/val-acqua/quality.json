@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "issues": [],
+  "review": {
+    "answer_sha256": "d9d3d97b1ad8c9445b435223dde564eacc5eae405b2de6c36bf19d011418d7d5",
+    "fidelity_issues": [],
+    "assessment": "30 litri, 18+12 e 7×30=210."
+  },
+  "finish": "stop"
+}
