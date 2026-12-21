@@ -1,0 +1,3 @@
+{"mono_ns": 84004511221056, "raw_ns": 84004872878025, "line": "TF audit: ctx=262144 vocab=248320 prompt=15 rows=2"}
+{"mono_ns": 84040548539278, "raw_ns": 84040910852214, "line": "[tf-io] pos=0 rows=15 seconds=35.875235 physical_read_bytes=0"}
+{"mono_ns": 84040710948231, "raw_ns": 84041073264782, "line": "[tf-io] pos=15 rows=1 seconds=0.141051 physical_read_bytes=0"}

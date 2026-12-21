@@ -270,14 +270,99 @@
       "sha256": "b2532011f4dc9c9ada1d54eee07b93864c62125cd414350d01da80cb48b09244"
     },
     {
+      "path": "benchmark/hip20/HIP20-TIER/motore.log",
+      "kind": "raw_results",
+      "sha256": "7de2a86cd3bd628639d11fedc7388c17f615d1a0cd50dd9c2479417fc68226da"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TIER/provenienza.json",
+      "kind": "environment_manifest",
+      "sha256": "0cc014e22c4e8eec173a313831d81368513675841165f87b464776b993218099"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TIER/recipe.json",
+      "kind": "hip_run",
+      "sha256": "d228ecb517bd2e4250d3f08665ed2802da6c0055c63180dbadec36002071541c"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TIER/residenza.bin",
+      "kind": "raw_results",
+      "sha256": "3ec48d3d4849cca3cb4f6d43a8eeea72cdae57d28ff85879425efbf3be208843"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TIER/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "144d6442141033d9055a3398c03b1aaf393d5cc928c356fbd1159cd09f516dc7"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TIER/run.json",
+      "kind": "raw_results",
+      "sha256": "b096c7f90f5b4d83a7eb12af5b1a5f65771e172ddd8bc2e11a71c3ab2c575f07"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TIER/timeline.jsonl",
+      "kind": "raw_results",
+      "sha256": "5410e9ed28a37df4a69369a491069e5017f27a595234c93ee8810f3d26188d86"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TIER/verify.json",
+      "kind": "raw_results",
+      "sha256": "be89f0f134007366072a9e5534e13c64e9611a430f3e387fb7b19cef7fade32a"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TILE/motore.log",
+      "kind": "raw_results",
+      "sha256": "eb488b08503dad849f190c70688f6aa860d98d269992d2029b2cb3587ad3b143"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TILE/provenienza.json",
+      "kind": "environment_manifest",
+      "sha256": "a0ffc420be38a7380a2f5c7579663bd552fc42b958f85b35400d19e13fce4b30"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TILE/recipe.json",
+      "kind": "hip_run",
+      "sha256": "1075912314c4a39ed77aa2bfea1c16dc43c4640dbdf447ba86b57ae566a303a1"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TILE/residenza.bin",
+      "kind": "raw_results",
+      "sha256": "e41e597b57e3e04ff8e2c4f32249bef827cfbcac7f458428855b2997d0194455"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TILE/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "00fb3b1d7daa56e3730eb6e98f8cd5ae92b2dcf30ffd42288de6b51e369eedb6"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TILE/run.json",
+      "kind": "raw_results",
+      "sha256": "4c32d4f12b3bb50949c5b72e201803119c5d371f9dbea6570bf7199212cee770"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TILE/timeline.jsonl",
+      "kind": "raw_results",
+      "sha256": "993b95c977e00113c662d44335154b32762d257e1fe3dcfb32cced72ba847b43"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-TILE/verify.json",
+      "kind": "raw_results",
+      "sha256": "0c9c279c5be1e0307e27603d2fa02a469353f2c82521327642d0989a30e3db33"
+    },
+    {
       "path": "benchmark/hip20/README.md",
       "kind": "documentation",
-      "sha256": "171e90e65d89b826a052fa8ce63d0c658dac13a17dc4f5b0b45fa14c017a9c54"
+      "sha256": "db9a164e8854b32557888fe124ab2fa5d12d64119ff0b3824dfc88ab2ac1bcc5"
     },
     {
       "path": "benchmark/hip20/profilo.py",
       "kind": "benchmark_test",
       "sha256": "38d70e25a0caba065a45a11d140e809161b9a909d64ebf23e5be0d801ab6d94d"
+    },
+    {
+      "path": "benchmark/hip20/riepilogo.json",
+      "kind": "raw_results",
+      "sha256": "3d7632b0380ff15b24b3cc967f8efb3ba9a4e234a3e62f4690f70324cc9b184a"
     },
     {
       "path": "benchmark/hip20/verifica-tf.py",

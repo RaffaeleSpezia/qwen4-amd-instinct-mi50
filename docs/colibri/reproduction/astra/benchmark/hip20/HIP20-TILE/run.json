@@ -1,0 +1,36 @@
+{
+  "parameters": {
+    "id": "HIP20-TILE",
+    "mode": "tf",
+    "tier": 26,
+    "rows": 512,
+    "trace": false,
+    "trace_v2": false
+  },
+  "rc": 0,
+  "guard": null,
+  "healthy": true,
+  "start": {
+    "t": 83691.288331025,
+    "avail": 79278051328,
+    "out": 90588,
+    "oom": 0,
+    "psi": 0.0,
+    "temp_mC": 15000,
+    "mem_info_vram_used": 10862592,
+    "mem_info_gtt_used": 14888960,
+    "gpu_busy_percent": 0
+  },
+  "end": {
+    "t": 83872.06492927,
+    "avail": 78527737856,
+    "out": 90588,
+    "oom": 0,
+    "psi": 0.0,
+    "temp_mC": 16000,
+    "mem_info_vram_used": 10862592,
+    "mem_info_gtt_used": 55302594560,
+    "gpu_busy_percent": 0
+  },
+  "runner": "38f9ca2437f90bcce16e37e558fa982460194cfbf5a0f73c632ea510fc828d57"
+}

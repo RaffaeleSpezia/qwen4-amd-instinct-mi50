@@ -1,0 +1,173 @@
+{
+  "reference": {
+    "vulkan_best_five_visible_median": 15.4,
+    "vulkan_best_five_visible_min": 13.17,
+    "vulkan_best_five_visible_aggregate": 14.91,
+    "vulkan_best_main_slots": 7671,
+    "matched_low_residency_hip_single_prompt": 7.172681105684819,
+    "matched_low_residency_vulkan_single_prompt": 6.23
+  },
+  "tf": {
+    "HIP20-PROF": {
+      "telemetry": {
+        "peak_hbm_bytes": 25567653888,
+        "peak_gtt_bytes": 58630631424,
+        "min_host_available_bytes": 61896368128,
+        "max_gpu_temp_c": 17.0,
+        "pageouts": 0,
+        "oom_kills": 0,
+        "services_all_samples": true,
+        "pageins": null
+      },
+      "main_slots": 5875,
+      "payload_bytes": 18405068800,
+      "mask_sha256": "06cb297d5664088a129ee1dcf167e3bea51a64eb21c8333c49873918a215a3fe",
+      "parameters": {
+        "id": "HIP20-PROF",
+        "mode": "tf",
+        "tier": 26,
+        "rows": 2048,
+        "trace": true,
+        "trace_v2": false
+      },
+      "checks_bit_identical": true,
+      "hits": [
+        3852,
+        202
+      ],
+      "routes": [
+        7200,
+        480
+      ],
+      "nonresident_logical_weight_bytes_for_one_decode": 866713600,
+      "forward_log": [
+        [
+          "0",
+          "15",
+          "44.337385",
+          "0"
+        ],
+        [
+          "15",
+          "1",
+          "0.158686",
+          "0"
+        ]
+      ]
+    },
+    "HIP20-TILE": {
+      "telemetry": {
+        "peak_hbm_bytes": 27729317888,
+        "peak_gtt_bytes": 56609976320,
+        "min_host_available_bytes": 61964963840,
+        "max_gpu_temp_c": 17.0,
+        "pageouts": 0,
+        "oom_kills": 0,
+        "services_all_samples": true,
+        "pageins": null
+      },
+      "main_slots": 6520,
+      "payload_bytes": 20425625600,
+      "mask_sha256": "e41e597b57e3e04ff8e2c4f32249bef827cfbcac7f458428855b2997d0194455",
+      "parameters": {
+        "id": "HIP20-TILE",
+        "mode": "tf",
+        "tier": 26,
+        "rows": 512,
+        "trace": false,
+        "trace_v2": false
+      },
+      "checks_bit_identical": true,
+      "hits": [
+        4047,
+        214
+      ],
+      "routes": [
+        7200,
+        480
+      ],
+      "nonresident_logical_weight_bytes_for_one_decode": 828928000,
+      "forward_log": [
+        [
+          "0",
+          "15",
+          "45.459938",
+          "0"
+        ],
+        [
+          "15",
+          "1",
+          "0.147762",
+          "0"
+        ]
+      ]
+    },
+    "HIP20-TIER": {
+      "telemetry": {
+        "peak_hbm_bytes": 32023969792,
+        "peak_gtt_bytes": 52598067200,
+        "min_host_available_bytes": 61875830784,
+        "max_gpu_temp_c": 17.0,
+        "pageouts": 0,
+        "oom_kills": 0,
+        "services_all_samples": true,
+        "pageins": 20
+      },
+      "main_slots": 7796,
+      "payload_bytes": 24437350400,
+      "mask_sha256": "3ec48d3d4849cca3cb4f6d43a8eeea72cdae57d28ff85879425efbf3be208843",
+      "parameters": {
+        "id": "HIP20-TIER",
+        "mode": "tf",
+        "tier": 30,
+        "rows": 512,
+        "match_vulkan": null,
+        "trace": false,
+        "trace_v2": false
+      },
+      "checks_bit_identical": true,
+      "hits": [
+        4406,
+        238
+      ],
+      "routes": [
+        7200,
+        480
+      ],
+      "nonresident_logical_weight_bytes_for_one_decode": 755200000,
+      "forward_log": [
+        [
+          "0",
+          "15",
+          "35.875235",
+          "0"
+        ],
+        [
+          "15",
+          "1",
+          "0.141051",
+          "0"
+        ]
+      ]
+    }
+  },
+  "turns": {},
+  "pcie_device_to_root": [
+    {
+      "speed": "16.0 GT/s PCIe",
+      "lanes": 16
+    },
+    {
+      "speed": "16.0 GT/s PCIe",
+      "lanes": 16
+    },
+    {
+      "speed": "8.0 GT/s PCIe",
+      "lanes": 16
+    },
+    {
+      "speed": "8.0 GT/s PCIe",
+      "lanes": 16
+    }
+  ]
+}
