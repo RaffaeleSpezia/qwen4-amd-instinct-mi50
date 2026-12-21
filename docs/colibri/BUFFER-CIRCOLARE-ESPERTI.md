@@ -5,6 +5,8 @@
 
 [Doppia predizione e apprendimento dagli errori di espulsione](#doppia-predizione-e-apprendimento-dagli-errori-di-espulsione)
 
+[Protezione contro lo sfarfallio a 4 e 8 token](#protezione-contro-lo-sfarfallio-a-4-e-8-token)
+
 ## Regola di sostituzione
 
 Prevedere quali esperti verranno chiamati più spesso e quali meno spesso nella **stessa finestra futura**, a partire dal prossimo token. Caricare il più richiesto fra gli assenti e liberare il meno richiesto fra i residenti. Poi abbinare il secondo di ciascuna classifica, il terzo e così via. Il router di Qwen conserva la scelta effettiva degli esperti per ogni token.
@@ -162,3 +164,38 @@ Mantenere uguali risorse, anello, limiti di copia, prompt completo, parametri di
 - un esempio di scelta cambiata dalla memoria degli errori, con previsione ed esito effettivo, se disponibile.
 
 Il criterio finale è consegnare prima una risposta di pari qualità. Ridurre i richiami semplicemente bloccando le sostituzioni può peggiorare il risultato. Se i campioni valutabili sono insufficienti, riportare il limite senza dichiarare un miglioramento.
+
+## Protezione contro lo sfarfallio a 4 e 8 token
+
+**Proposta sperimentale di Raffaele Spezia · 21 dicembre 2026**
+
+Quando un esperto serve ogni pochi token, espellerlo e ricaricarlo ripetutamente può consumare banda e rallentare la risposta. La proposta è mantenerlo residente finché il riuso resta ravvicinato. La protezione scade da sola quando l'attività si sposta verso altri esperti.
+
+### Regola di permanenza
+
+Identificare l'esperto con la coppia (strato, ID). Usare come orologio i **token confermati** della stessa richiesta. Prima della prova, verificare nel sorgente le protezioni già attive e la loro unità di misura. Un tick interno, un frame GPU, una bozza MTP o un aggiornamento del predittore possono coprire un numero diverso di token. Documentare la relazione effettiva.
+
+- Dopo un utilizzo confermato al token t, proteggere il residente dalle espulsioni ordinarie e predittive per i successivi W token, fino a t + W incluso. Ogni nuovo utilizzo confermato rinnova la scadenza. La sola previsione o una copia in VRAM non rinnovano la protezione.
+- Prima della scelta e di nuovo prima del ritiro, escludere le vittime protette. Fra quelle rimaste, dare priorità di uscita a chi resterà inutilizzato più a lungo secondo la migliore stima disponibile. Conservare il criterio di controllo dove il dato temporale manca.
+- Se nessuna vittima compatibile è disponibile, rinviare la sostituzione e servire le richieste effettive dal percorso ordinario. Contare le rinunce. Evitare attese artificiali e mantenere sempre le garanzie di sincronizzazione GPU.
+- Alla fine della finestra l'esperto torna eleggibile. L'espulsione avviene solo se conviene. Al cambio di richiesta invalidare le scadenze locali, salvo continuità esplicita e verificata del contatore.
+
+**Esempio.** Un esperto viene usato ai token 100, 103 e 109. Con W = 4 il richiamo a 103 rinnova la protezione fino a 107 incluso. Al token 108 può essere scelto come vittima e dover rientrare già a 109. Con W = 8 resta protetto fino a 111, poi il richiamo a 109 estende la scadenza a 117. Il confronto misura se evitare questo rientro compensa lo spazio sottratto agli altri esperti.
+
+### Confronto reale
+
+| Braccio | Regola aggiuntiva | Domanda |
+|---|---|---|
+| R | Nessuna, configurazione validata | Quanto sfarfallio rimane con i controlli esistenti? |
+| P4 | Permanenza rinnovabile di 4 token | Quanti rientri immediati e quanta attesa evitiamo? |
+| P8 | Permanenza rinnovabile di 8 token | Il guadagno sui rientri fra 5 e 8 token compensa la minore flessibilità? |
+
+Verificare che P4 e P8 producano decisioni realmente diverse. Se una regola di sola recenza già presente copre entrambe le finestre, isolare quel parametro nella copia sperimentale e confrontare le durate equivalenti. Conservare il riferimento originale e tutte le protezioni dei lettori GPU. Se la recenza non è separabile dalla sicurezza, segnalare il limite prima di trarre conclusioni.
+
+Mantenere uguali V4 attiva sulla M40, Qwen sulla MI50, capacità dell'anello, memoria totale, graduatorie, limiti di copia, prompt completo, campionamento e condizioni iniziali. Riutilizzare il controllo se compatibile. Usare un caso con rientri rapidi già osservati e automatizzare le misure.
+
+1. Per ogni espulsione effettiva, registrare ultimo uso confermato, istante del ritiro, primo richiamo successivo ed eventuale ricarica. Distinguere distanza fra due usi e distanza fra espulsione e richiamo. Contare separatamente i richiami entro 1–4 e 5–8 token dal ritiro. I casi a fine risposta senza osservazione sufficiente restano indeterminati.
+2. Riportare conteggi assoluti, richiami per 1.000 token e quota sulle espulsioni valutabili. Separare espulsioni ordinarie e predittive. Misurare slot protetti, rinunce per mancanza di vittime, byte trasferiti, attese GPU, copie utili, tempo alla risposta corretta e token/s.
+3. Controllare se proteggere un esperto ha semplicemente spostato le ricariche su altri. Scegliere la finestra più breve che conserva il miglior risultato effettivo a pari qualità. Se nessuna migliora il tempo netto, mantenere il riferimento.
+
+**Estensione separata.** Dopo il confronto fisso, se gli stessi esperti continuano a uscire e rientrare, usare la memoria degli errori per estendere selettivamente la protezione da 4 a 8 token. Ridurla quando i richiami precoci cessano. Registrare quali decisioni cambiano. Tenere separato il contributo di questo adattamento da quello delle finestre fisse.
