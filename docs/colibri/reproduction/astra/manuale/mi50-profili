@@ -72,8 +72,15 @@ def start_flash(trace):
                          (['--user'],['mi50-cooling','ai-provider-gateway','ai-provider-m40','ai-provider-sentinella','voce','voce-codex'])):
         if output('systemctl',*group,'is-active',*units).splitlines()!=['active']*len(units):
             raise SystemExit('Verificare i servizi prima di avviare Flash.')
-    if output('docker','inspect','--format','{{.State.Running}}','colibri-ram-a-20261220') != 'true':
-        raise SystemExit('Il pool delle pagine Flash non è pronto.')
+    helper = 'colibri-ram-a-20261220'
+    info = sp.run(['docker','inspect','--format','{{.State.Running}} {{.State.StartedAt}}',helper],
+                  capture_output=True,text=True)
+    state = info.stdout.strip().split()
+    if info.returncode or len(state)!=2 or state[0]!='true':
+        raise SystemExit('Pool pagine Flash spento o assente. Consultare il ripristino nel manuale.')
+    helper_log = sp.run(['docker','logs','--since',state[1],helper],capture_output=True,text=True)
+    if helper_log.returncode or 'READY 39362309466' not in helper_log.stdout.splitlines():
+        raise SystemExit('Il pool sta caricando le pagine Flash. Attendere READY prima di riprovare.')
     # The outgoing Qwen4 shards alone can occupy over 32 GiB of clean Linux file cache.
     # Release reclaimable pages while the same lock prevents Qwen4 from opening the files.
     with (provider/'state/mi50.lock').open('r') as lock:

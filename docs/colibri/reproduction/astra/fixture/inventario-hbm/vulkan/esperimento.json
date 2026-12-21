@@ -1,0 +1,49 @@
+{
+  "id": "VULKAN-TF-INVENTARIO-HBM",
+  "hypothesis": "Teacher-forced full-model logits with MTP off and native FP16 KV in RAM",
+  "backend": "vulkan",
+  "fixture": "ea54f6f940a2cf98a103549bd124fd84516cd8779928afbe3a6ce32e7f10a770",
+  "binario": "1a735956b44c2bef9915f6934ff14469c345868f8c68f4a2619f4f0f64b3f8ee",
+  "commit": "a320ec3abcb6a00141fd2e94c9bf54eb04ea753e",
+  "inizio": "2026-12-21T05:45:25.468810+00:00",
+  "rollback": "Il contenitore e i dati temporanei del banco sono isolati dai servizi ordinari.",
+  "memoria_iniziale": {
+    "MemTotal": 181301293056,
+    "MemAvailable": 78426468352
+  },
+  "preflight_host": {
+    "riferimento": "VULKAN-TF-ROTTE-STAGING",
+    "calo_disponibile_misurato": 32309772288,
+    "riserva_servizi": 8589934592,
+    "disponibile_adesso": 78433792000,
+    "duplicati_esclusi_minimo": 0,
+    "stima_consumo": 33383514112,
+    "psi_full_10s": 0.0,
+    "ammissione": true
+  },
+  "exit_code": 0,
+  "fine": "2026-12-21T05:50:15.426950+00:00",
+  "servizi_finali": true,
+  "vm_finale": {
+    "pswpout": 90588,
+    "oom_kill": 0
+  },
+  "hbm_residents": 5875,
+  "initial_hbm_mask_sha256": "06cb297d5664088a129ee1dcf167e3bea51a64eb21c8333c49873918a215a3fe",
+  "logit_sha": "006fb8b1283b73de0d16f818b5d7953c41611ce59e77c8ffac1e3db3d0b33a19",
+  "righe_attese": 2,
+  "righe_complete": true,
+  "logit_finiti": true,
+  "rotte_sha256": "428e5a7ca357cff29ab1347ae8409aab67a59cfcd7350fc60c7a1d6c4e41f926",
+  "qualificato": false,
+  "attivazioni_sha256": "bd0ee6e5a2232ed5f68ba89c1f20ffb2c54116477a9a359eb6ad3c4d4736236b",
+  "logit_invariati": false,
+  "rotte_invariate": false,
+  "ultima_sha256": "6731c612bccfec9282ec1e115b08ef4e45b64288afe717554b7655e28719432c",
+  "riscontro_proiezione": {
+    "logit_sha": false,
+    "rotte_sha256": false,
+    "attivazioni_sha256": true
+  },
+  "patch_sonda_proiezione": "90a063eeee7f0f4501cf0bef86f806a3ae8052cd8ce514a414c8475fc67a104a"
+}

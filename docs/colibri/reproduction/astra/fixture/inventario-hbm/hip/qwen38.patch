@@ -1,0 +1,27 @@
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -4275,6 +4275,9 @@
+             fprintf(stderr,"[audit] expected GPU expert chain, original MTP if active, native context and mapped FP16 KV\n"); exit(1);
+         }
+         int hbm=0,ram=0;
++        const char *inventory = getenv("COLI_LAB_HBM_MASK");
++        FILE *mask = inventory ? fopen(inventory, "wbx") : NULL;
++        if (inventory && !mask) { perror("HBM inventory"); return 1; }
+         for(int i=0;i<m.c.layers;i++)for(int e=0;e<m.c.experts;e++){
+             int k=i*m.c.experts+e;
+             ColiCudaTensor *g=NULL,*u=NULL,*d=NULL;
+@@ -4285,10 +4288,13 @@
+                     fprintf(stderr,"[audit] unusable GPU pointer at %d/%d\n",i,e);exit(1);
+                 }
+             }
+-            if(x.g && x.u && x.d){hbm++;continue;}
++            int in_device = x.g && x.u && x.d;
++            if (mask && fputc(in_device, mask) == EOF) { perror("HBM inventory"); return 1; }
++            if(in_device){hbm++;continue;}
+             if(ch->pool_of && ch->pool_of[k]>=0 && q38cc_pool_entry(ch,&m,i,ch->pool_of[k],&x) && x.g && x.u && x.d){ram++;continue;}
+             fprintf(stderr,"[audit] expert absent from GPU address tables at %d/%d\n",i,e);exit(1);
+         }
++        if (mask && fclose(mask) != 0) { perror("HBM inventory"); return 1; }
+         if(!g_q38_gguf || !m.c.experts || !q38_ple_lock(m.ple_gg)){
+             fprintf(stderr,"[audit] PLE in pinned RAM unavailable: %s\n",strerror(errno));exit(1);
+         }

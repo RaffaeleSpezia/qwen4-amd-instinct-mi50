@@ -40,3 +40,15 @@ Per Qwen4 il conteggio visibile usa il tokenizer del runner. Il motore ha regist
 Nel primo tentativo di passaggio da Qwen4 a Flash l'host ha iniziato a scrivere in swap durante il caricamento. Il banco ha interrotto quel tentativo prima della generazione. Il comando operativo segnala al kernel che può rilasciare le pagine pulite dei soli GGUF di Qwen4 dopo lo scaricamento, con il blocco MI50 acquisito. I file possono essere riletti al successivo avvio di Qwen4. Nel successivo monitoraggio del caricamento e delle risposte di Flash il contatore host dei page-out è rimasto fermo. Lo swap del container era zero e il minimo di memoria disponibile osservato era 37,2 GiB.
 
 Abbiamo chiesto l'arresto durante una seconda richiesta Flash. La risposta completa è arrivata 24,11 s dopo. Il lock si è liberato a 30,67 s. Qwen4 ha rifiutato l'avvio durante la richiesta Flash. Gli undici servizi monitorati e Astra erano attivi dopo lo scaricamento. I due smoke della tabella riguardano modelli diversi.
+
+## Ripresa dopo un riavvio del server
+
+Il contenitore preesistente delle pagine Flash resta registrato dopo l'arresto della macchina. Alloca 39.362.309.466 byte di pagine GGUF in RAM. Sull'host del banco, dopo il riavvio, verificare che la MI50 sia libera e che la RAM possa contenere queste pagine con margine per i servizi. Se il contenitore è fermo, il comando manuale è `docker start colibri-ram-a-20261220`. Per leggere la conferma della sola esecuzione corrente:
+
+```bash
+docker logs --since "$(docker inspect --format '{{.State.StartedAt}}' colibri-ram-a-20261220)" colibri-ram-a-20261220
+```
+
+Dopo `READY 39362309466` si può usare `mi50-profili flash start`. Il launcher verifica questo messaggio prima di caricare Flash. La disponibilità è stata verificata sul contenitore in esecuzione. Il riavvio della macchina non faceva parte dello smoke.
+
+After a host reboot the pre-existing Flash page helper may be stopped. Check GPU availability and allow enough host memory for its 36.66 GiB of locked pages and the other services. Start the existing helper with the Docker command above and wait for its current READY message. Flash start checks the marker from the current helper process. Qwen4 can use its existing gateway independently.

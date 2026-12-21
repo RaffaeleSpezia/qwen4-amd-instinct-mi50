@@ -1,0 +1,16 @@
+[qwen38] native text weights: prefix=model, 48 layers, PLE=1, cache=10/layer, FP8=native, BF16=native (resident matrices 6.79 GiB)
+[VK] memory: staged uploads, resident data in device-local memory (type 0, 16384 MiB heap) copied from host staging memory (type 2) on a queue of its own (COLI_VK_STAGED=1)
+[VK] qwen38 chain: 48 of 48 layers on the device (4.12 GiB), 0 on the CPU (free 31.98 GiB, reserve 1.00 GiB)
+[VK] qwen38 chain: 48 of 48 layers placed: 4137536520 B of matrices on the device (the fit counted 4137536520 B for these layers), chain buffers 263081728 B, device memory held 4563402752 B
+[VK] qwen38 chain: 48 layers on the device (12 QSA), 774 matrices resident, 9.8 MiB of parameters
+[VK] tier qwen38: host pool on, 18701 experts in 55.25 GiB of system RAM the device reads over PCIe (the 18701 its memory leaves; COLI_VK_TIER_HOST=0 off, COLI_VK_TIER_HOST_GB sets it)
+[VK] tier qwen38: warm start, 24576 experts in 212.4s (23124 from the history, 1452 more to fill the device: every expert of the model)
+[qwen38] RAM-only tier inventory: 24576/24576 main experts resident
+[qwen38] RAM-only PLE: 28800138432 bytes locked by the engine before the first prompt
+resident weights loaded in 17.0s | RSS after load: 34.01 GB
+TF audit: ctx=262144 vocab=248320 prompt=15 rows=2
+[VK] qwen38: 0 matmuls on the GPU (774 matrices resident, 4596.7 MiB; placed int8 0, bf16 12, f32 713)
+[VK] qwen38 chain: 0 prompts' host pool experts on the CPU, 1 staged (the measures: the staging 0.0 GB/s, 0.00 GB a chunk, 0.0 us a pair on the CPU; COLI_VK_CHAIN_POOL_CPU_ROWS=0 stages every prompt)
+[VK] tier qwen38 run: device 7680 of 7680 routed experts (100.0%; this run 7680 of 7680) | CPU RAM hits 0, disk loads 0 | resident 5875 (budget 5875, 17.14 GiB of 25.67 GiB, 69 blocks, frag 0.23) | uploads 24576 (71.73 GiB, 24576 warm), evictions 0, skipped 0 queue + 0 rate, failed 0 | device 721.8 ms, CPU share 1.2 ms, waited 731.5 ms (0% of device time hidden) | balance: device share 1.00, 0 rows handed to the CPU | in the dense chain: 1230 routed experts with no host step | exclusive: 0 RAM copies of device experts given up first | allocation reuse requested 0, copied 0, failed 0 | host pool: resident 18701 (budget 18701, 54.59 GiB of 55.25 GiB); of the chain's routed experts 55.5% in the device's memory, 42.1% of a decode step's
+[qwen38] RAM-only PLE: 0 NOWAIT retries served from locked mapping, 0 bytes
+[VK] memory at exit: weights 4596.7 MiB, expert tier 17552.7 MiB (peaks), KV mirror 0.0 MiB in memory type 0 (device-local, not host-visible); the dense chain's state in type 0 (device-local); 22149.2 MiB staged in 36887 copies (6824 submits), 0.0 MiB of them straight from host memory in 0 copies (0 not imported), 86 blocks zero-filled; resident data in host memory: 0.0 MiB

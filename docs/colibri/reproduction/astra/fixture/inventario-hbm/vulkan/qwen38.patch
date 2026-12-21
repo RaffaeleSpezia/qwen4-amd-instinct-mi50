@@ -1,0 +1,40 @@
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -4248,6 +4248,21 @@
+         for (int l = 0; l < m.c.layers; ++l)
+             for (int e = 0; e < m.c.experts; ++e)
+                 held += vkt_resident(l, e);
++        const char *inventory = getenv("COLI_LAB_HBM_MASK");
++        if (inventory) {
++            FILE *mask = fopen(inventory, "wbx");
++            if (!mask) { perror("HBM inventory"); return 1; }
++            unsigned char *host = calloc(m.c.experts, 1);
++            if (!host) return 1;
++            for (int l = 0; l < m.c.layers; ++l) {
++                if (vkt_dev_host(l, host) < 0) return 1;
++                for (int e = 0; e < m.c.experts; ++e) {
++                    if (!vkt_resident(l,e) || fputc(!host[e],mask) == EOF) return 1;
++                }
++            }
++            free(host);
++            if (fclose(mask) != 0) { perror("HBM inventory"); return 1; }
++        }
+         const int expected = m.c.layers * m.c.experts;
+         fprintf(stderr, "[qwen38] RAM-only tier inventory: %d/%d main experts resident\n", held, expected);
+         if (!g_q38_gguf || !expected || held != expected) exit(1);
+@@ -4892,6 +4907,15 @@
+                   .in_ram=q38_vk_in_ram,.ram_ctx=m,
+                   .load=q38_vk_load,.release=q38_vk_release,.load_ctx=m,.load_batch=q38_vk_load_batch,
+                   .layer_gate_up=lgu,.layer_down=ldn};
++    const char *cap_residents = getenv("COLI_LAB_WARM_SLOTS");
++    if (cap_residents) {
++        char *end = NULL;
++        long slots = strtol(cap_residents, &end, 10);
++        if (!*cap_residents || *end || slots < 1 || slots > (long)c->layers * c->experts) {
++            fprintf(stderr, "Invalid warm-start HBM slot count\n"); exit(2);
++        }
++        vc.max_experts = (int)slots;
++    }
+     if(vc.max_rows<64)vc.max_rows=64;
+     uint32_t **heat=rt_counts_all();
+     atexit(coli_vk_shutdown);   /* before vkt_init, which makes the expert batch's pipelines and can still refuse (no room): the device goes at exit either way, after the tier's teardown */

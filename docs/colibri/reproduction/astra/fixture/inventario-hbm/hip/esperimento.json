@@ -1,0 +1,435 @@
+{
+  "id": "HIP-TF-INVENTARIO-HBM",
+  "hypothesis": "Teacher-forced full-model logits with MTP off and native FP16 KV in RAM",
+  "backend": "hip",
+  "fixture": "ea54f6f940a2cf98a103549bd124fd84516cd8779928afbe3a6ce32e7f10a770",
+  "binario": "38f9ca2437f90bcce16e37e558fa982460194cfbf5a0f73c632ea510fc828d57",
+  "commit": "1f29107ef106676a5f3066152225d41abd924ab3",
+  "inizio": "2026-12-21T05:42:10.452023+00:00",
+  "rollback": "Il contenitore e i dati temporanei del banco sono isolati dai servizi ordinari.",
+  "memoria_iniziale": {
+    "MemTotal": 181301293056,
+    "MemAvailable": 76661366784
+  },
+  "preflight_host": {
+    "riferimento": "HIP-TF-DENSE-FLOAT",
+    "calo_disponibile_misurato": 17537323008,
+    "riserva_servizi": 8589934592,
+    "disponibile_adesso": 76864040960,
+    "duplicati_esclusi_minimo": 0,
+    "stima_consumo": 18611064832,
+    "psi_full_10s": 0.0,
+    "ammissione": true
+  },
+  "exit_code": 0,
+  "fine": "2026-12-21T05:45:22.014174+00:00",
+  "servizi_finali": true,
+  "vm_finale": {
+    "pswpout": 90588,
+    "oom_kill": 0
+  },
+  "hbm_residents": 5875,
+  "initial_hbm_mask_sha256": "06cb297d5664088a129ee1dcf167e3bea51a64eb21c8333c49873918a215a3fe",
+  "logit_sha": "9d3d00494391ab157820478119eced06465a8f4a9ceecf04b3c8f6869ae4f66a",
+  "righe_attese": 2,
+  "righe_complete": true,
+  "logit_finiti": true,
+  "kv_verificata": true,
+  "rotte_sha256": "c20af3a528f81cc0734c321c31bac4a91e283aa10abaf9fbe7415425a453970f",
+  "letture_forward": [
+    {
+      "pos": 0,
+      "righe": 15,
+      "secondi": 41.958671,
+      "byte_fisici": 0
+    },
+    {
+      "pos": 15,
+      "righe": 1,
+      "secondi": 0.149939,
+      "byte_fisici": 0
+    }
+  ],
+  "file_eseguibile_bloccato": 12286656,
+  "decode_senza_letture": true,
+  "qualificato": true,
+  "gtt_pubblicato": {
+    "blocchi": 220,
+    "byte": 58612838400,
+    "esperti": 18701
+  },
+  "matrici_native": [
+    [
+      "router",
+      "0",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "1",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "2",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "3",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "qsaidx",
+      "3",
+      "bf16",
+      "1638400"
+    ],
+    [
+      "router",
+      "4",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "5",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "6",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "7",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "qsaidx",
+      "7",
+      "bf16",
+      "1638400"
+    ],
+    [
+      "router",
+      "8",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "9",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "10",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "11",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "qsaidx",
+      "11",
+      "bf16",
+      "1638400"
+    ],
+    [
+      "router",
+      "12",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "13",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "14",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "15",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "qsaidx",
+      "15",
+      "bf16",
+      "1638400"
+    ],
+    [
+      "router",
+      "16",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "17",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "18",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "19",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "qsaidx",
+      "19",
+      "bf16",
+      "1638400"
+    ],
+    [
+      "router",
+      "20",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "21",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "22",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "23",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "qsaidx",
+      "23",
+      "bf16",
+      "1638400"
+    ],
+    [
+      "router",
+      "24",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "25",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "26",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "27",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "qsaidx",
+      "27",
+      "bf16",
+      "1638400"
+    ],
+    [
+      "router",
+      "28",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "29",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "30",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "31",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "qsaidx",
+      "31",
+      "bf16",
+      "1638400"
+    ],
+    [
+      "router",
+      "32",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "33",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "34",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "35",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "qsaidx",
+      "35",
+      "bf16",
+      "1638400"
+    ],
+    [
+      "router",
+      "36",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "37",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "38",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "39",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "qsaidx",
+      "39",
+      "bf16",
+      "1638400"
+    ],
+    [
+      "router",
+      "40",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "41",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "42",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "43",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "qsaidx",
+      "43",
+      "bf16",
+      "1638400"
+    ],
+    [
+      "router",
+      "44",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "45",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "46",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "router",
+      "47",
+      "fp32",
+      "1310720"
+    ],
+    [
+      "qsaidx",
+      "47",
+      "bf16",
+      "1638400"
+    ]
+  ],
+  "router_fp32_verificati": true,
+  "attivazioni_sha256": "5e9fdb1a18eb5fb6a42ddea31f752e877f4cbecee7a760a26ee7d81663460ac3",
+  "logit_invariati": false,
+  "rotte_invariate": false,
+  "ipotesi_prefill_q8": "Cinque layer Q8-down. Attivazioni FP32 solo sopra otto righe. Confronto al riferimento Vulkan separato.",
+  "ultima_sha256": "455cf7803ec570e5ec5ec5154cc2ddfd2154958b335fd1b5ed7dc4340b8aff75",
+  "riscontro_proiezione": {
+    "logit_sha": true,
+    "rotte_sha256": true,
+    "attivazioni_sha256": true
+  },
+  "patch_sonda_proiezione": "477c672a40dacf91eed0b9a7673fc7b7ce6b0ad671aa58fcc8f6d76548c65ad2"
+}

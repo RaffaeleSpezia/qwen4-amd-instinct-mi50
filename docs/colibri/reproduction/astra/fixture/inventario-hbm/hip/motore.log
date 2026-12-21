@@ -1,0 +1,18 @@
+[qwen38] native text weights: prefix=model, 48 layers, PLE=1, cache=10/layer, FP8=native, BF16=native (resident matrices 6.79 GiB)
+[qtier] qwen38 trunk: 493 of 493 offered matrices resident (int8, a GGUF's blocks as they are; 4.13 GiB; 0.00 GiB of BF16 released) in 2.4s; the rest answers from the CPU
+[chain] qwen38: a decode step's routed experts in the frame (the tier's residents by address, format 100 (a GGUF's blocks, by layer), group 0; COLI_CUDA_CHAIN_MOE=0: the host's step)
+[qtier] qwen38: warm start, 5875 of the GGUF's experts in VRAM, the history's most used first (.coli_usage) -- 30.0 s
+[host-pool] immutable GTT published 220 blocks 58612838400 bytes for 18701 off-card experts
+[chain] qwen38: host pool, 18701 of the 18701 experts the card leaves in 54.59 GiB of page-locked RAM the device reads over the bus, the history's most used first (1.6 s to allocate, 86.1 s to read; COLI_CUDA_CHAIN_POOL=0 off, COLI_CUDA_CHAIN_POOL_GB sets it)
+[qwen38] RAM-only PLE: 28800138432 bytes locked by the engine before the first prompt
+[audit] 48 layers: 5875 experts in HBM, 18701 GPU-addressable in pinned RAM. Disk and host expert fallback disabled.
+resident weights loaded in 17.1s | RSS after load: 34.37 GB
+TF audit: ctx=262144 vocab=248320 prompt=15 rows=2
+[chain] mapped host KV/index: 12 layers, 262144 positions, KV FP16, 8455723008 bytes, host-pinned device mapping
+[tf-io] pos=0 rows=15 seconds=41.958671 physical_read_bytes=0
+[tf-io] pos=15 rows=1 seconds=0.149939 physical_read_bytes=0
+[qtier] resident 5875/24576 experts | uploads 5875 | miss(CPU) 3626 | q_skips 0
+[chain] qwen38: 2 forwards, 5 frames (4863 ops, 1474 matmuls), 144.0 ms waiting for the device, 0.0 ms of routed experts on the host, 1346.7 MiB on the device; per decode step 128.64 ms waiting, 0.00 ms of experts (1 steps)
+[chain] qwen38: 96 layer steps with the routed experts in the frame, 0 of them hybrid (0 slots on the host in 0.0 ms, 0.0 ms waiting for the device's routes), 3626 slots from the host pool
+[chain] qwen38: 48 prompt layer steps staged the host pool's experts (52.57 GB copied over the bus)
+[qwen38] RAM-only PLE: 0 NOWAIT retries served from locked mapping, 0 bytes

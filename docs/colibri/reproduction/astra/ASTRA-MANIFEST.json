@@ -12,7 +12,7 @@
     {
       "path": "MANUALE.md",
       "kind": "documentation",
-      "sha256": "e61dfb3e9e69ef93e63b07956ed3161f0e4162e30dd1d0f6b7f6e0780d6ad913"
+      "sha256": "b0f38ffb4d9a1def66e409a516c01f01996a100bc9441971296360834b124b6a"
     },
     {
       "path": "NOTICE",
@@ -230,6 +230,146 @@
       "sha256": "455cf7803ec570e5ec5ec5154cc2ddfd2154958b335fd1b5ed7dc4340b8aff75"
     },
     {
+      "path": "fixture/inventario-hbm/README.md",
+      "kind": "documentation",
+      "sha256": "c6713fe172037b936df6f8d4b576bcffc6e2ac4832bde594430600a32961e1eb"
+    },
+    {
+      "path": "fixture/inventario-hbm/build-operatori.sh",
+      "kind": "source_or_patch_series",
+      "sha256": "e82bedfa75f4ca93a652308a50dd840c10239bc17637d540c8d16385afe137bc"
+    },
+    {
+      "path": "fixture/inventario-hbm/confronto.json",
+      "kind": "raw_results",
+      "sha256": "3708372383ee033582fb7ddb76131bfe3a7c0a318949228bbba3645ffef052f9"
+    },
+    {
+      "path": "fixture/inventario-hbm/hip/esperimento.json",
+      "kind": "raw_results",
+      "sha256": "0a690bc870c8a73fb4b5208191a2d8108e28e7b9f917000439d366752de1a695"
+    },
+    {
+      "path": "fixture/inventario-hbm/hip/esperti.usage",
+      "kind": "raw_results",
+      "sha256": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444"
+    },
+    {
+      "path": "fixture/inventario-hbm/hip/layer.bin",
+      "kind": "raw_results",
+      "sha256": "5e9fdb1a18eb5fb6a42ddea31f752e877f4cbecee7a760a26ee7d81663460ac3"
+    },
+    {
+      "path": "fixture/inventario-hbm/hip/logit.f32",
+      "kind": "raw_results",
+      "sha256": "9d3d00494391ab157820478119eced06465a8f4a9ceecf04b3c8f6869ae4f66a"
+    },
+    {
+      "path": "fixture/inventario-hbm/hip/motore.log",
+      "kind": "raw_results",
+      "sha256": "af5b6c4f6109034b991358775d7cc6406a71cfbe25159e58cb0a3ddd05d1350a"
+    },
+    {
+      "path": "fixture/inventario-hbm/hip/qwen38.patch",
+      "kind": "source_or_patch_series",
+      "sha256": "588f520d7f8da68c37aed3ff5928a9172cfcf71dcef4d185eb7f9183a9688806"
+    },
+    {
+      "path": "fixture/inventario-hbm/hip/residenza.bin",
+      "kind": "raw_results",
+      "sha256": "06cb297d5664088a129ee1dcf167e3bea51a64eb21c8333c49873918a215a3fe"
+    },
+    {
+      "path": "fixture/inventario-hbm/hip/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "36fbef9bdc9729deb07a1d73f62c05a855d22f2570591b94bbea1ec158c42f72"
+    },
+    {
+      "path": "fixture/inventario-hbm/hip/rotte.bin",
+      "kind": "raw_results",
+      "sha256": "c20af3a528f81cc0734c321c31bac4a91e283aa10abaf9fbe7415425a453970f"
+    },
+    {
+      "path": "fixture/inventario-hbm/hip/run.json",
+      "kind": "hip_run",
+      "sha256": "4dec733c67cb640118b0e1cd00720b85d8cbdf1ac26cf45fadcdc7e83db83609"
+    },
+    {
+      "path": "fixture/inventario-hbm/hip/ultima.bin",
+      "kind": "raw_results",
+      "sha256": "455cf7803ec570e5ec5ec5154cc2ddfd2154958b335fd1b5ed7dc4340b8aff75"
+    },
+    {
+      "path": "fixture/inventario-hbm/logit-router.json",
+      "kind": "raw_results",
+      "sha256": "14d79be1490a15a9f762e26764fe345748893f5d4f00d035f70d858241bb3a86"
+    },
+    {
+      "path": "fixture/inventario-hbm/tipi.json",
+      "kind": "raw_results",
+      "sha256": "179a0b88d2b1f4f774df38707e3a6f1e305e7eaffb374441a7462293516d4079"
+    },
+    {
+      "path": "fixture/inventario-hbm/valida.py",
+      "kind": "correctness_test",
+      "sha256": "49ad607c26756902b6ce59886358a3d462118627b9c7477c0f427dd414bbe880"
+    },
+    {
+      "path": "fixture/inventario-hbm/vulkan/esperimento.json",
+      "kind": "raw_results",
+      "sha256": "20fb98db89848a675c3f2f9b92999187d22e476727489511ca9d8cb55a3fb1cb"
+    },
+    {
+      "path": "fixture/inventario-hbm/vulkan/esperti.usage",
+      "kind": "raw_results",
+      "sha256": "4c6e19be1806b3b60be1e361b969d57fd77164616601e74b80fbbbbec401a556"
+    },
+    {
+      "path": "fixture/inventario-hbm/vulkan/layer.bin",
+      "kind": "raw_results",
+      "sha256": "bd0ee6e5a2232ed5f68ba89c1f20ffb2c54116477a9a359eb6ad3c4d4736236b"
+    },
+    {
+      "path": "fixture/inventario-hbm/vulkan/logit.f32",
+      "kind": "raw_results",
+      "sha256": "006fb8b1283b73de0d16f818b5d7953c41611ce59e77c8ffac1e3db3d0b33a19"
+    },
+    {
+      "path": "fixture/inventario-hbm/vulkan/motore.log",
+      "kind": "raw_results",
+      "sha256": "2a0a3734c381ea23ba4e7d2898df80941e18f2b2b8f2799be6bcb7482d9ec2c1"
+    },
+    {
+      "path": "fixture/inventario-hbm/vulkan/qwen38.patch",
+      "kind": "source_or_patch_series",
+      "sha256": "0b6ea1b95c7539dbca4adb30794fba862db5c1c654cf98a8695de7872a0f8101"
+    },
+    {
+      "path": "fixture/inventario-hbm/vulkan/residenza.bin",
+      "kind": "raw_results",
+      "sha256": "06cb297d5664088a129ee1dcf167e3bea51a64eb21c8333c49873918a215a3fe"
+    },
+    {
+      "path": "fixture/inventario-hbm/vulkan/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "16d1895b14576737da0bd0e32b833213767bc7e8627eec2f6efc623c4ebcd5da"
+    },
+    {
+      "path": "fixture/inventario-hbm/vulkan/rotte.bin",
+      "kind": "raw_results",
+      "sha256": "428e5a7ca357cff29ab1347ae8409aab67a59cfcd7350fc60c7a1d6c4e41f926"
+    },
+    {
+      "path": "fixture/inventario-hbm/vulkan/run.json",
+      "kind": "vulkan_run",
+      "sha256": "b41f7e53cc6648bc2aa7f91261aade03c2dcc6cee862b70277a12e1abcc8b8ff"
+    },
+    {
+      "path": "fixture/inventario-hbm/vulkan/ultima.bin",
+      "kind": "raw_results",
+      "sha256": "6731c612bccfec9282ec1e115b08ef4e45b64288afe717554b7655e28719432c"
+    },
+    {
       "path": "fixture/tf-fixture.json",
       "kind": "test_fixtures",
       "sha256": "ea54f6f940a2cf98a103549bd124fd84516cd8779928afbe3a6ce32e7f10a770"
@@ -307,7 +447,12 @@
     {
       "path": "manuale/mi50-profili",
       "kind": "vulkan_run",
-      "sha256": "287761dc29286ab6bff02764d58bf7f075b330924b1268813d51888a9d04658a"
+      "sha256": "165aebb248ebb352046d9c1a880457785556183c6ff39842f264c75776b2a6d0"
+    },
+    {
+      "path": "manuale/pagine-flash-pool.py",
+      "kind": "vulkan_run",
+      "sha256": "918775d7b01263552f02d7c5886b86beb98fb0d77b0699d18a91c442cda9f653"
     },
     {
       "path": "manuale/prova-arresto.py",
@@ -820,6 +965,46 @@
       "sha256": "c11f7931ea4c618d1e4a8eeb740e6a6acf3d2982a0f0054656d7e32c19263575"
     },
     {
+      "path": "runtime/README.md",
+      "kind": "documentation",
+      "sha256": "0b1f8ba88e044da59afb117b0f437964eacc43083cc0d040e95f82eb37f84267"
+    },
+    {
+      "path": "runtime/hip/Dockerfile",
+      "kind": "hip_build",
+      "sha256": "32d9c181ee8ad809ba98cb8e110504b4b6971399ea18302ea8042daeb243f014"
+    },
+    {
+      "path": "runtime/hip/debian-packages.tsv",
+      "kind": "environment_manifest",
+      "sha256": "c1cac30269e1bab40cd4ec6f9997347474dd7aa6315ec50423ccd38cf6b81a95"
+    },
+    {
+      "path": "runtime/vulkan/10-mapped-kv.patch",
+      "kind": "source_or_patch_series",
+      "sha256": "f3d740d06ad90776f8f9295a86421d2c48e304ec3b93935dd877e7026d0f9a3b"
+    },
+    {
+      "path": "runtime/vulkan/Dockerfile",
+      "kind": "vulkan_build",
+      "sha256": "e9e13536f0b321bf55c9856b03665165ad3ea599de4501aa05c779943bcef4b8"
+    },
+    {
+      "path": "runtime/vulkan/debian-packages.tsv",
+      "kind": "environment_manifest",
+      "sha256": "6c5c4fb302b2b6c405ce3f1e8276706e5b775c3bb3e79cd4a9f31741273384df"
+    },
+    {
+      "path": "runtime/vulkan/iq4-build.patch",
+      "kind": "source_or_patch_series",
+      "sha256": "77772d7bd1795fc4cc7d2c050fe8bea4cfed10180c6015b826f98aa5298b07e3"
+    },
+    {
+      "path": "runtime/vulkan/mesa-sha256.txt",
+      "kind": "environment_manifest",
+      "sha256": "cda7ed070a5c573e79ecfe5220e1cb1fb919b5b27be3b3628537d413b5c72a38"
+    },
+    {
       "path": "series.json",
       "kind": "source_or_patch_series",
       "sha256": "37e6a03b587147b11071904a083f3d159d8255034cfb2b81edff443448e0b2d7"
@@ -917,7 +1102,7 @@
   ],
   "pending": [
     "Externally provisioned toolchains and lab pack bootstrap on another machine",
-    "Free-generation quality, matched HBM placement and throughput A/B; MTP ON parity",
+    "Free-generation quality, matched visible throughput and MTP ON parity. MTP OFF initial payload and full residency masks verified in forced fixture.",
     "Historical runs beyond included raw samples"
   ]
 }
