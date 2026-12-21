@@ -22,7 +22,7 @@
     {
       "path": "PROFILES-STATUS.json",
       "kind": "operational_profile_inventory",
-      "sha256": "fbef07a38061f64dc7ad2c7494650dd8f130ec1825958c9b5a57f4c0e3708dec"
+      "sha256": "5f5663479a5a6c94b99053903f4ab415a028f1f69ac9bca48524b6087ac423da"
     },
     {
       "path": "RIPRODUZIONE.md",
@@ -498,6 +498,36 @@
       "path": "benchmark/mtp-on-verbale/localizza/trace.patch",
       "kind": "source_or_patch_series",
       "sha256": "b777cbac1702f317c26b5a23b2e8c94764622b7634b07ca482914fa39bfa5ae7"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/README.md",
+      "kind": "documentation",
+      "sha256": "115c5d092cdf350cd805a708ff0ee77b6a11beb5936eb7c466376bfa6d752f38"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/build.sh",
+      "kind": "hip_build",
+      "sha256": "9175583c66fe907dc93ae6b164b4580ba8b7648798c95774272affe6d97049da"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/correzione.patch",
+      "kind": "source_or_patch_series",
+      "sha256": "99f4621cc2c8a0f2b6d9abedb6e27ee2e15529ce7c583cac0a0c98e708c0b83a"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/fixture.cpp",
+      "kind": "correctness_test",
+      "sha256": "fdc8c3a771679f761aab64240c591b68977b116ccd1c3daa1242d11ffa9fab49"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/fixture.json",
+      "kind": "raw_results",
+      "sha256": "8667c629b8f487db1df8295607dfca7753d4cd51882d4d0ffc129de343523217"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/righe/fixture.py",
+      "kind": "correctness_test",
+      "sha256": "5d416f51ca75da80f7f0f4e3798f732533d7b238f8207297c1fcc9100170e004"
     },
     {
       "path": "benchmark/mtp-on-verbale/velocita.py",
@@ -1397,7 +1427,7 @@
   ],
   "pending": [
     "Externally provisioned toolchains and lab pack bootstrap on another machine",
-    "MTP OFF free-generation control completed on one source-grounded request per backend; both failed source fidelity. MTP ON matched visible throughput remains blocked after HIP attempted CPU recovery with the original Q8_0 head.",
+    "MTP OFF free-generation control completed; both backends failed source fidelity on the meeting case. HIP MTP ON original failure localized to indexed float projection. The repaired Q8_0 operator passed a GPU fixture. End-to-end MTP ON evaluation and matched Vulkan coverage remain separate checks.",
     "Historical runs beyond included raw samples"
   ]
 }

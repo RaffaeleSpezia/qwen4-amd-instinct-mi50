@@ -1,0 +1,6 @@
+{
+  "valid_ids_bit_exact": 9,
+  "invalid_ids_negative_infinity": 2,
+  "fp64_reference_rows": 79,
+  "max_abs_vs_cpu": 1.23336213e-05
+}

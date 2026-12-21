@@ -6,7 +6,8 @@
     "service": "ai-provider-gateway.service",
     "status": "active",
     "endpoint": "OpenAI-compatible authenticated gateway",
-    "model_switching": "FIFO request leases; a model switch starts after active leases finish; one MI50 runner managed at a time."
+    "model_switching": "FIFO request leases; a model switch starts after active leases finish; one MI50 runner managed at a time.",
+    "profile_fields": "registered and validated apply to this gateway; manual_profile_smoke describes the separately tested operator entry point."
   },
   "profiles": [
     {
@@ -18,10 +19,17 @@
       "kv": "FP16 mapped host memory, GPU attention",
       "context": 1048576,
       "speculative": "none",
-      "registered": true,
-      "validated": true,
       "model_shards": 2,
-      "source_revision": "e37cb4dda0a125f1c3e62d882235c7513ee670f6"
+      "source_revision": "e37cb4dda0a125f1c3e62d882235c7513ee670f6",
+      "manual_profile_smoke": {
+        "passed": true,
+        "answer": "47",
+        "visible_native_tokens_per_second": 38.1158,
+        "ttft_seconds": 274.11,
+        "timing_origin": "cold load triggered by request"
+      },
+      "registered": true,
+      "validated": true
     },
     {
       "id": "qwen3.8-flash-next-colibri",
@@ -32,8 +40,6 @@
       "kv": "FP16 in host RAM",
       "context": 262144,
       "speculative": "MTP Q8_0 in the measured reference",
-      "registered": false,
-      "validated": false,
       "model_shards": 4,
       "source_revision": "f5d175de2cf7f720d45d6064019a81fcf056e986",
       "measured_recipe": "Best historical series: mixed gate/up staging + interleaved down + probability-based MTP depth. Separate slower stable-prefill control.",
@@ -50,7 +56,16 @@
         "aggregate": 14.91,
         "prompts": 5,
         "quality": "unsupported change of venue in meeting minutes"
-      }
+      },
+      "manual_profile_smoke": {
+        "passed": true,
+        "answer": "47",
+        "visible_native_tokens_per_second": 14.4743,
+        "ttft_seconds": 23.93,
+        "timing_origin": "already ready native endpoint"
+      },
+      "registered": false,
+      "validated": false
     }
   ],
   "runtime_observations": [

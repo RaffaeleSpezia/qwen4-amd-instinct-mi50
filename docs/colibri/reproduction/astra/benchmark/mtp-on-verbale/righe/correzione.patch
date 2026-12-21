@@ -1,0 +1,65 @@
+--- a/c/cuda_bd.cuh
++++ b/c/cuda_bd.cuh
+@@ -1586,9 +1586,9 @@
+ /* The float form for every block type (bdf_decode): x as floats in shared memory (float4s
+  * with gx4's padding), a warp a row, a 32-weight unit a lane, decoded once for the nr rows. */
+ __host__ __device__ inline size_t bd_gemv_f_smem(int I, int nr) { return (size_t)nr * (size_t)(bd_x4(I / 4) + 1) * 16; }
+-template <int NR>
++template <int NR, bool Indexed = false>
+ __global__ static void __launch_bounds__(256) bd_gemv_f_k(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
+-        const bd_u32 *__restrict__ tab, int fmt, int I, int O, int rowWords, int S, int nr) {
++        const bd_u32 *__restrict__ tab, int fmt, int I, int O, int rowWords, int S, int nr, const int *ids, int weight_rows) {
+     COLI_PDL_WAIT();
+     extern __shared__ float4 bd_smf[];
+     int s0 = (int)blockIdx.y * nr, nrow = min(nr, S - s0);
+@@ -1598,7 +1598,12 @@
+     __syncthreads();
+     int lane = threadIdx.x & 31, warp = threadIdx.x >> 5, units = I / 32;
+     for (int o = (int)blockIdx.x * 8 + warp; o < O; o += (int)gridDim.x * 8) {
+-        const bd_u32 *Wr = W + (size_t)o * rowWords;
++        const int weight_row = Indexed ? ids[o] : o;
++        if (Indexed && (weight_row < 0 || weight_row >= weight_rows)) {
++            if (lane == 0) y[o] = -__int_as_float(0x7f800000);
++            continue;
++        }
++        const bd_u32 *Wr = W + (size_t)weight_row * rowWords;
+         float acc[NR];
+         #pragma unroll
+         for (int r = 0; r < NR; r++) acc[r] = 0.f;
+@@ -1886,11 +1891,11 @@
+     if (nr > 1) {
+         static unsigned raised;   /* past 48 KiB a kernel asks for it, once a device */
+         bd_smem_raise((const void *)bd_gemv_f_k<BD_GEMV_NR>, sm, smem_max, &raised);
+-        coli_launch(bd_gemv_f_k<BD_GEMV_NR>, g, 256, sm, st, y, x, W, tab, fmt, I, O, rowWords, S, nr);
++        coli_launch(bd_gemv_f_k<BD_GEMV_NR>, g, 256, sm, st, y, x, W, tab, fmt, I, O, rowWords, S, nr, nullptr, O);
+     } else {
+         static unsigned raised;
+         bd_smem_raise((const void *)bd_gemv_f_k<1>, sm, smem_max, &raised);
+-        coli_launch(bd_gemv_f_k<1>, g, 256, sm, st, y, x, W, tab, fmt, I, O, rowWords, S, 1);
++        coli_launch(bd_gemv_f_k<1>, g, 256, sm, st, y, x, W, tab, fmt, I, O, rowWords, S, 1, nullptr, O);
+     }
+     return 1;
+ }
+--- a/c/backend_cuda.cu
++++ b/c/backend_cuda.cu
+@@ -5954,9 +5954,19 @@
+         const char *e = std::getenv("COLI_CUDA_BD_FLOAT"), *q = std::getenv("GQ_EXACT");
+         exact = (e && *e == '1') || (q && *q == '1');
+     }
+-    if (exact) return 0;
+     DeviceContext *ctx = find_ctx(t->device);
+     const bd_u32 *tab = select_ctx(ctx) ? bd_table(ctx) : nullptr;
++    if (exact) {
++        if (!tab || !bd_fmt_ok(t->fmt) || t->I % BD_BLK[t->fmt - 100]) return 0;
++        const size_t sm = bd_gemv_f_smem(t->I, 1);
++        if (sm > ctx->smem_optin) return 0;
++        const int blocks = std::min((n + 7) / 8, 4 * BD_GEMV_BLOCKS);
++        static unsigned raised;
++        bd_smem_raise((const void *)bd_gemv_f_k<1, true>, sm, ctx->smem_optin, &raised);
++        coli_launch((bd_gemv_f_k<1, true>), dim3((unsigned)blocks), 256, sm, (cudaStream_t)stream, y_dev, x_dev,
++                    (const bd_u32 *)t->weights, tab, t->fmt, t->I, n, t->row_words, 1, 1, ids_dev, t->O);
++        return cuda_ok(cudaGetLastError(), "float indexed block gemv");
++    }
+     if (!tab || !bd_gemv_rows_launch(y_dev, x_dev, (const bd_u32 *)t->weights, tab, ids_dev, t->fmt, t->I, t->O, t->row_words, n,
+                                      ctx->smem_optin, (cudaStream_t)stream)) return 0;
+     return cuda_ok(cudaGetLastError(), "block rows gemv launch");
