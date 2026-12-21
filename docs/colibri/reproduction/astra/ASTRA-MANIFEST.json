@@ -1780,6 +1780,11 @@
       "sha256": "76a9b20aa4b81f89667ec45c6c5cc287608690ffe91809a40914855cb30fe21b"
     },
     {
+      "path": "benchmark/port-vulkan-hip/INVENTARIO.md",
+      "kind": "documentation",
+      "sha256": "fbedef6c323b7b64d60df27277ff58b6387dbf6562e1d38baf2c3c58d479dde6"
+    },
+    {
       "path": "benchmark/vulkan-operativo-dense-float/README.md",
       "kind": "documentation",
       "sha256": "e32237a985b3714295a8ededff33c24fd52c3c50d03acef0ed70f04b3a1eeac6"
