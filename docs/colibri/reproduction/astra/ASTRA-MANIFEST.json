@@ -740,6 +740,41 @@
       "sha256": "76a9b20aa4b81f89667ec45c6c5cc287608690ffe91809a40914855cb30fe21b"
     },
     {
+      "path": "fixture/hip-proiezione-vocabolario/README.md",
+      "kind": "documentation",
+      "sha256": "e32c6a2b43a46bb810242152a4a03febfac99251e1e4c840961b83a086c9922d"
+    },
+    {
+      "path": "fixture/hip-proiezione-vocabolario/fixture.cpp",
+      "kind": "correctness_test",
+      "sha256": "dcedc0477002dd86fbdcb4c146c4d515a14b1aa725a4fbf7803c1e2fcf79b4cb"
+    },
+    {
+      "path": "fixture/hip-proiezione-vocabolario/gpu.jsonl",
+      "kind": "raw_results",
+      "sha256": "9b839cfa5ba838a21912d85ffeff831d15fa7b8b961717197c22d718c0c886e6"
+    },
+    {
+      "path": "fixture/hip-proiezione-vocabolario/input.json",
+      "kind": "test_fixtures",
+      "sha256": "e5d32b075469b250565d75782fb44f5106f6d683f0651da5b93468a2d469ebe3"
+    },
+    {
+      "path": "fixture/hip-proiezione-vocabolario/prepara.py",
+      "kind": "test_fixtures",
+      "sha256": "2618907f5dfc815dfc11d3079df49195a88910749c6a9ff993936f661b317365"
+    },
+    {
+      "path": "fixture/hip-proiezione-vocabolario/risultato.json",
+      "kind": "raw_results",
+      "sha256": "954eec3c5ca41ad18bea772fdb14c116543accca9c412068316b51c898930196"
+    },
+    {
+      "path": "fixture/hip-proiezione-vocabolario/run.sh",
+      "kind": "benchmark_test",
+      "sha256": "f83ff538a820f489a222c8825a1835a17520bc852e087e41884b34eacf50a311"
+    },
+    {
       "path": "fixture/hip/layer.bin",
       "kind": "raw_results",
       "sha256": "5e9fdb1a18eb5fb6a42ddea31f752e877f4cbecee7a760a26ee7d81663460ac3"

@@ -1,0 +1,13 @@
+{
+  "tensor": "output.weight",
+  "type": "Q8_0",
+  "shape": [
+    248320,
+    2560
+  ],
+  "offset": 46112,
+  "bytes": 675430400,
+  "source_fixture_sha256": "455cf7803ec570e5ec5ec5154cc2ddfd2154958b335fd1b5ed7dc4340b8aff75",
+  "activation_sha256": "1cfccd1a4986e634169765c4cc600c4919bb81176c0bb33fcfdc1dd0a1d4c8ad",
+  "position": 15
+}

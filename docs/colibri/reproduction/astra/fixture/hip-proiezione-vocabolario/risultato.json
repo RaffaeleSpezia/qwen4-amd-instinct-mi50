@@ -1,0 +1,31 @@
+{
+  "id": "HIP-MTP-PROJ-02",
+  "timestamp": "2026-12-21T07:45:01.723195+01:00",
+  "placement": "MI50 gfx906; complete original output.weight Q8_0 in HBM; CPU-to-device setup and readback outside event timing",
+  "input": "recorded decode activation position 15; main-model final mixer output used as an input to the shared LM projection",
+  "rows": {
+    "vocab": 248320,
+    "candidates": 64001,
+    "mismatches": 0,
+    "top_full": 11,
+    "top_indexed": 11
+  },
+  "kernel_time": {
+    "indexed_ms": {
+      "median": 0.96799898,
+      "min": 0.96031898,
+      "max": 0.97343898
+    },
+    "full_ms": {
+      "median": 3.556157,
+      "min": 3.5470369,
+      "max": 3.5902369
+    }
+  },
+  "visible_tokens_s": null,
+  "pageout_delta": 0,
+  "oom_delta": 0,
+  "healthy_units": 11,
+  "source": "HIP-MTP-ROWS-01",
+  "decision": "retain exact indexed projection as lab option; isolated numbers do not select a service profile"
+}
