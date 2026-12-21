@@ -3,6 +3,8 @@
 **21 dicembre 2026 · Proposta sperimentale di Raffaele Spezia**  
 [Registro del laboratorio](README.md) · [Hardware di riferimento](HARDWARE-IT-EN.md)
 
+[Doppia predizione e apprendimento dagli errori di espulsione](#doppia-predizione-e-apprendimento-dagli-errori-di-espulsione)
+
 ## Regola di sostituzione
 
 Prevedere quali esperti verranno chiamati più spesso e quali meno spesso nella **stessa finestra futura**, a partire dal prossimo token. Caricare il più richiesto fra gli assenti e liberare il meno richiesto fra i residenti. Poi abbinare il secondo di ciascuna classifica, il terzo e così via. Il router di Qwen conserva la scelta effettiva degli esperti per ogni token.
@@ -102,3 +104,61 @@ Se sono disponibili probabilità cumulative coerenti di almeno un accesso entro 
 5. In una prova separata, valutare una riserva dinamica di slot liberi per formato. Dimensionarla in base alla domanda recente di nuovi esperti e alla latenza reale fino alla disponibilità della copia. Aumentarla in presenza di picchi e ridurla nelle fasi stabili, con limiti di memoria e variazioni graduali. Misurare il costo della minore capacità residente separatamente dal beneficio della classifica temporale.
 
 Restano validi i vincoli di sincronizzazione e integrità del buffer circolare. Il router originale decide sempre quali esperti utilizzare.
+
+## Doppia predizione e apprendimento dagli errori di espulsione
+
+**Proposta di Raffaele Spezia · 21 dicembre 2026 · Da verificare sperimentalmente**
+
+Ogni scambio richiede due previsioni distinte. La prima stima il beneficio di avere B già pronto in VRAM. La seconda stima il costo di perdere A. Il sistema può prevedere correttamente l'arrivo di B e scegliere comunque la vittima sbagliata. Per imparare da questo caso bisogna conservare i due esiti separati.
+
+### 1. Scegliere chi entra e chi esce
+
+| Decisione | Domanda per il predittore | Priorità |
+|---|---|---|
+| Ingresso di B, ora in RAM | Quando servirà per la prima volta? Quante richieste e quanto riuso sono previsti dopo il caricamento? | Prima gli esperti che possono arrivare in tempo e risparmiare più attesa, considerando frequenza, prossimità e persistenza |
+| Uscita di A, ora residente | Dopo l'uso in corso, per quanto tempo resterà inutilizzato? Quanto costerà richiamarlo prima del previsto? | Prima gli esperti con assenza prevista più lunga e basso rischio di ricarica. Proteggere quelli con riuso imminente anche se poco frequente |
+
+La doppia predizione può usare una sola rete e due criteri decisionali. Verificare quali informazioni offre davvero la V4 con i pesi disponibili. Se produce solo una graduatoria aggregata, mantenere la frequenza come riferimento e valutare separatamente il rischio di espulsione stimato dai richiami già osservati. Dichiarare sempre la provenienza di ogni segnale.
+
+1. Al token confermato t, produrre due graduatorie per classe compatibile. Abbinare il primo entrante al primo uscente, il secondo al secondo e così via, senza riutilizzare uno slot nello stesso piano.
+2. Quando è possibile stimare i tempi, confrontare attesa evitabile per B, attesa aggiunta per A e costo marginale esposto della copia nella stessa unità. Contare il costo comune una volta per piano. Se il saldo è incerto o sfavorevole, mantenere la configurazione corrente.
+3. Caricare B in uno slot libero mentre A termina. Prima del ritiro, verificare nuovamente generazione, domanda e validità del piano. Conservare A se torna urgente. Riciclare lo slot soltanto dopo l'ultimo uso GPU effettivo.
+4. Registrare separatamente chi è stato proposto, chi è stato copiato e chi è stato realmente espulso. Una proposta respinta dal limite di banda o da un vincolo di sincronizzazione non costituisce un errore di previsione.
+
+### 2. Attribuire correttamente l'errore
+
+Esempio ipotetico. A è previsto inattivo per almeno 80 token. B è atteso fra 4 token, arriva in tempo e viene utilizzato. A, però, viene richiesto dopo appena 2 token e la GPU deve attenderne la ricarica. La previsione di ingresso è riuscita. La previsione di uscita ha sottostimato il rischio. Al prossimo caso simile occorre proteggere maggiormente A, mantenendo il buon segnale relativo a B.
+
+| Esito osservato | Informazione da conservare |
+|---|---|
+| B usato in tempo, A assente nell'intervallo osservato | Evidenza favorevole per entrambe le decisioni, da confrontare con il costo totale |
+| B usato in tempo, A richiamato presto | Correggere la stima di uscita. Separare il richiamo servito senza attesa dalla ricarica che causa uno stallo |
+| B inutilizzato, A assente | Rivedere il beneficio di ingresso di B quando la finestra è completa |
+| B inutilizzato, A richiamato presto | Registrare entrambi gli errori una volta per decisione e misurare il danno |
+| B richiesto prima che la copia finisca | Verificare anticipo, coda e banda. La domanda di B era reale |
+| La risposta termina prima della fine della finestra | Un richiamo osservato resta valido. L'assenza di richiamo fino a quel punto lascia incerto il resto della finestra |
+
+### 3. Imparare dagli errori senza modificare Qwen
+
+**Registro minimo.** Per ciascuno scambio salvare ID del piano, versione del predittore e della politica, strato e ID di A e B, formato, contesto operativo sintetico, previsioni iniziali, token e istante del ritiro effettivo, pubblicazione di B, primo uso di B, primo nuovo accesso ad A, provenienza dei pesi, byte e attesa misurata. Distinguere le espulsioni dell'anello da quelle della cache ordinaria. Usare token confermati per le distanze e tempi GPU per gli stalli.
+
+**Prima versione proposta.** Affiancare alla V4 una tabella leggera e reversibile, aggiornata da uno script senza interrogare altri modelli.
+
+- Per ogni A realmente espulso, misurare il primo riuso a partire dal ritiro. Per ciascun orizzonte di 8, 32 e 128 token, registrare una sola osservazione positiva se il richiamo avviene entro quel limite. Registrare un esito negativo solo dopo avere osservato l'intera finestra senza richiamo. Tenere separati i tre conteggi, evitando di sommarli come tre errori distinti.
+- Stimare la frequenza di richiamo precoce per strato, esperto e classe di rischio prevista. Con pochi esempi usare il tasso generale dello strato come riferimento. Per esempio, con r richiami su n esiti valutabili, tasso di riferimento p e peso iniziale k positivo, usare (r + k × p) / (n + k). Fissare k sui dati di sviluppo prima del confronto.
+- Aumentare la protezione degli esperti richiamati sistematicamente prima del previsto, soprattutto quando il richiamo comporta attesa. Ridurla con nuove osservazioni favorevoli e far decadere le informazioni vecchie. Limitare la correzione per evitare di rendere un esperto permanentemente inamovibile.
+- Applicare la correzione solo ai piani successivi all'osservazione. Salvare la tabella separatamente per versione del modello, formato e politica. Se è assente, incompatibile o peggiora i risultati, tornare alla politica precedente. Restano invariati i pesi di Qwen e della V4.
+- Le statistiche raccolte sugli espulsi descrivono le scelte della politica in uso. Per controllare eventuali distorsioni, osservare anche il riuso reale di un piccolo campione di residenti candidati ma trattenuti. Non attribuire loro costi di ricarica mai misurati.
+
+### 4. Prova discriminante per Astra
+
+Confrontare la stessa politica di doppia predizione prima con la correzione disattivata e poi con la correzione appresa. Riutilizzare i dati reali compatibili per inizializzare la tabella. Usare casi di verifica distinti dalla calibrazione e congelare la tabella durante il confronto appaiato. Se la V4 non offre tempi, etichettare esplicitamente la variante come frequenza più rischio storico di espulsione.
+
+Mantenere uguali risorse, anello, limiti di copia, prompt completo, parametri di generazione e condizioni iniziali. Per ogni braccio riportare:
+
+- richiami entro 8, 32 e 128 token con numeratore e denominatore, ricariche effettive dalla RAM e attesa associata;
+- espulsioni totali, copie utili e puntuali, copie inutili, traffico e costo di aggiornamento della tabella;
+- tempo fino alla risposta corretta, token/s, qualità e variazioni della lunghezza;
+- un esempio di scelta cambiata dalla memoria degli errori, con previsione ed esito effettivo, se disponibile.
+
+Il criterio finale è consegnare prima una risposta di pari qualità. Ridurre i richiami semplicemente bloccando le sostituzioni può peggiorare il risultato. Se i campioni valutabili sono insufficienti, riportare il limite senza dichiarare un miglioramento.
