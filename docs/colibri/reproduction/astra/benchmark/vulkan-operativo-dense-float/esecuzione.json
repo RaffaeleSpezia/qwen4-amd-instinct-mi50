@@ -1,0 +1,17 @@
+{
+  "exit_code": 0,
+  "stop": null,
+  "services": true,
+  "before": {
+    "pswpout": 90588,
+    "oom": 0,
+    "available": 79038210048,
+    "psi": 0.0
+  },
+  "after": {
+    "pswpout": 90588,
+    "oom": 0,
+    "available": 76889591808,
+    "psi": 0.0
+  }
+}

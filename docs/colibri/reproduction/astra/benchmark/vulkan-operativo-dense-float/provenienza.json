@@ -1,0 +1,9 @@
+{
+  "engine_log_sha256_before_local_redaction": "318388b80e8f868ac0c2b9f5b53ff9c0b747460513fc25776d660c4dad322b83",
+  "profile_source_sha256": "165aebb248ebb352046d9c1a880457785556183c6ff39842f264c75776b2a6d0",
+  "base_shader_sha256": "d42a095e646bbc6589648773c99ce61afe2f30a199ca4d4b7cbae83a55ada9af",
+  "candidate_shader_sha256": "53377765339045015ac301448f0de63c3eadf58e01c841df3038904b3acec515",
+  "source_request_sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156",
+  "fresh_cache": "Italian startup usage map; first request on new runner",
+  "control_context": "published service series, meeting case last after warm-up and four other measured requests"
+}

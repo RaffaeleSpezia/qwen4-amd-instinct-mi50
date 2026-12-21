@@ -1,0 +1,1 @@
+["c/coli", "serve", "--model", "/lab/modelli/flash.colibri", "--host", "127.0.0.1", "--port", "18199", "--gpu", "0", "--ctx", "262144", "--cap", "10", "--effort", "high", "--temp", "1", "--topk", "20", "--topp", "0.95", "--no-tune-profile", "--queue-timeout", "inf"]

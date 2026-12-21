@@ -1,0 +1,18 @@
+{
+  "case": "val-verbale",
+  "functional_content": [
+    "martedì",
+    "venerdì",
+    "sala verde",
+    "pianista",
+    "promemoria"
+  ],
+  "faithful": false,
+  "unsupported_text": [
+    "all’unanimità",
+    "nuovo giorno e luogo di riunione"
+  ],
+  "time_to_correct_answer_s": null,
+  "decision": "reject the combined recipe for service",
+  "clock_comparison": "historical control ran last in a series; current candidate ran first after startup, so the rate difference is not a causal shader A/B"
+}

@@ -1,0 +1,5 @@
+{
+  "/lab/colibri/c/shaders/chain_gemv_bd_i8.spv": "53377765339045015ac301448f0de63c3eadf58e01c841df3038904b3acec515",
+  "/lab/colibri/c/shaders/chain_flash_mixed_stage.spv": "e92213c3df2c9b77390be7c6f805fe795a5963a507a945771711ac0049227008",
+  "/lab/colibri/c/shaders/chain_moe.spv": "4871569522ee579b00fa38b194c5379860c84679f4fea0da731c5cd157466a4f"
+}

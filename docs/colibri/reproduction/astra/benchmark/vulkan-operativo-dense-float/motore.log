@@ -1,0 +1,397 @@
+[env] unknown variable COLI_COMPACT
+[env] unknown variable COLI_ENGINE_DECODE_STALL_TIMEOUT
+[env] unknown variable COLI_ENGINE_STALL_TIMEOUT
+[env] unknown variable COLI_FLASH_DECODE_STAGE
+[env] unknown variable COLI_FLASH_HEAT_WINDOW
+[env] unknown variable COLI_FLASH_MOE_GEOMETRY
+[env] unknown variable COLI_Q38_VK_HOST_INDEX
+[env] unknown variable COLI_Q38_VK_HOST_KV
+[env] unknown variable COLI_VK_SECOND_HBM_HEAP
+[env] unknown variable COLI_VK_VOCAB_GROUPS
+[env] unknown variable Q38_LOCK_PLE_READ
+[env] unknown variable Q38_RESIDENT_EXPERTS
+[env] unknown variable Q38_SAMPLE_TOP_K
+[env] unknown variable Q38_TOKEN_LOG
+[OMP] qwen38: hot-thread tuning, re-exec once (COLI_NO_OMP_TUNE=1 to skip)
+[env] unknown variable COLI_COMPACT
+[env] unknown variable COLI_ENGINE_DECODE_STALL_TIMEOUT
+[env] unknown variable COLI_ENGINE_STALL_TIMEOUT
+[env] unknown variable COLI_FLASH_DECODE_STAGE
+[env] unknown variable COLI_FLASH_HEAT_WINDOW
+[env] unknown variable COLI_FLASH_MOE_GEOMETRY
+[env] unknown variable COLI_Q38_VK_HOST_INDEX
+[env] unknown variable COLI_Q38_VK_HOST_KV
+[env] unknown variable COLI_VK_SECOND_HBM_HEAP
+[env] unknown variable COLI_VK_VOCAB_GROUPS
+[env] unknown variable Q38_LOCK_PLE_READ
+[env] unknown variable Q38_RESIDENT_EXPERTS
+[env] unknown variable Q38_SAMPLE_TOP_K
+[env] unknown variable Q38_TOKEN_LOG
+[env] OMP_PROC_BIND is not read by qwen38 (it belongs to glm53 deepseek-v41) -- it will have no effect
+[env] OMP_PLACES is not read by qwen38 (it belongs to glm53 deepseek-v41) -- it will have no effect
+[gguf] MTP head /lab/modelli/flash-next/mtp-Qwen3.8-Flash-Next-Q8_0.gguf: 34 tensors
+[gguf] /lab/modelli/flash-next/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf: 4 file(s), 1224 tensors, read in place (native ggml types, no conversion)
+[gguf] mmproj /lab/modelli/flash-next/mmproj-BF16.gguf: 334 tensors
+== Qwen3.8-Flash-Next native text engine | cache=10/layer | CPU ==
+[tok] loaded 248320 base pieces + 33 added tokens (max id 248319) from /lab/modelli/flash.colibri/tokenizer.json
+[qwen38] vision tower (mmproj): 27 blocks, hidden 1152, 16 heads, patch 16, merge 2
+[qwen38] native text weights: prefix=model, 48 layers, PLE=1, cache=10/layer, FP8=native, BF16=native (resident matrices 6.79 GiB)
+[qwen38] MTP head mtp.*: wiring b (a norm per stream, fc_hidden per stream), RoPE base 1e+07, 96.86 MiB resident; routed experts Q8_0 from the snapshot (its own GGUF), cache 10 (Q38_MTP_CAP) x 4.98 MiB = 0.05 GiB full
+[qwen38] MTP norm weights, mean: embedding -0.7642, hidden -0.3284, mixer 3.7881 (q38_rms0 scales by 1+w; a plain norm's weights would sit near 1)
+[qwen38 MTP] draft vocabulary: the lm_head has no int8 rows on the host, so the head scores the whole vocabulary (Q38_MTP_VOCAB=0 silences this)
+[qwen38] routed experts: GGUF Q4_K/Q4_K/Q5_1 (layer 0), 2.93 MiB per expert; cache 10/layer
+[VK] pipeline cache: /lab/lavoro/.cache/colibri/vk-pipelines/vk-1002-66a1-06803002-d983c745481df45972bbf44e2417b6b4.bin (read)
+[VK] VRAM pressure-proofing: memory_priority on, memory_budget on
+[VK] memory: staged uploads, resident data in device-local memory (type 0, 16384 MiB heap) copied from host staging memory (type 2) on a queue of its own (COLI_VK_STAGED=1)
+[VK] ready: AMD Radeon Graphics (RADV VEGA20), compute qfam 0, memtype 3, fused gate+up, absorb attention, tiled GEMM from S=2 and S*O>=4096, staged uploads
+[VK] qwen38: device ready, dense matrices on the device (default)
+[VK] qwen38: dense chain on (a discrete GPU, beside the expert tier)
+[VK] qwen38 chain fit: free 34340974591 B, reserve 1073741824 B, fixed 799170816 B (the engine's 312631552 B, the pools' 486539264 B), tail 783964672 B, layers 93776768 129617280 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 93776768 93776768 93776768 84284928 B, matrices 86988864 121804872 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 86988864 86988864 86988864 80926784 B
+[VK] qwen38 chain: 48 of 48 layers on the device (4.12 GiB), 0 on the CPU (free 31.98 GiB, reserve 1.00 GiB)
+[VK] chain: a frame ran 2000 ms on the device (3 ops, 0 of them attention; 0 copies, 0.0 MiB; COLI_VK_FRAME_MS 1500): the next frames smaller (level 1 of 6)
+[VK] chain: this driver does not hold a frame at an event the host sets while it runs (the probe: started 0, after 20 ms 0, at the end 2); the hybrid steps run on the timelines
+[VK] qwen38 chain: 48 of 48 layers placed: 4914542684 B of matrices on the device (the fit counted 4137536520 B for these layers), chain buffers 263258880 B, device memory held 5238833152 B
+[VK] qwen38 chain: 48 layers on the device (13 QSA), 794 matrices resident, 9.9 MiB of parameters
+[VK] Flash routed staging: reserving before expert placement
+[VK] Flash staging components: shader=1 pipeline=1 arena=1 address=1 regions=1 table=1
+[VK] Flash routed staging: ready, 152.3 MiB maximum expert scratch
+[VK] chain: 33 pipelines made before the expert tier, in 2.2 s (COLI_VK_CHAIN_PREWARM=0: at first use)
+[VK] qwen38: dense weights on the device only (a discrete GPU with room for them: 0.33 of 25.95 GiB free; COLI_VK_DENSE_HOST=1 keeps the host copy)
+[VK] qwen38: 230 dense matrices on the device only, 334.4 MiB of host RAM given back; kept on the host: the embedding (its rows are gathered on the CPU), the vision tower, norms; RSS now 7.044 GiB
+[USAGE] expert history: 1194240 selections (/traccia/scelti.usage)
+[VK] tier qwen38: the GGUF experts' blocks go to the device as the file has them (Q4_K gate/up, Q5_1 down on 43 of 48 layers, the others their own types; COLI_VK_GGUF_RAW=0: int8 per 32)
+[PREFIX] store: up to 4096 MiB of the prompts read, kept by content for any later request (blocks of 256 tokens; COLI_PREFIX_STORE=0 off)
+[VK] qwen38: 2181044736 bytes of QSA indices budgeted on system heap, ctx=262144
+[VK] tier lab: heat halves every 256 rows
+[VK] tier qwen38: on, AMD Radeon Graphics (RADV VEGA20), budget 25.52 GiB = 7671 experts of 3.0 MiB (fmt 112, down fmt 107; 5 layers in 2 forms other than most layers', every expert in a room of its own form's size (3 sizes); 431.2 MiB left for the dense chain's KV mirror and a prompt chunk), device memory, own queue, up to 16 promotions per token, balanced against the CPU, streaming cold experts of prompt steps through 64 slots; the extra layers' experts (1, fmt 108): 512 of 5.0 MiB in a pool of 2.75 GiB
+[VK] tier qwen38: host pool on, 24576 experts in 72.50 GiB of system RAM the device reads over PCIe (every expert of the model: the 16905 its memory leaves and a copy of its own, from which the routed ones move up, up to 32 a forward; COLI_VK_TIER_PROMOTE sets it, COLI_VK_TIER_HOST=0 off)
+[VK] tier qwen38: warm start, 25088 experts in 253.4s (23124 from the history, 1964 more to fill the device: every expert of the model)
+[qwen38] RAM-only tier inventory: 24576/24576 main experts resident
+[qwen38] RAM-only PLE: 28800138432 bytes locked by the engine before the first prompt
+resident weights loaded in 16.9s | RSS after load: 33.87 GB
+[gateway] input modalities: text, image
+OpenAI-compatible API listening on http://[loopback]/v1
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - refused: per-address cap 8
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[api] [loopback] - "GET /health HTTP/1.1" 200 -
+[serve] max_tokens 262144 clamped to 262042 (context 262144 - prompt 102); raise Q38_MAXT for longer answers
+[VK] qwen38 chain: QSA index buffers in host-visible RAM, 262144 positions per layer
+[api] [loopback] - "POST /v1/chat/completions HTTP/1.1" 200 -
+[VK] qwen38 chain: full K/V mirror in GPU-addressable RAM, 262144 positions, 2 bytes/value
+[VK] alternate device-local heap 2, type 3: 2457600 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 26214800 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 4096000 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 2457600 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 4096000 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 2457600 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 256000 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 1024000 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 1024000 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 4096000 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 1024000 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 4096000 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 4096000 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 1024000 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 1024000 bytes (primary heap 0)
+[VK] tier qwen38 stream: a step of 100 rows; cold experts with 16 rows or more go to the device (the GEMM's 16 rows: the upload and the CPU's rows not measured yet); layer 0: 184 resident, 94 streamed (94 of them copied from the host pool), 0 kept on the CPU (0 rows)
+[VK] alternate device-local heap 2, type 3: 696320 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 2560000 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 10240000 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 1024000 bytes (primary heap 0)
+[VK] Flash routed staging: first dispatch, rows=2 E=512 K=10
+[qwen38] token sampler: top_k=20, then top_p, then temperature
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 2949120 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 3145728 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 122880 bytes (primary heap 0)
+[VK] alternate device-local heap 2, type 3: 184320 bytes (primary heap 0)
+[qwen38 timers] request: 131 forwards
+[qwen38 timers]   expert-read        0.000 s      0.000 ms/forward
+[qwen38 timers]   fp8-expand         0.000 s      0.000 ms/forward
+[qwen38 timers]   routed-expert      0.000 s      0.000 ms/forward
+[qwen38 timers]   shared-expert      0.000 s      0.000 ms/forward
+[qwen38 timers]   resident-mm       21.713 s    165.749 ms/forward
+[qwen38 timers]   deltanet           0.000 s      0.000 ms/forward
+[qwen38 timers]   qsa-index          0.000 s      0.000 ms/forward
+[qwen38 timers]   qsa-attn           0.000 s      0.000 ms/forward
+[qwen38 timers]   ple                0.000 s      0.000 ms/forward
+[qwen38 timers]   lm-head            0.000 s      0.000 ms/forward
+[qwen38 timers]   dn-recur           0.000 s      0.000 ms/forward
+[qwen38 timers]   dn-snap            0.000 s      0.000 ms/forward
+[qwen38 timers]   lm-draft           0.000 s      0.000 ms/forward
+[qwen38 timers] architecture phases overlap resident-mm; expert-read is disk service and fp8-expand is synchronous miss work
+[qwen38 timers] request prefill: 2 forwards
+[qwen38 timers]   expert-read        0.000 s      0.000 ms/forward
+[qwen38 timers]   fp8-expand         0.000 s      0.000 ms/forward
+[qwen38 timers]   routed-expert      0.000 s      0.000 ms/forward
+[qwen38 timers]   shared-expert      0.000 s      0.000 ms/forward
+[qwen38 timers]   resident-mm        1.308 s    653.830 ms/forward
+[qwen38 timers]   deltanet           0.000 s      0.000 ms/forward
+[qwen38 timers]   qsa-index          0.000 s      0.000 ms/forward
+[qwen38 timers]   qsa-attn           0.000 s      0.000 ms/forward
+[qwen38 timers]   ple                0.000 s      0.000 ms/forward
+[qwen38 timers]   lm-head            0.000 s      0.000 ms/forward
+[qwen38 timers]   dn-recur           0.000 s      0.000 ms/forward
+[qwen38 timers]   dn-snap            0.000 s      0.000 ms/forward
+[qwen38 timers]   lm-draft           0.000 s      0.000 ms/forward
+[qwen38 timers] architecture phases overlap resident-mm; expert-read is disk service and fp8-expand is synchronous miss work
+[qwen38 timers] request decode: 129 forwards
+[qwen38 timers]   expert-read        0.000 s      0.000 ms/forward
+[qwen38 timers]   fp8-expand         0.000 s      0.000 ms/forward
+[qwen38 timers]   routed-expert      0.000 s      0.000 ms/forward
+[qwen38 timers]   shared-expert      0.000 s      0.000 ms/forward
+[qwen38 timers]   resident-mm       20.405 s    158.182 ms/forward
+[qwen38 timers]   deltanet           0.000 s      0.000 ms/forward
+[qwen38 timers]   qsa-index          0.000 s      0.000 ms/forward
+[qwen38 timers]   qsa-attn           0.000 s      0.000 ms/forward
+[qwen38 timers]   ple                0.000 s      0.000 ms/forward
+[qwen38 timers]   lm-head            0.000 s      0.000 ms/forward
+[qwen38 timers]   dn-recur           0.000 s      0.000 ms/forward
+[qwen38 timers]   dn-snap            0.000 s      0.000 ms/forward
+[qwen38 timers]   lm-draft           0.000 s      0.000 ms/forward
+[qwen38 timers] architecture phases overlap resident-mm; expert-read is disk service and fp8-expand is synchronous miss work
+[qwen38] request 1 experts: prefill RAM 0 hits, 0 disk | decode RAM 0 hits, 0 disk
+[qwen38 MTP] turn 1: 2.53 tokens/forward (129 forwards per 327 tokens) | acceptance 74.2% (198/267 drafts) | wiring b | fixed depth, by position: 1 76.6% (98/128) 2 75.0% (63/84) 3 67.3% (37/55) | ended mid-verify
+[qwen38 spec gate] turn 1: T(1) 103.0 ms, rows 2:1.39 3:1.79 4:2.24, rho 0.41, acceptance by position 0.50 0.50 0.50 0.50 0.50
+[qwen38 lookup] turn 1: 2.53 tokens/forward (129 forwards per 327 tokens) | acceptance 0.0% (0/0 drafts in 0 verifies) | gate on, 12 declined, 4 probes
+[VK] qwen38: 0 matmuls on the GPU (794 matrices resident, 4693.6 MiB; placed int8 0, bf16 13, f32 731)
+[VK] qwen38 chain: 131 forwards, 2396 frames (276324 ops, 108145 matmuls, 930 tiled GEMM), 25196.2 ms waiting for the device, 4956.5 ms of routed experts on the host, 6245 layer steps with the routed experts in the frame (5 of them a prompt chunk's, 982 in the integer form), 9519.0 MiB on the device, 613 MTP head rows and 314 drafts' logits here
+[VK] qwen38 chain: the experts' table read whole 2 times, patched 148 times (6506 entries the tier changed)
+[VK] qwen38 chain: 0 prompts' host pool experts on the CPU, 1 staged (the measures: the staging 0.0 GB/s, 0.00 GB a chunk, 0.0 us a pair on the CPU; COLI_VK_CHAIN_POOL_CPU_ROWS=0 stages every prompt)
+[VK] tier qwen38 turn: device 245170 of 245170 routed experts (100.0%; this turn 245170 of 245170) | CPU RAM hits 0, disk loads 0 | resident 7650 (budget 7671, 22.63 GiB of 25.52 GiB, 91 blocks, frag 0.27) | uploads 28341 (83.69 GiB, 25088 warm), evictions 3274, skipped 0 queue + 0 rate, failed 0 | device 4245.5 ms, CPU share 15.1 ms, waited 3977.5 ms (6% of device time hidden) | balance: device share 1.00, 0 rows handed to the CPU | in the dense chain: 202170 routed experts with no host step | extra layers (1): 6130 of 6130 routed experts on the device, resident 512 (budget 512) | exclusive: 0 RAM copies of device experts given up first | stream: 43 steps, 0 cold experts (0.0 KiB, 0.00 GB/s) and 0 rows streamed in 1118 sub-batches, prefetched 0 (0 used), 0 cold experts (0 rows) kept on the CPU, 4237 host pool experts copied into the slots (12.12 GiB) | allocation reuse requested 3274, copied 3263, failed 0 | host pool: every expert (71.73 GiB of 72.50 GiB), 16926 read from it, 3253 moved up to the device (3274 residents gave way); of the chain's routed experts 85.0% in the device's memory, 85.3% of a decode step's
+[PREFIX] store: 1 lookups, 0 from the store (0 prompt tokens not read again); 0.0 MiB in 0 blocks and 0 checkpoints, 0 evicted
+[VK] Flash routed staging: 6240 layer steps
+[qwen38] RAM-only PLE: 0 NOWAIT retries served from locked mapping, 0 bytes
+[VK] memory at exit: weights 4693.6 MiB, expert tier 25722.7 MiB (peaks), KV mirror 0.0 MiB in memory type 0 (device-local, not host-visible); the dense chain's state in type 0 (device-local); 39935.8 MiB staged in 70420 copies (12459 submits), 0.0 MiB of them straight from host memory in 0 copies (0 not imported), 118 blocks zero-filled; resident data in host memory: 0.0 MiB
+[VK] pipeline cache: cannot write /lab/lavoro/.cache/colibri/vk-pipelines/vk-1002-66a1-06803002-d983c745481df45972bbf44e2417b6b4.bin
+[VK] qwen38: dense weights at exit: 230 matrices on the device only (334.4 MiB of host copies dropped), 0 read back from disk for the CPU (0.0 MiB); RSS 1.735 GiB

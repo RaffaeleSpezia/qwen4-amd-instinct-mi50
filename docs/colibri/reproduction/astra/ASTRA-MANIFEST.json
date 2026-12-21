@@ -451,8 +451,8 @@
     },
     {
       "path": "benchmark/mtp-on-verbale/confronto.json",
-      "sha256": "0b98b6d30b4ff1c8d82dca2ff760ae2ea5872d1b96735e27ad239ebdd1ec2626",
-      "kind": "raw_results"
+      "kind": "raw_results",
+      "sha256": "0b98b6d30b4ff1c8d82dca2ff760ae2ea5872d1b96735e27ad239ebdd1ec2626"
     },
     {
       "path": "benchmark/mtp-on-verbale/hip/arrival.jsonl",
@@ -738,6 +738,91 @@
       "path": "benchmark/mtp-on-verbale/vulkan/velocita.json",
       "kind": "raw_results",
       "sha256": "76a9b20aa4b81f89667ec45c6c5cc287608690ffe91809a40914855cb30fe21b"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/README.md",
+      "kind": "documentation",
+      "sha256": "e32237a985b3714295a8ededff33c24fd52c3c50d03acef0ed70f04b3a1eeac6"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/answer.txt",
+      "kind": "raw_results",
+      "sha256": "88dcdd78c3d75e402125665483e8ac48cdfaa6cdac4e7180b36a38764fad323c"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "fa381069396d21995f03676166ce6d1750506899c5b56eb16508bee21bd95dcb"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/cli.json",
+      "kind": "vulkan_run",
+      "sha256": "520b1dbe38195a18662d75520a6b7cc93baf017abdcbcbbc5a2aaf818979c318"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/client.py",
+      "kind": "benchmark_test",
+      "sha256": "82f98a08c930142e47946dd6d986d814c75ffb10e7ad6cdbd00c0fd2505e12dd"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/esecuzione.json",
+      "kind": "raw_results",
+      "sha256": "ee827c148c613a35f4dfc4ecda5386efbee065563bf27d649c6043682fa7daae"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/motore.log",
+      "kind": "raw_results",
+      "sha256": "ea0d97104e2b343b56e34e2ee518ea5c359626369b57af0ec6dd8e7905203110"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/provenienza.json",
+      "kind": "environment_manifest",
+      "sha256": "a218050f96e8a5c9a8c5bf9543a34620f42d01459bab0d81eb678ce160ffdebe"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/quality.json",
+      "kind": "quality_checks",
+      "sha256": "e3ddd5f44c77cd7e155a9680c6e3bf7832ae6f321b8fdd3b3545c66c988c2983"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/request.json",
+      "kind": "test_fixtures",
+      "sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/result.json",
+      "kind": "raw_results",
+      "sha256": "fb141b63bf80a0c58ad2f6cb6021d49ac26316d741c6e69459599b1835288035"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "e1845d6a559dfc69c3fd700af40fd1ed1ecacee9008fa4ce1b4312566167e1ce"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/run.json",
+      "kind": "vulkan_run",
+      "sha256": "97986cd5af7f755ed8a8579c0f6ced57a23ea2b14e85820b7ad8b67b9f76277d"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/shader.json",
+      "kind": "environment_manifest",
+      "sha256": "c56994d581ceb0cea6840c3fe61096efddf406395e4860ff3430c87fc6aefd07"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/stream.sse",
+      "kind": "raw_results",
+      "sha256": "0af3c26616e2c5d3a761a3b21827c86bd7b26390a1e34f96095fc2ae4b1990cb"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "c702638d26c892388b6fd2432d9cb318177fa0a48b73827ba112d3b417fce7ba"
+    },
+    {
+      "path": "benchmark/vulkan-operativo-dense-float/velocita.json",
+      "kind": "raw_results",
+      "sha256": "1e3c0098e0b496baf8d59c7257c7bf73b40e4d2ab90a84b24ce59aedb65ac9e4"
     },
     {
       "path": "fixture/hip-proiezione-vocabolario/README.md",
