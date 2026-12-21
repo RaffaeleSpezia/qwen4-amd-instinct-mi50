@@ -36,3 +36,5 @@ La KV e gli indici HIP occupano 9.160.366.592 byte di dati su 52 allocazioni GTT
 Magazzino restituisce 278 con secondo calcolo; acqua 30 litri con controllo del totale; la funzione Python passa sei chiamate, richiamo restituisce Mara/Ginestra. Il verbale HIP aggiunge una migliore preparazione e il corretto accompagnamento alla motivazione data. Il verbale Vulkan afferma un cambio di sede e una garanzia di qualità assenti dalla fonte. Per entrambi il tempo alla risposta corretta sul verbale rimane indeterminato. L'aggregata delle cinque velocità comprende anche il controesempio ed è una misura grezza.
 
 Gli hash degli oggetti e del runner sono in ../clean-gtt-result.json. I comandi per ricostruirli sono in ../RIPRODUCI.md. Per ogni caso la cartella conserva richiesta, risposta completa, stream, tempi, log nativo e controllo della fedeltà. I risultati numerici e la telemetria di questa serie sono in score.json, casi.csv e kv-gtt.json.
+
+Il [profilo misurato su una risposta separata](../PORT-PROF-01/PROFILO.md) quantifica il costo dei kernel e documenta l’overhead del tracciamento.

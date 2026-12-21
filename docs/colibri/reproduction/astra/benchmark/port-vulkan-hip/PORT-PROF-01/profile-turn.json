@@ -1,0 +1,55 @@
+{
+  "window": "first to last non-empty content event, observed caller monotonic seconds",
+  "window_s": 9.724324173,
+  "intervals": 44,
+  "profiled_visible_tok_s": 4.524736034841401,
+  "kernel_union_ms": 9320.668553,
+  "explicit_copy_last_record_s_relative_to_visible_start": 9.724542426,
+  "explicit_copy_window_coverage": "complete native export",
+  "observed_explicit_copy_union_ms": 0.32608,
+  "explicit_copy_ms_by_direction": {
+    "MEMORY_COPY_HOST_TO_DEVICE": 0.32607999999999987
+  },
+  "observed_kernel_and_copy_union_ms": 9320.994633,
+  "observed_kernel_copy_overlap_ms": 0.0,
+  "kernel_ms": {
+    "other": 438.0914600000532,
+    "dense_float_gemv": 2059.6355890000045,
+    "qsa_key_scoring": 0.7743990000000004,
+    "expert_staging": 3336.8100010000044,
+    "expert_gate_up": 1002.709403,
+    "expert_down": 2482.6687379999994
+  },
+  "kernel_count": {
+    "other": 19441,
+    "dense_float_gemv": 7127,
+    "qsa_key_scoring": 193,
+    "expert_staging": 661,
+    "expert_gate_up": 661,
+    "expert_down": 661
+  },
+  "kernel_ms_per_visible_interval": {
+    "other": 9.9566240909103,
+    "dense_float_gemv": 46.809899750000106,
+    "qsa_key_scoring": 0.01759997727272728,
+    "expert_staging": 75.83659093181828,
+    "expert_gate_up": 22.788850068181816,
+    "expert_down": 56.424289499999986
+  },
+  "stage_fraction_of_wall": 0.3431405557483161,
+  "top_12_kernels_ms": {
+    "bd_stage_k": 3336.8100010000044,
+    "void moe_bd_dn_k<7, true>": 2443.3045440000005,
+    "void bd_gemv_f_k<4, false>": 1149.2497599999992,
+    "void moe_bd_gu_k<12, true>": 974.615568,
+    "void bd_gemv_f_k<1, false>": 910.3858289999976,
+    "__amd_rocclr_copyBuffer": 150.288657,
+    "void cc_dnrec_k<128, true>": 114.52045600000002,
+    "void moe_bd_dn_k<8, false>": 39.36419399999999,
+    "f32_gemv_k": 37.30213699999971,
+    "cc_ew_k": 29.188227999999885,
+    "cc_norm_k": 24.93032499999998,
+    "cc_route_k": 17.959461999999974
+  },
+  "scope": "Profiled response. Device activity overlapping visible SSE window; direct mapped-memory reads execute in kernels. Masked time at interval boundaries and instrumentation affect this diagnostic. Kernel groups include main and MTP where the operation is shared."
+}

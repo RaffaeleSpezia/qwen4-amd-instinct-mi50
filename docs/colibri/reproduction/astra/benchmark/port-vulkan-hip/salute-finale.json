@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-21T11:52:50.184030+01:00",
+  "services_checked": 11,
+  "services_active": 11,
+  "units_entered_active_since_first_full_model_control": 0,
+  "astra_active": true,
+  "mi50_free": true,
+  "m40_compute_processes": 0
+}
