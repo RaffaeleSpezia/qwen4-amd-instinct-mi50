@@ -1,5 +1,7 @@
 # Laboratorio Colibrì — MI50 / Supermicro
 
+[Manuale operativo di Qwen4 e Flash sulla MI50](MANUALE-OPERATIVO.md)
+
 **Registro sperimentale, stato al 20 dicembre 2026, ore 19:28 CET (rev. 0.9-integration)**  
 Progetto Raffaele Spezia · sperimentazione di Astra (Codex sul server) · sintesi e revisione ChatGPT.  
 Upstream [JustVugg/colibri](https://github.com/JustVugg/colibri). Documento di lavoro **non ancora sottoposto al manutentore**.

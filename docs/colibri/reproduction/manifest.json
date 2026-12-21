@@ -30,7 +30,7 @@
   "evidence": [
     {
       "path": "docs/colibri/README.md",
-      "git_blob_sha": "f21afe1aff1fc02388246c76db56fdeab8e0fae1",
+      "git_blob_sha": "a3e56054bd52c7d02c4facb0f6e4fa08fcacc8c3",
       "kind": "curated_report"
     },
     {
@@ -42,6 +42,12 @@
       "path": "docs/colibri/EXPERIMENTS.csv",
       "git_blob_sha": "ab21a0e4f55213154b9f1164333ee565e3579005",
       "kind": "derived_summary_not_raw_logs"
+    },
+    {
+      "path": "docs/colibri/MANUALE-OPERATIVO.md",
+      "git_blob_sha": "af9749550f41473f29e88d36e68873f92780b41a",
+      "kind": "operator_manual_it",
+      "source_commit": "56f10b04c310a9f0095a3efd9e0e6a700558edac"
     }
   ],
   "reported_original_hashes": [
