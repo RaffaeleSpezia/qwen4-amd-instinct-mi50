@@ -1,0 +1,41 @@
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -3324,6 +3324,7 @@
+     ColiPromptBreak ctl={.poll=q38_prompt_poll,.id=q->id},*pc=lone?&ctl:NULL;
+     /* the prompt-end snapshot where the answer starts (q38_serve_prefill_at): not for an echo
+      * (its logits per row), a pin (its own) or a picture's rows */
++    const double prefill_begin = now_s();
+     int snapped=0;const int snap_ok=!prefix_off&&!q->logprobs&&!q->pin&&!(m->vis_map&&m->vis_rows_n>0);
+     if(reuse==np){
+         const float *cached=q38_prefix_cached_logits(m);
+@@ -3343,6 +3344,15 @@
+         q38_prefix_cache_invalidate();reset_recurrent(m);m->kv_len=0;
+         lo=q38_serve_prefill_at(m,ids,0,np,pc,snap_ok,&snapped);
+     }
++#ifdef COLI_LAB_HIP_GTT
++    if (getenv("COLI_HIP_FLASH_COUNTERS")) {
++        const double seconds=now_s()-prefill_begin;
++        extern int coli_hip_flash_counts(int,unsigned long long *);
++        unsigned long long c[4];
++        if(!coli_hip_flash_counts(0,c)) {fputs("prefill counters unavailable\n",stderr);exit(1);}
++        fprintf(stderr,"[flash-prefill] rows=%d reused=%d seconds=%.9f routes=%llu host=%llu copied=%llu bytes=%llu\n",np,reuse,seconds,c[0],c[1],c[2],c[3]);
++    }
++#endif
+     g_echo_k=0; g_echo_id=NULL; g_echo_pin_logit=NULL;   /* la lettura e finita col prefill */
+     if(ctl.control){
+         /* stopped while reading: what was read stays the live state; a STOP ends the turn
+@@ -3444,6 +3454,14 @@
+         last_token_at=token_at;
+         unsigned char *token=NULL;int token_n=0;
+         if(decode_id_alloc(tk,&token,&token_n)){fprintf(stderr,"[decode] out of memory\n");exit(1);}
++#ifdef COLI_LAB_HIP_GTT
++        if(token_n==8 && !memcmp(token,"</think>",8) && getenv("COLI_HIP_FLASH_COUNTERS")) {
++            extern int coli_hip_flash_counts(int,unsigned long long *);
++            unsigned long long c[4];
++            if(!coli_hip_flash_counts(0,c)) {fputs("visible counters unavailable\n",stderr);exit(1);}
++            fprintf(stderr,"[flash-visible] routes=%llu host=%llu copied=%llu bytes=%llu\n",c[0],c[1],c[2],c[3]);
++        }
++#endif
+         if(token_n>(INT_MAX-3)/3){free(token);fprintf(stderr,"[decode] token is too large\n");exit(1);}
+         int chunk_cap=token_n*3+3;
+         unsigned char *chunk=(unsigned char*)malloc((size_t)chunk_cap);int chunk_n=0;

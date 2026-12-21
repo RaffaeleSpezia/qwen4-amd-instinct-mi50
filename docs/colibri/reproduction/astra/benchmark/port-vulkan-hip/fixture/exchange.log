@@ -1,0 +1,3 @@
+exchange stride=3072000 turns=3 full_source_and_destination_checks=12 copied_each_direction=9216000
+exchange stride=3584000 turns=3 full_source_and_destination_checks=12 copied_each_direction=10752000
+exchange stride=3993600 turns=3 full_source_and_destination_checks=12 copied_each_direction=11980800

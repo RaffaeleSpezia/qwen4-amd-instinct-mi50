@@ -1,0 +1,25 @@
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -2668,6 +2668,7 @@
+     for (int i = 0; i < L; i++) {
+         int h = 0; int64_t gb = 0, db = 0;
+         ch->dm_fro[i] = k;
++        int prior_block = -1;
+         int typed = q38cc_pool_types(m, i, &gb, &db) && !ch->dm_part[i] && !ms_hyb;   /* a layer that can miss: the host's in a chunk */
+         const size_t st = q38cc_lstride(ch, i); const int cap = q38cc_stage_cap(ch, i);   /* places at the layer's size */
+         if (!q38cc_ring_on()) pos = 0;
+@@ -2690,8 +2691,13 @@
+             memset(x, 0, sizeof *x);
+             x->g = g; x->u = g + Q38CC_PAD(gb); x->d = g + 2 * Q38CC_PAD(gb);
+             CcFetch *pr = k > ch->dm_fro[i] ? &ch->dm_fr[k - 1] : NULL;
+-            if (pr && src - (const char *)pr->src == (ptrdiff_t)(dst - pr->dst)) pr->bytes = dst + span - pr->dst;   /* the run goes on */
++            int adjacent = pr && (uintptr_t)src >= (uintptr_t)pr->src && dst >= pr->dst &&
++                (uintptr_t)src - (uintptr_t)pr->src == dst - pr->dst;
++            if (ch->flash_compact && adjacent)
++                adjacent = prior_block == q38cc_pool_blk(ch, ps) && dst == pr->dst + pr->bytes;
++            if (adjacent) pr->bytes = dst + span - pr->dst;   /* the run goes on */
+             else ch->dm_fr[k++] = (CcFetch){src, dst, span};
++            prior_block = q38cc_pool_blk(ch, ps);
+             h++;
+         }
+         ch->dm_frn[i] = k - ch->dm_fro[i];

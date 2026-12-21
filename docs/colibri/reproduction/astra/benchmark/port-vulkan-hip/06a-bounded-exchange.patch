@@ -1,0 +1,244 @@
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -186,7 +186,12 @@
+     unsigned long long lm_forwards;            /* prompts run layer by layer */
+     /* adaptive promotion (q38cc_promote_*): the tier's arena is the chain's (own) */
+     int own, promo_rate, stage_dirty, flash_gtt_tier;
+-    uint32_t *flash_last, flash_tick;
++    uint32_t *flash_last, flash_tick, *flash_reserved;
++    int flash_compact;
++    int flash_free[3], flash_gpu[3][16], flash_ram[3][16];
++    struct FlashSwap { int up,down,old_gpu,new_gpu,old_ram,new_ram,cls; unsigned ticket; } flash_swaps[48];
++    int flash_inflight;
++    unsigned long long flash_bytes_up, flash_bytes_down, flash_completed;
+     char *ar_base; size_t ar_slot, ar_off_u, ar_off_d; int ar_n;
+     /* the exact arena (qt_chain_arena_exact; ar_soff NULL: slots of one size): a slot's byte offset
+      * (ar_cap at most), each layer's slot bytes, gate/up/down offsets and size class, a class's slots,
+@@ -1517,6 +1522,9 @@
+ static const char *q38cc_pool_hptr(const Q38CChain *ch, int k) { return (const char *)cc_ptr(ch->pool_buf[q38cc_pool_blk(ch, k)]) + q38cc_pool_off(ch, k); }
+ /* layer i's expert's bytes in the pool and in a prompt's staging: its own, or the largest layer's */
+ static size_t q38cc_lstride(const Q38CChain *ch, int i) { return ch->pool_lst ? ch->pool_lst[i] : ch->pool_stride; }
++static const char *q38cc_fetch_ptr(const Q38CChain *ch,int k) {
++    return ch->flash_compact ? (const char *)cc_dev_addr(ch->pool_buf[q38cc_pool_blk(ch,k)])+q38cc_pool_off(ch,k) : q38cc_pool_hptr(ch,k);
++}
+ /* the places a prompt's staging has for layer i's experts */
+ static int q38cc_stage_cap(const Q38CChain *ch, int i) {
+     if (!ch->pool_lst) return ch->dm_stage_cap;
+@@ -1563,7 +1571,7 @@
+ static int flash_gtt_requested(void) {
+ #ifdef COLI_LAB_HIP_GTT
+     const char *env = getenv("COLI_HIP_FLASH_TIER");
+-    return env && !strcmp(env,"service");
++    return env && (!strcmp(env,"service") || !strcmp(env,"exchange"));
+ #else
+     return 0;
+ #endif
+@@ -1638,7 +1646,7 @@
+         if (!q38cc_pool_types(m, i, &gb, &db) || (size_t)gb > u || (size_t)gb > d - u || (size_t)db > sl - d) return 0;
+     }
+     ch->vslot = (int32_t *)malloc(ne * sizeof(int32_t)); ch->owner = (int32_t *)malloc((size_t)n * sizeof(int32_t));
+-    ch->busy = (uint8_t *)calloc((size_t)n, 1); ch->heat = (uint32_t *)calloc(ch->flash_gtt_tier ? 2 * ne : ne, sizeof(uint32_t)); ch->chg = (int32_t *)malloc(ne * sizeof(int32_t));
++    ch->busy = (uint8_t *)calloc((size_t)n, 1); ch->heat = (uint32_t *)calloc(ch->flash_compact ? 3*ne : ch->flash_gtt_tier ? 2*ne : ne, sizeof(uint32_t)); ch->chg = (int32_t *)malloc(ne * sizeof(int32_t));
+     if (exact) {
+         ch->ar_soff = (size_t *)malloc((size_t)n * sizeof(size_t));
+         ch->ar_cls = (int **)calloc((size_t)xa.ncls, sizeof(int *));
+@@ -1674,6 +1682,24 @@
+     if (ch->flash_gtt_tier) {
+         uint32_t **hist = rt_counts_all();
+         ch->flash_last = ch->heat + ne;
++        if (ch->flash_compact) {
++            ch->flash_reserved=ch->flash_last+ne;
++            int count[3]={0};
++            for (int k=0;k<L*E;k++) if (ch->vslot[k]>=0 && ch->pool_of[k]>=0) {
++                int c=ch->ar_lcls[k/E], idx=count[c]++;
++                if(idx>=32) { fprintf(stderr,"unexpected exchange backing\n"); exit(1); }
++                if(idx<16) {
++                    int s=ch->vslot[k]; ch->flash_gpu[c][idx]=s;
++                    ch->vslot[k]=-1; ch->owner[s]=-1; --held;
++                } else {
++                    ch->flash_ram[c][idx-16]=ch->pool_of[k]; ch->pool_of[k]=-1;
++                }
++            }
++            for(int c=0;c<3;c++) {
++                if(count[c]!=32) {fprintf(stderr,"unbalanced exchange backing\n");exit(1);}
++                ch->flash_free[c]=16;
++            }
++        }
+         for (int l = 0; l < L; l++) {
+             uint32_t peak = 0;
+             if (!hist || !hist[l]) continue;
+@@ -1708,6 +1734,26 @@
+         ch->chg[ch->nchg++] = q->k;
+     }
+     ch->npend = w;
++    if (ch->flash_compact) {
++        int pending=0;
++        for(int p=0;p<ch->flash_inflight;p++) {
++            struct FlashSwap q=ch->flash_swaps[p];
++            if(!cc_host_up_done(q.ticket)) { ch->flash_swaps[pending++]=q; continue; }
++            CcExpert cold;
++            if(!q38cc_pool_entry(ch,m,q.down/E,q.new_ram,&cold)) return 0;
++            ch->pool_of[q.down]=q.new_ram; ch->vslot[q.down]=-1; ch->dm_res[q.down]=2;
++            ch->dm_host[q.down]=cold;
++            ch->pool_of[q.up]=-1; ch->vslot[q.up]=q.new_gpu; ch->dm_res[q.up]=1;
++            q38cc_vram_entry(ch,q.new_gpu,q.up/E,&ch->dm_host[q.up]);
++            ch->owner[q.old_gpu]=-1; ch->owner[q.new_gpu]=q.up;
++            ch->busy[q.old_gpu]=ch->busy[q.new_gpu]=0; ch->flash_reserved[q.up]=0;
++            int free=ch->flash_free[q.cls]++;
++            if(free>=16) {fprintf(stderr,"exchange slot accounting error\n");exit(1);}
++            ch->flash_gpu[q.cls][free]=q.old_gpu; ch->flash_ram[q.cls][free]=q.old_ram;
++            ch->chg[ch->nchg++]=q.up; ch->chg[ch->nchg++]=q.down; ch->flash_completed++;
++        }
++        ch->flash_inflight=pending;
++    }
+     if (!ch->nchg) return 1;
+     int ok = cc_begin();
+     static const CcExpert none;
+@@ -1852,7 +1898,7 @@
+         FlashRoom *r=&room[c];
+         for(int p=0;p<ch->ar_cn[c];p++) {
+             int s=ch->ar_cls[c][p], owner=ch->owner[s];
+-            if(ch->busy[s]) continue;
++            if(ch->busy[s] || (ch->flash_compact && owner<0)) continue;
+             uint64_t score=owner<0 ? 0 : flash_score(ch,owner)+1;
+             if(r->count==64 && r->score[63]<=score) continue;
+             int at=r->count<64 ? r->count++ : 63;
+@@ -1867,12 +1913,54 @@
+     int selected=-1;
+     for(int c=0;c<ch->ar_ncls;c++) {
+         FlashRoom *r=&room[c];
++        if(ch->flash_compact && c!=ch->ar_lcls[layer]) continue;
+         if(r->bytes<ch->ar_lsl[layer] || r->next==r->count) continue;
+         int s=r->slot[r->next], v=ch->owner[s];
+         if(v>=0 && flash_score(ch,k)<=flash_score(ch,v)+(2u<<8)) continue;
+         if(selected<0 || r->bytes<room[selected].bytes) selected=c;
+     }
+     return selected<0 ? -1 : room[selected].slot[room[selected].next++];
++}
++/* Both old entries still serve exact inference while the two free destinations fill.
++ * Stream tickets cover all six regions. The previous physical slots re-enter the free list
++ * only after publication, and the next writer follows prior compute and prior copy work. */
++static void flash_exchange_pick(Q38CChain *ch, Model *m,int n,FlashRoom room[3]) {
++#ifdef COLI_LAB_HIP_GTT
++    extern int coli_flash_gtt_promote(void *const *,const void *const *,const size_t *,int,unsigned *);
++    int E=m->c.experts,K=m->c.topk,start=ch->flash_inflight,ncopy=0;
++    void *dst[48*6]; const void *src[48*6]; size_t bytes[48*6];
++    for(int l=0;l<m->c.layers && ch->flash_inflight<48;l++) {
++        int c=ch->ar_lcls[l];
++        if(!ch->dm_ran[l] || !ch->flash_free[c]) continue;
++        const int *ids=(const int *)cc_ptr(ch->dm_idsd)+(size_t)l*ch->rows*K;
++        int64_t gb,db;
++        if(!q38cc_pool_types(m,l,&gb,&db)) { fputs("invalid exchange format\n",stderr);exit(1); }
++        for(int j=0;j<n*K && ch->flash_free[c] && ch->flash_inflight-start<16*n;j++) {
++            int e=ids[j]; if(e<0 || e>=E) continue;
++            int k=l*E+e;
++            if(ch->dm_res[k]!=2 || ch->flash_reserved[k]) continue;
++            int victim=flash_victim(ch,room,l,k); if(victim<0) continue;
++            int v=ch->owner[victim], f=--ch->flash_free[c];
++            int gpu=ch->flash_gpu[c][f], ram=ch->flash_ram[c][f];
++            CcExpert old_ram,new_gpu,new_ram,old_gpu;
++            if(v<0 || ch->pool_of[v]>=0 || ch->owner[gpu]>=0 || ch->busy[gpu] || ch->busy[victim] ||
++               !q38cc_pool_entry(ch,m,l,ch->pool_of[k],&old_ram) ||
++               !q38cc_pool_entry(ch,m,v/E,ram,&new_ram)) { fputs("invalid exchange source\n",stderr);exit(1); }
++            q38cc_vram_entry(ch,victim,v/E,&old_gpu);q38cc_vram_entry(ch,gpu,l,&new_gpu);
++            const void *from[6]={old_ram.g,old_ram.u,old_ram.d,old_gpu.g,old_gpu.u,old_gpu.d};
++            const void *to[6]={new_gpu.g,new_gpu.u,new_gpu.d,new_ram.g,new_ram.u,new_ram.d};
++            for(int z=0;z<6;z++) { src[ncopy]=from[z];dst[ncopy]=(void *)to[z];bytes[ncopy++]=(size_t)(z%3==2 ? db : gb); }
++            ch->busy[gpu]=ch->busy[victim]=1;ch->flash_reserved[k]=1;
++            ch->flash_swaps[ch->flash_inflight++]=(struct FlashSwap){k,v,victim,gpu,ch->pool_of[k],ram,c,0};
++            ch->flash_bytes_up+=2*gb+db;ch->flash_bytes_down+=2*gb+db;
++        }
++    }
++    if(ncopy) {
++        unsigned ticket=0;
++        if(!coli_flash_gtt_promote(dst,src,bytes,ncopy,&ticket)) { fputs("exchange failed before publication\n",stderr);exit(1); }
++        for(int p=start;p<ch->flash_inflight;p++) ch->flash_swaps[p].ticket=ticket;
++    }
++#endif
+ }
+ /* the promotions from the routes of n rows each layer that ran has in dm_idsd: up to promo_rate
+  * of the pool's experts they route to, hotter than the coldest of 64 slots drawn */
+@@ -1884,6 +1972,7 @@
+     FlashRoom room[3] = {0};
+     const int limit=ch->flash_gtt_tier ? 16*n : ch->promo_rate;
+     if(ch->flash_gtt_tier) flash_candidates(ch,m,room);
++    if(ch->flash_compact) { flash_exchange_pick(ch,m,n,room); return; }
+     int done = 0, nu = 0, b0 = ch->npend, file = 0;   /* nu: the copies gathered for one call, from pending entry b0; file: from the file */
+     void *ud[3 * Q38CC_UP_BATCH]; const void *us[3 * Q38CC_UP_BATCH]; size_t ub[3 * Q38CC_UP_BATCH];
+     for (int i = 0; i < L && done < limit; i++) {
+@@ -2121,11 +2210,28 @@
+     if (flash_gtt_requested()) {
+         QtChainArena arena;
+         if (!getenv("COLI_LAB_POOL_GTT") || !resident || strcmp(resident,"1") ||
+-            !gbs || atof(gbs)*GiB < all_b || left + on_card != all ||
++            !gbs || left + on_card != all ||
+             !qt_chain_arena_exact(&arena) || arena.ncls!=3) {
+             fprintf(stderr,"[flash-tier] immutable backing or exact three-class arena unavailable\n"); exit(1);
+         }
+-        fit=all; full=1; rolling=1; ch->flash_gtt_tier=1;
++        ch->flash_compact=!strcmp(getenv("COLI_HIP_FLASH_TIER"),"exchange");
++        if(ch->flash_compact) {
++            Q38CCHot seeds[96]; int counts[3]={0}, used=0;
++            qsort(hot+left,(size_t)on_card,sizeof(*hot),q38cc_hot_cmp);
++            for(int k=all-1;k>=left && used<96;k--) {
++                int c=arena.lcls[hot[k].i];
++                if(counts[c]<32) {seeds[used++]=hot[k];counts[c]++;}
++            }
++            if(used!=96) {fputs("too few mutable slots for the original formats\n",stderr);exit(1);}
++            memcpy(hot+left,seeds,sizeof seeds); fit=left+96;
++            double backing=left_b;
++            for(int i=0;i<96;i++) backing+=(double)Q38CC_LST(seeds[i].i);
++            if(atof(gbs)*GiB<backing) {fputs("insufficient exchange budget\n",stderr);exit(1);}
++        } else {
++            if(atof(gbs)*GiB<all_b) {fputs("insufficient full backing budget\n",stderr);exit(1);}
++            fit=all;
++        }
++        full=1; rolling=1; ch->flash_gtt_tier=1;
+     }
+     if (per < 1 || fit < 1) {
+         fprintf(stderr, "[chain] qwen38: no RAM for a host pool (%.1f GiB free less 4 GiB, the RAM cache's %.1f GiB to come "
+@@ -2180,7 +2286,7 @@
+     if(use_gtt){
+         const char *gpu_read=getenv("COLI_CUDA_CHAIN_POOL_READ");
+         const char *cpu_rows=getenv("COLI_CUDA_CHAIN_POOL_CPU_ROWS");
+-        if((ch->flash_gtt_tier ? (!full || fit!=all) : (full || fit!=left)) || !resident || strcmp(resident,"1") || !gpu_read || strcmp(gpu_read,"1") || !cpu_rows || strcmp(cpu_rows,"0")){
++        if((ch->flash_gtt_tier ? (!full || fit!=(ch->flash_compact ? left+96 : all)) : (full || fit!=left)) || !resident || strcmp(resident,"1") || !gpu_read || strcmp(gpu_read,"1") || !cpu_rows || strcmp(cpu_rows,"0")){
+             fprintf(stderr,"[host-pool] immutable GTT pool requires complete off-card coverage and device reads\n"); exit(1);
+         }
+         pool_kind=CC_LAB_FIRST_TOUCH;
+@@ -2354,7 +2460,7 @@
+                 rows < q38cc_pc_rows() ? (int)rows : q38cc_pc_rows(), q38cc_pc_rows());
+     }
+     free(hot);
+-    if (ch->pool_n == all && full) {
++    if ((ch->pool_n == all || ch->flash_compact) && full) {
+         if (!q38cc_promote_init(ch,m) && ch->flash_gtt_tier) { fprintf(stderr,"[flash-tier] arena ownership failed\n"); exit(1); }
+     }
+     /* the partial pool's promotions where the pool lacks experts the card leaves (the SSD's regime). A pool that
+@@ -2577,7 +2683,7 @@
+                 if (pos + st > lim) continue;                                         /* no room: the rest are read where they are */
+             }
+             int ps = ch->pool_of[j];
+-            const char *src = q38cc_pool_hptr(ch, ps);
++            const char *src = q38cc_fetch_ptr(ch, ps);
+             size_t dst = pos, span = 2 * Q38CC_PAD(gb) + (size_t)db;
+             pos += st;
+             const char *g = base + dst;
+@@ -4576,7 +4682,7 @@
+     for (int j = 0; j < h; j++) {
+         const int e = ch->ls_e[j], ps = po[e];
+         const char *g = base + (size_t)j * st;
+-        ch->ls_fr[j] = (CcFetch){q38cc_pool_hptr(ch, ps), (size_t)j * st, span};
++        ch->ls_fr[j] = (CcFetch){q38cc_fetch_ptr(ch, ps), (size_t)j * st, span};
+         memset(&ent[j], 0, sizeof ent[j]);
+         ent[j].g = g; ent[j].u = g + Q38CC_PAD(gb); ent[j].d = g + 2 * Q38CC_PAD(gb);
+         const size_t dst = ((size_t)i * E + (size_t)e) * EW;
+@@ -5623,6 +5729,8 @@
+                     "%.1f ms of routed experts on the host, %.1f MiB on the device; per decode step %.2f ms waiting, %.2f ms of experts (%llu steps)\n",
+             ch->forwards, st.frames, st.ops, st.matmuls, ch->wait_ms, ch->host_ms, st.dev_bytes / 1048576.0,
+             ch->dec_n ? ch->dec_wait_ms / ch->dec_n : 0.0, ch->dec_n ? ch->dec_host_ms / ch->dec_n : 0.0, ch->dec_n);
++    if(ch->flash_compact) fprintf(stderr,"[flash-exchange] completed=%llu inflight=%d up_bytes=%llu down_bytes=%llu\n",
++        ch->flash_completed,ch->flash_inflight,ch->flash_bytes_up,ch->flash_bytes_down);
+     if (ch->dm_steps)
+         fprintf(stderr, "[chain] qwen38: %llu layer steps with the routed experts in the frame, %llu of them hybrid "
+                         "(%llu slots on the host in %.1f ms, %.1f ms waiting for the device's routes), %llu slots from the host pool\n",

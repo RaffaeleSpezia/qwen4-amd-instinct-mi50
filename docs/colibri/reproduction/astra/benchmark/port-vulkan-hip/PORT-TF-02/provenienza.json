@@ -1,0 +1,23 @@
+{
+  "command_sha256": "9ab8f97a72ef17192bc73dba580605d6194adb4a8ad5604c55270a8d0c0ed575",
+  "native_log_sha256": "a2537a159adbd600bc8482cc9eac5d63b1739f6b409387aca69933d512cc7417",
+  "initial_usage_sha256": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444",
+  "arrays": {
+    "layer.bin": {
+      "sha256": "5e9fdb1a18eb5fb6a42ddea31f752e877f4cbecee7a760a26ee7d81663460ac3",
+      "immutable_reference": "fixture/inventario-hbm/hip/layer.bin"
+    },
+    "ultima.bin": {
+      "sha256": "455cf7803ec570e5ec5ec5154cc2ddfd2154958b335fd1b5ed7dc4340b8aff75",
+      "immutable_reference": "fixture/inventario-hbm/hip/ultima.bin"
+    },
+    "rotte.bin": {
+      "sha256": "c20af3a528f81cc0734c321c31bac4a91e283aa10abaf9fbe7415425a453970f",
+      "immutable_reference": "fixture/inventario-hbm/hip/rotte.bin"
+    },
+    "logit.f32": {
+      "sha256": "9d3d00494391ab157820478119eced06465a8f4a9ceecf04b3c8f6869ae4f66a",
+      "immutable_reference": "fixture/inventario-hbm/hip/logit.f32"
+    }
+  }
+}

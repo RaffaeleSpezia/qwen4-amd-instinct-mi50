@@ -1,0 +1,6 @@
+"Kind","Agent_Id","Queue_Id","Thread_Id","Dispatch_Id","Kernel_Id","Kernel_Name","Correlation_Id","Start_Timestamp","End_Timestamp","Private_Segment_Size","Group_Segment_Size","Workgroup_Size_X","Workgroup_Size_Y","Workgroup_Size_Z","Grid_Size_X","Grid_Size_Y","Grid_Size_Z"
+"KERNEL_DISPATCH",2,2,19,1,9,"__amd_rocclr_fillBufferAligned",1,90618074429840,90618074455440,0,0,256,1,1,15360,1,1
+"KERNEL_DISPATCH",2,3,19,2,162,"bd_stage_k(CcExpert const*, int const*, CcMoe, char*, unsigned long, int, unsigned long, unsigned long, unsigned long long*)",2,90618240845636,90618242461475,0,2312,256,1,1,12288,4,1
+"KERNEL_DISPATCH",2,3,19,5,180,"moe_sum_k(CcExpert const*, int const*, float const*, float const*, float const*, float*, CcMoe)",5,90618243123074,90618243133794,0,0,256,1,1,2560,3,1
+"KERNEL_DISPATCH",2,3,19,4,217,"void moe_bd_dn_k<8, false>(CcExpert const*, int const*, float*, CcMoe, int, int, bool, int, unsigned int const*, char const*, unsigned long)",4,90618242678435,90618243123074,0,976,256,1,1,307200,1,1
+"KERNEL_DISPATCH",2,3,19,3,546,"void moe_bd_gu_k<13, false>(CcExpert const*, float const*, int const*, float*, CcMoe, int, int, int, unsigned int const*, char const*, unsigned long)",3,90618242461475,90618242678435,0,5904,256,1,1,102400,3,1

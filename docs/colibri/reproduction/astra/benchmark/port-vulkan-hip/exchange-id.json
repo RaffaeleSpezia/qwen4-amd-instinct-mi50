@@ -1,0 +1,37 @@
+{
+  "upstream": "3f367b9bd0b426db1856948c0df94219e1b1a0b7",
+  "series": "hip-uscita",
+  "patch_order": [
+    "00-audited-hip-base.patch",
+    "01-selective-stage.patch",
+    "02-down-tiles.patch",
+    "03-stage-counters.patch",
+    "04a-gtt-stream.patch",
+    "04b-resident-policy.patch",
+    "05a-counters-snapshot.patch",
+    "05b-turn-counters.patch",
+    "06a-bounded-exchange.patch",
+    "06b-exchange-prefill.patch",
+    "06c-contiguous-prefill.patch",
+    "07-turn-phases.patch"
+  ],
+  "image": "sha256:cf58147b4467a7ae65b3023b4ca1c9b99fb1b69d1ac431d6260b317e49e184cd",
+  "clean_sources": {
+    "backend_cuda.cu": "e5bd4163ef40698ad395f1efc806d5085a3c2e58e08b9e61752c4eed893ef4b8",
+    "cuda_chain.cu": "062541e25c2dfe9f750830f1aa176c65f438027fe6a6c676acea07b54855accf",
+    "qwen38.c": "04dbaa350555a837ba08934d22ecbdd134fe41131d0f11f75eb3af853c9298a6",
+    "qwen38_cuda_chain.h": "d1521c4e843dd73756a4cb91d4128c840ce888113a266691a3986a303aa0a0d7",
+    "cuda_bd.cuh": "f437a2b59b1caa507dcf8cd743ef9752575e6d971792362915ddc0c0a8b7d434",
+    "hip_lab_gtt.cpp": "d3a08dbb2df21cc17857ba079264dbb5ef77a880ec7f7b4d032646feb363b07f"
+  },
+  "objects": {
+    "qwen36_tier.o": "5be3e3049e930bf32c8168c199f03fae4a103c04f4289391805d0376a27db6ef",
+    "cu_tier.o": "d03ecc889899c29635dc7a4773054c4a7abb5063c37d2ac12399bfaaf23fa422",
+    "cu_xb.o": "5529b4ebef35fb4402116bd2af1e752370881dc907358750d718c1867265be13",
+    "hip_lab_gtt.o": "20908ecbc03223b7b174aa36fc920ad74db73f4113140452c2880a744e93d441",
+    "backend_cuda.o": "ee5ad247b842659034c292786c3b50f22f3c90d301758de99d1b6f31c8f92f1e",
+    "cuda_chain.o": "adb2f448c5e27ef180cf1fa5894cfa8dc99ee59d818fbd11cc2aa950bd9a7475"
+  },
+  "full_backing_binary": "af6fdd5795f6a1b5854565b5b84d9113b2b548c9fa5825ef1d425570565aeaf2",
+  "exchange_binary": "4ebff8603774130d0f49c6b71350c623031728c0f8932e86761b262247058ff2"
+}

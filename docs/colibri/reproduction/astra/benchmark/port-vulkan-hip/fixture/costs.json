@@ -1,0 +1,56 @@
+{
+  "q5-q8": [
+    {
+      "kernel": "bd_stage_k",
+      "microseconds": 1615.839
+    },
+    {
+      "kernel": "moe_sum_k",
+      "microseconds": 10.72
+    },
+    {
+      "kernel": "moe_bd_dn_k",
+      "microseconds": 444.639
+    },
+    {
+      "kernel": "moe_bd_gu_k",
+      "microseconds": 216.96
+    }
+  ],
+  "q4-q8": [
+    {
+      "kernel": "bd_stage_k",
+      "microseconds": 1444.799
+    },
+    {
+      "kernel": "moe_bd_gu_k",
+      "microseconds": 164.318
+    },
+    {
+      "kernel": "moe_bd_dn_k",
+      "microseconds": 434.08
+    },
+    {
+      "kernel": "moe_sum_k",
+      "microseconds": 11.36
+    }
+  ],
+  "q4-q51": [
+    {
+      "kernel": "bd_stage_k",
+      "microseconds": 788.322
+    },
+    {
+      "kernel": "moe_bd_gu_k",
+      "microseconds": 1095.363
+    },
+    {
+      "kernel": "moe_bd_dn_k",
+      "microseconds": 4267.853
+    },
+    {
+      "kernel": "moe_sum_k",
+      "microseconds": 10.88
+    }
+  ]
+}

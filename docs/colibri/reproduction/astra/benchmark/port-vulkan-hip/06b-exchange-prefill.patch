@@ -1,0 +1,13 @@
+--- a/c/cuda_chain.cu
++++ b/c/cuda_chain.cu
+@@ -5181,7 +5181,9 @@
+     if (!cc_ok(c, cudaStreamWaitEvent(c->cs, c->ev_free[bank], 0), "fetch's reader")) return 0;
+     for (int i = 0; i < n; i++) {
+         if (!r[i].bytes) continue;
+-        if (!cc_ok(c, cudaMemcpyAsync((char *)dst->d + r[i].dst, r[i].src, r[i].bytes, cudaMemcpyHostToDevice, c->cs), "fetch")) return 0;
++        static const bool exchange=[] { const char *e=getenv("COLI_HIP_FLASH_TIER");return e && !strcmp(e,"exchange"); }();
++        if (!cc_ok(c, cudaMemcpyAsync((char *)dst->d + r[i].dst, r[i].src, r[i].bytes,
++                     exchange ? cudaMemcpyDefault : cudaMemcpyHostToDevice, c->cs), "fetch")) return 0;
+         g_st.bytes_up += r[i].bytes;
+     }
+     g_st.ops++;
