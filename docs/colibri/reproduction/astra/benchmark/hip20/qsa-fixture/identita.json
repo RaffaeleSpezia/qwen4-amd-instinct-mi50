@@ -1,0 +1,21 @@
+{
+  "control_runner": "a8d67d6a2e9b362f0a21382f45f7ede9594acf9918a04089f75c77aa93d857a1",
+  "candidate_runner": "d03869350b0d6ae451e031d3d2727bf373c2e9ce125c4e6d88449374b1a284a1",
+  "control_chain_object": "4dfff26df4b4556d1f6c049b381318f536afca711119ba1e750255dcf93fa9cf",
+  "candidate_chain_object": "92b6579192b00be939305d1d36b929e2366279d10f93cbb9c0fdf3efe9132710",
+  "patch": "c2d09cd7d86ba89b4f4eed8f686e0a93adfb02cbd8b45d5a607807eaa0c399cc",
+  "gtt_imports": [
+    "lab_gtt_alloc",
+    "lab_gtt_publish",
+    "lab_gtt_release"
+  ],
+  "identical_objects": {
+    "qwen38.c": "7c3049360b0e855168051d48aa4ab4ca15eebfdddf19f9fe5aebe6dc9b270b22",
+    "backend_cuda.o": "8beaef88e95254896ce95ca5a29c496a22c724ce208e01759fd508acb853c9ce",
+    "qwen36_tier.o": "5be3e3049e930bf32c8168c199f03fae4a103c04f4289391805d0376a27db6ef",
+    "cu_xb.o": "5529b4ebef35fb4402116bd2af1e752370881dc907358750d718c1867265be13",
+    "cu_tier.o": "d03ecc889899c29635dc7a4773054c4a7abb5063c37d2ac12399bfaaf23fa422",
+    "hip_lab_gtt.o": "20908ecbc03223b7b174aa36fc920ad74db73f4113140452c2880a744e93d441"
+  },
+  "host_isa": "Ivy Bridge AVX, no AVX2/FMA, gfx906 device only"
+}

@@ -1,0 +1,11 @@
+--- a/c/openai_server.py
++++ b/c/openai_server.py
+@@ -8702,7 +8702,7 @@
+             except (OSError, ValueError, AttributeError):
+                 pass
+             try:
+-                self.process.wait(timeout=_ENGINE_DRAIN_S)
++                self.process.wait()  # isolated profiler exports after the completed request
+             except subprocess.TimeoutExpired:
+                 pass
+             if self.process.poll() is None:

@@ -1,0 +1,41 @@
+pos=2046 rows=1 bit_exact=1 scores=0
+pos=2051 rows=4 bit_exact=1 scores=2052
+pos=3857 rows=1 bit_exact=1 scores=964
+pos=3857 rows=1 trial=0 variant=0 us=4264.050
+pos=3857 rows=1 trial=0 variant=1 us=62.176
+pos=3857 rows=1 trial=1 variant=1 us=63.200
+pos=3857 rows=1 trial=1 variant=0 us=4298.130
+pos=3857 rows=1 trial=2 variant=0 us=4298.994
+pos=3857 rows=1 trial=2 variant=1 us=62.144
+pos=3857 rows=1 trial=3 variant=1 us=62.368
+pos=3857 rows=1 trial=3 variant=0 us=4304.882
+pos=3857 rows=1 trial=4 variant=0 us=4311.890
+pos=3857 rows=1 trial=4 variant=1 us=62.176
+pos=3857 rows=1 trial=5 variant=1 us=61.504
+pos=3857 rows=1 trial=5 variant=0 us=4285.713
+pos=3857 rows=3 bit_exact=1 scores=2893
+pos=3857 rows=3 trial=0 variant=0 us=12559.100
+pos=3857 rows=3 trial=0 variant=1 us=178.528
+pos=3857 rows=3 trial=1 variant=1 us=173.631
+pos=3857 rows=3 trial=1 variant=0 us=12540.794
+pos=3857 rows=3 trial=2 variant=0 us=12532.825
+pos=3857 rows=3 trial=2 variant=1 us=179.136
+pos=3857 rows=3 trial=3 variant=1 us=173.183
+pos=3857 rows=3 trial=3 variant=0 us=12390.553
+pos=3857 rows=3 trial=4 variant=0 us=12395.961
+pos=3857 rows=3 trial=4 variant=1 us=174.592
+pos=3857 rows=3 trial=5 variant=1 us=169.376
+pos=3857 rows=3 trial=5 variant=0 us=12411.579
+pos=65536 rows=4 bit_exact=1 scores=65537
+pos=65536 rows=4 trial=0 variant=0 us=481086.219
+pos=65536 rows=4 trial=0 variant=1 us=4418.867
+pos=65536 rows=4 trial=1 variant=1 us=4422.963
+pos=65536 rows=4 trial=1 variant=0 us=482854.594
+pos=65536 rows=4 trial=2 variant=0 us=473839.562
+pos=65536 rows=4 trial=2 variant=1 us=4431.156
+pos=65536 rows=4 trial=3 variant=1 us=4409.108
+pos=65536 rows=4 trial=3 variant=0 us=479817.875
+pos=65536 rows=4 trial=4 variant=0 us=476811.719
+pos=65536 rows=4 trial=4 variant=1 us=4408.052
+pos=65536 rows=4 trial=5 variant=1 us=4416.084
+pos=65536 rows=4 trial=5 variant=0 us=479183.094

@@ -1,0 +1,5 @@
+{
+  "gtt_imports": [],
+  "object_sha256": "62964c9943cc63fb0e9607990f6d46bb091f1c4117edc16089e251ab8a2a2712",
+  "action": "reject generic Makefile build before inference; restore KV and GTT compilation flags"
+}

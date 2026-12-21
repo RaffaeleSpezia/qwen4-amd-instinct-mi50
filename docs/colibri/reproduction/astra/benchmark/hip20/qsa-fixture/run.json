@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-21T09:32:20.451260+01:00",
+  "parameters": "mapped host keys, device queries and output, same order of float operations, six interleaved pairs per timed shape",
+  "runner": "7e8c7dd0b878c1436d4d25b9d506ab669e8b253682ba447a539a7cd9ba5fc34b",
+  "control_kernel_sha256": "8ee82da587c723f18286e98e510c686469beb4f28c4ad040a56b475577c8737b",
+  "image": "sha256:cf58147b4467a7ae65b3023b4ca1c9b99fb1b69d1ac431d6260b317e49e184cd",
+  "rc": 0,
+  "healthy": true,
+  "results": {
+    "3857/1": {
+      "control_us": 4298.562,
+      "candidate_us": 62.176,
+      "speedup": 69.13538986103963
+    },
+    "3857/3": {
+      "control_us": 12472.202000000001,
+      "candidate_us": 174.1115,
+      "speedup": 71.6334188149548
+    },
+    "65536/4": {
+      "control_us": 479500.4845,
+      "candidate_us": 4417.4755000000005,
+      "speedup": 108.5462691304117
+    }
+  },
+  "checks": [
+    "pos=2046 rows=1 bit_exact=1 scores=0",
+    "pos=2051 rows=4 bit_exact=1 scores=2052",
+    "pos=3857 rows=1 bit_exact=1 scores=964",
+    "pos=3857 rows=3 bit_exact=1 scores=2893",
+    "pos=65536 rows=4 bit_exact=1 scores=65537"
+  ]
+}

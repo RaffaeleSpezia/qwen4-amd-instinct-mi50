@@ -18,6 +18,7 @@ def union(events):
     return ms/1e6
 def bucket(name):
     if name.startswith('bd_stage_k'):return 'expert_staging'
+    if 'qsa_score_gfx906' in name:return 'qsa_cooperative'
     if 'cc_qsa_score_k' in name:return 'qsa_key_scoring'
     if 'moe_bd_gu_k' in name:return 'expert_gate_up'
     if 'moe_bd_dn_k' in name:return 'expert_down'
@@ -47,6 +48,7 @@ for row in source('memory_copy_trace'):
     if a<b:copy.append((a,b));dirs[row['Direction']]+=(b-a)/1e6
 assert within_before and within_after and num['expert_staging']>0
 busy=union(ints);busycopy=union(copy);together=union(ints+copy)
-out=dict(window='first to last non-empty content event, observed caller monotonic seconds',window_s=(hi-lo)/1e9,intervals=v['intervals'],profiled_visible_tok_s=v['visible_native_tok_s'],kernel_union_ms=busy,explicit_copy_last_record_s_relative_to_visible_start=(lastcopy-lo)/1e9,explicit_copy_window_coverage='unverified: exporter stopped before its final CSV, only flushed copy records available',observed_explicit_copy_union_ms=busycopy,explicit_copy_ms_by_direction=dict(dirs),observed_kernel_and_copy_union_ms=together,observed_kernel_copy_overlap_ms=busy+busycopy-together,kernel_ms=dict(groups),kernel_count=dict(num),kernel_ms_per_visible_interval={k:t/v['intervals'] for k,t in groups.items()},stage_fraction_of_wall=groups['expert_staging']/((hi-lo)/1e6),top_12_kernels_ms=dict(names.most_common(12)),scope='Profiled response. Device activity overlapping visible SSE window; direct mapped-memory reads execute in kernels. Masked time at interval boundaries and instrumentation affect this diagnostic. Kernel groups include main and MTP where the operation is shared.')
+coverage=('complete native export' if (d/'trace-recovery.json').is_file() and json.loads((d/'trace-recovery.json').read_bytes())['record_format'].startswith('complete native CSV') else 'unverified: exporter stopped before its final CSV, only flushed copy records available')
+out=dict(window='first to last non-empty content event, observed caller monotonic seconds',window_s=(hi-lo)/1e9,intervals=v['intervals'],profiled_visible_tok_s=v['visible_native_tok_s'],kernel_union_ms=busy,explicit_copy_last_record_s_relative_to_visible_start=(lastcopy-lo)/1e9,explicit_copy_window_coverage=coverage,observed_explicit_copy_union_ms=busycopy,explicit_copy_ms_by_direction=dict(dirs),observed_kernel_and_copy_union_ms=together,observed_kernel_copy_overlap_ms=busy+busycopy-together,kernel_ms=dict(groups),kernel_count=dict(num),kernel_ms_per_visible_interval={k:t/v['intervals'] for k,t in groups.items()},stage_fraction_of_wall=groups['expert_staging']/((hi-lo)/1e6),top_12_kernels_ms=dict(names.most_common(12)),scope='Profiled response. Device activity overlapping visible SSE window; direct mapped-memory reads execute in kernels. Masked time at interval boundaries and instrumentation affect this diagnostic. Kernel groups include main and MTP where the operation is shared.')
 (d/'profile-turn.json').write_text(json.dumps(out,indent=2)+'\n')
 print(out['window_s'],out['intervals'],out['kernel_ms_per_visible_interval'])

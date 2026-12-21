@@ -1,0 +1,288 @@
+In file included from cuda_chain.cu:79:
+./hip_lab_pool.h:67:9: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+   67 |         hipHostUnregister(host);return fail();
+      |         ^~~~~~~~~~~~~~~~~ ~~~~
+cuda_chain.cu:128:45: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+  128 |     for (int i = 0; i < c->adec_n_old; i++) cudaFree(c->adec_old[i]);
+      |                                             ^~~~~~~~ ~~~~~~~~~~~~~~
+./backend_gpu_compat.h:113:34: note: expanded from macro 'cudaFree'
+  113 | #define cudaFree                 hipFree
+      |                                  ^~~~~~~
+cuda_chain.cu:3593:95: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3593 |     if (!cc_ok(nullptr, cudaEventCreateWithFlags(&c->ev, cudaEventDisableTiming), "event")) { cudaStreamDestroy(c->stream); return 0; }
+      |                                                                                               ^~~~~~~~~~~~~~~~~ ~~~~~~~~~
+./backend_gpu_compat.h:130:34: note: expanded from macro 'cudaStreamDestroy'
+  130 | #define cudaStreamDestroy        hipStreamDestroy
+      |                                  ^~~~~~~~~~~~~~~~
+cuda_chain.cu:3665:17: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3665 |                 cudaStreamSynchronize(c->stream);
+      |                 ^~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~
+./backend_gpu_compat.h:131:34: note: expanded from macro 'cudaStreamSynchronize'
+  131 | #define cudaStreamSynchronize    hipStreamSynchronize
+      |                                  ^~~~~~~~~~~~~~~~~~~~
+cuda_chain.cu:3667:27: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3667 |             if (c->ev_ok) cudaEventDestroy(c->ev);
+      |                           ^~~~~~~~~~~~~~~~ ~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3668:13: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3668 |             cudaStreamDestroy(c->stream);
+      |             ^~~~~~~~~~~~~~~~~ ~~~~~~~~~
+./backend_gpu_compat.h:130:34: note: expanded from macro 'cudaStreamDestroy'
+  130 | #define cudaStreamDestroy        hipStreamDestroy
+      |                                  ^~~~~~~~~~~~~~~~
+cuda_chain.cu:3670:31: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3670 |                 if (!c->lost) cudaStreamSynchronize(c->cs);
+      |                               ^~~~~~~~~~~~~~~~~~~~~ ~~~~~
+./backend_gpu_compat.h:131:34: note: expanded from macro 'cudaStreamSynchronize'
+  131 | #define cudaStreamSynchronize    hipStreamSynchronize
+      |                                  ^~~~~~~~~~~~~~~~~~~~
+cuda_chain.cu:3671:47: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3671 |                 for (int s = 0; s < 2; s++) { cudaEventDestroy(c->ev_fetched[s]); cudaEventDestroy(c->ev_free[s]); }
+      |                                               ^~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3671:83: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3671 |                 for (int s = 0; s < 2; s++) { cudaEventDestroy(c->ev_fetched[s]); cudaEventDestroy(c->ev_free[s]); }
+      |                                                                                   ^~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3673:21: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3673 |                     cudaEventDestroy(c->ev_down);
+      |                     ^~~~~~~~~~~~~~~~ ~~~~~~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3674:21: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3674 |                     cudaEventDestroy(c->ev_down_done);
+      |                     ^~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3676:17: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3676 |                 cudaStreamDestroy(c->cs);
+      |                 ^~~~~~~~~~~~~~~~~ ~~~~~
+./backend_gpu_compat.h:130:34: note: expanded from macro 'cudaStreamDestroy'
+  130 | #define cudaStreamDestroy        hipStreamDestroy
+      |                                  ^~~~~~~~~~~~~~~~
+cuda_chain.cu:3678:69: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3678 |             if (c->up_made) { for (int i = 0; i < CC_UP_MARKS; i++) cudaEventDestroy(c->up_ev[i]); cudaEventDestroy(c->up_after); }
+      |                                                                     ^~~~~~~~~~~~~~~~ ~~~~~~~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3678:100: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3678 |             if (c->up_made) { for (int i = 0; i < CC_UP_MARKS; i++) cudaEventDestroy(c->up_ev[i]); cudaEventDestroy(c->up_after); }
+      |                                                                                                    ^~~~~~~~~~~~~~~~ ~~~~~~~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3680:26: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3680 |             if (c->adec) cudaFree(c->adec);
+      |                          ^~~~~~~~ ~~~~~~~
+./backend_gpu_compat.h:113:34: note: expanded from macro 'cudaFree'
+  113 | #define cudaFree                 hipFree
+      |                                  ^~~~~~~
+cuda_chain.cu:3681:28: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3681 |             if (c->dn_scr) cudaFree(c->dn_scr);
+      |                            ^~~~~~~~ ~~~~~~~~~
+./backend_gpu_compat.h:113:34: note: expanded from macro 'cudaFree'
+  113 | #define cudaFree                 hipFree
+      |                                  ^~~~~~~
+cuda_chain.cu:3682:30: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3682 |             if (c->pick_scr) cudaFree(c->pick_scr);
+      |                              ^~~~~~~~ ~~~~~~~~~~~
+./backend_gpu_compat.h:113:34: note: expanded from macro 'cudaFree'
+  113 | #define cudaFree                 hipFree
+      |                                  ^~~~~~~
+cuda_chain.cu:3739:23: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3739 |             if (b->d) cudaFree(b->d);
+      |                       ^~~~~~~~ ~~~~
+./backend_gpu_compat.h:113:34: note: expanded from macro 'cudaFree'
+  113 | #define cudaFree                 hipFree
+      |                                  ^~~~~~~
+cuda_chain.cu:3757:23: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3757 |             if (b->h) cudaFreeHost(b->h);
+      |                       ^~~~~~~~~~~~ ~~~~
+./backend_gpu_compat.h:161:34: note: expanded from macro 'cudaFreeHost'
+  161 | #define cudaFreeHost             hipHostFree
+      |                                  ^~~~~~~~~~~
+cuda_chain.cu:3779:23: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3779 |         if (!c->lost) cudaStreamSynchronize(c->stream);   /* the frames that may read it */
+      |                       ^~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~
+./backend_gpu_compat.h:131:34: note: expanded from macro 'cudaStreamSynchronize'
+  131 | #define cudaStreamSynchronize    hipStreamSynchronize
+      |                                  ^~~~~~~~~~~~~~~~~~~~
+cuda_chain.cu:3780:35: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3780 |         if (!c->lost && c->cs_ok) cudaStreamSynchronize(c->cs);   /* and the copies that may write it */
+      |                                   ^~~~~~~~~~~~~~~~~~~~~ ~~~~~
+./backend_gpu_compat.h:131:34: note: expanded from macro 'cudaStreamSynchronize'
+  131 | #define cudaStreamSynchronize    hipStreamSynchronize
+      |                                  ^~~~~~~~~~~~~~~~~~~~
+cuda_chain.cu:3781:34: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3781 |         if (b->kind == CC_DEV) { cudaFree(b->d); g_st.dev_bytes -= b->bytes; }
+      |                                  ^~~~~~~~ ~~~~
+./backend_gpu_compat.h:113:34: note: expanded from macro 'cudaFree'
+  113 | #define cudaFree                 hipFree
+      |                                  ^~~~~~~
+cuda_chain.cu:3791:14: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3791 |         else cudaFreeHost(b->h);
+      |              ^~~~~~~~~~~~ ~~~~
+./backend_gpu_compat.h:161:34: note: expanded from macro 'cudaFreeHost'
+  161 | #define cudaFreeHost             hipHostFree
+      |                                  ^~~~~~~~~~~
+In file included from cuda_chain.cu:5837:
+./cuda_dsv4c.cuh:238:40: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+  238 | __global__ void __launch_bounds__(256) ccd_pa_scores_k(const float *q, const float *win, const float *cmp, const int *list,
+      |                                        ^
+./cuda_dsv4c.cuh:238:40: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+./cuda_dsv4c.cuh:315:40: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+  315 | __global__ void __launch_bounds__(256) ccd_pa_out_k(const float *win, const float *cmp, const int *list, const float *scr,
+      |                                        ^
+./cuda_dsv4c.cuh:315:40: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+./cuda_dsv4c.cuh:315:40: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+In file included from cuda_chain.cu:5858:
+./cuda_inkc.cuh:160:24: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+  160 | __global__ static void ccg_ink2_mix_k(const float *x, const float *blk, const float *prm, float *y, CcInk2Mix p) {
+      |                        ^
+29 warnings generated when compiling for gfx906.
+In file included from cuda_chain.cu:79:
+./hip_lab_pool.h:67:9: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+   67 |         hipHostUnregister(host);return fail();
+      |         ^~~~~~~~~~~~~~~~~ ~~~~
+cuda_chain.cu:128:45: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+  128 |     for (int i = 0; i < c->adec_n_old; i++) cudaFree(c->adec_old[i]);
+      |                                             ^~~~~~~~ ~~~~~~~~~~~~~~
+./backend_gpu_compat.h:113:34: note: expanded from macro 'cudaFree'
+  113 | #define cudaFree                 hipFree
+      |                                  ^~~~~~~
+cuda_chain.cu:3593:95: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3593 |     if (!cc_ok(nullptr, cudaEventCreateWithFlags(&c->ev, cudaEventDisableTiming), "event")) { cudaStreamDestroy(c->stream); return 0; }
+      |                                                                                               ^~~~~~~~~~~~~~~~~ ~~~~~~~~~
+./backend_gpu_compat.h:130:34: note: expanded from macro 'cudaStreamDestroy'
+  130 | #define cudaStreamDestroy        hipStreamDestroy
+      |                                  ^~~~~~~~~~~~~~~~
+cuda_chain.cu:3665:17: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3665 |                 cudaStreamSynchronize(c->stream);
+      |                 ^~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~
+./backend_gpu_compat.h:131:34: note: expanded from macro 'cudaStreamSynchronize'
+  131 | #define cudaStreamSynchronize    hipStreamSynchronize
+      |                                  ^~~~~~~~~~~~~~~~~~~~
+cuda_chain.cu:3667:27: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3667 |             if (c->ev_ok) cudaEventDestroy(c->ev);
+      |                           ^~~~~~~~~~~~~~~~ ~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3668:13: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3668 |             cudaStreamDestroy(c->stream);
+      |             ^~~~~~~~~~~~~~~~~ ~~~~~~~~~
+./backend_gpu_compat.h:130:34: note: expanded from macro 'cudaStreamDestroy'
+  130 | #define cudaStreamDestroy        hipStreamDestroy
+      |                                  ^~~~~~~~~~~~~~~~
+cuda_chain.cu:3670:31: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3670 |                 if (!c->lost) cudaStreamSynchronize(c->cs);
+      |                               ^~~~~~~~~~~~~~~~~~~~~ ~~~~~
+./backend_gpu_compat.h:131:34: note: expanded from macro 'cudaStreamSynchronize'
+  131 | #define cudaStreamSynchronize    hipStreamSynchronize
+      |                                  ^~~~~~~~~~~~~~~~~~~~
+cuda_chain.cu:3671:47: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3671 |                 for (int s = 0; s < 2; s++) { cudaEventDestroy(c->ev_fetched[s]); cudaEventDestroy(c->ev_free[s]); }
+      |                                               ^~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3671:83: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3671 |                 for (int s = 0; s < 2; s++) { cudaEventDestroy(c->ev_fetched[s]); cudaEventDestroy(c->ev_free[s]); }
+      |                                                                                   ^~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3673:21: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3673 |                     cudaEventDestroy(c->ev_down);
+      |                     ^~~~~~~~~~~~~~~~ ~~~~~~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3674:21: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3674 |                     cudaEventDestroy(c->ev_down_done);
+      |                     ^~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3676:17: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3676 |                 cudaStreamDestroy(c->cs);
+      |                 ^~~~~~~~~~~~~~~~~ ~~~~~
+./backend_gpu_compat.h:130:34: note: expanded from macro 'cudaStreamDestroy'
+  130 | #define cudaStreamDestroy        hipStreamDestroy
+      |                                  ^~~~~~~~~~~~~~~~
+cuda_chain.cu:3678:69: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3678 |             if (c->up_made) { for (int i = 0; i < CC_UP_MARKS; i++) cudaEventDestroy(c->up_ev[i]); cudaEventDestroy(c->up_after); }
+      |                                                                     ^~~~~~~~~~~~~~~~ ~~~~~~~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3678:100: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3678 |             if (c->up_made) { for (int i = 0; i < CC_UP_MARKS; i++) cudaEventDestroy(c->up_ev[i]); cudaEventDestroy(c->up_after); }
+      |                                                                                                    ^~~~~~~~~~~~~~~~ ~~~~~~~~~~~
+./backend_gpu_compat.h:154:34: note: expanded from macro 'cudaEventDestroy'
+  154 | #define cudaEventDestroy         hipEventDestroy
+      |                                  ^~~~~~~~~~~~~~~
+cuda_chain.cu:3680:26: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3680 |             if (c->adec) cudaFree(c->adec);
+      |                          ^~~~~~~~ ~~~~~~~
+./backend_gpu_compat.h:113:34: note: expanded from macro 'cudaFree'
+  113 | #define cudaFree                 hipFree
+      |                                  ^~~~~~~
+cuda_chain.cu:3681:28: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3681 |             if (c->dn_scr) cudaFree(c->dn_scr);
+      |                            ^~~~~~~~ ~~~~~~~~~
+./backend_gpu_compat.h:113:34: note: expanded from macro 'cudaFree'
+  113 | #define cudaFree                 hipFree
+      |                                  ^~~~~~~
+cuda_chain.cu:3682:30: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3682 |             if (c->pick_scr) cudaFree(c->pick_scr);
+      |                              ^~~~~~~~ ~~~~~~~~~~~
+./backend_gpu_compat.h:113:34: note: expanded from macro 'cudaFree'
+  113 | #define cudaFree                 hipFree
+      |                                  ^~~~~~~
+cuda_chain.cu:3739:23: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3739 |             if (b->d) cudaFree(b->d);
+      |                       ^~~~~~~~ ~~~~
+./backend_gpu_compat.h:113:34: note: expanded from macro 'cudaFree'
+  113 | #define cudaFree                 hipFree
+      |                                  ^~~~~~~
+cuda_chain.cu:3757:23: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3757 |             if (b->h) cudaFreeHost(b->h);
+      |                       ^~~~~~~~~~~~ ~~~~
+./backend_gpu_compat.h:161:34: note: expanded from macro 'cudaFreeHost'
+  161 | #define cudaFreeHost             hipHostFree
+      |                                  ^~~~~~~~~~~
+cuda_chain.cu:3779:23: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3779 |         if (!c->lost) cudaStreamSynchronize(c->stream);   /* the frames that may read it */
+      |                       ^~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~
+./backend_gpu_compat.h:131:34: note: expanded from macro 'cudaStreamSynchronize'
+  131 | #define cudaStreamSynchronize    hipStreamSynchronize
+      |                                  ^~~~~~~~~~~~~~~~~~~~
+cuda_chain.cu:3780:35: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3780 |         if (!c->lost && c->cs_ok) cudaStreamSynchronize(c->cs);   /* and the copies that may write it */
+      |                                   ^~~~~~~~~~~~~~~~~~~~~ ~~~~~
+./backend_gpu_compat.h:131:34: note: expanded from macro 'cudaStreamSynchronize'
+  131 | #define cudaStreamSynchronize    hipStreamSynchronize
+      |                                  ^~~~~~~~~~~~~~~~~~~~
+cuda_chain.cu:3781:34: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3781 |         if (b->kind == CC_DEV) { cudaFree(b->d); g_st.dev_bytes -= b->bytes; }
+      |                                  ^~~~~~~~ ~~~~
+./backend_gpu_compat.h:113:34: note: expanded from macro 'cudaFree'
+  113 | #define cudaFree                 hipFree
+      |                                  ^~~~~~~
+cuda_chain.cu:3791:14: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ 3791 |         else cudaFreeHost(b->h);
+      |              ^~~~~~~~~~~~ ~~~~
+./backend_gpu_compat.h:161:34: note: expanded from macro 'cudaFreeHost'
+  161 | #define cudaFreeHost             hipHostFree
+      |                                  ^~~~~~~~~~~
+23 warnings generated when compiling for host.

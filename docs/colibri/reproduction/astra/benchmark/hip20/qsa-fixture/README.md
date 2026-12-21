@@ -1,0 +1,7 @@
+# QSA su gfx906
+
+L’indicizzatore di Flash usa quattro teste, dimensione 128 e blocchi di quattro posizioni. Con budget 2.048 inizia a confrontare i punteggi oltre questa soglia. Il controllo esegue il kernel originale. La variante raggruppa 16 chiavi per workgroup e carica ogni chiave con letture contigue dalla RAM mappata. I thread collaborano usando memoria locale alla GPU ma mantengono l'ordine originale delle 128 operazioni di prodotto e accumulo e della somma sulle quattro teste. Nessuna copia persistente di KV o degli indici in HBM.
+
+La fixture confronta tutti i bit dei punteggi, le celle sentinella e il conteggio dei risultati, compresi blocchi incompleti, offset non allineati e il caso sotto soglia. Usa chiavi nella RAM mappata, query sulla MI50 e sei coppie alternate di misure HIP per forma. Il miglioramento riguarda solo l'operatore nelle forme misurate. I dati sintetici e le normali oscillazioni del clock limitano l'estrapolazione.
+
+Il runner di laboratorio deriva dallo stesso sorgente e dagli oggetti della precedente prova HIP con MTP Q8_0 integrale. Applicare la patch al relativo albero e usare la ricetta di build qui archiviata. L'ottimizzazione richiede la macro di compilazione e la variabile d'ambiente COLI_LAB_QSA_GFX906=1. Le altre geometrie e i prefissi brevi seguono il percorso originale. L'immagine HIP è specializzata per gfx906. Il binario di produzione resta quello del manuale.

@@ -925,6 +925,21 @@
       "sha256": "68f4537451462c7568255055b003de39f8a29fb11838d94eb84fccdcf78df07c"
     },
     {
+      "path": "benchmark/hip20/chiusura-profiler.patch",
+      "kind": "raw_results",
+      "sha256": "8cac7946459ee0e1a8a4be363d43806640d7b44c65c8752797bb471835771884"
+    },
+    {
+      "path": "benchmark/hip20/confronta-qsa.py",
+      "kind": "raw_results",
+      "sha256": "900508a9e5db5d2b455bc4677fbad13252c35f4fb7cee9ba4d49ac5ae90458f9"
+    },
+    {
+      "path": "benchmark/hip20/normalizza-traccia.py",
+      "kind": "raw_results",
+      "sha256": "e704d82ab8fd889fd5346e9b4c75b1d5ee2daaecbefc35061ad53e77ac6eafbc"
+    },
+    {
       "path": "benchmark/hip20/profila-solo-engine.patch",
       "kind": "patch_series",
       "sha256": "95b39e25afd0594978797d7bc63b9c2e589b855e0ebf7e8fbb3c25810091ff51"
@@ -937,12 +952,107 @@
     {
       "path": "benchmark/hip20/profilo-turno.py",
       "kind": "benchmark_test",
-      "sha256": "c61931115edd89a3b936f34ea0a0cbbad65e6a160d21d69e28e2f9059a41be56"
+      "sha256": "c5dca40b3505429474a29a828db6bb74c0adcd27a1478a83413b87a6a3305feb"
     },
     {
       "path": "benchmark/hip20/profilo.py",
       "kind": "benchmark_test",
       "sha256": "38d70e25a0caba065a45a11d140e809161b9a909d64ebf23e5be0d801ab6d94d"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/README.md",
+      "kind": "documentation",
+      "sha256": "c0bc195a84678f759584908e2b7a93f26d43d900339a1cf3f7b2616d8c15f862"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/build-generic.json",
+      "kind": "raw_results",
+      "sha256": "863e0f96367510a7c59b94a15c50b7af2b1f6f4eb633547154cb8ec7906f4236"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/build-generic.log",
+      "kind": "raw_results",
+      "sha256": "b4a6cb9e41419f56f394229be005b0ae1f0215b69f9b255ae1ca1b75883d857f"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/build-recipe.json",
+      "kind": "raw_results",
+      "sha256": "b091d79a87e0b924e0e35448f77c388ccf38d869b2d05f868f7148a784f3d17c"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/build-runner-recipe.json",
+      "kind": "raw_results",
+      "sha256": "0a0eb56fc9a7080a14ad324ee989349bcf5280468e10ef7fcf68398500c72576"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/build-runner.log",
+      "kind": "raw_results",
+      "sha256": "41e26cd121e890ed9a80738ce56c55eb006f22da3b2556cc9e62159342e5deae"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/build-runner.sh",
+      "kind": "hip_build",
+      "sha256": "08e97354c7a1bd3e90b288f8510fbb62488c0e78e843d282c673e4cfe7d17df1"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/build.log",
+      "kind": "raw_results",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/build.sh",
+      "kind": "hip_build",
+      "sha256": "99ef9bcd3fcd7328b8159c74d5eef8c29a498bf3430ecea42d4e7ef307f44dfe"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/control.cuh",
+      "kind": "raw_results",
+      "sha256": "8ee82da587c723f18286e98e510c686469beb4f28c4ad040a56b475577c8737b"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/fixture.cpp",
+      "kind": "quality_checks",
+      "sha256": "1475b3ce4826eda020c8e71197f3297e98f20bd46c41d7de7f0be7b655aba8ea"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/identita.json",
+      "kind": "raw_results",
+      "sha256": "84a977ba7809a5d1325d9ddbe06849815ced4a0995f1de9c987eda3d61b0b7d5"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/motore.log",
+      "kind": "raw_results",
+      "sha256": "d260ce4f12aa12fbb65653642abec5ada1e9cdc2bf70f80ed36418f2076027e3"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/prepara.py",
+      "kind": "raw_results",
+      "sha256": "ed2c3f409a9dc81567880d842bb852eea5b1a55633703f01f785776e1474f7d8"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/provenienza.json",
+      "kind": "environment_manifest",
+      "sha256": "4c4d26b134b3f638384b47732285337aa1e2525c21f19a3b0319a77876764c78"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/qsa-gfx906.cuh",
+      "kind": "patch_series",
+      "sha256": "78c3f0f098107b3c708525e7a3a89587c4b71b85ad5f4aa19bd3f2fd72a4fedb"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/recipe.json",
+      "kind": "hip_run",
+      "sha256": "e80ddafbb0479edfc7a99305b144dadba5f55b274be153f6e1059aeef67a6c32"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/run.json",
+      "kind": "raw_results",
+      "sha256": "d251c95f6fcf6a38a1aec3d956caae4afc0af13e28314490e31d7aa57ccaa9fc"
+    },
+    {
+      "path": "benchmark/hip20/qsa-fixture/runner.patch",
+      "kind": "patch_series",
+      "sha256": "c2d09cd7d86ba89b4f4eed8f686e0a93adfb02cbd8b45d5a607807eaa0c399cc"
     },
     {
       "path": "benchmark/hip20/recupera-traccia.py",

@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull",
+    "never",
+    "--network",
+    "none",
+    "--read-only",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--cpuset-cpus",
+    "9,10",
+    "--memory",
+    "3g",
+    "--memory-swap",
+    "3g",
+    "--tmpfs",
+    "/tmp:rw,exec,size=512m",
+    "--mount",
+    "type=bind,src=${MOUNT_1},dst=/src/c",
+    "--mount",
+    "type=bind,src=${MOUNT_2},dst=/work,readonly",
+    "--entrypoint",
+    "/bin/bash",
+    "sha256:cf58147b4467a7ae65b3023b4ca1c9b99fb1b69d1ac431d6260b317e49e184cd",
+    "/work/build-runner.sh"
+  ],
+  "mount_destinations": {
+    "MOUNT_1": "/src/c",
+    "MOUNT_2": "/work"
+  }
+}
