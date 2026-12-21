@@ -1,0 +1,2 @@
+[flash-kv-numa] node=0 pages=2048 bytes=8388608
+kv host-to-device and device-to-host visibility checked: 8388608 bytes each direction

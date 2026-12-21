@@ -1,0 +1,94 @@
+--- a/c/cuda_chain.h
++++ b/c/cuda_chain.h
+@@ -59,6 +59,7 @@
+ #define CC_UP   1
+ #define CC_DOWN 2
+ #define CC_LAB_FIRST_TOUCH 3
++#define CC_LAB_HOST_KV_NUMA 4
+ 
+ /* chain_norm.comp */
+ typedef struct { int nseg, D, per_row, x_off, x_row, x_seg, y_off, y_row, y_seg, w_off, w_mod, flags; float eps, post; } CcNorm;
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -501,6 +501,9 @@
+ /* Host-mapped active KV and index pages. Scratch, weights and recurrent state keep their existing placement. */
+ static int q38cc_mirror_kind(void) {
+     const char *v = getenv("COLI_CUDA_CHAIN_KV_HOST");
++    #ifdef COLI_LAB_HIP_GTT
++    if (v && !strcmp(v, "1") && getenv("COLI_HIP_FLASH_KV_CPUS")) return CC_LAB_HOST_KV_NUMA;
++#endif
+     return v && !strcmp(v, "1") ? CC_DOWN : CC_DEV;
+ }
+ static size_t q38cc_mirror_layer_bytes(const Cfg *c, size_t cap, int kvh) {
+@@ -948,7 +951,7 @@
+             if (!ch->kc[i] || !ch->vc[i] || !ch->ik[i] || !ch->pk[i]) { q38cc_mirror_free(ch, c); return 0; }
+         }
+         ch->cap = m->kv_cap;
+-        if (kind == CC_DOWN)
++        if (kind == CC_DOWN || kind == CC_LAB_HOST_KV_NUMA)
+             fprintf(stderr, "[chain] mapped host KV/index: %d layers, %d positions, KV %s, %zu bytes, host-pinned device mapping\n",
+                     allocated, ch->cap, ch->kvh ? "FP16" : "FP32", (size_t)allocated * q38cc_mirror_layer_bytes(c, ch->cap, ch->kvh));
+     }
+--- a/c/cuda_chain.cu
++++ b/c/cuda_chain.cu
+@@ -3707,7 +3707,8 @@
+     CcCtx *c = live();
+     bool labelled=false;
+ #if defined(COLI_HIP_GFX906_KVH) && defined(__linux__)
+-    labelled=kind==CC_LAB_FIRST_TOUCH;
++    const bool placed_kv=kind==CC_LAB_HOST_KV_NUMA;
++    labelled=kind==CC_LAB_FIRST_TOUCH || placed_kv;
+     if(labelled)kind=CC_DOWN;
+ #endif
+     if (!c || kind < 0 || kind > 2) return nullptr;
+@@ -3719,7 +3720,7 @@
+     if(labelled) {
+ #ifdef COLI_LAB_HIP_GTT
+         const char *render=std::getenv("COLI_LAB_POOL_GTT");
+-        if(render && *render) {
++        if(!placed_kv && render && *render) {
+             void *alias=nullptr;
+             b->lab_gtt=lab_gtt_alloc(render,bytes,&b->h,&alias);
+             if(!b->lab_gtt){std::free(b);return nullptr;}
+@@ -3727,7 +3728,7 @@
+             return b;
+         }
+ #endif
+-        if(lab_pool_pages(b))return b;
++        if(lab_pool_pages(b,placed_kv))return b;
+         std::free(b);return nullptr;
+     }
+ #endif
+--- a/c/hip_lab_pool.h
++++ b/c/hip_lab_pool.h
+@@ -29,8 +29,8 @@
+     return pages;
+ }
+ 
+-static bool lab_pool_pages(CcBuf *b) {
+-    const char *cpus=std::getenv("COLI_LAB_POOL_CPUS");
++static bool lab_pool_pages(CcBuf *b,bool kv=false) {
++    const char *cpus=std::getenv(kv ? "COLI_HIP_FLASH_KV_CPUS" : "COLI_LAB_POOL_CPUS");
+     int cores[2]; char extra;
+     if(!cpus || std::sscanf(cpus,"%d,%d%c",&cores[0],&cores[1],&extra)!=2)return false;
+     cpu_set_t saved,target;
+@@ -44,8 +44,9 @@
+     const size_t length=(b->bytes+page-1)/page*page;
+     const long local=lab_free_kib(0),remote=lab_free_kib(1);
+     if(local<0 || remote<0)return false;
+-    const long min_free=long(length/1024)+(1L<<20);
+-    const int node=(local>long(length/1024)+(9L<<20) || remote<min_free)?0:1;
++    const long min_free=long(length/1024)+((kv?3L:1L)<<20);
++    const int node=kv ? (local>=min_free ? 0 : 1) :
++        (local>long(length/1024)+(9L<<20) || remote<min_free ? 0 : 1);
+     if((node?remote:local)<min_free){
+         std::fprintf(stderr,"[host-pool] insufficient immediately free pages on both nodes, local=%ld remote=%ld KiB\n",local,remote);
+         return false;
+@@ -67,6 +68,6 @@
+         hipHostUnregister(host);return fail();
+     }
+     b->h=host;b->d=(float *)mapped;b->lab_base=base;b->lab_length=length+2*page;
+-    std::fprintf(stderr,"[host-pool] node=%d pages=%d bytes=%zu\n",node,pages,b->bytes);
++    std::fprintf(stderr,"[%s] node=%d pages=%d bytes=%zu\n",kv ? "flash-kv-numa" : "host-pool",node,pages,b->bytes);
+     return true;
+ }

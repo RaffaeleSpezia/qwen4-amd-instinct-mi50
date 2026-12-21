@@ -1,0 +1,13 @@
+{
+  "sample_count": 104,
+  "peak_vram_bytes": 32956223488,
+  "peak_driver_gtt_bytes": 87095779328,
+  "peak_rss_bytes": 37083889664,
+  "minimum_host_available_bytes": 65141460992,
+  "max_process_swap_bytes": 0,
+  "original_sha256": {
+    "telemetria.csv": "04fd213e665c64f14456114aa5792f59f91f411daaf40aa91e4d3c1167667c57",
+    "risorse.json": "5fb094024148ec7cb2725297b8016ff2bd1653d865bb616451cdd2a34933fe6f",
+    "pcie-cpu.jsonl": "3a60a4a5b7ac872614a91349f124472d3cff0bd485c64bf6d599c355fc8b1abd"
+  }
+}

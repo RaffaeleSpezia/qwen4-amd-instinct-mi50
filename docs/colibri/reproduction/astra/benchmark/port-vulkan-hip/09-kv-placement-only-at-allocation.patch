@@ -1,0 +1,43 @@
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -501,9 +501,6 @@
+ /* Host-mapped active KV and index pages. Scratch, weights and recurrent state keep their existing placement. */
+ static int q38cc_mirror_kind(void) {
+     const char *v = getenv("COLI_CUDA_CHAIN_KV_HOST");
+-    #ifdef COLI_LAB_HIP_GTT
+-    if (v && !strcmp(v, "1") && getenv("COLI_HIP_FLASH_KV_CPUS")) return CC_LAB_HOST_KV_NUMA;
+-#endif
+     return v && !strcmp(v, "1") ? CC_DOWN : CC_DEV;
+ }
+ static size_t q38cc_mirror_layer_bytes(const Cfg *c, size_t cap, int kvh) {
+@@ -938,20 +935,25 @@
+     int nbmax = m->kv_cap / (c->idx_ratio > 0 ? c->idx_ratio : 1) + 1;
+     if (ch->cap != m->kv_cap) {
+         const int kind = q38cc_mirror_kind();
++        int alloc_kind = kind;
++#ifdef COLI_LAB_HIP_GTT
++        if (kind == CC_DOWN && getenv("COLI_HIP_FLASH_KV_CPUS"))
++            alloc_kind=CC_LAB_HOST_KV_NUMA;
++#endif
+         int allocated = 0;
+         for (int i = 0; i < c->layers + (ch->mtp_on ? 1 : 0); i++) {
+             if (!q38cc_attn_at(c, i)) continue;
+             cc_free(ch->kc[i]); cc_free(ch->vc[i]); cc_free(ch->ik[i]); cc_free(ch->pk[i]);
+             ch->kv_valid[i] = ch->pk_valid[i] = 0;
+-            ch->kc[i] = cc_buf((size_t)kvo * m->kv_cap * (ch->kvh ? 2 : 4), kind);
+-            ch->vc[i] = cc_buf((size_t)kvo * m->kv_cap * (ch->kvh ? 2 : 4), kind);
+-            ch->ik[i] = cc_buf((size_t)c->idx_dim * m->kv_cap * 4, kind);
+-            ch->pk[i] = cc_buf((size_t)c->idx_dim * nbmax * 4, kind);
++            ch->kc[i] = cc_buf((size_t)kvo * m->kv_cap * (ch->kvh ? 2 : 4), alloc_kind);
++            ch->vc[i] = cc_buf((size_t)kvo * m->kv_cap * (ch->kvh ? 2 : 4), alloc_kind);
++            ch->ik[i] = cc_buf((size_t)c->idx_dim * m->kv_cap * 4, alloc_kind);
++            ch->pk[i] = cc_buf((size_t)c->idx_dim * nbmax * 4, alloc_kind);
+             allocated++;
+             if (!ch->kc[i] || !ch->vc[i] || !ch->ik[i] || !ch->pk[i]) { q38cc_mirror_free(ch, c); return 0; }
+         }
+         ch->cap = m->kv_cap;
+-        if (kind == CC_DOWN || kind == CC_LAB_HOST_KV_NUMA)
++        if (kind == CC_DOWN)
+             fprintf(stderr, "[chain] mapped host KV/index: %d layers, %d positions, KV %s, %zu bytes, host-pinned device mapping\n",
+                     allocated, ch->cap, ch->kvh ? "FP16" : "FP32", (size_t)allocated * q38cc_mirror_layer_bytes(c, ch->cap, ch->kvh));
+     }

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "it-magazzino",
+    "lang": "it",
+    "prompt": "Un magazzino riceve 17 casse da 23 pezzi. Vende 148 pezzi e ne riacquista 35. Calcola la giacenza finale, mostra i passaggi e verifica con un secondo calcolo.",
+    "expect": "\\b278\\b",
+    "reject": [
+      "\\b243\\b(?![\\s\\S]*\\b278\\b)"
+    ],
+    "source": "VADEMECUM §4.4 — the original counterexample (step 8)"
+  },
+  {
+    "id": "it-mele",
+    "lang": "it",
+    "prompt": "Ho 40 mele. Ne mangio 5, ne regalo 12 a mia sorella e poi ne compro altre 9. Quante mele ho alla fine? Mostra il calcolo.",
+    "expect": "\\b32\\b",
+    "reject": [],
+    "source": "partitive «ne» three times, incoming and outgoing"
+  },
+  {
+    "id": "val-acqua",
+    "lang": "it",
+    "prompt": "Due cisterne contengono 126 e 84 litri. Si divide tutta l'acqua in 7 bidoni uguali. Spiega in italiano perché ogni bidone riceve la stessa quantità e controlla il totale.",
+    "expect": "\\b30\\b"
+  },
+  {
+    "id": "val-python",
+    "lang": "it",
+    "prompt": "Scrivi in italiano una funzione Python chiamata primo_unico che restituisca il primo carattere che compare una sola volta in una stringa, oppure None. Spiega perché funziona e mostra cosa restituisce con 'pepeo'.",
+    "expect": "(?i)primo_unico|['\"]o['\"]|None|unic"
+  },
+  {
+    "id": "val-richiamo",
+    "lang": "it",
+    "prompt": "Promemoria del laboratorio comunale. Nel reparto stampa il responsabile è Dario e il contrassegno è Tiglio. Nel reparto restauro la responsabile è Mara e il contrassegno è Ginestra. Nel reparto cornici la responsabile è Iole e il contrassegno è Olmo. Prepara la nota di consegna per il reparto restauro riportando responsabile e contrassegno e spiega come hai individuato il reparto.",
+    "expect": "(?is)(?=.*Mara)(?=.*Ginestra)"
+  },
+  {
+    "id": "val-verbale",
+    "lang": "it",
+    "prompt": "Una riunione del coro ha deciso di spostare le prove dal martedì al venerdì nella sala verde per permettere al pianista di partecipare. Redigi il verbale in italiano con la decisione, la motivazione e un promemoria per i coristi.",
+    "expect": "(?is)(?=.*venerd)(?=.*verde)"
+  }
+]
