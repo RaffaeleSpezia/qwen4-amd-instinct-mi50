@@ -4307,7 +4307,7 @@
     {
       "path": "benchmark/vulkan-r4-fetch8/README.md",
       "kind": "reproduction",
-      "sha256": "38595df8d4710b10ff0493018d52e0f29189a956f1064b025d6eafb96e94290b"
+      "sha256": "58bfe8e0d3bf9a4b3fa8f3823ac9b70b14b90ba8fbd75e1672ac6970988b0664"
     },
     {
       "path": "benchmark/vulkan-r4-fetch8/base/gpu.log",
@@ -4443,6 +4443,71 @@
       "path": "benchmark/vulkan-r4-fetch8/vulkan-profilo-stage.patch",
       "kind": "reproduction",
       "sha256": "827d375195bd7099e20557bce538d30a7b862fd1d42ee10ac95f7d409398ea3b"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/riproduzione/risultato.json",
+      "kind": "raw_results",
+      "sha256": "ac513aef759c9c485352f714c1b479fdefa8f69c0267c6c5fbc587262584de67"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/riproduzione/prof-otto/gpu.log",
+      "kind": "raw_results",
+      "sha256": "be060f0dcfa8f7e5f1173d4d08796d39f7ecbbc962002a46886aeb79a573ca1a"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/riproduzione/otto/gpu.log",
+      "kind": "raw_results",
+      "sha256": "88b62d5c3ab0118e2ba9aa50bdb26e2de5c918db8d68726e8838e21e98a25e8f"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/riproduzione/prof-base/gpu.log",
+      "kind": "raw_results",
+      "sha256": "1522fdc6310659afc7eb63aac695da7d4420e025ba3c37269ec0cf88a7ad73f1"
+    },
+    {
+      "path": "benchmark/vulkan-r4-fetch8/riproduzione/base/gpu.log",
+      "kind": "raw_results",
+      "sha256": "3bf8b72dbf3c3abd3ad3a7b30d49e7842b87d27fa3336a26a644e1c1d4b51dd7"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-Q8-DOWN-01/CONFRONTO.md",
+      "kind": "documentation",
+      "sha256": "2a9483e4df96f622e746e5a04e7894d8ca00f0b29f88f586a94dae0a2c5cd249"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-Q8-DOWN-01/score.json",
+      "kind": "raw_results",
+      "sha256": "002d7ba7033098e35401aab4855c9461ab922c993db1423010e325184aa30577"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-Q8-DOWN-01/evidenze.tar.gz",
+      "kind": "raw_results",
+      "sha256": "1d88bf953b857a0bbba1674dcecb18f6e49df21cc1550232cd8da79e35c61bcd"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-Q8-DOWN-01/recipe.json",
+      "kind": "raw_results",
+      "sha256": "73a8d772db41af72be7c2c679a09c843349b16d9d98548d96b7176c490a3b54b"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-Q8-DOWN-01/kv-gtt.json",
+      "kind": "raw_results",
+      "sha256": "56ac5424d884c2a51b9deca8e7adb322880408f7744f3ff75a509c6b7f19807b"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-Q8-DOWN-01/ab.json",
+      "kind": "raw_results",
+      "sha256": "28c1fdd1578ce471a1c203938ae61d9e20f1f40681ef5c72456f4e48ee409a8c"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-Q8-DOWN-01/review.json",
+      "kind": "raw_results",
+      "sha256": "83b58ed7ffcb2eeef56d92b73168549f4076079c61428ccf0d6c695ac01f12d7"
+    },
+    {
+      "path": "benchmark/port-vulkan-hip/PORT-SUITE-Q8-DOWN-01/confronto.csv",
+      "kind": "raw_results",
+      "sha256": "5c85725d55e028d3957a4eaa3a6e2052c8a34abc12ab0cba1b4e3ec61df3be69"
     }
   ],
   "pending": [

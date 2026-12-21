@@ -1,0 +1,26 @@
+[VK] pipeline cache: (new)
+[VK] VRAM pressure-proofing: memory_priority on, memory_budget on
+[VK] memory: staged uploads, resident data in device-local memory (type 0, 16384 MiB heap) copied from host staging memory (type 2) on a queue of its own (COLI_VK_STAGED=1)
+[VK] ready: AMD Radeon Graphics (RADV VEGA20), compute qfam 0, memtype 3, fused gate+up, absorb attention, tiled GEMM from S=2 and S*O>=4096, staged uploads
+[VK] chain: a frame ran 1994 ms on the device (3 ops, 0 of them attention; 0 copies, 0.0 MiB; COLI_VK_FRAME_MS 1500): the next frames smaller (level 1 of 6)
+[VK] chain: this driver does not hold a frame at an event the host sets while it runs (the probe: started 0, after 20 ms 0, at the end 2); the hybrid steps run on the timelines
+[VK] Flash staging components: shader=1 pipeline=1 arena=1 address=1 regions=1 table=1
+[VK] Flash routed staging: ready, 152.3 MiB maximum expert scratch
+[VK] Flash routed staging: first dispatch, rows=4 E=30 K=10
+[VK] chain: chain_moe.spv (block formats) took 5.4 s to build
+round=-1 host=0 us=5379189.2320 L2=3.44359028e-07 identical=1
+arm=0 copied_parts=0 payload=0 expected=0
+round=-1 host=4 us=3577.6760 L2=3.44359028e-07 identical=1
+arm=1 copied_parts=8 payload=7372800 expected=7372800
+round=0 host=0 us=1842.3215 L2=3.44359028e-07 identical=1
+round=0 host=4 us=1777.2616 L2=3.44359028e-07 identical=1
+round=1 host=4 us=1679.3414 L2=3.44359028e-07 identical=1
+round=1 host=0 us=1073.4976 L2=3.44359028e-07 identical=1
+round=2 host=0 us=1073.6472 L2=3.44359028e-07 identical=1
+round=2 host=4 us=1736.0497 L2=3.44359028e-07 identical=1
+round=3 host=4 us=1725.1825 L2=3.44359028e-07 identical=1
+round=3 host=0 us=1076.0030 L2=3.44359028e-07 identical=1
+round=4 host=0 us=1076.4039 L2=3.44359028e-07 identical=1
+round=4 host=4 us=2758.3476 L2=3.44359028e-07 identical=1
+[VK] Flash routed staging: 82 layer steps
+[VK] memory at exit: weights 87.9 MiB, expert tier 0.0 MiB (peaks), KV mirror 0.0 MiB in memory type 0 (device-local, not host-visible); the dense chain's state in type 0 (device-local); 87.9 MiB staged in 182 copies (92 submits), 0.0 MiB of them straight from host memory in 0 copies (0 not imported), 1 blocks zero-filled; resident data in host memory: 0.0 MiB

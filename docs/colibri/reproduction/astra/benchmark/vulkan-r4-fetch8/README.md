@@ -18,3 +18,5 @@ bash run.sh
 ```
 
 I log dei due bracci e i due profili sono negli omonimi sottoalberi. summary.json riporta le mediane. Nei result.json sono conservati tutti i tempi individuali. L'ordine cronologico è prof-base, base, otto, prof-otto. Nessuna modifica applicata al runner operativo.
+
+La procedura esportata è stata eseguita dopo il rilascio della MI50 da HIP. Sono stati riestratti i pesi con i digest attesi, ricostruite entrambe le fixture e riprodotte tutte le uscite bit per bit. Nel replay senza profiler il caso con quattro esperti in RAM passa da 1,736 a 1,771 ms. I tempi e i log di questa verifica sono in riproduzione/.

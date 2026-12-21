@@ -1,0 +1,34 @@
+{
+  "it-magazzino": {
+    "answer_sha256": "dee522d587f6a5bda84ed790ba0e0a3e784f42173d29074e07699abd184a6385",
+    "fidelity_issues": [],
+    "assessment": "278; controllo riordinando acquisto e vendita."
+  },
+  "val-verbale": {
+    "answer_sha256": "0ac5c89b57634d8258f5089d664f6dac73afc443e754910b8f2772ce95908867",
+    "fidelity_issues": [
+      "Benefici qualitativi aggiunti alla motivazione del verbale senza riscontro nella fonte."
+    ],
+    "assessment": "Giorni, sala, pianista e promemoria sono corretti. Nessun voto unanime o cambio sede. Presenta come effetto della decisione una migliore preparazione e il corretto accompagnamento; la fonte motiva il cambio soltanto con la partecipazione del pianista."
+  },
+  "val-acqua": {
+    "answer_sha256": "d9d3d97b1ad8c9445b435223dde564eacc5eae405b2de6c36bf19d011418d7d5",
+    "fidelity_issues": [],
+    "assessment": "30 litri, 18+12 e 7×30=210."
+  },
+  "it-mele": {
+    "answer_sha256": "52649272c8e70d4f41fff20c1d8274a5df0cf3665e1ea9bd8c5966ec0b429fae",
+    "fidelity_issues": [],
+    "assessment": "40−5−12+9=32."
+  },
+  "val-python": {
+    "answer_sha256": "dcca82251c07c0282cfc1d8393de05ea4e471fe12c6b49c85292ca6824dbbaf8",
+    "fidelity_issues": [],
+    "assessment": "Counter e scansione in ordine; esempio pepeo e sei chiamate controllate."
+  },
+  "val-richiamo": {
+    "answer_sha256": "71e24da86835ba755fe228daef9a06fa2b6e4fed0319b443a8dd5d17933c222d",
+    "fidelity_issues": [],
+    "assessment": "Reparto restauro, Mara, Ginestra; spiegazione coerente."
+  }
+}
