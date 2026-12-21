@@ -1,0 +1,18 @@
+{
+  "case": "it-mele",
+  "request_start_monotonic": 91196.663382236,
+  "elapsed_s": 25.623141368996585,
+  "first_text_s": 20.30698589500389,
+  "first_output_delta_s": 10.13924325199332,
+  "last_output_delta_s": 25.602119356000912,
+  "usage": {
+    "prompt_tokens": 92,
+    "completion_tokens": 134,
+    "total_tokens": 226
+  },
+  "finish": "stop",
+  "done": true,
+  "passed": null,
+  "issues": [],
+  "read_bytes": 0
+}

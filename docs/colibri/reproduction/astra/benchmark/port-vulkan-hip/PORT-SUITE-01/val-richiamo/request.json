@@ -1,0 +1,18 @@
+{
+  "model": "qwen3.8-flash-next-colibri",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Promemoria del laboratorio comunale. Nel reparto stampa il responsabile è Dario e il contrassegno è Tiglio. Nel reparto restauro la responsabile è Mara e il contrassegno è Ginestra. Nel reparto cornici la responsabile è Iole e il contrassegno è Olmo. Prepara la nota di consegna per il reparto restauro riportando responsabile e contrassegno e spiega come hai individuato il reparto."
+    }
+  ],
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "seed": 42,
+  "reasoning_effort": "high",
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "context_compaction": "off"
+}

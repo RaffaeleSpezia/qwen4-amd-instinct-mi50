@@ -1,0 +1,18 @@
+{
+  "model": "qwen3.8-flash-next-colibri",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Una riunione del coro ha deciso di spostare le prove dal martedì al venerdì nella sala verde per permettere al pianista di partecipare. Redigi il verbale in italiano con la decisione, la motivazione e un promemoria per i coristi."
+    }
+  ],
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "seed": 42,
+  "reasoning_effort": "high",
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "context_compaction": "off"
+}

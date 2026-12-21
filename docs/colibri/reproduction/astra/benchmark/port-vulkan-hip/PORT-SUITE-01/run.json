@@ -1,0 +1,55 @@
+{
+  "started": "2026-12-21T10:47:56.878140+01:00",
+  "finished": "2026-12-21T10:53:40.151452+01:00",
+  "parameters": {
+    "mode": "suite",
+    "id": "PORT-SUITE-01"
+  },
+  "rc": 143,
+  "guard": "host service or memory guard",
+  "healthy": true,
+  "start": {
+    "t": 91037.468573843,
+    "avail": 78051962880,
+    "out": 90596,
+    "swap_in": 6501,
+    "oom": 0,
+    "psi": 0.0,
+    "temp_mC": 15000,
+    "mem_info_vram_used": 10862592,
+    "mem_info_gtt_used": 14888960,
+    "gpu_busy_percent": 0,
+    "clocks": {
+      "sclk": "930Mhz",
+      "mclk": "350Mhz"
+    }
+  },
+  "end": {
+    "t": 91381.031125256,
+    "avail": 77906718720,
+    "out": 90767,
+    "swap_in": 6507,
+    "oom": 0,
+    "psi": 0.0,
+    "temp_mC": 29000,
+    "mem_info_vram_used": 33379135488,
+    "mem_info_gtt_used": 54315159552,
+    "gpu_busy_percent": 26,
+    "clocks": {
+      "sclk": "930Mhz",
+      "mclk": "350Mhz"
+    }
+  },
+  "runner": "4ebff8603774130d0f49c6b71350c623031728c0f8932e86761b262247058ff2",
+  "weights_revision": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+  "weights": {
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf": "45792ae869072d8229384c51c7c73dd959e191505252b41dd71852d9746f5ce4",
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf": "acc44040f74d0e55fb89c3967056cce5dbda1bcc52e909c3ba6fc72b5e9c0858",
+    "mmproj-BF16.gguf": "2e788f8c511d8093c7b43cb87b2fd7e14228340318057f8fb20c86df2efe2355",
+    "mtp-Qwen3.8-Flash-Next-Q8_0.gguf": "58a47d6a216307e9b97172d5bfdc3436a8994b632f5e436b9bb6edf8951da8d1",
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf": "5de8b5dbf89409acc39468decafd4a4a95b13c29d88a14b0356107897829ec36",
+    "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00003-of-00004.gguf": "8c76e79d444b16a663d9c8db54e585ed3b1da13eebd2619c37b0c355da803c82"
+  },
+  "tokenizer_sha256": "aef33b834eb88f4b341793dea22e04777dad152cc02a144ffb238d15e4d14e10",
+  "weights_check": "verified archived SHA256 and live sizes/mtime_ns, rehashed tokenizer"
+}

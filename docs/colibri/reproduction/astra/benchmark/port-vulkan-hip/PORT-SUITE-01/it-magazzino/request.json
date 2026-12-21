@@ -1,0 +1,18 @@
+{
+  "model": "qwen3.8-flash-next-colibri",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Un magazzino riceve 17 casse da 23 pezzi. Vende 148 pezzi e ne riacquista 35. Calcola la giacenza finale, mostra i passaggi e verifica con un secondo calcolo."
+    }
+  ],
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "seed": 42,
+  "reasoning_effort": "high",
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "context_compaction": "off"
+}

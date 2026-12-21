@@ -1,0 +1,64 @@
+
+
+**Dati:**
+- Riceve: 17 casse da 23 pezzi
+- Vende: 148 pezzi
+- Riacquista: 35 pezzi
+
+**Calcolo principale**
+
+1. Calcolo dei pezzi inizialmente ricevuti:
+
+\[
+17 \times 23 = 391
+\]
+
+Quindi all’inizio ci sono **391 pezzi**.
+
+2. Tolgo i pezzi venduti:
+
+\[
+391 - 148 = 243
+\]
+
+Dopo la vendita restano **243 pezzi**.
+
+3. Aggiungo i pezzi riacquistati:
+
+\[
+243 + 35 = 278
+\]
+
+**Giacenza finale: 278 pezzi**
+
+---
+
+**Verifica con un secondo calcolo**
+
+Posso fare il calcolo in un’unica espressione:
+
+\[
+17 \times 23 + 35 - 148
+\]
+
+Calcolo prima la moltiplicazione:
+
+\[
+391 + 35 - 148
+\]
+
+Poi:
+
+\[
+391 + 35 = 426
+\]
+
+\[
+426 - 148 = 278
+\]
+
+Anche con il secondo calcolo la giacenza finale è:
+
+\[
+\boxed{278 \text{ pezzi}}
+\]
