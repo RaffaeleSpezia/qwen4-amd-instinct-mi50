@@ -1,0 +1,13 @@
+{
+  "exit_code": 1,
+  "vm_start": [
+    90588,
+    0
+  ],
+  "vm_end": [
+    90588,
+    0
+  ],
+  "services": true,
+  "backend": "hip"
+}

@@ -1,0 +1,5 @@
+# AB-ON-01 · testa Q8_0 originale su HIP gfx906
+
+Una richiesta sintetica, identica al verbale del controllo MTP OFF. Il runner ha caricato in HBM tutti i 512 esperti della testa Q8_0 (2,49 GiB) e 4.864 esperti principali. La KV FP16, con contesto 262.144, era in RAM. Dopo il prefill di 102 token lo stream ha registrato un token di ragionamento. Il motore ha tentato il recupero su CPU e il controllo del banco ha interrotto il turno al primo esperto CPU. I contatori di swap-out e OOM sono rimasti invariati. Il messaggio generico di recupero non identifica la prima operazione fallita. Nessun testo visibile completo, nessuna misura di velocità o qualità. Il confronto Vulkan alla medesima residenza con MTP attiva resta aperto.
+
+The archive contains the original partial stream, native token ID, request, resource samples and engine log. The head loaded in its original Q8_0 format. Successful on-device draft execution has yet to be demonstrated. The first failing GPU operation needs its own diagnostic. The [MTP OFF control](../mtp-off-verbale/README.md) contains the completed responses. The [operator guide](../../MANUALE.md) describes the deployed Vulkan profile.

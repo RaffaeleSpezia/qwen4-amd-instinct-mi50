@@ -1,0 +1,14 @@
+{
+  "case": "val-verbale",
+  "completed": false,
+  "quality": null,
+  "visible_native_tok_s": null,
+  "native_token_log_entries": 1,
+  "prompt_tokens": 102,
+  "head_format": "Q8_0",
+  "resident_head_experts": 512,
+  "resident_main_experts": 4864,
+  "cpu_fallback_refused": true,
+  "decision": "blocked before visible output",
+  "cause": "first failing chain operation not identified by the original log"
+}

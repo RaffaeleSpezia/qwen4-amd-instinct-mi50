@@ -375,6 +375,81 @@
       "sha256": "86e12b2fcb006bb875904e721127b17ebf019698030f6f13ee762f591d47c4ec"
     },
     {
+      "path": "benchmark/mtp-on-verbale/README.md",
+      "kind": "documentation",
+      "sha256": "2de663496129c2c4f1bb6234cd67335ce2312910d7b62f139a0ffab75cb95e1b"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/client.py",
+      "kind": "benchmark_test",
+      "sha256": "1c5032af5aaec2f49e62e7f9cdc9ee61a7d4213b6420cbb6e52f121a994cb720"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/hip/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "366081e6fc176e6300ccc180d9f758b486884582604bf8df5ba18bdf0ad52300"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/hip/esecuzione.json",
+      "kind": "raw_results",
+      "sha256": "a95702b621c09ff8e55e0c388f2afdf66a24c405b762a2cfcadda8634d530b5d"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/hip/esperti.usage",
+      "kind": "raw_results",
+      "sha256": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/hip/motore.log",
+      "kind": "raw_results",
+      "sha256": "9c3c8df5428b0d32853d8d7e64008e9cbce226e345d76a23edfd72a4600218e5"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/hip/provenienza.json",
+      "kind": "raw_results",
+      "sha256": "85ebf1989f0f87620bca2ba14ba903daf0b11da83c518be3152ca467c020aead"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/hip/qualita.json",
+      "kind": "raw_results",
+      "sha256": "6c955d2433fce1c180573b0bb033fee1c257ac0fd2ed9baadef837b35da55f08"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/hip/request.json",
+      "kind": "raw_results",
+      "sha256": "14472e1439c4e5d8ffd5b4601bfd1425fbc0d07495e00644e34ea49382aa4156"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/hip/residenza.bin",
+      "kind": "raw_results",
+      "sha256": "09e6ffcd633f19ea7fb8f05f0cccd175a4e1af502b3935334922391273751a2a"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/hip/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "3a710daac64e37e7f6445fc2d445cbf356cb946af010245ecb6028881a7b0659"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/hip/run.json",
+      "kind": "hip_run",
+      "sha256": "0316043d9dd780fda56143ff4a9745a9339f286c92c778e26f31059c969d3479"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/hip/stream.sse",
+      "kind": "raw_results",
+      "sha256": "2aae92ff69cc9c6443dffd44048e040166bb0d7c7f443e2de023df9e947d5af2"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/hip/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "5aa719ca15682fd391ed3265e881e82503cd779f71015a037cd9ab7d0d2f54c4"
+    },
+    {
+      "path": "benchmark/mtp-on-verbale/velocita.py",
+      "kind": "benchmark_test",
+      "sha256": "7806c7a03eaf5f5df0e6eeed186aa9e11c8f694f7ed4636e6886d4dc11b62b55"
+    },
+    {
       "path": "fixture/hip/layer.bin",
       "kind": "raw_results",
       "sha256": "5e9fdb1a18eb5fb6a42ddea31f752e877f4cbecee7a760a26ee7d81663460ac3"
@@ -1267,7 +1342,7 @@
   ],
   "pending": [
     "Externally provisioned toolchains and lab pack bootstrap on another machine",
-    "Free-generation quality, matched visible throughput and MTP ON parity. MTP OFF initial payload and full residency masks verified in forced fixture.",
+    "MTP OFF free-generation control completed on one source-grounded request per backend; both failed source fidelity. MTP ON matched visible throughput remains blocked after HIP attempted CPU recovery with the original Q8_0 head.",
     "Historical runs beyond included raw samples"
   ]
 }
