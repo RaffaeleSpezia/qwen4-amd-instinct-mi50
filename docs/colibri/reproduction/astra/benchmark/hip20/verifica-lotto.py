@@ -1,5 +1,5 @@
 """Recompute the archived checks on a clean bundle, writing only into a temporary directory."""
-import argparse, gzip, hashlib, json, os, subprocess as sp, sys, tempfile
+import argparse, gzip, hashlib, json, os, re, statistics, subprocess as sp, sys, tempfile
 from pathlib import Path
 p=argparse.ArgumentParser()
 p.add_argument('astra',type=Path);p.add_argument('tokenizer',type=Path)
@@ -20,6 +20,17 @@ with tempfile.TemporaryDirectory() as work:
                     if n:f.readline()
                     while block:=f.read(262144):digest.update(block)
             assert digest.hexdigest()==spec['source_sha256']
+        if (folder/'kernel_trace.delta.json').exists():
+            from trace_delta import reconstruct
+            reconstruct(folder)
+        if folder.name=='qsa-fixture':
+            runmeta=read(folder/'run.json');log=(folder/'motore.log').read_text()
+            assert [l for l in log.splitlines() if 'bit_exact=' in l]==runmeta['checks']
+            for shape,v in runmeta['results'].items():
+                pos,rows=shape.split('/')
+                for mode,key in ((0,'control_us'),(1,'candidate_us')):
+                    vals=[float(x) for x in re.findall(rf'pos={pos} rows={rows} trial=\d+ variant={mode} us=([\d.]+)',log)]
+                    assert len(vals)==6 and statistics.median(vals)==v[key]
         if (folder/'verify.json').exists():
             run(d/'verifica-tf.py',fx/'hip',tmp,fx/'tipi.json')
             assert read(tmp/'verify.json')==read(folder/'verify.json')
@@ -31,3 +42,8 @@ with tempfile.TemporaryDirectory() as work:
         if (folder/'profile-turn.json').exists():
             run(d/'profilo-turno.py',tmp);assert read(tmp/'profile-turn.json')==read(folder/'profile-turn.json')
         print(folder.name,'OK')
+    if (d/'confronto-qsa.json').exists():
+        result=Path(work)/'confronto-qsa.json'
+        run(d/'confronta-qsa.py',d/'HIP20-MTP-STAGING-R2',d/'HIP20-QSA-ATTIVO',result)
+        assert read(result)==read(d/'confronto-qsa.json')
+        print('A/B QSA OK')

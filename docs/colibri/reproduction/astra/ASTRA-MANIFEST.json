@@ -680,6 +680,161 @@
       "sha256": "b2532011f4dc9c9ada1d54eee07b93864c62125cd414350d01da80cb48b09244"
     },
     {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/answer.txt",
+      "kind": "raw_results",
+      "sha256": "5eb456ecf1ae0e321eb5d635ff9190ddbfe3a43d94d531545f795aa0ecf9ecc8"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/arrival.jsonl",
+      "kind": "raw_results",
+      "sha256": "658578d737cb0f8e1c4b73f3efb136dc4c665cdb27e1424e0fc83a3256a71f67"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/initial.usage",
+      "kind": "raw_results",
+      "sha256": "7873370e4fb1f067026c795f0b1f425d4208f6a5d4f054e86e01ca5df1dc9444"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/kernel-delta-000.gz",
+      "kind": "raw_results",
+      "sha256": "862fd5a1d98d947a6ff7144df9b5c5fa27a3aad7185514963e003b41fbab8646"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/kernel-delta-001.gz",
+      "kind": "raw_results",
+      "sha256": "dd5d20f8a03d63be53fc17474e449ee3bc56a136bfb47dfc54b0f998765d0899"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/kernel-delta-002.gz",
+      "kind": "raw_results",
+      "sha256": "74c28b9e989926beb3b152194eb675ccf333478d9f2cc6e81131fba30260ac89"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/kernel-delta-003.gz",
+      "kind": "raw_results",
+      "sha256": "439222d3876c2b4e9d1f58a402040792b5bd4361296f867df13f9c077cc65851"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/kernel-delta-004.gz",
+      "kind": "raw_results",
+      "sha256": "3b734f281fdaa962a55f115c6f98c3a92924b96adde004e40f56f59a0f11d297"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/kernel-delta-005.gz",
+      "kind": "raw_results",
+      "sha256": "34b69aaff196f64f24fddcd67482e00cc8e6620ea9143ec64fe7df07c352207b"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/kernel-delta-006.gz",
+      "kind": "raw_results",
+      "sha256": "e9b05c22d63bad96c5c0c295969a8b7cdaca79fa62021c1c9923b48005fe3a17"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/kernel-delta-007.gz",
+      "kind": "raw_results",
+      "sha256": "a4c1722e93dfedfdb49903c21a9cb11f40d6a46e22bd18a794fbb2f760231091"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/kernel-delta-008.gz",
+      "kind": "raw_results",
+      "sha256": "0c41f60d77595c800e4dc18c9e6b718201b28340610605de3f881674bc94be97"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/kernel-delta-009.gz",
+      "kind": "raw_results",
+      "sha256": "da4b9e0dfb407923f8d2ce209c5397909d6f3427f266a77b1e0344c4053bce2d"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/kernel-names.json",
+      "kind": "raw_results",
+      "sha256": "2f30ae66126e4a48a5296361e053d62da34a35e1434a8149b9697de85a41e81a"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/kernel_trace.delta.json",
+      "kind": "raw_results",
+      "sha256": "ceabfbf5d504ef894580c7aabcf7b8f06746483f3ebd9e9ed08e4edf5bfaf27f"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/memory_copy_trace.csv.gz",
+      "kind": "raw_results",
+      "sha256": "97a660adb18a03476556a54ebc33946b1fc2b1e163725b837d5a4625fc3766ba"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/motore.log",
+      "kind": "raw_results",
+      "sha256": "d996e1d2c92cd082e6ee6b448464f633fd0f88e64552717b3849b584cfbf4cb0"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/profile-turn.json",
+      "kind": "raw_results",
+      "sha256": "43e8395b95b83e1b1dfaa695e7f17a13fc7ade7c762ed1b74e18702dafc148a0"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/provenienza.json",
+      "kind": "environment_manifest",
+      "sha256": "e2dc41b370955529056df8ed90361b98495aa589e25b6ed51401945b721b7b8a"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/quality.json",
+      "kind": "quality_checks",
+      "sha256": "3566b5b3623576250e59967fdfc4a1eaa1e724f7a6fe5237ce78388a935a1f54"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/recipe.json",
+      "kind": "hip_run",
+      "sha256": "91a77b1a25972d69b15b4644e5005ae032dd9433b9a40fe2f892d6bccaee1648"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/request.json",
+      "kind": "test_fixtures",
+      "sha256": "017c910705baa1a3d32b87466f9491661536be939440b561e42d9312fb9b92aa"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/residenza.bin",
+      "kind": "raw_results",
+      "sha256": "2a412c7ff385485bb32807fea5ce1b998fbf68483c8a493e6fa67945dbe72a56"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/result.json",
+      "kind": "raw_results",
+      "sha256": "6ae38d85e2c48892bdbb7cd8ed5eb33a5d84cd1631b60c8b37ffd9410d11eee3"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "fc9be954a43303b1b348687f9ef28d0736dcb8bc31023a3927d9b6c46b9f17bd"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/run.json",
+      "kind": "raw_results",
+      "sha256": "ce5832e274a11cec4d018396fb60bf0e267c942bd671ff9b73f7211fd0376830"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/stream.sse",
+      "kind": "raw_results",
+      "sha256": "d0c80bcbce3dd679895139b17d02bdfa52d86c70f200c136b973091862b0825e"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/timeline.jsonl",
+      "kind": "raw_results",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/tokens.tsv",
+      "kind": "raw_results",
+      "sha256": "f899ef56159cf84de8617df5a18cdbe066ce8d17b39fd89a92d3d3250966044a"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/trace-recovery.json",
+      "kind": "raw_results",
+      "sha256": "b20761ae455dc6977867a41c90152a235ff16ae27cbe22c99037ccbf291270ad"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-QSA-ATTIVO/velocita.json",
+      "kind": "raw_results",
+      "sha256": "4f89c6cbf6f53f71c37ad81819863bad88d53e7e2e9ca1ec2173c4db0dad9e60"
+    },
+    {
       "path": "benchmark/hip20/HIP20-TIER/motore.log",
       "kind": "raw_results",
       "sha256": "7de2a86cd3bd628639d11fedc7388c17f615d1a0cd50dd9c2479417fc68226da"
@@ -842,7 +997,7 @@
     {
       "path": "benchmark/hip20/README.md",
       "kind": "documentation",
-      "sha256": "8b6b0a7306254b38b7b411b609f62772c8f210e847ca23e73cfa766d51b6091b"
+      "sha256": "a782f52bfec2bca09a5e81a70e86bd49bfb9a62f9cca3c04c0630c7b821ad250"
     },
     {
       "path": "benchmark/hip20/VK20-VERBALE/answer.txt",
@@ -935,6 +1090,11 @@
       "sha256": "900508a9e5db5d2b455bc4677fbad13252c35f4fb7cee9ba4d49ac5ae90458f9"
     },
     {
+      "path": "benchmark/hip20/confronto-qsa.json",
+      "kind": "raw_results",
+      "sha256": "96424344498e09c0bdc9f5b06bdc19a5d60ac78eeff91248acab64b31471c85b"
+    },
+    {
       "path": "benchmark/hip20/normalizza-traccia.py",
       "kind": "raw_results",
       "sha256": "e704d82ab8fd889fd5346e9b4c75b1d5ee2daaecbefc35061ad53e77ac6eafbc"
@@ -952,7 +1112,7 @@
     {
       "path": "benchmark/hip20/profilo-turno.py",
       "kind": "benchmark_test",
-      "sha256": "c5dca40b3505429474a29a828db6bb74c0adcd27a1478a83413b87a6a3305feb"
+      "sha256": "f3cea2945bbe40349f569e3a186b0c8b67b1c92b1b3dd203e5dbe0a427a3004d"
     },
     {
       "path": "benchmark/hip20/profilo.py",
@@ -1062,7 +1222,7 @@
     {
       "path": "benchmark/hip20/riepilogo.json",
       "kind": "raw_results",
-      "sha256": "277cfc824ea187fe132b7813f3271e631cf6c675aee7360cfb49bc1c713d9af9"
+      "sha256": "bc8fbeeef9d45f1006a89c4bf7270c8e14194ec858b7ce69a82ed7a3254ed078"
     },
     {
       "path": "benchmark/hip20/ripeti.py",
@@ -1070,9 +1230,19 @@
       "sha256": "96fdf6b72aca99e3430cee48c035d2fc413abb023f29eb59f826284e4387474a"
     },
     {
+      "path": "benchmark/hip20/salute-finale.json",
+      "kind": "raw_results",
+      "sha256": "5dfcc5dcb7dfc324bbce0c51c14085515100ce8439baead9d03a18eeaff6ed60"
+    },
+    {
+      "path": "benchmark/hip20/trace_delta.py",
+      "kind": "raw_results",
+      "sha256": "d80fb64029e88c8476ee9e2ebb26b94d861f342a8d15ee8d2ee815cdd5ef786c"
+    },
+    {
       "path": "benchmark/hip20/verifica-lotto.py",
       "kind": "quality_checks",
-      "sha256": "581d4df82b2248d0f512d92ea8470a2d4460c463269a56c2c86d1970511957b2"
+      "sha256": "c1026eb58db203428f596c7cca7212bece41d5f125cd0916435aea51d5ca4bf3"
     },
     {
       "path": "benchmark/hip20/verifica-tf.py",

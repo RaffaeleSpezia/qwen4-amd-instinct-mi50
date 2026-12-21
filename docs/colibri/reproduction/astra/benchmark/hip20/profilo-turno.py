@@ -5,6 +5,10 @@ from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('folder',type=Path);args=p.parse_args()
 d=args.folder
 def source(name):
+    if name=='kernel_trace' and (d/'kernel_trace.delta.json').is_file():
+        from trace_delta import rows,COLUMNS
+        for record in rows(d):yield dict(zip(COLUMNS,map(str,record)))
+        return
     raw=list(d.glob('trace-recovered/*_'+name+'.csv')) or list(d.glob('trace/**/*_'+name+'.csv'))
     parts=sorted(d.glob(name+'.part*.csv.gz')) or sorted(d.glob(name+'.csv.gz'))
     files=raw or parts

@@ -1,0 +1,42 @@
+{
+  "same_request": true,
+  "same_mask": true,
+  "same_answer": true,
+  "same_all_generated_token_ids": true,
+  "first_different_generated_id_index": null,
+  "native_output_counts": [
+    3899,
+    3899
+  ],
+  "visible_native_tok_s": [
+    4.738646476401241,
+    6.213329744778302
+  ],
+  "visible_improvement_percent": 31.120347882482413,
+  "ttft_s": [
+    45.35247768700356,
+    46.44733830000041
+  ],
+  "first_visible_s": [
+    769.9964299169951,
+    643.8676812859921
+  ],
+  "total_s": [
+    827.5361178449966,
+    687.6621441609896
+  ],
+  "engine_decode_s": [
+    4.985733227851491,
+    6.080800074947279
+  ],
+  "qsa_scoring_ms_per_visible_interval": [
+    61.95040170479717,
+    1.195030660516606
+  ],
+  "observed_cooperative_kernel_calls": 1839,
+  "stage_ms_per_visible_interval": [
+    49.93944323247229,
+    48.76852579335798
+  ],
+  "scope": "One source-grounding question per profiled process; no five-prompt distribution. Shutdown occurs after the measured response."
+}

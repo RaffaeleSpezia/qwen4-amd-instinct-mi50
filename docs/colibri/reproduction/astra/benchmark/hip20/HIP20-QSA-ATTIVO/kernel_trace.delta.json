@@ -1,0 +1,54 @@
+{
+  "columns": [
+    "Dispatch_Id",
+    "Kernel_Id",
+    "Correlation_Id",
+    "Start_Timestamp",
+    "End_Timestamp"
+  ],
+  "parts": [
+    {
+      "file": "kernel-delta-000.gz",
+      "rows": 500000
+    },
+    {
+      "file": "kernel-delta-001.gz",
+      "rows": 500000
+    },
+    {
+      "file": "kernel-delta-002.gz",
+      "rows": 500000
+    },
+    {
+      "file": "kernel-delta-003.gz",
+      "rows": 500000
+    },
+    {
+      "file": "kernel-delta-004.gz",
+      "rows": 500000
+    },
+    {
+      "file": "kernel-delta-005.gz",
+      "rows": 500000
+    },
+    {
+      "file": "kernel-delta-006.gz",
+      "rows": 500000
+    },
+    {
+      "file": "kernel-delta-007.gz",
+      "rows": 500000
+    },
+    {
+      "file": "kernel-delta-008.gz",
+      "rows": 500000
+    },
+    {
+      "file": "kernel-delta-009.gz",
+      "rows": 187696
+    }
+  ],
+  "rows": 4687696,
+  "normalized_csv_sha256": "90831ccb132d2968658e170285d9dfb4647608cea97c5c85e77f588b686583e2",
+  "format": "per-part signed deltas for dispatch, correlation and start; absolute kernel id; duration"
+}

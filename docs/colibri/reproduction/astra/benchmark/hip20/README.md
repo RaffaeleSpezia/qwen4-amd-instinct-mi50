@@ -23,3 +23,24 @@ Una domanda nuova chiede se la fonte dimostri che sia cambiata la sala. Conservi
 I primi due tentativi di strumentazione si fermano al controllo del backend, prima del caricamento. Nel terzo, una patch del solo lanciatore sperimentale inserisce rocprofv3 al momento di avviare il binario già riconosciuto dal server. La risposta termina spontaneamente. La chiusura del servizio interrompe la scrittura finale del CSV del profiler. Abbiamo recuperato i record persistiti prima della chiusura: ogni riga completa del CSV nativo è stata confrontata con il buffer binario; nomi e identificativi corrispondono. Il pacchetto contiene i record kernel dell'intero processo, i nomi, i record di copia esplicita persistiti, le impronte e lo script di recupero per ROCm 6.3.3. I record kernel coprono la risposta visibile. Per le copie esplicite manca la copertura verificata della coda finale. I buffer nativi con identificativi locali restano in archivio sul banco. I CSV normalizzati sono divisi in parti gzip con hash del file ricomposto.
 
 Per ricalcolare il profilo nella copia pubblicata usare `python3 profilo-turno.py HIP20-MTP-STAGING-R2`. Per ricalcolare tutte le verifiche di questo lotto in una directory temporanea usare `python3 verifica-lotto.py ASTRA TOKENIZER_JSON`. La statistica di velocità del turno profilato comprende l'overhead della strumentazione e riguarda un prompt diverso dal confronto HIP/Vulkan.
+
+## A/B del kernel QSA sul modello
+
+Il controllo e la candidata usano la stessa domanda diretta, la stessa cache iniziale, il medesimo campionamento e lo stesso profiler per il calcolo e le copie. I 3.899 ID generati e il testo finale coincidono. In entrambe le configurazioni la risposta distingue la sala indicata dalla fonte dalla sede precedente, sconosciuta. L'esecuzione di una sola domanda non stabilisce un guadagno medio su altri compiti.
+
+| Misura a processo pronto | HIP controllo | HIP + QSA cooperativo |
+|---|---:|---:|
+| Token nativi/s visibili | 4,74 | 6,21 |
+| Intervalli visibili | 271 | 271 |
+| Durata del testo visibile | 57,19 s | 43,62 s |
+| TTFT incluso ragionamento | 45,35 s | 46,45 s |
+| Primo testo visibile | 770,00 s | 643,87 s |
+| Risposta corretta completa | 827,54 s | 687,66 s |
+
+Il contesto è 262.144 e la KV FP16 resta in RAM. La GPU esegue sia il modello principale sia la testa MTP Q8_0. Le letture fisiche del processo nella richiesta sono zero. Il caso del verbale si conclude sotto la soglia QSA e conserva il controesempio conosciuto. I profili operativi restano Qwen4 su llama.cpp e Flash su Vulkan.
+
+Nel secondo turno il processo ha potuto terminare l'esportazione del profiler dopo la risposta. Il pacchetto contiene tutti i record normalizzati della traccia nativa esportata. Per ricostruire il CSV kernel usare `python3 trace_delta.py HIP20-QSA-ATTIVO NUOVO_FILE.csv`. Il codice verifica l'identità SHA256 della ricostruzione. Le differenze di tempo fra spegnimenti sono esterne al cronometro della risposta.
+
+Sul testo visibile i 1.839 dispatch del nuovo kernel riducono la spesa QSA da 61,95 a 1,20 ms per intervallo nativo. Il throughput visibile cresce del 31,1%. Il costo residuo prevalente misurato è lo staging degli esperti (48,77 ms/intervallo), seguito dalle proiezioni dense float (38,08 ms). Alla velocità di 20 token/s il tempo totale disponibile è 50 ms/intervallo. I dati si riferiscono a questa domanda sotto profiler e non stabiliscono un tetto fisico generale. La decisione è conservare la patch nel banco HIP; manca una serie di cinque risposte corrette al target. I profili operativi mantengono le ricette precedenti.
+
+**English.** The isolated gfx906 kernel cut QSA scoring from 61.95 to 1.20 ms per visible interval on the matched profiled source-grounding question. All 3,899 generated token IDs matched. Visible throughput rose from 4.74 to 6.21 tokens/s. The working Vulkan service and the llama.cpp profile were preserved. To verify the bundle offline, run `python3 verifica-lotto.py ASTRA TOKENIZER_JSON` with the original tokenizer.

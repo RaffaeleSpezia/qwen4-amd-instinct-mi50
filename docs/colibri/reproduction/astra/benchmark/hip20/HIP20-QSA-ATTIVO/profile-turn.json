@@ -1,0 +1,53 @@
+{
+  "window": "first to last non-empty content event, observed caller monotonic seconds",
+  "window_s": 43.615905019,
+  "intervals": 271,
+  "profiled_visible_tok_s": 6.213329744778302,
+  "kernel_union_ms": 38865.574172,
+  "explicit_copy_last_record_s_relative_to_visible_start": 43.940198341,
+  "explicit_copy_window_coverage": "complete native export",
+  "observed_explicit_copy_union_ms": 0.0,
+  "explicit_copy_ms_by_direction": {},
+  "observed_kernel_and_copy_union_ms": 38865.574172,
+  "observed_kernel_copy_overlap_ms": 0.0,
+  "kernel_ms": {
+    "other": 6213.988973003464,
+    "dense_float_gemv": 10319.36065499993,
+    "qsa_cooperative": 323.8533090000002,
+    "expert_staging": 13216.270490000014,
+    "expert_gate_up": 6215.539751,
+    "expert_down": 2576.9494480000126
+  },
+  "kernel_count": {
+    "other": 178873,
+    "dense_float_gemv": 71281,
+    "qsa_cooperative": 1839,
+    "expert_staging": 6734,
+    "expert_gate_up": 6734,
+    "expert_down": 6734
+  },
+  "kernel_ms_per_visible_interval": {
+    "other": 22.92984860886887,
+    "dense_float_gemv": 38.07882160516579,
+    "qsa_cooperative": 1.195030660516606,
+    "expert_staging": 48.76852579335798,
+    "expert_gate_up": 22.93557103690037,
+    "expert_down": 9.509038553505581
+  },
+  "stage_fraction_of_wall": 0.3030149319208837,
+  "top_12_kernels_ms": {
+    "bd_stage_k": 13216.270490000014,
+    "void bd_gemv_f_k<4, false>": 6464.876376000052,
+    "void moe_bd_gu_k<12, true>": 6040.1061240000045,
+    "void bd_gemv_f_k<1, false>": 3854.484278999912,
+    "void cc_attn_decg_k<12, __half>": 3435.3394780000026,
+    "void moe_bd_dn_k<7, true>": 2218.38690400002,
+    "void cc_dnrec_k<128, true>": 549.1534490000007,
+    "f32_gemv_k": 522.8039439999682,
+    "void moe_bd_dn_k<8, false>": 358.562544,
+    "qsa_score_gfx906": 323.8533090000002,
+    "void cc_dnrec_k<128, false>": 296.1475779999992,
+    "cc_ew_k": 290.15224000015974
+  },
+  "scope": "Profiled response. Device activity overlapping visible SSE window; direct mapped-memory reads execute in kernels. Masked time at interval boundaries and instrumentation affect this diagnostic. Kernel groups include main and MTP where the operation is shared."
+}

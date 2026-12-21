@@ -1,0 +1,27 @@
+{
+  "record_format": "complete native CSV, all records and correlations; operator names moved to a dictionary",
+  "counts": {
+    "kernel_trace": 4687696,
+    "memory_copy_trace": 74278
+  },
+  "bounds": {
+    "kernel_trace": [
+      87363684142676,
+      88180095261609
+    ],
+    "memory_copy_trace": [
+      87361892249075,
+      88180252996636
+    ]
+  },
+  "names": 41,
+  "original_sha256": {
+    "kernel_trace": "51bbdc330123c02809ba2f1092f85b6df4ccf4692eea8a1412c3fb73df0344a7",
+    "memory_copy_trace": "6f73a47c83d3ce693ab892d25126108c0be8702f17ca7cf4a81b53a8a8bc6e1a"
+  },
+  "normalized_sha256": {
+    "1_memory_copy_trace.csv": "c8baf94f3e86a21fb661c099fcabfbbdbb3e49037fce90000b394a37fa98ec73",
+    "kernel-names.json": "2f30ae66126e4a48a5296361e053d62da34a35e1434a8149b9697de85a41e81a",
+    "1_kernel_trace.csv": "90831ccb132d2968658e170285d9dfb4647608cea97c5c85e77f588b686583e2"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "case": "domanda-diretta-sala",
+  "legacy_result_case_label": "val-verbale",
+  "source_fidelity_passed": true,
+  "time_to_completed_correct_answer_s": 687.6621441609896,
+  "same_all_3899_generated_ids": true,
+  "source_counterexample_still_open": "Both backends previously attributed a change of venue in free minutes. QSA scoring is only activated beyond the 2048-position budget.",
+  "decision": "retain isolated experimental kernel; keep service profiles"
+}
