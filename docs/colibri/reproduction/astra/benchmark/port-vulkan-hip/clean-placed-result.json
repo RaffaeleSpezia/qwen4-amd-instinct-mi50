@@ -1,0 +1,20 @@
+{
+  "compiler_image": "sha256:cf58147b4467a7ae65b3023b4ca1c9b99fb1b69d1ac431d6260b317e49e184cd",
+  "clean_07_parent": "4ebff8603774130d0f49c6b71350c623031728c0f8932e86761b262247058ff2",
+  "script_sha256": "08e97354c7a1bd3e90b288f8510fbb62488c0e78e843d282c673e4cfe7d17df1",
+  "patches": [
+    {
+      "file": "08-placed-host-kv.patch",
+      "sha256": "66a60e17e6b4bea53e66fe7dc198a1665f2d74dfdc7ff12f0fcb599a40af5c56"
+    },
+    {
+      "file": "09-kv-placement-only-at-allocation.patch",
+      "sha256": "3fde1610c6a7c5d5a4daf0cf4479075f48540a2768d41558d97b7011ac72af46"
+    }
+  ],
+  "expected_binary": "de155daa23fc4ba223fec8b0543d4800e94a98972b84f712d9636638958f2e5a",
+  "actual_binary": "de155daa23fc4ba223fec8b0543d4800e94a98972b84f712d9636638958f2e5a",
+  "expected_cuda_chain": "c87bac43b9c5def1ba60d368009e98acf3e187f7a74b9343b1cc790493fbdb1c",
+  "actual_cuda_chain": "c87bac43b9c5def1ba60d368009e98acf3e187f7a74b9343b1cc790493fbdb1c",
+  "identical": true
+}

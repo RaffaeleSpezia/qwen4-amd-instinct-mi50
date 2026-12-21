@@ -1,0 +1,80 @@
+--- a/c/cuda_chain.h
++++ b/c/cuda_chain.h
+@@ -60,6 +60,7 @@
+ #define CC_DOWN 2
+ #define CC_LAB_FIRST_TOUCH 3
+ #define CC_LAB_HOST_KV_NUMA 4
++#define CC_LAB_HOST_KV_GTT 5
+ 
+ /* chain_norm.comp */
+ typedef struct { int nseg, D, per_row, x_off, x_row, x_seg, y_off, y_row, y_seg, w_off, w_mod, flags; float eps, post; } CcNorm;
+--- a/c/qwen38_cuda_chain.h
++++ b/c/qwen38_cuda_chain.h
+@@ -937,7 +937,9 @@
+         const int kind = q38cc_mirror_kind();
+         int alloc_kind = kind;
+ #ifdef COLI_LAB_HIP_GTT
+-        if (kind == CC_DOWN && getenv("COLI_HIP_FLASH_KV_CPUS"))
++        if (kind == CC_DOWN && getenv("COLI_HIP_FLASH_KV_GTT"))
++            alloc_kind=CC_LAB_HOST_KV_GTT;
++        else if (kind == CC_DOWN && getenv("COLI_HIP_FLASH_KV_CPUS"))
+             alloc_kind=CC_LAB_HOST_KV_NUMA;
+ #endif
+         int allocated = 0;
+--- a/c/cuda_chain.cu
++++ b/c/cuda_chain.cu
+@@ -3708,7 +3708,8 @@
+     bool labelled=false;
+ #if defined(COLI_HIP_GFX906_KVH) && defined(__linux__)
+     const bool placed_kv=kind==CC_LAB_HOST_KV_NUMA;
+-    labelled=kind==CC_LAB_FIRST_TOUCH || placed_kv;
++    const bool gtt_kv=kind==CC_LAB_HOST_KV_GTT;
++    labelled=kind==CC_LAB_FIRST_TOUCH || placed_kv || gtt_kv;
+     if(labelled)kind=CC_DOWN;
+ #endif
+     if (!c || kind < 0 || kind > 2) return nullptr;
+@@ -3720,11 +3721,25 @@
+     if(labelled) {
+ #ifdef COLI_LAB_HIP_GTT
+         const char *render=std::getenv("COLI_LAB_POOL_GTT");
++        if(gtt_kv && (!render || !*render)) {std::free(b);return nullptr;}
+         if(!placed_kv && render && *render) {
+             void *alias=nullptr;
+-            b->lab_gtt=lab_gtt_alloc(render,bytes,&b->h,&alias);
++            size_t physical=bytes;
++            if(gtt_kv) {
++                size_t page=(size_t)sysconf(_SC_PAGESIZE);
++                if(!page || bytes>SIZE_MAX-page) {std::free(b);return nullptr;}
++                physical=((bytes+page-1)/page)*page;
++            }
++            b->lab_gtt=lab_gtt_alloc(render,physical,&b->h,&alias);
+             if(!b->lab_gtt){std::free(b);return nullptr;}
+             b->d=static_cast<float *>(alias);
++            if(gtt_kv) {
++                std::memset(b->h,0,physical);
++                if(!lab_gtt_publish(b->lab_gtt)) {lab_gtt_release(b->lab_gtt);std::free(b);return nullptr;}
++                /* CPU initialization is complete. Further reads and writes go through the HIP alias. */
++                b->h=nullptr;
++                std::fprintf(stderr,"[flash-kv-gtt] payload=%zu allocation=%zu\n",bytes,physical);
++            }
+             return b;
+         }
+ #endif
+@@ -4032,7 +4047,7 @@
+     if (off * 4 + bytes > dst->bytes) return 0;
+     if (c->device_profile) coli_cuda_qx_invalidate(c->device, dst->d + off, (bytes + 3) / 4);
+     g_st.bytes_up += bytes; g_st.ops++;
+-    if (dst->kind != CC_DEV) { std::memcpy((char *)dst->h + off * 4, src, bytes); return 1; }
++    if (dst->kind != CC_DEV && dst->h) { std::memcpy((char *)dst->h + off * 4, src, bytes); return 1; }
+     return cc_ok(c, cudaMemcpyAsync(dst->d + off, src, bytes, cudaMemcpyHostToDevice, c->stream), "write");
+ }
+ static int cc_read(CcBuf *src, size_t off, void *dst, size_t bytes) {
+@@ -4042,7 +4057,7 @@
+     if (off * 4 + bytes > src->bytes) return 0;
+     if (!cc_finish()) return 0;
+     g_st.bytes_down += bytes;
+-    if (src->kind != CC_DEV) { std::memcpy(dst, (const char *)src->h + off * 4, bytes); return 1; }
++    if (src->kind != CC_DEV && src->h) { std::memcpy(dst, (const char *)src->h + off * 4, bytes); return 1; }
+     return cc_ok(c, cudaMemcpy(dst, src->d + off, bytes, cudaMemcpyDeviceToHost), "read");
+ }
+ 

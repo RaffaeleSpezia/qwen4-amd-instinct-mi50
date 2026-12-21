@@ -1,0 +1,3 @@
+[flash-kv-gtt] payload=33554944 allocation=33558528
+Heap samples GTT before=15032320 after=48603136, HBM before=222838784 after=222990336
+Checked zero initialization, CPU/GPU alias IO, full span and final word: 33554944 bytes, delta GTT=33570816 HBM=151552
