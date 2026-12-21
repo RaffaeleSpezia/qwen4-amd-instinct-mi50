@@ -1,0 +1,9 @@
+# HIP gfx906 · spazio HBM e tempo di decode
+
+Questo lotto parte dal controllo HIP a vocabolario MTP intero del [verbale](../mtp-on-verbale/completo/) e dalla [fixture di residenza](../../fixture/inventario-hbm/). Ogni directory contiene gli argomenti Docker, le destinazioni dei mount e le impronte del binario e del log originale. Sostituire ogni variabile MOUNT con il file o la directory corrispondente della ricetta di controllo, usando una directory RAM nuova e la stessa mappa esperti. Il servizio operativo deve avere rilasciato la GPU e il lock. Usare il digest immagine registrato e una sola MI50.
+
+La fixture usa i 15 token originali e una continuazione imposta. Il numero di righe di lavoro del prefill determina la dimensione del blocco elaborato per volta. Il contesto richiesto è sempre 262.144 e la KV FP16 è mappata in RAM. La testa MTP è disabilitata nella fixture. Le prove a risposta libera usano la testa MTP originale Q8_0 in HBM, il vocabolario completo e terminano allo stop naturale.
+
+Il comando della fixture profilata avvia rocprofv3 nella stessa immagine isolata. I CSV compressi conservano gli eventi originali. La telemetria host campiona ogni 0,65 secondi. Il tempo di attesa CPU per il dispositivo comprende le operazioni GPU in corso. Il traffico osservato dalle API di copia esclude le letture dirette della RAM mappata da parte dei kernel. Le misure sulla fixture servono ad attribuire i costi del passo e non costituiscono velocità di risposta.
+
+Per verificare le fixture, eseguire `python3 verifica-tf.py CONTROL CANDIDATE TIPI.json` in una copia di lavoro, materializzando prima gli array identici indicati in `provenienza.json`. Usare `fixture/inventario-hbm/hip` come CONTROL e il relativo inventario dei tipi. Per ricostruire la velocità dal testo ricevuto usare lo [script dei token visibili](../mtp-on-verbale/velocita.py) con il tokenizer originale.

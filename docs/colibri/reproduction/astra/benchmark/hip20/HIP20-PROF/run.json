@@ -1,0 +1,36 @@
+{
+  "parameters": {
+    "id": "HIP20-PROF",
+    "mode": "tf",
+    "tier": 26,
+    "rows": 2048,
+    "trace": true,
+    "trace_v2": false
+  },
+  "rc": 0,
+  "guard": null,
+  "healthy": true,
+  "start": {
+    "t": 83470.044503932,
+    "avail": 76944605184,
+    "out": 90588,
+    "oom": 0,
+    "psi": 0.0,
+    "temp_mC": 15000,
+    "mem_info_vram_used": 10862592,
+    "mem_info_gtt_used": 14888960,
+    "gpu_busy_percent": 0
+  },
+  "end": {
+    "t": 83650.069427708,
+    "avail": 79110107136,
+    "out": 90588,
+    "oom": 0,
+    "psi": 0.0,
+    "temp_mC": 16000,
+    "mem_info_vram_used": 10862592,
+    "mem_info_gtt_used": 56914575360,
+    "gpu_busy_percent": 0
+  },
+  "runner": "38f9ca2437f90bcce16e37e558fa982460194cfbf5a0f73c632ea510fc828d57"
+}

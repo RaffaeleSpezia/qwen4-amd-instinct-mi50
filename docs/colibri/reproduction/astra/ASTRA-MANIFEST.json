@@ -210,6 +210,81 @@
       "sha256": "a20d7d98aec05e6edb44ba9e36a4c0c9b48982700405e77c94c6eb6c23e26c97"
     },
     {
+      "path": "benchmark/hip20/HIP20-PROF/hip_api_trace.csv.gz",
+      "kind": "raw_results",
+      "sha256": "7ce7183b3bd0fb376ff983472e6a1fe71c1f8fbe56916f6653786c5b57ba730b"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-PROF/kernel_trace.csv.gz",
+      "kind": "raw_results",
+      "sha256": "1ba0ddeabb9b9dea5506be8e98c565ef3bee3efb723e3f24af5fe4ff886046f1"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-PROF/memory_copy_trace.csv.gz",
+      "kind": "raw_results",
+      "sha256": "7016f888e8ed94d50276c6cd95131310d82e16bf8aa960edcdc79ef2d07130c7"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-PROF/motore.log",
+      "kind": "raw_results",
+      "sha256": "8ed8c2f3253c908dc4d589c04fe792d30f3b73a001c71d3488671c9a8c07a144"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-PROF/profile.json",
+      "kind": "raw_results",
+      "sha256": "0a1532627c88fb0c4465d4c7d6b43e2b7ff2d04777c999c02f6a0269f9e8e015"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-PROF/provenienza.json",
+      "kind": "environment_manifest",
+      "sha256": "60eb7782262e7e3a899ff1ac363e6d4d1a19f054e93acce545b798409acc3d43"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-PROF/recipe.json",
+      "kind": "hip_run",
+      "sha256": "a80bd3aa743c0f46fbb421f42e84ef704e20f7802d570f9a068c26b3de966a20"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-PROF/residenza.bin",
+      "kind": "raw_results",
+      "sha256": "06cb297d5664088a129ee1dcf167e3bea51a64eb21c8333c49873918a215a3fe"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-PROF/risorse.jsonl",
+      "kind": "raw_results",
+      "sha256": "0399945b0bc2c155af05ee2f18efdacecb4b4a87f43a4678a7c9780d06c93511"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-PROF/run.json",
+      "kind": "raw_results",
+      "sha256": "966d91d02d7d881d83ffe636887b02f21ead75c37271d81d558618f6dd24912a"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-PROF/timeline.jsonl",
+      "kind": "raw_results",
+      "sha256": "f64bb4e764c077c14f94bc212fdc3fc1f69570987d87dfb28d225693fa11464c"
+    },
+    {
+      "path": "benchmark/hip20/HIP20-PROF/verify.json",
+      "kind": "raw_results",
+      "sha256": "b2532011f4dc9c9ada1d54eee07b93864c62125cd414350d01da80cb48b09244"
+    },
+    {
+      "path": "benchmark/hip20/README.md",
+      "kind": "documentation",
+      "sha256": "171e90e65d89b826a052fa8ce63d0c658dac13a17dc4f5b0b45fa14c017a9c54"
+    },
+    {
+      "path": "benchmark/hip20/profilo.py",
+      "kind": "benchmark_test",
+      "sha256": "38d70e25a0caba065a45a11d140e809161b9a909d64ebf23e5be0d801ab6d94d"
+    },
+    {
+      "path": "benchmark/hip20/verifica-tf.py",
+      "kind": "quality_checks",
+      "sha256": "d53293a56cd0ad9572c32c4482c4c1bb4eb4799d9007cb5c79e3ab3cf9af676e"
+    },
+    {
       "path": "benchmark/mtp-off-verbale/README.md",
       "kind": "documentation",
       "sha256": "066764770bf695241945f8801c035cacb55ccb56589506836fce14766bdd7d63"
