@@ -1,0 +1,988 @@
+--- /dev/null
++++ b/c/anello.inc
+@@ -0,0 +1,186 @@
++/* One owner for placements. The uploader can only fill a previously detached trio. */
++enum { R_EMPTY, R_FREE, R_COPYING, R_READY, R_FAILED };
++enum { R_GROUPS = 8, R_TOTAL = 809 };
++typedef struct {
++    ColiVkTensor *tensor[3];
++    ColiVkExpert *source, *retiring;
++    uint64_t ticket, source_gen, victim_gen;
++    int group, candidate, victim, epoch, position, state;
++} RBank;
++static RBank banks[R_TOTAL];
++static int bank_groups, bank_key[R_GROUPS], bank_next[R_GROUPS], bank_offset[R_GROUPS], bank_count[R_GROUPS], bank_total, ring_seeded;
++static int ring_seq;
++static FILE *rlog;
++extern int vkc_ring_quiet(void);
++static void r_event(const char *event,int tx,int candidate,int victim,unsigned long long arg) {
++    if(rlog)fprintf(rlog,"%llu %d %d %s %d %d %d %llu\n",
++        (unsigned long long)flow_ns(),pm_epoch,pm_pos,event,tx,candidate,victim,arg);
++}
++static int same_room(int l){return form_of(l)*16+vcls_of(l);}
++static int ring_group(int l){
++    for(int g=0;g<bank_groups;g++)if(bank_key[g]==same_room(l))return g;
++    return -1;
++}
++static void ring_layout(void){
++    if(rlog)return;
++    rlog=fopen("/pilot/anello.tsv","wx");if(!rlog){perror("ring log");exit(1);}
++    ring_enabled=getenv("ANELLO_B") && atoi(getenv("ANELLO_B"))==1;
++    FILE *f=fopen("/pilot/classi.tsv","wx");if(!f){perror("ring layout");exit(1);}
++    for(int l=0;l<T.main_layers;l++){
++        if(ring_group(l)<0){
++            if(bank_groups==R_GROUPS)abort();
++            bank_key[bank_groups++]=same_room(l);
++        }
++        fprintf(f,"%d %d %zu\n",l,same_room(l),room_bytes(T.lcls[l]));
++    }
++    fclose(f);
++    ring_cap=atoi(getenv("ANELLO_CAP")?getenv("ANELLO_CAP"):"0");
++    if(ring_cap<2 || ring_cap>809)abort();
++    ring_queue_limit=ring_cap+2;
++    if(T.cpend<2*ring_cap+128){
++        int *expanded=realloc(T.pend,(size_t)(2*ring_cap+128)*sizeof(*expanded));
++        if(!expanded)abort();
++        T.pend=expanded;T.cpend=2*ring_cap+128;
++    }
++    for(int g=0;g<bank_groups;g++){
++        char name[64];snprintf(name,sizeof(name),"ANELLO_SLOTS_%d",bank_key[g]);
++        const char *v=getenv(name); if(!v)abort();
++        int n=atoi(v);if(n<0 || n>R_TOTAL-bank_total)abort();
++        bank_offset[g]=bank_total;bank_count[g]=n;bank_total+=n;
++    }
++
++}
++static int resident_ok(const VSlot *v){
++    return v->state==VS_RESIDENT && !v->host && !v->dev && v->hex && v->ex && v->ex!=v->hex;
++}
++static void ring_seed(void){
++    if(!ring_enabled || ring_seeded || pm_epoch<1 || !T.full || T.inflight ||
++       coli_vk_xb_busy_dev(0) || !vkc_ring_quiet())return;
++    /* Remove initial capacity from the already allocated pool before measured decode.
++       Rank ties by ID. No new weight buffers are allocated by the ring. */
++    for(int g=0;g<bank_groups;g++)for(int j=0;j<bank_count[g];j++){
++        RBank *b=&banks[bank_offset[g]+j]; if(b->state!=R_EMPTY)continue;
++        int choice=-1;
++        for(int i=0;i<T.main_layers*T.c.experts;i++){
++            VSlot *v=T.s+i;
++            if(ring_group(i/T.c.experts)!=g || !resident_ok(v) || protection(i) || v->up || v->down)continue;
++            if(choice<0 || score(v)<score(T.s+choice))choice=i;
++        }
++        if(choice<0)return;
++        VSlot *v=T.s+choice;
++        coli_vk_xb_expert_take_tensors(v->ex,b->tensor);
++        v->ex=v->hex;v->host=1;T.dres[0]--;T.dres[2]++;
++        T.dmax[0]--;T.dmax[2]++;note_change(choice);
++        b->group=g;b->state=R_FREE;
++        r_event("seed",0,-1,choice,room_bytes(T.lcls[choice/T.c.experts]));
++    }
++    ring_seeded=1;
++}
++static void ring_copy_job(const VQ *q){
++    RBank *b=banks+q->ring_bank-1;
++    if(__atomic_load_n(&b->state,__ATOMIC_ACQUIRE)!=R_COPYING || b->ticket!=q->ring_ticket)abort();
++    ColiVkTensor *src[3];
++    coli_vk_xb_expert_tensors(q->src,&src[0],&src[1],&src[2]);
++    flow_copy_id=q->flow_tag;
++    uint64_t a=flow_ns();
++    int ok=coli_vk_tensor_copy_as(b->tensor,src,3);
++    if(flow_on())flow_emit("ring_copy_host",a,flow_ns(),q->flow_tag,ok);
++    flow_copy_id=0;
++    __atomic_store_n(&b->state,ok?R_READY:R_FAILED,__ATOMIC_RELEASE);
++    af_tier_lock();T.busy=0;pthread_cond_broadcast(&T.cv_done);pthread_mutex_unlock(&T.mx);
++}
++static void ring_finish(void){
++    if(!ring_enabled || T.inflight || coli_vk_xb_busy_dev(0))return;
++    for(int k=0;k<bank_total;k++){
++        RBank *b=banks+k;int state=__atomic_load_n(&b->state,__ATOMIC_ACQUIRE);
++        if(state!=R_READY && state!=R_FAILED)continue;
++        VSlot *c=T.s+b->candidate,*v=T.s+b->victim;
++        int valid=state==R_READY && b->epoch==pm_epoch && pm_pos-b->position<32 &&
++            b->position==(int)pm_swaps.pos && c->ring_generation==b->source_gen &&
++            v->ring_generation==b->victim_gen && c->host && c->ex==b->source &&
++            resident_ok(v) && v->ex==b->retiring && v->down==1 && c->up;
++        int newly_held=protection(b->victim);if(valid && newly_held){valid=0;keep_cancel++;}
++        if(valid && !vkc_ring_quiet())continue; /* no wait, no withdrawal while a reader may exist */
++        int bytes=room_bytes(T.lcls[b->candidate/T.c.experts]);
++        ColiVkExpert *new_ex=valid?coli_vk_xb_expert(b->tensor[0],b->tensor[1],b->tensor[2]):NULL;
++        if(new_ex){
++            /* The completed transfer owns the three tensors now attached to new_ex.
++               The previous table's readers have all finished; next frame gets both changes. */
++            record_retirement(b->victim,2);
++            ColiVkTensor *old[3];coli_vk_xb_expert_take_tensors(v->ex,old);
++            c->ex=new_ex;c->host=0;v->ex=v->hex;v->host=1;
++            memcpy(b->tensor,old,sizeof old);
++            T.ups++;T.up_victims++;T.evictions++;T.uploads++;T.upload_bytes+=bytes;
++            pm_record_evict(b->victim);pred_evict(b->victim);pm_displaced[b->victim]=pm_epoch;
++            pm_publish(b->candidate,1,bytes);af_published(b->candidate,1,bytes);
++            note_change(b->victim);note_change(b->candidate);
++            r_event("publish_recycle",b->ticket,b->candidate,b->victim,k);
++        }else{
++            pm_publish(b->candidate,0,0);
++            if(newly_held)r_event("held_at_publication",b->ticket,b->candidate,b->victim,newly_held);
++            r_event(state==R_FAILED?"copy_failed":"discard",b->ticket,b->candidate,b->victim,k);
++        }
++        c->up=0;v->down=0;
++        __atomic_store_n(&b->state,state==R_FAILED?R_EMPTY:R_FREE,__ATOMIC_RELEASE);
++    }
++}
++static void ring_shutdown(void){
++    for(int k=0;k<bank_total;k++){
++        RBank *b=banks+k;
++        if(b->state>=R_COPYING)r_event("shutdown_pending",b->ticket,b->candidate,b->victim,k);
++        for(int j=0;j<3;j++)if(b->tensor[j])coli_vk_tensor_free(b->tensor[j]);
++    }
++    if(rlog){fclose(rlog);rlog=NULL;}
++}
++static int rejected(const char *why,PmSwap p){
++    r_event(why,0,p.candidate,p.victim,0);return 0;
++}
++static int pm_submit_pair(PmSwap pair){
++    const unsigned n=T.main_layers*T.c.experts;
++    if(pair.candidate>=n || pair.victim>=n || pair.candidate==pair.victim ||
++       !isfinite(pair.benefit_us) || pair.benefit_us<=0)return rejected("invalid",pair);
++    int l=pair.candidate/T.c.experts,other=pair.victim/T.c.experts;
++    VSlot *c=T.s+pair.candidate,*v=T.s+pair.victim;
++    if(!T.per_layer || same_room(l)!=same_room(other))return rejected("format",pair);
++    if(c->state!=VS_RESIDENT || !c->host || !c->hex || c->up || c->down || c->dev)return rejected("candidate_changed",pair);
++    if(protection(pair.victim))return rejected("protected_victim",pair);
++    if(!resident_ok(v) || v->up || v->down || pm_residency_held(&pm_residency,pair.victim))
++        return rejected("victim_changed",pair);
++    size_t bytes=room_bytes(T.lcls[l]);
++    if(!bytes || bytes>pm_swap_byte_budget)return rejected("bandwidth",pair);
++    /* Predicted copies have a separate, common two-copy/byte budget. */
++    if(T.pend_all || T.npend+2>T.cpend)return rejected("journal",pair);
++    int k=-1,g=ring_group(l);
++    if(ring_enabled){
++        if(!ring_seeded || g<0)return rejected("no_room",pair);
++        for(int j=0;j<bank_count[g];j++){
++            int i=bank_offset[g]+(bank_next[g]+j)%bank_count[g];
++            if(__atomic_load_n(&banks[i].state,__ATOMIC_ACQUIRE)==R_FREE){k=i;break;}
++        }
++        if(k<0)return rejected("no_free_bank",pair);
++    }else if(!vkc_ring_quiet() || coli_vk_xb_busy_dev(0)){rejected("reader_in_flight",pair);return -1;}
++    if(pthread_mutex_trylock(&T.mx)){pm_gate_busy++;r_event("mutex_retry",0,pair.candidate,pair.victim,0);return -1;}
++    if(T.stop || T.giving || T.qn+T.busy>=ring_queue_limit || T.qn>=VKT_QCAP){
++        int depth=T.qn+T.busy;pthread_mutex_unlock(&T.mx);pm_gate_busy++;r_event("queue_retry",0,pair.candidate,pair.victim,depth);return -1;
++    }
++    int tx=++ring_seq;
++    VQ entry={.layer=l,.eid=pair.candidate%T.c.experts,.src=c->hex,.flow_tag=1000000+tx};
++    if(ring_enabled){
++        RBank *b=banks+k;b->candidate=pair.candidate;b->victim=pair.victim;b->position=pm_swaps.pos;
++        b->epoch=pm_epoch;b->ticket=tx;b->source_gen=c->ring_generation;b->victim_gen=v->ring_generation;
++        b->source=c->ex;b->retiring=v->ex;v->down=1;
++        entry.ring_bank=k+1;entry.ring_ticket=tx;bank_next[g]=(k-bank_offset[g]+1)%bank_count[g];
++        __atomic_store_n(&b->state,R_COPYING,__ATOMIC_RELEASE);
++    }else{
++        record_retirement(pair.victim,1);coli_vk_xb_expert_take_tensors(v->ex,entry.reuse);lab_reuse_submitted++;
++        v->ex=v->hex;v->host=1;T.dres[0]--;T.dres[2]++;T.evictions++;T.up_victims++;
++        note_change(pair.victim);pm_record_evict(pair.victim);pred_evict(pair.victim);
++        pm_displaced[pair.victim]=pm_epoch;T.queued++;T.dque[0]++;
++    }
++    c->up=1;pm_pending[pair.candidate]=pm_epoch;
++    T.q[(T.qh+T.qn)%VKT_QCAP]=entry;T.qn++;forecast_queued++;pthread_cond_signal(&T.cv);
++    pthread_mutex_unlock(&T.mx);
++    r_event("queue",tx,pair.candidate,pair.victim,ring_enabled?k:0);
++    pm_event('Q',pair.candidate,pair.victim,bytes);pm_swap_byte_budget-=bytes;
++    return 1;
++}
+--- a/c/lab_m40_features.h
++++ b/c/lab_m40_features.h
+@@ -28,7 +28,10 @@
+ extern void vkt_pm_forward(void);
+ static int pm_hold_enabled;
+ extern void vkt_pm_demand(int id);
++extern void vkt_ring_before_table(void);
+ extern void vkt_pm_snapshot(unsigned char *mask);
++extern void vkt_pm_exclude(unsigned char *mask);
++static FILE *pm_exclusions;
+ static PmRow *pm_row(int pos){
+     PmRow *r=pos<pm_np?pm_prompt+pos:pm_recent+pos%PM_LOOK;
+     if(r->pos!=pos){r->valid=0;r->pos=pos;}
+@@ -59,6 +62,10 @@
+         }
+     }
+     vkt_pm_state(pm_turn,pm_mode,pm_fd);
++    if(pm_exclusions)fclose(pm_exclusions);
++    snprintf(path,sizeof path,"/pilot/exclude-%03d.bin",pm_turn);
++    pm_exclusions=fopen(path,"wbx");if(!pm_exclusions)abort();
++    if(pm_mode==4)vkt_ring_before_table();
+     pm_hold_enabled = vkt_pm_hold_enabled();
+     if(pm_out){
+         uint32_t h[3]={0x504d3430,pm_turn,np}; fwrite(h,sizeof h,1,pm_out);
+@@ -95,6 +102,7 @@
+         pm_hidden[h][j]=(src[j]+src[PM_H+j]+src[2*PM_H+j]+src[3*PM_H+j])*.25f;
+     pm_hidden_pos[h]=pos;
+ }
++extern void vkt_confirm_use(int pos,const uint16_t *ids);
+ static void pm_commit(int pos){
+     if(!pm_out || pos!=pm_last+1 || pos<0)return;
+     PmRow *r=pm_row(pos);
+@@ -102,6 +110,7 @@
+         fprintf(stderr,"[M40] turn %d missing exact routes at position %d: normal routing continues\n",pm_turn,pos);
+         fclose(pm_out);pm_out=NULL;vkt_pm_state(pm_turn,0,-1);return;
+     }
++    vkt_confirm_use(pos,&r->ids[0][0]);
+     int t=pos+1-pm_np,request=pm_mode && t>=0 && !(t%16);
+     uint32_t h[2]={pos,request && pm_hidden_pos[0]==pos && pm_hidden_pos[1]==pos};
+     /* The CPU planner needs exact IDs and the placement mask only. */
+@@ -111,6 +120,8 @@
+         unsigned char mask[PM_BYTES];vkt_pm_snapshot(mask);
+         if(h[1]==1)fwrite(pm_hidden,sizeof pm_hidden,1,pm_out);
+         fwrite(mask,sizeof mask,1,pm_out);
++        vkt_pm_exclude(mask);
++        if(fseek(pm_exclusions,(long)(t/16)*sizeof mask,SEEK_SET) || fwrite(mask,sizeof mask,1,pm_exclusions)!=1 || fflush(pm_exclusions))abort();
+     }
+     if(t==0 && pm_times){fprintf(pm_times,"%d end %llu\n",pm_turn,(unsigned long long)pm_clock());fflush(pm_times);}
+     if(t>=0){fflush(pm_out);vkt_pm_position(t);}
+--- a/c/lab_m40_tier.inc
++++ b/c/lab_m40_tier.inc
+@@ -8,8 +8,9 @@
+ static int pm_epoch,pm_action,pm_socket=-1,pm_pos,pm_cursor,pm_budget,pm_last_issue=-1,pm_issued;
+ static int pm_pending[48*512],pm_live[48*512],pm_displaced[48*512];
+ static FILE *pm_events;
++static int ring_enabled,ring_cap,ring_queue_limit;
+ typedef struct { uint32_t candidate, victim; float benefit_us; } PmSwap;
+-typedef struct { uint32_t epoch, pos, n; PmSwap swaps[48]; } PmSwapPlan;
++typedef struct { uint32_t epoch, pos, n; PmSwap swaps[2427]; } PmSwapPlan;
+ static PmSwapPlan pm_swaps;
+ static int pm_swap_cursor;
+ static uint64_t pm_last_swap_plan_ns, pm_swap_byte_budget;
+@@ -18,7 +19,16 @@
+     if(pm_events)fprintf(pm_events,"%llu %d %d %c %d %d %llu\n",
+         (unsigned long long)flow_ns(),pm_epoch,pm_pos,kind,id,related,(unsigned long long)bytes);
+ }
++static void record_retirement(int id,int source){
++    if(!keep_mode)return;
++    if(protection(id))abort();
++    pm_event('V',id,source,keep_last[id]?(uint64_t)(keep_now-keep_last[id]+1):0);
++}
++static void ring_layout(void);
+ void vkt_pm_state(int turn,int mode,int sock){
++    if(mode==4)ring_layout();
++    keep_mode=(mode==4);keep_now=0;memset(keep_last,0,sizeof keep_last);
++    keep_filters[0]=keep_filters[1]=keep_cancel=0;
+     const char *grace = getenv("COLI_M40_HOLD_FRAMES");
+     pm_residency_reset(&pm_residency, mode == 2 && grace && !strcmp(grace, "8") ? 8 : 0);
+     pm_skipped_victims = 0;
+@@ -32,6 +42,13 @@
+ int vkt_pm_hold_enabled(void){ return pm_residency.frames != 0; }
+ void vkt_pm_forward(void){ pm_residency.frame++; }
+ void vkt_pm_demand(int id){ pm_residency_demand(&pm_residency,id); }
++void vkt_pm_exclude(unsigned char *bits){
++    memset(bits,0,3072);
++    for(int id=0;id<48*512;id++){
++        VSlot *s=T.s+id;
++        if(s->state!=VS_RESIDENT || s->up || s->down || s->dev || !s->hex || (!s->host && s->hex==s->ex) || ( !s->host && protection(id)) || pm_residency_held(&pm_residency,id))bits[id/8]|=1u<<(id%8);
++    }
++}
+ void vkt_pm_snapshot(unsigned char *mask){
+     memset(mask,0,3072);
+     if(!T.on || T.main_layers!=48 || T.c.experts!=512)return;
+@@ -39,6 +56,7 @@
+ }
+ static void pm_publish(int id,int ok,uint64_t bytes){
+     if(id<0 || id>=48*512)return;
++    if(ok && pm_action==4)pm_event(ring_enabled && pm_pending[id]?'I':(pm_pending[id]?'J':'O'),id,0,bytes);
+     if(ok && pm_displaced[id]){pm_event('R',id,pm_displaced[id],0);pm_displaced[id]=0;}
+     if(!pm_pending[id])return;
+     pm_event(ok?'P':'F',id,pm_pending[id],bytes);
+@@ -53,58 +71,23 @@
+ /* Only the main tier owner changes residency. The uploader can take work as
+  * soon as the try-locked queue entry is committed. A changed pair is skipped:
+  * normal demand continues to use the exact host copy. */
+-static int pm_submit_pair(PmSwap pair){
+-    const unsigned n=(unsigned)T.main_layers*T.c.experts;
+-    if(pair.candidate>=n || pair.victim>=n || pair.candidate==pair.victim ||
+-       !isfinite(pair.benefit_us) || pair.benefit_us<=0.f)return 0;
+-    int layer=pair.candidate/T.c.experts, other=pair.victim/T.c.experts;
+-    VSlot *c=T.s+pair.candidate, *v=T.s+pair.victim;
+-    if(!T.per_layer || form_of(layer)!=form_of(other) || vcls_of(layer)!=vcls_of(other) ||
+-       c->state!=VS_RESIDENT || !c->host || !c->hex || c->up || c->down || c->dev ||
+-       v->state!=VS_RESIDENT || v->host || !v->hex || !v->ex || v->ex==v->hex || v->dev ||
+-       pm_protected((int)pair.victim) || pm_residency_held(&pm_residency,(int)pair.victim))return 0;
+-    size_t bytes=room_bytes(T.lcls[layer]);
+-    if(!bytes || bytes>pm_swap_byte_budget || T.upromos+4>=T.promote_rate)return 0;
+-    /* No allocation for the placement journal while accepting an optional move. */
+-    if(T.pend_all || T.npend>=T.cpend)return 0;
+-    if(pthread_mutex_trylock(&T.mx)){pm_gate_busy++;return -1;}
+-    if(T.stop || T.giving || T.qn+T.busy>=4 || T.qn>=VKT_QCAP){
+-        pthread_mutex_unlock(&T.mx);pm_gate_busy++;return -1;
+-    }
+-    VQ entry={.layer=layer,.eid=(int)(pair.candidate%T.c.experts),.src=c->hex};
+-    coli_vk_xb_expert_take_tensors(v->ex,entry.reuse);
+-    lab_reuse_submitted++;
+-    v->ex=v->hex;v->host=1;T.dres[0]--;T.dres[2]++;T.evictions++;T.up_victims++;
+-    note_change((int)pair.victim);
+-    /* Any stale candidate-list entry is filtered by peek_victim. */
+-    c->up=1;T.queued++;T.dque[0]++;T.upromos++;
+-    T.q[(T.qh+T.qn)%VKT_QCAP]=entry;T.qn++;
+-    pthread_cond_signal(&T.cv);
+-    pthread_mutex_unlock(&T.mx);
+-    pm_record_evict((int)pair.victim);
+-    pred_evict((int)pair.victim);
+-    pm_pending[pair.candidate]=pm_displaced[pair.victim]=pm_epoch;
+-    pm_event('Q',(int)pair.candidate,(int)pair.victim,bytes);
+-    pm_swap_byte_budget-=bytes;
+-    return 1;
+-}
+-
++#include "anello.inc"
+ static void pm_poll_pairs(void){
+     PmSwapPlan next;
+     for(int i=0;i<4;i++){
+         ssize_t got=recv(pm_socket,&next,sizeof next,MSG_DONTWAIT|MSG_TRUNC);
+         if(got<0)break;
+-        if(got<12 || next.epoch!=(uint32_t)pm_epoch || next.n>48 ||
++        if(got<12 || next.epoch!=(uint32_t)pm_epoch || next.n>2427 ||
+            got!=(ssize_t)(12+sizeof(PmSwap)*next.n) || next.pos>(uint32_t)pm_pos ||
+            pm_pos-(int)next.pos>=32 || (pm_last_swap_plan_ns && next.pos<=pm_swaps.pos))continue;
+         uint64_t now=flow_ns();
+-        double elapsed=pm_last_swap_plan_ns?(now-pm_last_swap_plan_ns)*1e-9:0.25;
+-        pm_swap_byte_budget=(uint64_t)fmin(2.*3993600.,elapsed*(0.005*6.57*1073741824.));
+-        pm_last_swap_plan_ns=now;pm_swaps=next;pm_swap_cursor=0;pm_budget=2;
+-        pm_event('A',(int)next.pos,(int)next.n,0);
++        double elapsed=pm_last_swap_plan_ns?(now-pm_last_swap_plan_ns)*1e-9:0.747107633000;
++        pm_swap_byte_budget=(uint64_t)fmin(2548833953.,elapsed*3411602077.);
++        pm_last_swap_plan_ns=now;pm_swaps=next;pm_swap_cursor=0;pm_budget=ring_cap;
++        pm_event('A',(int)next.pos,(int)next.n,pm_swap_byte_budget);
+     }
+     if(!pm_budget || pm_pos-(int)pm_swaps.pos>=32)return;
+-    for(int n=0;n<16 && pm_budget && pm_swap_cursor<(int)pm_swaps.n;n++){
++    for(int n=0;n<(int)pm_swaps.n && pm_budget && pm_swap_cursor<(int)pm_swaps.n;n++){
+         int r=pm_submit_pair(pm_swaps.swaps[pm_swap_cursor]);
+         if(r<0)break;
+         pm_swap_cursor++;pm_budget-=r;
+@@ -158,6 +141,8 @@
+ }
+ 
+ void vkt_pm_flush(void){
++    if(keep_mode)fprintf(stderr,"[held] turn=%d recent_filters=%llu stable_filters=%llu late_withdrawal_cancel=%llu\n",pm_epoch,keep_filters[0],keep_filters[1],keep_cancel);
++    if(rlog)fflush(rlog);
+     if(pm_events)fflush(pm_events);
+     if(pm_action==3 || pm_action==4)fprintf(stderr,"[M40 gate] turn=%d polls=%llu busy=%llu poll_ns=%llu\n",
+         pm_epoch,(unsigned long long)pm_gate_polls,(unsigned long long)pm_gate_busy,(unsigned long long)pm_gate_ns);
+--- a/c/q38_pred_start.h
++++ b/c/q38_pred_start.h
+@@ -16,7 +16,8 @@
+ #include "q38_flow.h"
+ #include "q38_async_socket.h"
+ static void q38_pred_first_turn(Model *m, const int *ids, int np) {
+-    flow_begin();
++    static unsigned ring_turn;
++    if(++ring_turn==2)flow_begin();
+     const char *path = getenv("Q38_M40_START_SOCKET");
+     static int seen;
+     if (!path || !*path || seen++) return;
+--- a/c/qwen38.c
++++ b/c/qwen38.c
+@@ -3434,7 +3434,7 @@
+         lo = q38_spec_step(m, &spec, tk, np+s, q->max_tok-1-s);
+         picked = lo ? spec.next_tok : -1;
+ #ifdef COLI_VULKAN
+-        if(lo)pm_commit(np+s);
++        if(lo){pm_commit(np+s);vkt_ring_before_table();}
+ #endif
+     }
+ #ifdef COLI_VULKAN
+--- a/c/qwen38_chain.h
++++ b/c/qwen38_chain.h
+@@ -2001,6 +2001,7 @@
+         if (ns < 0) ns = 0;
+         if (ns) snapped = c0 + ns;
+         if(pm_out)pm_reserve(pb,n);
++        if(dmoe && pm_out)vkt_ring_before_table();
+         if (!vkc_begin() || !vkc_write(ch->hyper, 0, hyper_h + (size_t)c0 * W, (size_t)n * W * 4) ||
+             !(mx ? q38c_mux_push(ch, m, c0, n) : q38c_push_state(ch, m, pb, n))) goto lost;
+         if (dmoe && !vkc_dmoe_upload(&ch->dm)) goto lost;   /* the tier's residents changed: the table again */
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -981,6 +981,16 @@
+         KC.gov_shrink--; KC.gov_fast = 0;
+     }
+ }
++/* Called by the engine before recording a new expert-table snapshot. */
++int vkc_ring_quiet(void){
++    if(!KC.ready || KC.lost)return 0;
++    for(int i=0;i<VKC_FRAMES;i++){
++        VkcFrame *f=KC.fr+i;
++        if(f->open && (f->nops || f->ncopy))return 0;
++        if(f->inflight && vkGetFenceStatus(KC.dev,f->fence)!=VK_SUCCESS)return 0;
++    }
++    return 1;
++}
+ static int frame_wait(VkcFrame *f) {
+     if (!f->inflight) return 1;
+     /* A hybrid step's host part, which a frame still running may wait for. Only then: vkc_begin
+--- a/c/vk_tier.c
++++ b/c/vk_tier.c
+@@ -41,7 +41,7 @@
+ #include <omp.h>
+ #endif
+ 
+-#define VKT_QCAP 32                 /* promotions staged and waiting for the uploader */
++#define VKT_QCAP 843                 /* promotions staged and waiting for the uploader */
+ #define VKT_CAND 64                 /* victim candidates kept per refresh */
+ #define VKT_DECAY_TOKENS 1024u      /* tier.h's decay period, in tokens */
+ /* T.full's promotions (promote): from steps of up to this many rows (decode, a verify; a
+@@ -56,6 +56,7 @@
+ 
+ typedef struct {
+     ColiVkExpert *ex;
++    uint64_t ring_generation;
+     uint32_t heat, last;
+     uint8_t state;
+     uint8_t dev;                       /* the device it is on or on its way to (0, or 1: COLI_VK_DEV2's) */
+@@ -72,7 +73,7 @@
+  * promotion displaces, + 1 (0: none) */
+ /* rel (vkt_note_ref): the expert's bytes read in place from rs, the caller's, and rel(relc) once they are up */
+ typedef struct { int layer, eid, dev; uint8_t *buf; ColiVkExpert *src; ColiVkExpert *dst; int victim1;
+-                 VktExpertSrc rs; void (*rel)(void *); void *relc; ColiVkTensor *reuse[3]; } VQ;
++                 VktExpertSrc rs; void (*rel)(void *); void *relc; ColiVkTensor *reuse[3]; int ring_bank,flow_tag; uint64_t ring_ticket; } VQ;
+ /* hg, hu, hd: vkt_put's copy in the host pool beside a device's (T.full); down: a victim's copy landed in dx
+  * (T.ppart); victim1: the promotion's victim, + 1 */
+ typedef struct { int layer, eid, ok, copy_failed; ColiVkTensor *g, *u, *d, *hg, *hu, *hd; int down; ColiVkExpert *dx; int victim1; } VDone;
+@@ -260,12 +261,35 @@
+     return r;
+ }
+ static int af_upload_id(int id);
++static void ring_copy_job(const VQ *q);
+ static void af_published(int id,int ok,uint64_t bytes);
+ static void pm_publish(int id,int ok,uint64_t bytes);
+ static int pm_registering, pm_reserved_victim;
+ #include "lab_m40_residency.h"
+ static PmResidency pm_residency;
+ static unsigned long long pm_skipped_victims;
++static int forecast_queued;
++static int keep_now,keep_mode,keep_last[48*512],keep_block[48*512],keep_run[48*512];
++static unsigned long long keep_filters[2],keep_cancel;
++static inline int protection(int id){
++    if(!keep_mode || id<0 || id>=48*512 || !keep_last[id])return 0;
++    if(keep_now-keep_last[id]<=4)return 1;
++    return keep_run[id]>=4 && keep_block[id]>=(keep_now-1)/8-1 ? 2 : 0;
++}
++static void record_retirement(int id,int source);
++void vkt_confirm_use(int pos,const uint16_t *ids){
++    if(!keep_mode)return;
++    keep_now=pos+1;
++    int block=pos/8;
++    for(int l=0;l<48;l++)for(int j=0;j<10;j++){
++        int id=l*512+(ids[l*10+j]&511);
++        if(!keep_last[id] || keep_block[id]!=block){
++            keep_run[id]=(keep_last[id] && keep_block[id]+1==block)?keep_run[id]+1:1;
++            keep_block[id]=block;
++        }
++        keep_last[id]=keep_now;
++    }
++}
+ 
+ /* "2.31 GiB", "35.0 MiB", "9.5 KiB": the budget lines read on a 24 GB card and a tiny fixture alike */
+ static const char *human(double b, char *buf, size_t n) {
+@@ -481,7 +505,7 @@
+ static unsigned long long lab_reuse_submitted, lab_reuse_ok, lab_reuse_err;
+ static void promote_copy(const VQ *e) {
+     ColiVkTensor *src[3], *t[3] = {NULL, NULL, NULL};
+-    flow_copy_id=af_upload_id(e->layer*T.c.experts+e->eid);
++    flow_copy_id=e->flow_tag?e->flow_tag:af_upload_id(e->layer*T.c.experts+e->eid);
+     const uint64_t flow_begin_copy=flow_on()?flow_ns():0;
+     coli_vk_xb_expert_tensors(e->src, &src[0], &src[1], &src[2]);
+     if(e->reuse[0]) {
+@@ -559,8 +583,9 @@
+          * first would meet the full pool, and a refusal is final in this mode. */
+         while (T.sync && T.evict_pending && !T.stop) af_cond_wait(&T.cv_room, &T.mx);
+         if (T.stop) { pthread_mutex_unlock(&T.mx); return NULL; }
+-        VQ e = T.q[T.qh]; T.qh = (T.qh + 1) % VKT_QCAP; T.qn--; T.busy = 1;
++        VQ e = T.q[T.qh]; T.qh = (T.qh + 1) % VKT_QCAP; T.qn--; if(e.flow_tag>=1000000)forecast_queued--; T.busy = 1;
+         pthread_mutex_unlock(&T.mx);
++        if(e.ring_bank){ring_copy_job(&e);continue;}
+         if (e.dst) {   /* T.ppart: a victim's device copy into the host pool tensors a promotion left */
+             ColiVkTensor *dt[3], *st[3];
+             coli_vk_xb_expert_tensors(e.dst, &dt[0], &dt[1], &dt[2]);
+@@ -624,6 +649,7 @@
+ /* ---- quiescent points: nothing in flight ---------------------------------------- */
+ #define VKT_LOG_MAX 65536
+ static void note_change(int i) {
++    ++T.s[i].ring_generation;
+     if (T.pend_all) return;
+     if (T.npend == T.cpend) {
+         int nc = T.cpend ? 2 * T.cpend : 256;
+@@ -729,7 +755,7 @@
+                 int queued = 0;
+                 if (w && w->down == 1 && w->state == VS_RESIDENT && !w->host && !w->dev && w->ex && left) {
+                     af_tier_lock();
+-                    if (T.qn < VKT_QCAP) {
++                    if (T.qn < 32) {
+                         const int wi = (int)(w - T.s);
+                         T.q[(T.qh + T.qn) % VKT_QCAP] = (VQ){wi / T.c.experts, wi % T.c.experts, 0, NULL, w->ex, left, 0, {0}, NULL, NULL}; T.qn++;
+                         pthread_cond_signal(&T.cv);
+@@ -882,6 +908,7 @@
+     for (size_t i = 0; i < n; i++) {
+         VSlot *v = &T.s[i];
+         if (v->state != VS_RESIDENT || (T.full && (v->host || !v->hex))) continue;
++        int held=protection((int)i);if(held){keep_filters[held-1]++;continue;}
+         if (pm_residency_held(&pm_residency, (int)i)) continue;
+         int k = vcls_of((int)(i / (size_t)T.c.experts)), *c = T.cand[k];
+         uint64_t sc = score(v), *cs = T.cand_score[k];
+@@ -904,7 +931,7 @@
+         int i = T.cand[k][0];
+         VSlot *v = &T.s[i];
+         if (v->state != VS_RESIDENT || (T.full && v->host) || v->up || v->down) { drop_victim(k); continue; }
+-        if (pm_residency_held(&pm_residency, i)) {
++        if (protection(i) || pm_residency_held(&pm_residency, i)) {
+             drop_victim(k);
+             pm_skipped_victims++;
+             continue;
+@@ -1021,7 +1048,7 @@
+     if (dev < 0 && (T.full || !v->heat || (victim = pick_victim(layer, score(v), &vc)) < 0)) return 0;
+     if (victim >= 0) dev = place_of(&T.s[victim]);   /* the newcomer takes its place, on its device or in the host pool */
+     af_tier_lock();
+-    int qfull = T.qn >= VKT_QCAP;
++    int qfull = T.qn>=VKT_QCAP || T.qn-forecast_queued>=32; /* C06 demand admission */
+     pthread_mutex_unlock(&T.mx);
+     if (qfull) { T.qfull++; return 0; }
+     uint8_t *buf = rel ? NULL : stage_get(fm->stage_bytes);
+@@ -1064,7 +1091,7 @@
+     int from;
+     if (room_dev_note(layer) < 0 && (T.full || !v->heat || pick_victim(layer, score(v), &from) < 0)) return 0;
+     af_tier_lock();
+-    int qfull = T.qn >= VKT_QCAP;
++    int qfull = T.qn>=VKT_QCAP || T.qn-forecast_queued>=32; /* C06 demand admission */
+     pthread_mutex_unlock(&T.mx);
+     return !qfull;
+ }
+@@ -1086,7 +1113,7 @@
+     int victim = -1, from = vcls_of(layer);
+     if (T.dres[0] + T.dque[0] >= T.dmax[0] && (victim = pick_victim(layer, score(v), &from)) < 0) return;
+     af_tier_lock();
+-    int qfull = T.qn >= VKT_QCAP;
++    int qfull = T.qn>=VKT_QCAP || T.qn-forecast_queued>=32; /* C06 demand admission */
+     pthread_mutex_unlock(&T.mx);
+     if (qfull) { T.qfull++; return; }
+     ColiVkTensor *reuse[3]={0};
+@@ -1099,6 +1126,7 @@
+             T.dfree = n; T.cdfree = nc;
+         }
+         drop_victim(from);
++        record_retirement(victim,0);
+         if(pm_registering)pm_reserved_victim=victim;
+         pm_record_evict(victim);
+         pred_evict(victim);
+@@ -1170,7 +1198,7 @@
+         return;
+     }
+     af_tier_lock();
+-    int qfull = T.qn >= VKT_QCAP;
++    int qfull = T.qn>=VKT_QCAP || T.qn-forecast_queued>=32; /* C06 demand admission */
+     pthread_mutex_unlock(&T.mx);
+     if (qfull) { T.qfull++; return; }
+     T.s[victim].down = 1;
+@@ -3685,7 +3713,7 @@
+         VSlot *v = &T.s[i];
+         if (v->state != VS_RESIDENT || v->dev != 0 || !v->ex || v->host || kind_of((int)(i / T.c.experts))) continue;
+         int blk[6], m = coli_vk_xb_expert_blocks(v->ex, blk, 6);
+-        for (int j = 0; j < m; j++) if (blk[j] >= 0 && blk[j] < nb) hp[2 * blk[j]] += 1.0 + (double)score(v);
++        for (int j = 0; j < m; j++) if (blk[j] >= 0 && blk[j] < nb) { hp[2 * blk[j]] += 1.0 + (double)score(v); if(protection((int)i) || v->down || v->up)bb[blk[j]]=0; }
+     }
+     qsort(hp, (size_t)nb, 2 * sizeof *hp, gb_cmp_heat);
+     uint64_t got = 0;
+@@ -3693,7 +3721,7 @@
+     int moved = 0, out = 0;
+     for (size_t i = 0; i < n && got; i++) {
+         VSlot *v = &T.s[i];
+-        if (v->state != VS_RESIDENT || v->dev != 0 || !v->ex || v->host || kind_of((int)(i / T.c.experts))) continue;
++        if (v->state != VS_RESIDENT || v->dev != 0 || !v->ex || v->host || v->down || kind_of((int)(i / T.c.experts))) continue;
+         int blk[6], m = coli_vk_xb_expert_blocks(v->ex, blk, 6), hit = 0;
+         for (int j = 0; j < m; j++) hit |= blk[j] >= 0 && blk[j] < nb && pick[blk[j]];
+         if (!hit) continue;
+@@ -3705,7 +3733,7 @@
+                 T.dfree = g; T.cdfree = nc;
+             }
+             T.dfree[T.ndfree++] = v->ex;
+-            v->ex = v->hex; v->host = 1; T.dres[0]--; T.dres[2]++; moved++;
++            record_retirement((int)i,3);v->ex = v->hex; v->host = 1; T.dres[0]--; T.dres[2]++; moved++;
+         } else {   /* out of the tier: the engine's CPU path has it */
+             if (T.nevict == T.cevict) {
+                 int nc = T.cevict ? 2 * T.cevict : 64;
+@@ -4269,10 +4297,16 @@
+ }
+ /* T.full: the promotions that landed into the slot table, at a frame's start (vk_dmoe.h)
+  * where nothing reads the experts: the table read next has them. */
++void vkt_ring_before_table(void) {
++    if(!T.on || !T.full || T.inflight || T.sync || !rlog || pm_action!=4)return;
++    int noted=T.npend;
++    ring_seed();pm_poll();ring_finish();
++    if(T.npend!=noted || T.pend_all)publish(); /* invalidate the old table before another frame can reference it */
++}
+ void vkt_settle(void) {
+     if(T.on && T.full){
+         uint64_t ts=flow_on()?flow_ns():0;
+-        af_safe_point();pm_poll();quiesce();
++        af_safe_point();if(rlog)ring_seed();pm_poll();ring_finish();quiesce();
+         if(ts)flow_emit("settle_host",ts,flow_ns(),0,af_phase);
+     }
+ }
+@@ -4317,6 +4351,7 @@
+     stage_drop();
+     if (coli_vk_available()) {
+         quiesce();
++        ring_shutdown();
+         size_t n = (size_t)T.c.layers * T.c.experts;
+         for (size_t i = 0; i < n; i++) {
+             if (T.s[i].hex && T.s[i].hex != T.s[i].ex) coli_vk_xb_expert_free(T.s[i].hex);
+--- /dev/null
++++ b/lab_anello/pred/worker.py
+@@ -0,0 +1,157 @@
++"""Plan same-class exchanges off the inference thread, reading confirmed rows from tmpfs."""
++import json
++import os
++from pathlib import Path
++import socket
++import struct
++import sys
++import time
++import numpy as np
++import torch
++
++import rete
++import periodico as legacy
++L,E,K,D=48,512,10,2560
++N=L*E
++SHORTLIST=int(os.environ["ANELLO_CANDIDATI"])
++assert SHORTLIST==2427
++
++
++class M40Rank(legacy.Counts):
++    def scores(self, hidden, position):
++        x=torch.from_numpy(np.frombuffer(hidden,'<f4').copy()).cuda()
++        # Returned softmax is a distribution over call-share, one per layer.
++        heads=rete.forward(self.maps,x,position).flatten(1)*K
++        early=heads[0]
++        later=((512*heads[1]-128*early)/384).clamp_min(0)
++        return torch.stack((early,later))
++
++
++class Gate:
++    fee=0.
++    epoch=0
++    def __init__(self, fit, key):
++        assert key=='rete'
++        self.groups=None
++        self.ram=Path(sys.argv[1])
++        self.audit=(self.ram/'ranking.jsonl').open('x',buffering=1)
++    def shortlist(self,scores,cold,position):
++        if not self.epoch:return []
++        if self.groups is None:
++            rows=np.loadtxt(self.ram/'classi.tsv',dtype=np.int64)
++            assert rows.shape==(48,3) and np.array_equal(rows[:,0],np.arange(L))
++            groups=np.repeat(rows[:,1],E)
++            self.groups=[(int(g),torch.from_numpy(np.flatnonzero(groups==g)).cuda()) for g in np.unique(groups)]
++        def decode(bits):
++            return torch.from_numpy(np.unpackbits(np.frombuffer(bits,'u1'),bitorder='little').astype(bool)).cuda()
++        with (self.ram/f'exclude-{self.epoch:03d}.bin').open('rb') as f:
++            f.seek((position//16)*3072)
++            excluded=f.read(3072)
++        assert len(excluded)==3072 and len(cold)==3072
++        eligible=~decode(excluded)
++        missing=decode(cold)
++        rows=[]
++        for group,ids in self.groups:
++            near,far=scores[:,ids].unbind(0)
++            high=torch.minimum(near,far).masked_fill(~(eligible[ids]&missing[ids]),-torch.inf)
++            low=torch.maximum(near,far).masked_fill(~(eligible[ids]&~missing[ids]),torch.inf)
++            ci=torch.argsort(high,descending=True,stable=True)[:SHORTLIST]
++            vi=torch.argsort(low,stable=True)[:SHORTLIST]
++            inc=high[ci];out=low[vi]
++            rows.append(torch.stack([ids[ci],ids[vi],inc,out,
++                         torch.arange(1,1+len(ci),device=ids.device),
++                         torch.full_like(ci,group),near[ci],far[ci],near[vi],far[vi]],dim=1))
++        compact=torch.cat(rows).cpu().numpy()
++        positive=[(int(c),int(v),float(a),float(b),int(n),int(g),float(cn),float(cf),float(vn),float(vf))
++                  for c,v,a,b,n,g,cn,cf,vn,vf in compact if a>b]
++        positive.sort(key=lambda r:(-r[2],r[0]))
++        selected=positive[:SHORTLIST]
++        self.audit.write(json.dumps(dict(epoch=self.epoch,pos=position,horizons=[128,512],
++             columns=['candidate','victim','incoming','outgoing','class_rank','class','candidate_early','candidate_late','victim_early','victim_late'],rank=selected))+'\n')
++        return [(c,v,a-b) for c,v,a,b,*rest in selected]
++
++
++
++def record(stream):
++    offset=stream.tell()
++    header=stream.read(16)
++    if len(header)<16:
++        stream.seek(offset)
++        return
++    pos,kind,stamp=struct.unpack('<IIQ',header)
++    assert kind in (0,1,2)
++    hidden_bytes=2*D*4 if kind==1 else 0
++    size=L*K*2+hidden_bytes+(3072 if kind else 0)
++    body=stream.read(size)
++    if len(body)<size:
++        stream.seek(offset)
++        return
++    return pos,stamp,np.frombuffer(body,'<u2',L*K).reshape(L,K),body[960:960+hidden_bytes],body[960+hidden_bytes:]
++
++
++def main(ram, mode, fit_path):
++    torch.set_num_threads(1)
++    assert mode=='m40-gate'
++    neural=mode=='m40-gate'
++    fit=json.loads(fit_path.read_bytes())
++    checks={}
++    if neural:
++        rete.load()
++        checks=legacy.check_exporter()
++    gate=Gate(fit,'rete' if neural else 'cpu')
++    make_rank=M40Rank
++    synthetic=make_rank()
++    synthetic.add(np.zeros((1,L,K),dtype=np.int16),True)
++    h0=bytes(2*D*4) if neural else b''
++    scores=synthetic.scores(h0,0)
++    assert gate.shortlist(scores,bytes(3072),0)==[]
++    checks.update(mode=mode,horizons=[128,512],single_move_fee_us=gate.fee)
++    (ram/'ready.json').write_text(json.dumps(checks))
++    with socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM|socket.SOCK_NONBLOCK) as client,(ram/'pairs.jsonl').open('x',buffering=1) as log:
++        epoch=0
++        while not (ram/'stop').exists():
++            path=ram/f'turn-{epoch+1:03}.bin'
++            if not path.exists() or path.stat().st_size<12:
++                time.sleep(.005)
++                continue
++            epoch+=1
++            with path.open('rb',buffering=0) as stream:
++                magic,tr,nprompt=struct.unpack('<3I',stream.read(12))
++                assert (magic,tr)==(0x504d3430,epoch)
++                rank=make_rank()
++                gate.previous=None;gate.previous_position=-1000
++                rows=[];index=0
++                while True:
++                    row=record(stream)
++                    if row is None:
++                        if (ram/'stop').exists() or (ram/f'turn-{epoch+1:03}.bin').exists():
++                            break
++                        time.sleep(.003)
++                        continue
++                    pos,stamp,ids,hidden,cold=row
++                    assert pos==index and np.all(ids<(1536 if pos<nprompt else 1024))
++                    index+=1;rows.append(ids)
++                    start=time.monotonic_ns()
++                    if len(rows)>=128 or index==nprompt or cold:
++                        rank.add(rows,pos<nprompt);rows=[]
++                    if not cold:
++                        continue
++                    assert bool(hidden)==neural
++                    position=index-nprompt
++                    gate.epoch=epoch
++                    pairs=gate.shortlist(rank.scores(hidden,position),cold,position)
++                    ready=time.monotonic_ns();sent=False
++                    if pairs is not None and epoch>1:
++                        payload=struct.pack('<3I',epoch,position,len(pairs))+b''.join(struct.pack('<IIf',*pair) for pair in pairs)
++                        try:
++                            client.sendto(payload,str(ram/'plans.sock'))
++                            sent=True
++                        except (OSError,BlockingIOError):
++                            pass
++                    log.write(json.dumps(dict(epoch=epoch,pos=position,source_ns=stamp,ready_ns=ready,compute_us=(ready-start)/1000,
++                                              sent=sent,pairs=pairs,hidden_bytes=len(hidden)))+'\n')
++
++
++if __name__=='__main__':
++    with torch.inference_mode():
++        main(Path(sys.argv[1]),sys.argv[2],Path(sys.argv[3]))
+--- /dev/null
++++ b/lab_anello/pred/rete.py
+@@ -0,0 +1,59 @@
++"""Adapter for the previously validated FP32 network. Only caller-selected features cross PCIe."""
++import math
++from pathlib import Path
++import sys
++import hashlib
++import numpy as np
++import torch
++import torch.nn.functional as F
++
++here=Path(__file__).resolve().parent
++old=here.parent/"runtime-lab"
++sys.path.insert(0,str(old/"colibri/c/tools"))
++from gguf_reader import GGUFReader
++
++def load():
++    global W,meta,nl,ne,routes,pair_a,pair_b,prior_i,bucket_matrix,route
++    path=old/"modelli/predittore-flash/flashnext-pred-v4.moepred"
++    assert hashlib.sha256(path.read_bytes()).hexdigest()=="ea16f1dee94a835c4d6ebabd8e07040bedc36df4768a099373c7bb56d27b02e2"
++    assert "Tesla M40" in torch.cuda.get_device_name()
++    W={}
++    with GGUFReader(path) as gg:
++        meta={k[14:]:v for k,v in gg.metadata.items() if k.startswith("moe_predictor.")}
++        for t in gg.tensors:
++            assert t["type_name"]=="F32"
++            a=np.frombuffer(gg.read_tensor(t),dtype="<f4").copy().reshape(tuple(reversed(t["dims"])))
++            W[t["name"]]=torch.from_numpy(a).cuda()
++    nl,ne=meta["n_layer"],meta["n_expert"]
++    assert meta["maps"]==["live64","ctx512","context","turn","prev_answer","answer","answer32","answer8","prior"]
++    assert (nl,ne,meta["hidden_layers"],meta["horizons"])==(48,512,[16,32],[128,512])
++    route=meta["route_maps"];routes=torch.tensor(route,device="cuda")
++    pairs=meta["overlap_pairs"]
++    pair_a=torch.tensor(pairs[::2],device="cuda");pair_b=torch.tensor(pairs[1::2],device="cuda")
++    prior_i=8;bucket_matrix=torch.eye(len(meta["buckets"]),device="cuda")
++
++def forward(raw,hid,pos):
++    raw[prior_i]=W["prior"]
++    totals=raw.sum(-1,keepdim=True)
++    nonempty=totals>0
++    prob=torch.where(nonempty,raw/totals.clamp_min(1e-20),torch.full_like(raw,1/ne))
++    sq=prob.sqrt()
++    basis=torch.cat([(prob+meta["map_eps"]).log(),sq],dim=0)
++    mass=totals.mean((1,2))/meta["n_expert_used"]
++    entropy=-(prob*prob.clamp_min(1e-9).log()).sum(-1).mean(-1)/math.log(ne)
++    active=mass>0
++    overlap=(sq.index_select(0,pair_a)*sq.index_select(0,pair_b)).sum((1,2))/nl
++    overlap=overlap*(active.index_select(0,pair_a)&active.index_select(0,pair_b))
++    stats=torch.cat([mass.log1p()/8,active.float(),entropy,overlap])
++    route_in=(sq*nonempty/math.sqrt(nl)).index_select(0,routes).reshape(len(route),-1)
++    route_proj=F.linear(route_in,W["route.weight"]).reshape(-1)
++    b=min(range(len(meta["buckets"])),key=lambda i:abs(pos-meta["buckets"][i]))
++    x=torch.cat([F.layer_norm(hid,(hid.numel(),),W["norm.weight"],W["norm.bias"],meta["norm_eps"]),bucket_matrix[b],stats,route_proj])
++    z=F.linear(F.gelu(F.linear(x,W["mlp.0.weight"],W["mlp.0.bias"])),W["mlp.2.weight"],W["mlp.2.bias"])
++    pred=[]
++    for h in meta["horizons"]:
++        head=f"head.{h}."
++        coef=W[head+"w"][:,:,b]+F.linear(z,W[head+"dw.weight"],W[head+"dw.bias"]).reshape(nl,-1)
++        logits=W[head+"bias"]+(coef.T.unsqueeze(-1)*basis).sum(0)+F.linear(z,W[head+"v"]).reshape(nl,ne)
++        pred.append(logits.softmax(dim=-1))
++    return torch.stack(pred)
+--- /dev/null
++++ b/lab_anello/pred/periodico.py
+@@ -0,0 +1,131 @@
++"""Resident on the M40. Consume exact committed IDs and the two sampled hidden rows.
++No readback of full probability maps from CUDA is used during a model turn.
++"""
++from pathlib import Path
++import json
++import os
++import socket
++import struct
++import sys
++import time
++import numpy as np
++import torch
++import rete
++L,E,K,D=48,512,10,2560
++N=L*E
++features=Path(sys.argv[1])
++clock=time.monotonic_ns
++def check_exporter():
++    with (rete.old/"modelli/predittore-flash/checks/pred-v4.vec").open("rb") as f:
++        n,l,e,nf,d,nh,turn,nhz=struct.unpack("<8i",f.read(32))
++        assert (n,l,e,nf,d,nh,turn,nhz)==(24,L,E,9,D,2,0,2)
++        worst=0.
++        for _ in range(n):
++            pos,=struct.unpack("<i",f.read(4))
++            maps=np.frombuffer(f.read(nf*N*4),"<f4").copy().reshape(nf,L,E)
++            hidden=np.frombuffer(f.read(nh*d*4),"<f4").copy()
++            want=np.frombuffer(f.read(2*N*4),"<f4").reshape(2,L,E)
++            actual=rete.forward(torch.from_numpy(maps).cuda(),torch.from_numpy(hidden).cuda(),pos).cpu().numpy()
++            err=float(np.abs(actual-want).max())
++            assert np.isfinite(err) and err<1e-3
++            worst=max(err,worst)
++    return dict(vectors=n,max_abs=worst)
++
++class Counts:
++    def __init__(self):
++        self.maps=torch.zeros((9,L,E),device="cuda")
++        self.base=torch.arange(L,device="cuda")[None,:,None]*E
++    def add(self,rows,prompt):
++        # IDs contain only past accepted tokens. Age the earlier batch exactly
++        # by its number of rows. The context and turn maps freeze at answer start.
++        ids=torch.from_numpy(np.stack(rows).astype(np.int16)).cuda().long()&511
++        n=len(rows)
++        ix=(ids+self.base).flatten()
++        ages=torch.arange(n-1,-1,-1,device="cuda",dtype=torch.float32)
++        ones=torch.ones_like(ages)
++        maps=[(0,64),(1,512),(2,0),(3,0)] if prompt else [(0,64),(1,512),(5,0),(6,32),(7,8)]
++        for idx,hl in maps:
++            target=self.maps[idx].view(-1)
++            if hl:
++                target.mul_(.5**(n/hl));weights=torch.exp2(-ages/hl)
++            else:weights=ones
++            target.scatter_add_(0,ix,weights[:,None,None].expand(n,L,K).reshape(-1))
++    def plan(self,hidden,cold,position):
++        raw=torch.from_numpy(np.frombuffer(hidden,"<f4").copy()).cuda()
++        # A packed bitset avoids copying scores or the full cache table back to the CPU.
++        bits=torch.from_numpy(np.frombuffer(cold,"u1").copy()).cuda()
++        shifts=torch.arange(8,device="cuda",dtype=torch.int32)
++        allowed=((bits.int()[:,None]>>shifts)&1).bool().flatten()
++        scores=rete.forward(self.maps,raw,position).mean(0).flatten()
++        prob,ids=scores.masked_fill(~allowed,-1).topk(192)
++        # One readback containing integer IDs exactly representable in FP32.
++        picks=torch.stack((ids.float(),prob),dim=1).cpu().numpy()
++        assert np.isfinite(picks).all() and (picks[:,1]>0).all()
++        return [(int(i),float(p)) for i,p in picks]
++def exact_record(f):
++    offset=f.tell()
++    h=f.read(16)
++    if len(h)<16:f.seek(offset);return
++    pos,with_h,stamp=struct.unpack("<IIQ",h)
++    assert with_h in (0,1)
++    body=f.read(960+with_h*(D*2*4+3072))
++    if len(body)<960+with_h*(D*2*4+3072):f.seek(offset);return
++    return pos,stamp,np.frombuffer(body[:960],"<u2").reshape(L,K),body[960:960+2*D*4],body[960+2*D*4:]
++def main():
++    rete.load()
++    # Initialize the exact live code path before the GPU measurement.
++    check=check_exporter()
++    test=Counts()
++    syn=np.arange(L*K,dtype=np.uint16).reshape(L,K)%512
++    test.add([syn,syn],True)
++    check['counts_expected']=float(test.maps[0,0,0].item())
++    assert abs(check['counts_expected']-(1+.5**(1/64)))<1e-5
++    test.plan(bytes(2*D*4),b'\xff'*3072,0)
++    torch.cuda.synchronize()
++    (features/"ready.json").write_text(json.dumps(check))
++    client=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM|socket.SOCK_NONBLOCK)
++    log=(features/"forecasts.jsonl").open("x",buffering=1)
++    turn=0
++    while not (features/"stop").exists():
++        path=features/f"turn-{turn+1:03}.bin"
++        if not path.exists() or path.stat().st_size<12:time.sleep(.006);continue
++        turn+=1
++        with path.open("rb",buffering=0) as f:
++            magic,epoch,nprompt=struct.unpack("<3I",f.read(12))
++            assert (magic,epoch)==(0x504d3430,turn)
++            maps=Counts();batch=[];index=0
++            while True:
++                rec=exact_record(f)
++                if rec is None:
++                    if (features/f"turn-{turn+1:03}.bin").exists() or (features/"stop").exists():break
++                    time.sleep(.004);continue
++                pos,stamp,ids,hid,mask=rec
++                assert pos==index and np.all(ids<(1536 if pos<nprompt else 1024))
++                index+=1;batch.append(ids)
++                if hid:
++                    start=torch.cuda.Event(enable_timing=True);stop=torch.cuda.Event(enable_timing=True)
++                    start.record()
++                    frame_start=clock()
++                if len(batch)>=128 or index==nprompt or hid:
++                    t0=clock()
++                    maps.add(batch,pos<nprompt);batch=[]
++                if hid:
++                    pos_answer=index-nprompt
++                    values=np.frombuffer(hid,"<f4").reshape(2,D)
++                    assert np.isfinite(values).all() and (values.std(axis=1)>0).all()
++                    t0=clock()
++                    picks=maps.plan(hid,mask,pos_answer)
++                    stop.record();stop.synchronize();ready=clock()
++                    # Warm the predictor and receive its replies in B and C, but keep
++                    # the warm-up cache history free of speculative promotions in every arm.
++                    outgoing=picks if epoch>1 else []
++                    msg=struct.pack("<3I",epoch,pos_answer,len(outgoing))+b"".join(struct.pack("<If",i,p) for i,p in outgoing)
++                    sent=True
++                    try:client.sendto(msg,str(features/"plans.sock"))
++                    except (OSError,BlockingIOError):sent=False
++                    log.write(json.dumps(dict(turn=turn,pos=pos_answer,ready_ns=ready,compute_us=(ready-frame_start)/1000,
++                        cuda_ms=start.elapsed_time(stop),sent=sent,picks=picks,forecast_bytes=len(msg),
++                        gpu_input_bytes_hidden=len(hid),gpu_input_bytes_mask=len(mask)))+"\n")
++    log.close()
++if __name__=="__main__":
++    with torch.inference_mode():main()
