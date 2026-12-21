@@ -65,3 +65,40 @@ Mantenere uguali Qwen sulla MI50, build salvo la variante, prompt, contesto, pre
 - Confermare un eventuale guadagno invertendo l'ordine delle prove. Separare sempre i risultati misurati dall'esempio numerico.
 
 **Stato della nota** — Specifica del meccanismo e del confronto. Nessun guadagno prestazionale è attribuito al buffer in questo documento.
+
+## Variante temporale del buffer circolare
+
+**21 dicembre 2026 · Idea di Raffaele Spezia · Da verificare sulla V4**
+
+Un esperto usato una sola volta fra due token può valere più, nell'immediato, di uno usato dieci volte fra cento token. La variante temporale cerca di conservare il primo ancora per due token e di far arrivare il secondo poco prima che serva. La regola per frequenza descritta sopra resta il controllo sperimentale.
+
+### Due classifiche aggiornate a ogni piano
+
+- **Uscite.** Fra gli esperti residenti compatibili, privilegiare per il ritiro quello il cui prossimo uso è previsto più lontano. Proteggere quelli necessari a breve. A parità di intervallo, ritirare prima il meno richiesto. Se nessun uso è previsto nei prossimi N token, registrare «oltre N o incerto». Non assegnare un istante preciso oltre la finestra osservabile.
+- **Ingressi.** Fra gli assenti che possono arrivare in tempo, dare priorità a quelli che serviranno presto e ripetutamente per una parte estesa della finestra. Per ogni candidato stimare primo uso, ultimo uso, numero di richieste e affidabilità, limitatamente ai segnali disponibili. Due accessi molto distanti, da soli, sono un indizio debole di utilità continuativa.
+- **Abbinamento.** Accoppiare il primo entrante con il primo uscente compatibile, il secondo con il secondo e così via. Fermarsi quando l'attesa che si prevede di evitare non compensa copia, contesa e rischio di ricaricare l'espulso. Ricalcolare al piano successivo. A segnale temporale poco affidabile mantenere la politica di controllo.
+
+Esempio illustrativo con N = 128 token. A è ancora in uso e la previsione ne colloca il successivo richiamo oltre la finestra. B è atteso fra 4 token, con 35 richieste distribuite fino al token 110. C è atteso fra 2 token una sola volta. Se c'è tempo per la copia, caricare B in uno slot libero mentre A termina. Conservare C per il suo uso imminente. Quando B è pronto e la GPU ha concluso ogni lettura di A, rivalidare la previsione e riciclare lo slot di A. Se A torna necessario, riesaminare lo scambio. Lo slot appena liberato può accogliere il prossimo candidato mentre B è al lavoro.
+
+### Che cosa sa prevedere davvero la V4?
+
+Prima della prova, esaminare obiettivo di addestramento, teste di uscita, pesi disponibili e valori effettivamente trasmessi dal worker. Per ciascun segnale distinguere **uscita nativa**, **stima derivata da verificare** e **dato indisponibile**.
+
+| Segnale desiderato | Verifica richiesta |
+|---|---|
+| Tempo al prossimo uso | La rete stima il primo accesso oppure soltanto l'utilità complessiva entro un orizzonte? |
+| Frequenza futura | Distinguere conteggio atteso, probabilità di almeno un accesso e punteggio di classifica. |
+| Persistenza | Verificare se si possono distinguere richieste concentrate all'inizio da richieste distribuite nel tempo. |
+| Affidabilità | Confrontare le previsioni con gli accessi reali registrati dopo la decisione, su casi separati dalla calibrazione. |
+
+Se sono disponibili probabilità cumulative coerenti di almeno un accesso entro più orizzonti, la differenza tra due probabilità successive stima la probabilità del primo uso nell'intervallo. Se sono conteggi cumulativi, la differenza stima il numero di accessi nell'intervallo. Nessuna di queste operazioni su semplici punteggi arbitrari fornisce tempi esatti. Una sola classifica aggregata a 128 token non identifica l'ordine degli usi.
+
+### Prova reale dopo la serie in corso
+
+1. Conservare il riferimento validato con V4 attiva sulla M40 e Qwen sulla MI50. Usare due bracci con lo stesso anello, budget di memoria e copie, limiti di banda, modello, prompt completo, parametri di generazione e condizioni iniziali. Cambiare soltanto il criterio di selezione fra frequenza e previsione temporale.
+2. Se la V4 consente solo una stima per intervalli, provarla come tale. Se manca qualunque informazione temporale utilizzabile, documentare cosa manca e quali dati servirebbero per aggiungerla. Evitare di attribuire alla V4 una previsione ottenuta leggendo il futuro della traccia.
+3. Per ogni scambio registrare previsione e uso reale di entrante e uscente, tempo di copia, pubblicazione, ultimo uso GPU, riuso dello slot e attesa effettiva. Distinguere i casi in cui la risposta finisce prima di completare la finestra di osservazione.
+4. Confrontare **espulsi richiamati dalla RAM** entro 8, 32 e 128 token, anche come quota delle espulsioni valutabili. Riportare copie puntuali e utili, copie inutili, traffico, sovrapposizione, tempo alla risposta corretta e token/s. Una riduzione dei richiami è utile se migliora il tempo netto a pari qualità.
+5. In una prova separata, valutare una riserva dinamica di slot liberi per formato. Dimensionarla in base alla domanda recente di nuovi esperti e alla latenza reale fino alla disponibilità della copia. Aumentarla in presenza di picchi e ridurla nelle fasi stabili, con limiti di memoria e variazioni graduali. Misurare il costo della minore capacità residente separatamente dal beneficio della classifica temporale.
+
+Restano validi i vincoli di sincronizzazione e integrità del buffer circolare. Il router originale decide sempre quali esperti utilizzare.
