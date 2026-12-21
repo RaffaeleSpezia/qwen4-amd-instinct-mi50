@@ -353,3 +353,34 @@ Rapporti di Astra e interrogazioni in sola lettura della copia temporanea tramit
 - [Strategia cache predittiva orientata al compito](strategia-cache-predittiva.md) — proposta del 20/12/2026 per la previsione su più orizzonti, profilazione dell'intero contesto, ammissione simmetrica degli esperti e protocollo di test CPU/M40. Ipotesi da implementare e misurare; non costituisce un nuovo risultato sperimentale.
 
 - [S.T.R.O.N.Z.O. / STR — nuovo progetto autonomo](../str/README.md): specializzazione temporanea reversibile orientata al compito; sviluppo rinviato alla conclusione di Colibrì. [Direttive per Astra](../str/DIRETTIVE-ASTRA.md) · [English project documentation](../str/README.en.md).
+
+## Checkpoint 21 dicembre, 10:17 CET — profiling atomico e confronto esterno
+
+Aggiornamento del registro, senza sovrascrivere i passaggi storici. Gli otto rapporti successivi sono archiviati come [R66–R73](RAPPORTI-ASTRA.md#r66). L'inventario PORT-01 identifica eseguibile, shader, mappa, hash e modifiche da portare in HIP ([dossier al commit e30af3e](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/e30af3e8906ab9b43ebbce7d71a55755d1d6d345/docs/colibri/reproduction/astra/benchmark/port-vulkan-hip/INVENTARIO.md)).
+
+| Tappa HIP | Misura | Esito |
+|---|---|---|
+| HIP-1, passo dopo 15 token, MTP OFF | staging 77,49 ms; dense 35,90 ms; gate/up 15,06 ms; down 5,38 ms; unione kernel 147,73 ms su 158,69 ms | 496.640 logit, rotte e attivazioni identici al controllo |
+| HIP-2, chunk prefill 2048→512; budget 26→30 GiB | 5.875→6.520→7.796 esperti HBM; 149,94→147,76→141,05 ms per passo senza profiler | stessi logit; fixture, non velocità risposta |
+| HIP-3/4, verbale MTP Q8_0 | 7,17→7,69 tok/s visibili; Vulkan a stessa maschera 6.788: 6,88 | un turno per configurazione, entrambi backend non fedeli alla fonte; non promossi |
+| HIP-MTP-TRACE-01, domanda mirata | QSA 61,95 ms, staging 49,94 ms, dense 36,03 ms, gate/up 19,84 ms, down 6,08 ms per intervallo visibile | 271 intervalli, risposta corretta; profiler invasivo, 4,74 tok/s non baseline di servizio |
+| HIP-QSA-01, kernel cooperativo 64 thread/16 chiavi | 4.299→62 µs per una riga a 3.857 posizioni; 12.472→174 µs per tre righe; 479,500→4,417 ms per quattro righe a 65.536 posizioni | 5 forme bit-identiche, 6 coppie alternate per forma temporizzata |
+| HIP-QSA-E2E-01, stessa domanda profilata | QSA 61,95→1,20 ms/intervallo; testo visibile 4,74→6,21 tok/s (+31,1%); risposta completa corretta 827,54→687,66 s | tutti i 3.899 token identici; una prova per braccio; nessun confronto diretto col profilo Vulkan 15,40 |
+| PORT-01 | Vulkan: 7.671 posti, 20.071 promozioni con warm-up, hit cumulativo finale 81,4%; HIP: 6.788 residenti, backing GTT immutabile | portare selettivamente staging gate/up e down, geometria tile e backing per vittime; non ancora misurato |
+
+**Metodo di analisi per il manutentore:** misurare prima il tempo reale della richiesta e una traccia con profiler separata; identificare operatori e trasferimenti dominanti, conservare contatori e unità/denominatori, isolare una modifica reversibile, verificare numerica contro il riferimento, poi misurare il modello intero. I tempi sovrapposti CPU/GPU non sono sommabili; né uno speedup di kernel implica uguale speedup del modello. Nel caso QSA il tracciamento ha recuperato 4.686.515 dispatch e controllato 3.955.061 righe contro il CSV parziale; copie esplicite non verificate. Dopo l'ottimizzazione, staging 48,77 ms e dense 38,08 ms rimangono i costi dominanti nel caso profilato. [Log, patch, ricette](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/daae4826c856ee120d0ea3de146b59b2c0de660d/docs/colibri/reproduction/astra/benchmark/hip20).
+
+**Separazione driver/motore.** L'indagine precedente Qwen4/llama.cpp ha isolato il difetto RADV 24.2.8 e verificato la correzione in 25.2.8/26.3.1 ([studio driver](../en/18-driver-verification.md)); non attribuire le patch Colibrì a modifiche del driver AMD. In Colibrì le ricette in esame impiegano RADV 26.3.2 e HIP/ROCm 6.3.3 isolato, target gfx906. Le modifiche a shader, buffer, QSA, staging e tile sono cambiamenti applicativi. Nessuna modifica recente al driver host attestata in queste tappe.
+
+### Confronti esterni: controllo di competitività, non classifica a parità di qualità
+
+Ricerca del 21/12/2026. Non è stato trovato un benchmark diretto che pareggi una MI50 32 GiB, dual Ivy Bridge, identici shard UD-Q4_K_XL, testa MTP Q8_0, KV FP16 in RAM, contesto e prompt, misurando i soli token visibili e la qualità. La velocità non dimostra equivalenza qualitativa e una diversa quantizzazione non implica da sola risposte inutilizzabili.
+
+| Configurazione pubblicata | Velocità riportata | Limite |
+|---|---:|---|
+| [atretador, MI50 16 GiB, fork llama.cpp ROCm](https://github.com/atretador/gfx906-16gb-expert-pool/blob/gfx906-expert-pool/README.md) | 18,80 a freddo / 20,40 a caldo | GGUF 3,84 bpw IQ4_XS, KV Q8_0, 128K, spec off; singole generazioni 700 token, non mediana; output cache on/off non bit-identici |
+| [Strata, MI50 32 GB, DDR3 70 GB](https://token.fyi/pair/flash-next-iq3s-strata-mi50) | 26,82 | IQ3_S; fonte secondaria, identificazione VM ambigua (Radeon Pro VII); qualità dichiarata 29/33 con protocollo non pareggiato |
+| [Strata, MI50 32 GB, AIME/LiveCodeBench](https://www.reddit.com/r/LocalLLaMA/comments/1x5vfs2/qwen38flashnextiq3_s_vs_27bggufudq4_k_xl/) | 36,8 | IQ3_S, KV FP16; autore riferisce 1,39M token e test parziali, non replica indipendente; confronto qualitativo con modello 27B diverso, non con Flash Q4 |
+| [Strata gfx906, quattro MI50 da 32 GB](https://github.com/VlDubr/strata-mi50/blob/mi50/README.md) | 86,4 | UD-Q5_K_XL, KV int8, MTP, tutti 24.576 esperti residenti; hardware non comparabile |
+
+**Criterio per esaminare la nostra ricetta:** eventuale prova futura su altro engine con gli stessi file/hash Q4 e gli stessi prompt, niente downgrade sotto 4 bit per inseguire la velocità. Controllare budget effettivo in byte, banda PCIe durante miss, HBM, kernel e waveform, TTFT, decode complessivo e visibile; ripetere a cache controllata, con test di fedeltà e contesto effettivamente occupato. Chiedere al manutentore se le ottimizzazioni esistono già o se vi sono scorciatoie/bug. Non dichiarare un record universale: la mediana Vulkan 15,40 è un progresso locale documentato, con un controesempio qualitativo nel verbale e senza replica esterna. Il traguardo 20 resta un obiettivo, non un risultato.
