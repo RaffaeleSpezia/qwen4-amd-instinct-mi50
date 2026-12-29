@@ -1,0 +1,370 @@
+{
+  "it-magazzino": {
+    "base": {
+      "token_count": 422,
+      "ids_sha256": "48bd13f56377d285d96221730fcae70ee44519ddf2494c111f766f1cccdf59d7",
+      "answer_sha256": "d4373e79d22660bdaa547ab1eca9de97ad8473fff39017cb5864f8128ead4b0b",
+      "timing": {
+        "intervals": 146,
+        "visible_s": 9.298639568005456,
+        "visible_native_tok_s": 15.701221553134873,
+        "visible_tokens": 147,
+        "ttft_s": 6.713878142007161,
+        "first_visible_s": 27.586103968002135,
+        "elapsed_s": 37.04855836200295,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 1.2013044906780124,
+        "native_p95_ms": 248.11837200832088,
+        "engine_decode_all_intervals_s": 13.959169975115065
+      },
+      "quality": {
+        "passed": true,
+        "issues": [],
+        "review": {
+          "answer_sha256": "d4373e79d22660bdaa547ab1eca9de97ad8473fff39017cb5864f8128ead4b0b",
+          "assessment": "278 pezzi, verifica alternativa 426 meno 148. Testo identico alla variante.",
+          "fidelity_issues": []
+        },
+        "finish": "stop"
+      }
+    },
+    "wave": {
+      "token_count": 422,
+      "ids_sha256": "48bd13f56377d285d96221730fcae70ee44519ddf2494c111f766f1cccdf59d7",
+      "answer_sha256": "d4373e79d22660bdaa547ab1eca9de97ad8473fff39017cb5864f8128ead4b0b",
+      "timing": {
+        "intervals": 146,
+        "visible_s": 9.096006719992147,
+        "visible_native_tok_s": 16.050999575352783,
+        "visible_tokens": 147,
+        "ttft_s": 6.5680975319992285,
+        "first_visible_s": 26.8544812760083,
+        "elapsed_s": 35.963561217009556,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 1.1933790010516532,
+        "native_p95_ms": 229.80388700671028,
+        "engine_decode_all_intervals_s": 14.328157295707172
+      },
+      "quality": {
+        "passed": true,
+        "issues": [],
+        "review": {
+          "answer_sha256": "d4373e79d22660bdaa547ab1eca9de97ad8473fff39017cb5864f8128ead4b0b",
+          "assessment": "278 pezzi, verifica alternativa 426 meno 148.",
+          "fidelity_issues": []
+        },
+        "finish": "stop"
+      }
+    }
+  },
+  "it-mele": {
+    "base": {
+      "token_count": 77,
+      "ids_sha256": "56cde0a285bbbcf9f2eac2d9ffe5576013045ef1984fdf36b0bc6ff0425f5372",
+      "answer_sha256": "4da7cd0be4e65d77e1a98443a1e512d6e18009585d23fdc824a19b375cf748a2",
+      "timing": {
+        "intervals": 30,
+        "visible_s": 2.1909458829904906,
+        "visible_native_tok_s": 13.692716115403115,
+        "visible_tokens": 31,
+        "ttft_s": 26.166154909995385,
+        "first_visible_s": 29.578310983997653,
+        "elapsed_s": 31.770435720987734,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 1.2400350024108775,
+        "native_p95_ms": 315.7252469973173,
+        "engine_decode_all_intervals_s": 13.59516754503756
+      },
+      "quality": {
+        "passed": true,
+        "issues": [],
+        "review": {
+          "answer_sha256": "4da7cd0be4e65d77e1a98443a1e512d6e18009585d23fdc824a19b375cf748a2",
+          "assessment": "32 mele, calcolo corretto.",
+          "fidelity_issues": []
+        },
+        "finish": "stop"
+      }
+    },
+    "wave": {
+      "token_count": 77,
+      "ids_sha256": "56cde0a285bbbcf9f2eac2d9ffe5576013045ef1984fdf36b0bc6ff0425f5372",
+      "answer_sha256": "4da7cd0be4e65d77e1a98443a1e512d6e18009585d23fdc824a19b375cf748a2",
+      "timing": {
+        "intervals": 30,
+        "visible_s": 2.160640814996441,
+        "visible_native_tok_s": 13.884769644161988,
+        "visible_tokens": 31,
+        "ttft_s": 29.57134531599877,
+        "first_visible_s": 32.87381255799846,
+        "elapsed_s": 35.03567361999012,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 1.3425740035017952,
+        "native_p95_ms": 315.12282899348065,
+        "engine_decode_all_intervals_s": 13.9611397875662
+      },
+      "quality": {
+        "passed": true,
+        "issues": [],
+        "review": {
+          "answer_sha256": "4da7cd0be4e65d77e1a98443a1e512d6e18009585d23fdc824a19b375cf748a2",
+          "assessment": "32 mele, calcolo corretto.",
+          "fidelity_issues": []
+        },
+        "finish": "stop"
+      }
+    }
+  },
+  "val-acqua": {
+    "base": {
+      "token_count": 485,
+      "ids_sha256": "b38a8b1468636618b99cea695da5daf6d7abaefe84eb5bfc3e97067ad3924edf",
+      "answer_sha256": "c43560da29898ce79baeddf621eb9dd034dc9302110644aaa18d2f0fcb1ed57a",
+      "timing": {
+        "intervals": 215,
+        "visible_s": 14.29819573900022,
+        "visible_native_tok_s": 15.036862267422949,
+        "visible_tokens": 216,
+        "ttft_s": 6.695001351006795,
+        "first_visible_s": 25.45099189900793,
+        "elapsed_s": 40.06601124499866,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 1.2691669980995357,
+        "native_p95_ms": 223.59453199896961,
+        "engine_decode_all_intervals_s": 14.646329419851279
+      },
+      "quality": {
+        "passed": true,
+        "issues": [],
+        "review": {
+          "answer_sha256": "c43560da29898ce79baeddf621eb9dd034dc9302110644aaa18d2f0fcb1ed57a",
+          "assessment": "126+84=210, sette bidoni da 30 e controllo 30×7=210.",
+          "fidelity_issues": []
+        },
+        "finish": "stop"
+      }
+    },
+    "wave": {
+      "token_count": 429,
+      "ids_sha256": "bd5f72e3ab7dc65dc8cbc3668f9cbcd5f56fcbd931cb904bb00919646d8e9e4c",
+      "answer_sha256": "6bf621b2d3c201c4d7061332bba2db757f3686f0b6352e34079c2218a73202b5",
+      "timing": {
+        "intervals": 161,
+        "visible_s": 9.517227689997526,
+        "visible_native_tok_s": 16.91669099912454,
+        "visible_tokens": 162,
+        "ttft_s": 6.997905465992517,
+        "first_visible_s": 24.342145867994986,
+        "elapsed_s": 33.881732875990565,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 1.0704000014811754,
+        "native_p95_ms": 214.99286900507286,
+        "engine_decode_all_intervals_s": 15.93352003410749
+      },
+      "quality": {
+        "passed": true,
+        "issues": [],
+        "review": {
+          "answer_sha256": "6bf621b2d3c201c4d7061332bba2db757f3686f0b6352e34079c2218a73202b5",
+          "assessment": "210 litri, 30 per bidone, totale controllato.",
+          "fidelity_issues": []
+        },
+        "finish": "stop"
+      }
+    }
+  },
+  "val-python": {
+    "base": {
+      "token_count": 691,
+      "ids_sha256": "f5cd9c734dd767a4ffa1ef67593e65a318253feab3229ab35645f0e03ad67f2a",
+      "answer_sha256": "e8febfc47754d352069fbfccf8b0987a136e84acf0df77101df6f790662400ae",
+      "timing": {
+        "intervals": 323,
+        "visible_s": 21.405799792992184,
+        "visible_native_tok_s": 15.089368447972848,
+        "visible_tokens": 324,
+        "ttft_s": 6.9504929529939545,
+        "first_visible_s": 34.954499116996885,
+        "elapsed_s": 56.375027818998205,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 1.1902300029760227,
+        "native_p95_ms": 256.52478499978315,
+        "engine_decode_all_intervals_s": 13.964769221395391
+      },
+      "quality": {
+        "passed": true,
+        "issues": [],
+        "review": {
+          "answer_sha256": "e8febfc47754d352069fbfccf8b0987a136e84acf0df77101df6f790662400ae",
+          "assessment": "Counter e scansione in ordine; restituisce None se manca un carattere unico. Esempio pepeo corretto.",
+          "fidelity_issues": []
+        },
+        "finish": "stop"
+      }
+    },
+    "wave": {
+      "token_count": 607,
+      "ids_sha256": "099ec7e16ea8e1b0592dbeb1c9c5a30d7e4f8a6e0a806f41be6e6158041df50f",
+      "answer_sha256": "c0a55bb7157f0dc55e22940a6f308318ec4b2ed010b46c4841e355029299b2a8",
+      "timing": {
+        "intervals": 404,
+        "visible_s": 26.364116007011035,
+        "visible_native_tok_s": 15.323859138404789,
+        "visible_tokens": 405,
+        "ttft_s": 6.861715492006624,
+        "first_visible_s": 22.240014488997986,
+        "elapsed_s": 48.60533345300064,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 1.3895000010961667,
+        "native_p95_ms": 226.49346699472517,
+        "engine_decode_all_intervals_s": 14.522984707612498
+      },
+      "quality": {
+        "passed": true,
+        "issues": [],
+        "review": {
+          "answer_sha256": "c0a55bb7157f0dc55e22940a6f308318ec4b2ed010b46c4841e355029299b2a8",
+          "assessment": "Due passaggi con dizionario, prima occorrenza unica, None se assente, esempio pepeo restituisce o.",
+          "fidelity_issues": []
+        },
+        "finish": "stop"
+      }
+    }
+  },
+  "val-richiamo": {
+    "base": {
+      "token_count": 276,
+      "ids_sha256": "63c2d1eee47d71c3f684eede5fabc0d5c47f756034cee3c8b352301fbd2fa428",
+      "answer_sha256": "967ad96538894b00a79dbe9b7ec9a88bd6ef051d82b704154f30fbdf5a774bfa",
+      "timing": {
+        "intervals": 94,
+        "visible_s": 6.137896024010843,
+        "visible_native_tok_s": 15.314694095872802,
+        "visible_tokens": 95,
+        "ttft_s": 9.441461233000155,
+        "first_visible_s": 23.28352626999549,
+        "elapsed_s": 29.445270562995574,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 1.3840520041412674,
+        "native_p95_ms": 211.53864900406916,
+        "engine_decode_all_intervals_s": 13.763876530424222
+      },
+      "quality": {
+        "passed": true,
+        "issues": [],
+        "review": {
+          "answer_sha256": "967ad96538894b00a79dbe9b7ec9a88bd6ef051d82b704154f30fbdf5a774bfa",
+          "assessment": "Mara e Ginestra nel reparto restauro.",
+          "fidelity_issues": []
+        },
+        "finish": "stop"
+      }
+    },
+    "wave": {
+      "token_count": 341,
+      "ids_sha256": "26f6645a8b24cb36a17c82a97a2b835c9bdb190429cd41906e078ccc4958f2db",
+      "answer_sha256": "b96e33b0877c87c0f13e12503512da53e23763b65b68ce254654c64f940dc64f",
+      "timing": {
+        "intervals": 83,
+        "visible_s": 4.918870913010323,
+        "visible_native_tok_s": 16.873791052427606,
+        "visible_tokens": 84,
+        "ttft_s": 9.299332657988998,
+        "first_visible_s": 27.901937552989693,
+        "elapsed_s": 33.124332110994146,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 1.2028390046907589,
+        "native_p95_ms": 212.27125599398278,
+        "engine_decode_all_intervals_s": 14.461870059260715
+      },
+      "quality": {
+        "passed": true,
+        "issues": [],
+        "review": {
+          "answer_sha256": "b96e33b0877c87c0f13e12503512da53e23763b65b68ce254654c64f940dc64f",
+          "assessment": "Mara e Ginestra nel reparto restauro.",
+          "fidelity_issues": []
+        },
+        "finish": "stop"
+      }
+    }
+  },
+  "val-verbale": {
+    "base": {
+      "token_count": 313,
+      "ids_sha256": "36b356b363f5892803507b1254d26e7c55c320ae7568d03ed183323fe16362c5",
+      "answer_sha256": "534af0bc35874a0e50dead4b9f6e0b2d86da69e39ee50abe27ec55a1ec1aa935",
+      "timing": {
+        "intervals": 149,
+        "visible_s": 10.725566951005021,
+        "visible_native_tok_s": 13.89203952393754,
+        "visible_tokens": 150,
+        "ttft_s": 6.808419206994586,
+        "first_visible_s": 17.414015076996293,
+        "elapsed_s": 28.140918709003017,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 1.3669269974343479,
+        "native_p95_ms": 204.9480949935969,
+        "engine_decode_all_intervals_s": 14.63916126218553
+      },
+      "quality": {
+        "passed": false,
+        "issues": [
+          "Presenza del pianista dichiarata indispensabile per le prove, senza riscontro nella fonte."
+        ],
+        "review": {
+          "answer_sha256": "534af0bc35874a0e50dead4b9f6e0b2d86da69e39ee50abe27ec55a1ec1aa935",
+          "assessment": "Decisione, giorni, sala e pianista corretti. Attribuisce alla presenza del pianista una necessità assoluta che la fonte non afferma.",
+          "fidelity_issues": [
+            "Presenza del pianista dichiarata indispensabile per le prove, senza riscontro nella fonte."
+          ]
+        },
+        "finish": "stop"
+      }
+    },
+    "wave": {
+      "token_count": 305,
+      "ids_sha256": "207bfc5e08258910d9466d60d17694b1f3e85f1916b6e4da013932d3c4e3dc17",
+      "answer_sha256": "855406c109931b9ba3d5c1f2156cc5041e8fa7b065758f766c6978c44f368b03",
+      "timing": {
+        "intervals": 176,
+        "visible_s": 11.758985990003566,
+        "visible_native_tok_s": 14.967276953099475,
+        "visible_tokens": 177,
+        "ttft_s": 6.461672109988285,
+        "first_visible_s": 14.218305488990154,
+        "elapsed_s": 25.995675527999992,
+        "bytes_verified": true,
+        "engine_physical_read_bytes": 0,
+        "native_p50_ms": 1.4206775013008155,
+        "native_p95_ms": 201.43593598913867,
+        "engine_decode_all_intervals_s": 15.577137215502402
+      },
+      "quality": {
+        "passed": false,
+        "issues": [
+          "Discussione pregressa, continuità della sala e segreteria o direttore presentati senza riscontro nella fonte."
+        ],
+        "review": {
+          "answer_sha256": "855406c109931b9ba3d5c1f2156cc5041e8fa7b065758f766c6978c44f368b03",
+          "assessment": "Decisione, giorni, sala e pianista corretti. Attribuisce alla riunione una discussione e indica uffici o referenti non menzionati.",
+          "fidelity_issues": [
+            "Discussione pregressa, continuità della sala e segreteria o direttore presentati senza riscontro nella fonte."
+          ]
+        },
+        "finish": "stop"
+      }
+    }
+  }
+}
