@@ -1,0 +1,110 @@
+{
+  "it-magazzino": {
+    "model": "qwen3.8-flash-next-colibri",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Un magazzino riceve 17 casse da 23 pezzi. Vende 148 pezzi e ne riacquista 35. Calcola la giacenza finale, mostra i passaggi e verifica con un secondo calcolo."
+      }
+    ],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "context_compaction": "off"
+  },
+  "it-mele": {
+    "model": "qwen3.8-flash-next-colibri",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Ho 40 mele. Ne mangio 5, ne regalo 12 a mia sorella e poi ne compro altre 9. Quante mele ho alla fine? Mostra il calcolo."
+      }
+    ],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "context_compaction": "off"
+  },
+  "val-acqua": {
+    "model": "qwen3.8-flash-next-colibri",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Due cisterne contengono 126 e 84 litri. Si divide tutta l'acqua in 7 bidoni uguali. Spiega in italiano perché ogni bidone riceve la stessa quantità e controlla il totale."
+      }
+    ],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "context_compaction": "off"
+  },
+  "val-python": {
+    "model": "qwen3.8-flash-next-colibri",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Scrivi in italiano una funzione Python chiamata primo_unico che restituisca il primo carattere che compare una sola volta in una stringa, oppure None. Spiega perché funziona e mostra cosa restituisce con 'pepeo'."
+      }
+    ],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "context_compaction": "off"
+  },
+  "val-richiamo": {
+    "model": "qwen3.8-flash-next-colibri",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Promemoria del laboratorio comunale. Nel reparto stampa il responsabile è Dario e il contrassegno è Tiglio. Nel reparto restauro la responsabile è Mara e il contrassegno è Ginestra. Nel reparto cornici la responsabile è Iole e il contrassegno è Olmo. Prepara la nota di consegna per il reparto restauro riportando responsabile e contrassegno e spiega come hai individuato il reparto."
+      }
+    ],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "context_compaction": "off"
+  },
+  "val-verbale": {
+    "model": "qwen3.8-flash-next-colibri",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Una riunione del coro ha deciso di spostare le prove dal martedì al venerdì nella sala verde per permettere al pianista di partecipare. Redigi il verbale in italiano con la decisione, la motivazione e un promemoria per i coristi."
+      }
+    ],
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "high",
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "context_compaction": "off"
+  }
+}
