@@ -1,0 +1,24 @@
+# Colibrì Vulkan su AMD Instinct MI50
+
+**Raffaele Spezia · prove del 20–24 dicembre 2026 · bozza tecnica per Vincenzo Fornaro**
+
+Quanto lavoro si può togliere dal percorso che determina il tempo di risposta quando una parte degli esperti rimane nella RAM di sistema? Abbiamo isolato tre interventi su un server dual Xeon con DDR3. Il primo è quello che proponiamo di riesaminare sul ramo di sviluppo.
+
+| Intervento | Risultato più informativo | Stato delle prove |
+|---|---|---|
+| [Due righe Q5_1 per wave64](modifiche.md#1-due-righe-per-wave64) | Proiezione GPU da 0,663 a 0,413 ms. Su 422 token identici, velocità visibile +2,2% | Diff, richieste, riepiloghi e verifica aritmetica disponibili |
+| [Riuso delle allocazioni](modifiche.md#2-riuso-dei-buffer) | Sullo stesso testo, 228 intervalli da 28,73 a 24,74 s. Spariscono i tentativi saltati per coda piena | Diff storico recuperato. Da isolare sulla versione corrente |
+| [Calcolo anticipato](modifiche.md#3-calcolo-anticipato) | Con 6 richieste su 40 in RAM, −13,6% di tempo per operazione. Con tutto in VRAM, +3,6% | Rapporto sperimentale, soglia di regressione superata. Manca il diff originale |
+
+**Come leggere i 16,05 token/s.** È la mediana durante il testo visibile di cinque richieste a caldo nella prova Q51. Il primo testo arriva dopo 24,34 s di mediana. Un utente che aspetta la risposta percepisce anche quella latenza. Il dato più utile per un altro computer è la variazione a parità di configurazione. I tre confronti hanno basi diverse e i guadagni non si sommano.
+
+## Percorso di lettura
+
+1. [Macchina e tempi di trasferimento](piattaforma.md) con [inventario dei 21 DIMM](inventario.md).
+2. [Protocollo, domande, soluzioni e criteri di fedeltà](protocollo.md).
+3. [Modifiche, risultati e regressioni](modifiche.md).
+4. [Provenienza, controlli e procedura di replica](replica.md).
+
+Per un primo controllo basta Python 3. Dalla cartella del dossier eseguire `python3 prove/verifica.py` senza opzioni di ottimizzazione. Il programma legge i dati locali e ricalcola il confronto Q51. Non richiede pesi né GPU.
+
+**Domanda per la revisione.** Ha senso prevedere una specializzazione Vulkan limitata a Q5_1 con sottogruppi da 64 e alle dimensioni provate, mantenendo il percorso corrente negli altri casi? Per il riuso dei buffer vorremmo verificare insieme le condizioni di fine lettura e di trasferimento della proprietà. Il terzo intervento rimane una proposta di esperimento.
