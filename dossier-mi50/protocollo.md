@@ -30,3 +30,7 @@ La funzione Python è stata provata in ambiente isolato. Gli ingressi e le uscit
 - **Mediana** = valore centrale delle cinque velocità. **Aggregata** = somma degli intervalli divisa per la somma delle durate. Il minimo è il caso più lento della serie.
 - **TTFT** è l'attesa del primo token, anche di ragionamento. Il **primo testo** indica quando compare la risposta leggibile. Il **decode totale** include anche i token di ragionamento. Nessuno di questi valori misura il caricamento iniziale del modello.
 - **Fedeltà** conta i casi che rispettano la richiesta. Cinque compiti, una risposta per compito e braccio, non stimano la qualità generale. Anche con seed identico le sequenze possono divergere e cambiare l'accettazione MTP.
+
+## Campagna REV03 del 30 dicembre
+
+[Esiti e metodo](rev03.md). Una sessione comprende mele, escluso dalle statistiche, poi Magazzino, Acqua, Python, Richiamo e Verbale. Per ciascuna replica si dividono tutti i token generati dei cinque turni per la somma delle cinque durate a parete. Per il risparmio medio si calcola per ciascuna coppia 100 × (1 − velocità del controllo / velocità della variante), poi la media delle tre percentuali. Il conteggio comprende il ragionamento e il tempo comprende anche l'attesa iniziale. Il valore visibile richiede i timestamp dei singoli token del testo. Il replay imposto può verificare il costo meccanico, ma non la qualità della generazione.
