@@ -1,6 +1,8 @@
 # M0 · Inventario, registro e metodo
 
-[Indice](README.md) · Bozza 0.1 sospesa. Protocollo per un futuro incarico delimitato.
+[Indice](README.md) · Bozza 0.3 sospesa. Protocollo per un futuro incarico delimitato.
+
+Il [protocollo del banco](07-banco-verifiche-e-avanzamento.md) completa M0 per tutte le fasi. Ogni agente futuro dovrà registrare la propria attività e comunicarne l'avanzamento senza aspettare una richiesta di stato. Prima di consumare risorse GPU verificare in simulazione riuso, copertura, controlli, blocchi e continuità delle comunicazioni.
 
 ## M0.1 · Riconciliare i lavori già svolti
 
@@ -33,6 +35,8 @@ Un solo registro operativo di eventi in ordine di scrittura, su archivio locale 
 | Equivalenza | impronte di M0.2, corpus e token, ordine, profilo, temperatura dello storage, metodo, indice replica, versione metrica |
 | Prenotazione | motivo della lacuna, prove sostituite o riusate, lock, esito seconda ricerca dopo lock |
 | Esecuzione | stato, tempi monotoni, token letti/riusati/generati, provenienza hit, motivo miss, byte per componente, risorse |
+| Avanzamento | responsabile, ID evento, revisione piano, unità totali, valide nuove, riusate, invalide, restanti, prova corrente, ultimo progresso osservato e ora, blocco, stima e fondamento |
+| Comunicazioni | canale autorizzato, ID campagna, ultimo invio confermato, stato consegna, prossima scadenza, punto di ripresa e responsabile successivo |
 | Esito | qualità, divergenza, dati mancanti, motivo di arresto, rapporto, digest evidenze, decisione e punto di ripresa |
 
 Ciclo futuro proposto: pianificata → prenotata → in corso → valida, interrotta o invalida. Un riuso punta all'originale. Una sostituzione conserva l'esito precedente. Rileggere lo stato dopo il lock, prima di ogni consumo di risorse. A ogni interruzione conservare l'ultimo blocco completo e identificare il prossimo dato mancante. Rilasciare soltanto risorse della prova. Evitare retry automatici su OOM o fallback.
