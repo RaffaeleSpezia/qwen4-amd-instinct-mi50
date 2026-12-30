@@ -59,10 +59,17 @@ Per isolare la causa ripetere A con opzioni native confermate nei log, stessa ma
 
 ## Solo testo visibile
 
-Su Magazzino le 12 risposte della matrice locale hanno gli stessi ID del dossier storico. Il [controllo del 21 dicembre](prove/misure.json) identifica 147 token visibili, quindi 146 intervalli. Dai soli riepiloghi di sessione possiamo calcolare la velocità aggregata **dal primo testo ricevuto fino alla chiusura del flusso**, pari a 438 intervalli divisi per la somma delle tre durate residue. Comprende la chiusura dello stream. È una misura lato client, distinta dal cronometro dei token nativi.
+[60 risposte in CSV](prove/velocita-visibile.csv) · [Verifica offline](prove/verifica-rev03.py)
 
-| Magazzino | B | D | DC | F |
-|---|---:|---:|---:|---:|
-| Token/s visibili lato client fino a DONE | 13,94 | 15,21 | 15,84 | 16,35 |
+Misuriamo la velocità di scrittura dal primo all’ultimo frammento visibile. Il conteggio esclude il ragionamento e il tempo di attesa iniziale. Per ciascuna risposta dividiamo il numero di intervalli fra token visibili per la loro durata. Per la suite sommiamo gli intervalli e dividiamo per la somma delle durate all’interno della stessa replica. La tabella riporta le mediane delle tre repliche in token/s, con il minimo della suite a destra.
 
-Per A il motore originale non ha prodotto tokens.tsv e non si può trasferire il conteggio di B a una risposta di 530 token. Per C ed E mancano generazioni naturali dedicate. I dati dei singoli eventi del motore sono necessari per la metrica nativa esatta.
+| Variante | Magazzino | Acqua | Python | Richiamo | Verbale | Suite | Minimo suite |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B · controllo | 14,05 | 12,78 | 11,47 | 12,19 | 10,48 | 11,73 | 11,57 |
+| D · riuso | 15,56 | 15,16 | 15,22 | 16,26 | 13,94 | 15,02 | 14,94 |
+| DC · riuso e WAVE32 | 16,06 | 16,48 | 15,40 | 15,89 | 14,98 | 15,66 | 15,45 |
+| F · tutte e tre | 16,67 | 15,66 | 15,68 | 16,49 | 15,21 | 15,97 | 15,82 |
+
+**Cosa vede chi aspetta la risposta.** Su Magazzino i 147 token visibili sono identici e coprono 146 intervalli. Da B a F la velocità di scrittura cresce del 18,7%. La durata mediana dell’intera richiesta scende da 38,11 a 35,78 s (−6,1%). Il primo testo arriva dopo 27,71 e 26,85 s rispettivamente. Sulla suite la velocità visibile cresce del 36,1%, ma cambiano anche lunghezza e contenuto. A manca del registro nativo dei token. C ed E hanno solo il replay imposto. Per questi tre casi la velocità visibile è indisponibile.
+
+**Provenienza e limiti.** Sul server lo script `velocita.py` del 21 dicembre (prefisso SHA-256 `7806c7a03eaf5f5d`) ha elaborato i registri dei token, il flusso SSE e i tempi di arrivo. Per 60 risposte su 60 risultano uguali i byte ricostruiti dal tokenizer, il testo salvato e il contenuto dello stream. Il conteggio complessivo coincide con usage. Il verificatore qui incluso controlla l’impronta del CSV, le durate, gli intervalli e i riepiloghi rispetto alle 12 sessioni. Per ripetere il confronto dei byte servono gli originali conservati sul server. Il CSV riporta millisecondi e velocità arrotondate.
