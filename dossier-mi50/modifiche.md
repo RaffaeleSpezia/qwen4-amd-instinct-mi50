@@ -45,7 +45,7 @@ Quando un esperto viene promosso dalla RAM alla HBM, il caricatore deve procurar
 | Promozioni completate | 2.878 | 12.113 |
 | Tentativi saltati per coda piena | 319.030 | 0 |
 
-Su magazzino il testo coincide byte per byte. I 228 intervalli scendono da 28,73 a 24,74 s, le promozioni passano da 1.326 a 2.732 e i passi MTP da 213 a 187. Il risultato include il diverso comportamento della cache e della verifica speculativa. I controlli iniziali passarono, ma manca una revisione uniforme dei testi con la griglia successiva. La corrispondenza esatta fra il binario storico C02 e il diff recuperato resta da certificare.
+Su magazzino il testo coincide byte per byte. I 228 intervalli scendono da 28,73 a 24,74 s, le promozioni passano da 1.326 a 2.732 e i passi MTP da 213 a 187. Il risultato include il diverso comportamento della cache e della verifica speculativa. I controlli iniziali passarono, ma manca una revisione uniforme dei testi con la griglia successiva. La revisione del 30 dicembre conferma la provenienza di C02 e la corrispondenza del binario con il manifesto. [Materiale di verifica](../revisione-mi50-rev03/01-patch/c02-riuso/).
 
 ## 3. Calcolo anticipato
 
@@ -68,4 +68,4 @@ Entrambe superano il limite accettato di +2% sul tempo con tutto in HBM. O022 è
 | R2 storico | 14,93 | 13,85 | 15,01 | 13,71 |
 | O024 | 15,83 | 15,14 | 15,64 | 13,87 |
 
-O024 comprende 870 intervalli visibili a caldo. Solo magazzino mantiene lo stesso testo nei tre lotti. Fedeltà 4/5. La decorrenza “a partire dalla prossima riunione” è assente dalla fonte. Anche i riferimenti aggiungevano dettagli. L'identità dei parametri effettivi va controllata sui log prima di attribuire la differenza alla modifica. **Nessuna adozione.** Il diff O021/O024 non è stato recuperato. Per ripetere il confronto occorrono il sorgente esatto, la selezione delle righe, le barriere, le ricette e i tempi appaiati originali.
+O024 comprende 870 intervalli visibili a caldo. Solo magazzino mantiene lo stesso testo nei tre lotti. Fedeltà 4/5. La decorrenza “a partire dalla prossima riunione” è assente dalla fonte. Anche i riferimenti aggiungevano dettagli. L'identità dei parametri effettivi va controllata sui log prima di attribuire la differenza alla modifica. **Nessuna adozione.** Recuperati i sorgenti della [prova originale](../revisione-mi50-rev03/01-patch/o021-originale/) e la [patch O024](patch/03-split-misto-o024.patch). La replica del 30 dicembre conferma il limite tutto in HBM. [Nuovi dati](rev03.md).
