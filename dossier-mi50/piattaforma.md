@@ -29,7 +29,7 @@ Mediane storiche. MiB e GiB sono unità binarie. Le righe Vulkan rappresentano t
 | Vulkan, pagine importate 64 MiB | 6,57 GiB/s | 8,82 GiB/s | 12, pagine verificate. Ordine fisso locale poi remoto |
 | HIP, RAM registrata 64 MiB | 4,903 ms | 6,880 ms | 5, pagine verificate. 12,75 e 9,08 GiB/s |
 
-La copia CPU su un core non misura la banda aggregata dei canali DDR3. La lettura di ritorno HBM → RAM è stata verificata solo per correttezza. Mancano il tempo di ritorno e la banda effettiva degli shader che leggono pesi in RAM. Nessun risultato di questo dossier misura lo streaming da disco.
+La copia CPU su un core non misura la banda aggregata dei canali DDR3. Nelle prove iniziali il ritorno HBM → RAM era verificato solo per correttezza. Vedi sotto per le nuove misure. Nessun risultato di questo dossier misura lo streaming da disco.
 
 ## Tempi durante una risposta
 
@@ -38,3 +38,16 @@ Nel controllo O013 del 24 dicembre, sul caso mele, i nove passi della risposta v
 Con gli stessi 77 token il tracciamento porta la velocità da 13,85 a 13,46 token/s e il primo testo da 27,5 a 33,3 s. Un passo speculativo può produrre più token. L'attesa del thread include calcolo e sincronizzazione e non quantifica da sola il tempo del PCIe.
 
 **Confronto con RAM più veloce.** Ripetere sul secondo sistema le tre collocazioni dei pesi, registrare banda misurata, latenze, affinità e quota di accessi locali. Confrontare variante e controllo sulla stessa macchina. Se domina il calcolo locale, aumentare la banda host può incidere poco. Se domina l'attesa dei pesi, la finestra utile per anticipare il calcolo cambia. Non abbiamo misurato un secondo server.
+
+## Sonda Vulkan del 30 dicembre
+
+[Programma e risultati](../revisione-mi50-rev03/04-hardware/). Mediane di 12 ripetizioni su macchina quieta. Il tempo a parete comprende la sottomissione e l’attesa.
+
+| Direzione e cronometro | 4 KiB | 3 MiB, ordine di grandezza di un esperto | Banda a 64 MiB |
+|---|---:|---:|---:|
+| RAM → HBM, GPU | 6,9 µs | 242 µs | 12,3 GiB/s |
+| RAM → HBM, parete | 103 µs | 330 µs | 11,8 GiB/s |
+| HBM → RAM, GPU | 5,9 µs | 412 µs | 8,8 GiB/s |
+| HBM → RAM, parete | 100 µs | 573 µs | 8,6 GiB/s |
+
+I piccoli trasferimenti risentono di circa 100 µs di costo fisso lato host. Leggere direttamente dalla CPU la memoria GPU mappata ha dato 62–75 MiB/s. La banda degli shader sui pesi in RAM (7,7–12,4 GB/s) è una stima indiretta ricavata dalla prova isolata. La sovrapposizione effettiva di copie e calcolo resta da misurare con una traccia temporale.
