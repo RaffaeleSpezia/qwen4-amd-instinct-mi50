@@ -22,3 +22,12 @@ Sulle 12 sessioni, 955,81 GiB di letture del processo all'avvio, circa 79,65 GiB
 3. Per ogni passaggio registrare PID e istante di creazione del processo, durata e byte fisici prima e dopo reset e inferenza, major fault, swap, page-out, margine RAM e HBM. Separare le letture dei pesi da I/O estraneo. Confrontare B fresco e B → D → B, poi B → DC → F → B sullo stesso caso. Esigere identità di input e verifica dei logit campionati e del risultato. Distinguere il costo di reset da quello del turno. Ripetere solo se il controllo rientra nella variabilità misurata.
 4. Primo traguardo: un caricamento, almeno due cambi di braccio verificati, zero riletture di pesi nei cambi e nei turni, nessuna crescita continua di memoria. Se fallisce, conservare contatori e ripiegare sul processo fresco. Non presentare il banco come persistente fino al superamento della prova reale.
 5. Confrontare il tempo totale delle due strategie includendo gli avvii. Conservare codice, istruzioni, dati e stato di ripresa separati dal dossier. Nessuna promozione in produzione o pubblicazione upstream.
+
+
+## Come verificare la traccia
+
+Eseguire `python3 laboratorio/banco-collaudo/controlla_residenza.py` per ricostruire il costo storico. Passare come argomento un file JSON con una lista ordinata di intervalli contigui, dal termine del caricamento fino alla fine dell'ultimo turno. Ogni intervallo comprende il cambio e la richiesta. Lo [script](controlla_residenza.py) verifica i campi seguenti.
+
+- `braccio`, `boot_id`, `pid`, `start_ticks`, `pesi_sha256`, `mappa_sha256` dopo il reset prima della generazione. Usare identificativi macchina pseudonimizzati e stabili per tutta la prova.
+- `inizio_ns` e `fine_ns` sullo stesso orologio monotono. Delta interi `letture_pesi_B`, `swap_out_B` in byte e `page_out` in pagine.
+- Booleani `reset_ok`, `numerica_ok`, `code_vuote`, `copertura_ok` derivati dai controlli reali. Se manca una misura, segnare la copertura falsa. Conservare separatamente i dati grezzi. Il controllo di coerenza della traccia da solo non prova la residenza fisica.
