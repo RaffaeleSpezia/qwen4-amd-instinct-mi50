@@ -27,6 +27,8 @@ for name in ("B","D","DC","F"):
         check(turns[0]["token"]==422 and "magazzino" in turns[0]["caso"], name)
         check(all(t["letture_processo_B"]==0 for t in turns), "letture in generazione")
         tot += r["tempi"]["caricamento_letture_B"]
+    print("Magazzino, dal primo testo al DONE, 147 token visibili per turno", 
+          round(3*146/sum(row[0]["parete_s"]-row[0]["primo_testo_s"] for row in cases), 2))
     rates = [rate(row) for row in cases]
     reported = read("suite-dossier/suite-per-token.json")[name]["Cinque richieste a caldo"]["token_al_s"]
     check(len(reported)==3 and all(isclose(x,y) for x,y in zip([rate(row[1:]) for row in cases],reported)), name)
