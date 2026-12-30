@@ -18,7 +18,7 @@ Fill in the [record](experiment.json) before the first change. Unknown fields st
 
 ## 2 · Choose where to intervene
 
-1. **Repeat A unchanged.** Record revisions, inputs, concurrent load, caches, warm-up and raw times. Measure A/A variation. If it exceeds the desired gain, stabilize the setup or add repeats within budget.
+1. **Check the registry before every trial.** Wait for active runs, recover logs and reuse valid equivalent results. Run each missing configuration once. Allow one targeted confirmation for promising or doubtful results. Further repeats require an anomaly or a difference close to measured noise. Count closing controls too. Record the reason, reference run, decision at stake and stopping condition before launch. Estimate variation from comparable history when available.
 2. **Trace one complete request.** Separate queueing, data movement, computation and delivery. Time an uninstrumented run and profile a separate run. Avoid adding overlapping activities. Find the operation that actually delays completion.
 3. **Compare competing explanations.** For each, record the observation, suspected cause, distinguishing measurement, possible falsifier, cost and risk. Prefer the least expensive test that separates the most promising explanations. Improve measurement when evidence is thin.
 
@@ -28,9 +28,9 @@ Fill in the [record](experiment.json) before the first change. Unknown fields st
 
 Save A and test restoration in isolation. Give B one functional change and its own identifier. Declare inseparable changes as a group. Check the component on fixed inputs, including boundary cases. At the first error, save the smallest reproducing input and restore A.
 
-Then compare the whole process. Pair A and B on the same workload and alternate order, for example AB followed by BA. Reset initial state for each pair. Report startup and steady state separately when both matter. Retain outputs even when lengths differ. A fixed-work replay helps isolate the effect of length.
+Then compare the whole process. Pair A and B on the same workload and alternate order if confirmation is warranted, for example AB followed by BA. Reset initial state for each pair. Report startup and steady state separately when both matter. Retain outputs even when lengths differ. A fixed-work replay helps isolate the effect of length.
 
-For each pair use a direction-aware gain, (B−A)/A for throughput or (A−B)/A for duration, with positive A. Report individual values, median gain, spread and worst case. The ratio of medians is a separate statistic. Fix repeat count and uncertainty rule beforehand. Treat small samples as exploratory.
+For each pair use a direction-aware gain, (B−A)/A for throughput or (A−B)/A for duration, with positive A. Report individual values, median gain, spread and worst case. The ratio of medians is a separate statistic. Define the uncertainty rule beforehand. A single measurement leaves dispersion unknown. Treat small samples as exploratory.
 
 ## 4 · Decide and resume
 
@@ -53,7 +53,7 @@ On resume, check actual version, running jobs, resource ownership and budget. An
 
 ## 6 · Transfer the method
 
-**Proposed example, incremental backups.** Measure time from a change to a restorable copy. If repeated scans dominate, test a changed-file index on an isolated copy. Simulate renames, deletions and interruption. Restore into an empty directory and compare contents and metadata. One missing file disqualifies the index even if it halves elapsed time. Repeat A/A and profiling on a different drive.
+**Proposed example, incremental backups.** Measure time from a change to a restorable copy. If repeated scans dominate, test a changed-file index on an isolated copy. Simulate renames, deletions and interruption. Restore into an empty directory and compare contents and metadata. One missing file disqualifies the index even if it halves elapsed time. Check for comparable measurements before testing a different drive.
 
 **Instruction for the agent**
 
