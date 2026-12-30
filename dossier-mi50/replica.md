@@ -38,6 +38,10 @@ Le misure storiche provengono dal registro C01/C02 del 20 dicembre. Per ricostru
 
 ## 4. Prove ancora aperte
 
-I dati sul calcolo anticipato sono trascritti dai consuntivi del 24 dicembre, O021 ore 10:20, O022 ore 10:26 e O024 ore 10:42 italiane. Le misure CPU provengono da O013 e O017. I controlli R1/R2 sono quelli riesaminati il 23 dicembre. Per il terzo intervento manca la serie sorgente originale verificabile.
+I dati sul calcolo anticipato sono trascritti dai consuntivi del 24 dicembre, O021 ore 10:20, O022 ore 10:26 e O024 ore 10:42 italiane. Le misure CPU provengono da O013 e O017. I controlli R1/R2 sono quelli riesaminati il 23 dicembre. Il 30 dicembre sono stati recuperati la [serie originale](../revisione-mi50-rev03/01-patch/) e i [diff per main e dev](../revisione-mi50-rev03/02-nuova-base/). La patch 03 usa nomi src/ relativi alla copia di laboratorio. Richiede lo staging locale. Per il port Q51 occorre anche il diff della geometria. Le build della base locale e di O024 sono risultate identiche ai rispettivi originali. I percorsi di laboratorio negli script archiviati sono segnaposto.
 
 Per una nuova prova alternare più volte controllo e variante sulla stessa macchina. Mantenere fissi pesi, mapping, limiti di promozione, CPU, affinità, memoria e sampler. Prima imporre le stesse rotte e gli stessi token per misurare il costo meccanico, poi lasciare terminare le risposte naturali. Pubblicare distribuzione delle differenze appaiate, fedeltà, token accettati per passo, byte sul bus e tempi separati di attesa e lavoro GPU. Per una proposta upstream servono inoltre build pulita e test previsti dalle [regole di contribuzione](https://github.com/JustVugg/colibri/blob/dev/CONTRIBUTING.md).
+
+## 5. Ricalcolo REV03
+
+Dal checkout completo del ramo di collaudo eseguire `python3 dossier-mi50/prove/verifica-rev03.py`. Il programma legge le 12 sessioni e la prova A. Controlla anche la corrispondenza fra i quattro casi escluso Magazzino e il precedente aggregato. I risultati rettificati e le limitazioni sono in [rev03.md](rev03.md).
