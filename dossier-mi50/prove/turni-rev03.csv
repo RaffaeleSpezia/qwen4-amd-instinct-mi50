@@ -1,5 +1,5 @@
 braccio,replica,caso,token_totali,durata_s,primo_testo_s,tok_s_complessivi,letture_processo_B,copie_ram_vram,promozioni,salti_coda
-A,1,1-it-magazzino,530,377.455963,185.898343,1.404137,0,26831,1743,0
+A,1,1-it-magazzino,530,377.455963,185.898343,1.404137,0,,,
 B,1,1-it-magazzino,422,37.920184,27.454070,11.128638,0,2376,2376,16504
 B,1,2-val-acqua,414,38.882668,24.570504,10.647418,0,0,0,53975
 B,1,3-val-python,648,64.711439,38.120893,10.013686,0,1,1,131109
