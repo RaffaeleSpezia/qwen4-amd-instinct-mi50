@@ -18,7 +18,7 @@ Compila la [scheda](experiment.json) prima della prima modifica. Un campo sconos
 
 ## 2 · Scegliere dove intervenire
 
-1. **Ripeti A senza modificarlo.** Registra revisioni, dati, carico concorrente, cache, riscaldamento e tempi grezzi. Misura la variabilità A/A. Se supera il guadagno cercato, stabilizza il banco o aumenta le repliche entro il budget.
+1. **Controlla il registro prima di ogni prova.** Attendi le esecuzioni in corso, recupera i log e riusa i risultati equivalenti validi. Esegui una volta ciascuna configurazione mancante. Una sola conferma mirata se l’esito è promettente o dubbio. Ulteriori repliche solo per anomalie o differenze vicine al rumore misurato. Anche i controlli di chiusura contano. Registra prima il motivo, la prova di riferimento, la decisione che può cambiare e il criterio di arresto. Ricava la variabilità dallo storico comparabile quando disponibile.
 2. **Segui una richiesta completa.** Separa attesa, movimento dati, calcolo e consegna. Misura il tempo reale senza profiler e usa una seconda esecuzione per la diagnosi. Non sommare attività sovrapposte. Cerca quale operazione ritarda davvero la fine.
 3. **Confronta ipotesi concorrenti.** Per ciascuna indica osservazione, causa proposta, misura discriminante, possibile smentita, costo e rischio. Privilegia la prova meno costosa che distingue le spiegazioni più promettenti. Se i dati non bastano, migliora la misura.
 
@@ -28,9 +28,9 @@ Compila la [scheda](experiment.json) prima della prima modifica. Un campo sconos
 
 Salva A e prova il ripristino in isolamento. Crea B con una sola differenza funzionale e un identificativo proprio. Se più interventi sono inseparabili, dichiarali come gruppo. Verifica prima il componente con ingressi fissi, compresi casi limite. Al primo errore conserva l’ingresso minimo che lo riproduce e ripristina A.
 
-Confronta poi il processo intero. Accoppia A e B sullo stesso carico e alterna l’ordine, per esempio AB poi BA. Ripristina lo stato iniziale a ogni coppia. Se contano sia l’avvio sia il regime, pubblicali separatamente. Conserva gli output anche se hanno lunghezze diverse. Una prova a lavoro fisso aiuta a capire quanto pesa questa differenza.
+Confronta poi il processo intero. Accoppia A e B sullo stesso carico e, se serve una conferma, alterna l’ordine, per esempio AB poi BA. Ripristina lo stato iniziale a ogni coppia. Se contano sia l’avvio sia il regime, pubblicali separatamente. Conserva gli output anche se hanno lunghezze diverse. Una prova a lavoro fisso aiuta a capire quanto pesa questa differenza.
 
-Per ogni coppia usa il guadagno orientato all’obiettivo, (B−A)/A per portata o (A−B)/A per durata, con A positivo. Riporta valori individuali, mediana dei guadagni, dispersione e caso peggiore. Il rapporto fra mediane è una statistica distinta. Stabilisci prima numero di repliche e criterio d’incertezza. Con pochi esempi descrivi il risultato come esplorativo.
+Per ogni coppia usa il guadagno orientato all’obiettivo, (B−A)/A per portata o (A−B)/A per durata, con A positivo. Riporta valori individuali, mediana dei guadagni, dispersione e caso peggiore. Il rapporto fra mediane è una statistica distinta. Stabilisci prima il criterio d’incertezza. Con una sola misura la dispersione resta sconosciuta. Con pochi esempi descrivi il risultato come esplorativo.
 
 ## 4 · Decidere e ripartire
 
@@ -53,7 +53,7 @@ Alla ripresa controlla versione reale, processi attivi, proprietà della risorsa
 
 ## 6 · Trasferire il metodo
 
-**Esempio proposto, backup incrementale.** Misura il tempo fra una modifica e la disponibilità di una copia ripristinabile. Se il profilo indica scansioni ripetute, prova un indice dei file cambiati su una copia isolata. Simula rinomina, cancellazione e interruzione. Ripristina in una cartella vuota e confronta contenuto e metadati. Basta un file mancante per scartare l’indice, anche se dimezza il tempo. Su un altro disco ripeti A/A e la profilazione.
+**Esempio proposto, backup incrementale.** Misura il tempo fra una modifica e la disponibilità di una copia ripristinabile. Se il profilo indica scansioni ripetute, prova un indice dei file cambiati su una copia isolata. Simula rinomina, cancellazione e interruzione. Ripristina in una cartella vuota e confronta contenuto e metadati. Basta un file mancante per scartare l’indice, anche se dimezza il tempo. Su un altro disco verifica prima la disponibilità di misure comparabili.
 
 **Istruzione da dare all’agente**
 
