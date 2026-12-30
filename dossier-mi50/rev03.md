@@ -1,6 +1,6 @@
 # REV03 · Confronto sulla MI50, 30 dicembre 2026
 
-[Indice](README.md) · [Richieste e criteri](protocollo.md) · [Misure per sessione](../laboratorio/banco-collaudo/rapporti/suite-dossier/esiti/) · [Verificatore](prove/verifica-rev03.py)
+[Indice](README.md) · [Richieste e criteri](protocollo.md) · [Misure per sessione](../laboratorio/banco-collaudo/rapporti/suite-dossier/esiti/) · [61 turni in CSV](prove/turni-rev03.csv) · [Verificatore](prove/verifica-rev03.py)
 
 **Il riuso dei tre buffer è il risultato più solido.** Sul motore locale il tempo medio per token scende dell'11,87% rispetto al controllo. Con tutte e tre le modifiche scende del 14,35%. La differenza fra i due risultati è piccola rispetto alla variabilità. Proponiamo di valutare prima il riuso e di mantenere il calcolo anticipato disattivabile.
 
@@ -37,13 +37,15 @@ A è Colibrì v2.5.0 main `250de8c` pulito. B usa il motore sperimentale basato 
 | Primo evento / primo testo, s | 36,97 / 185,90 | 6,62 / 27,45 |
 | Tempo CPU cumulato del processo, s | 3.993,01 | 29,56 |
 | CPU equivalenti medie, secondi CPU / durata | 10,58 | 0,78 |
-| Copie RAM → VRAM riportate | 26.831 | 2.376 |
-| Volume riportato, GiB | 79,29 | 6,93 |
+| Copie RAM → VRAM riportate | n.d. | 2.376 |
+| Volume riportato, GiB | n.d. | 6,93 |
 | Letture fisiche del processo nel turno, byte | 0 | 0 |
 
-Il processo A accumula molto più tempo CPU e il motore segnala più trasferimenti. Questi sono indizi di percorsi di esecuzione diversi. Il tempo CPU può includere attesa attiva. Le due versioni possono aggregare diversamente i contatori. A non riconosce 15 variabili, fra cui geometria MoE, staging, KV e indici host. Non sappiamo quali opzioni equivalenti abbia attivato automaticamente. Nessuna lettura fisica del processo durante il turno indica che il caricamento iniziale va trattato separatamente.
+Il processo A accumula molto più tempo CPU per token (7,53 s contro 0,070 s). Il tempo CPU può includere attesa attiva. Le due versioni possono aggregare diversamente i contatori. A non riconosce 15 variabili, fra cui geometria MoE, staging, KV e indici host. Non sappiamo quali opzioni equivalenti abbia attivato automaticamente. Nessuna lettura fisica del processo durante il turno indica che il caricamento iniziale va trattato separatamente.
 
-**Errore di interpretazione dei timer.** Nel [lettore storico](../laboratorio/banco-collaudo/adattatori/colibri_mi50/analizza_log.py) il campo `decode_s` è ricavato dalla riga `resident-mm`. Nel [sorgente upstream](https://github.com/JustVugg/colibri/blob/250de8cee0a18a2fb5c4fb6ce5cf5a0d8532b5ca/c/qwen38_core.h) è un singolo contatore con sovrapposizioni. I 44,87 s di A non sono l'intero decode. La finestra fra primo delta e ultimo testo dura 340,47 s. Anche `prefill_s` si riferisce alla sola riga resident-mm. Inoltre 56 forward di decode registrati non bastano a spiegare 530 token con al massimo quattro posizioni per passo. Verificare la copertura dei contatori prima di usarli.
+**Errore di interpretazione dei timer.** Nel [lettore storico](../laboratorio/banco-collaudo/adattatori/colibri_mi50/analizza_log.py) il campo `decode_s` è ricavato dalla riga `resident-mm`. Nel [sorgente upstream](https://github.com/JustVugg/colibri/blob/250de8cee0a18a2fb5c4fb6ce5cf5a0d8532b5ca/c/qwen38_core.h) è un singolo contatore con sovrapposizioni. I 44,87 s di A non sono l'intero decode. La finestra fra primo delta e ultimo testo dura 340,47 s. Anche `prefill_s` si riferisce alla sola riga resident-mm. 
+
+**Probabile sfasamento di un turno.** In A il primo blocco di statistiche è vuoto. Nel secondo, 56 passi più 62 bozze accettate danno 118 token, esattamente il riscaldamento Mele. Su B, invece, 26 + 51 corrisponde ai 77 token di Mele e 172 + 250 ai 422 di Magazzino. Il lettore associa i blocchi per posizione e sottrae zero se manca il contatore precedente. Perciò escludiamo dal confronto le 26.831 copie e i 79,29 GiB di A, insieme ai timer interni e ai contatori di routing. Verificare nel log grezzo l’ordine fra statistiche e `turn_closed`. Il tempo e i token di A vengono dal client e restano validi.
 
 Per isolare la causa ripetere A con opzioni native confermate nei log, stessa mappa effettiva, stesso numero di thread, stessa politica NUMA, medesimo contesto e MTP verificato. Registrare backend per operatore, affinità, occupazione HBM, tempi CPU in lavoro e attesa, timeline GPU e trasferimenti. Variare un solo fattore alla volta. Nessun fattore di accelerazione upstream è dimostrato.
 
