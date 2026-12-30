@@ -4,19 +4,35 @@
 
 **Obiettivo** — Stabilire quanto rende Colibrì originale sulla MI50, quali modifiche migliorano quel risultato a parità di qualità e quali evidenze possiamo presentare a Vincenzo.
 
-## Stato alla revisione
+## Regola permanente prima di ogni test
 
-- [Incarico principale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-8211390853) preso in carico. Recuperate le misure naturali A0, C ed E. Rifiuto QSA localizzato. Su Mele, ridurre il budget degli esperti a 17 GiB ha ripristinato la catena GPU. La misura di Mele non vale per Magazzino.
-- [Ultimo riscontro sul banco](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-8215321009). Immagine iniziale acquisita, moduli Vulkan 76/76. Restano da verificare i cambi nello stesso processo. Astra coordina il lavoro su Colibrì e raccoglie i risultati del runner già in sviluppo.
-- [Primo cambio B→D](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-8215392051). B riprodotto correttamente, drenaggio non confermato entro 60,12 s. Non conteggiare risparmi senza validazione. È partito il controllo indipendente sul nuovo main.
+Anche dopo un riavvio, un cambio di agente o una vecchia consegna, leggere la versione corrente sul ramo `collaudo/mi50-rev03-fable`. Consultare il registro qui sotto, gli esiti locali, i checkpoint del banco e gli ultimi [rapporti di Astra](https://github.com/RaffaeleSpezia/nexus/issues/14). Applicare la [procedura permanente](LEGGIMI.md#prima-di-ogni-test) prima di caricare pesi o impegnare la GPU.
+
+**Saltare le prove equivalenti già valide.** Se la prova è in corso, attendere il suo esito. Se mancano dati, recuperarli prima dai log. Se serve un'altra esecuzione, registrare il motivo e limitarsi alla replica, al controllo o alla parte mancante. La mancanza di un push su GitHub non giustifica da sola un nuovo test.
+
+## Registro REV04
+
+Stato verificato al 30 dicembre 2026, ore 10:36 CET. I commit del server citati nei rapporti sono locali fino alla verifica sul ramo remoto.
+
+| Prova | Risultato da conservare | Decisione |
+|---|---|---|
+| [REV03 locale](../../dossier-mi50/rev03.md) | 60 risposte naturali B, D, DC, F e confronti a token imposti già acquisiti. | Riutilizzare sulle stesse basi. Non sostituiscono le misure sul nuovo main. |
+| [A0 originale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-8214671431) e [C/E locali](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-8214343519) | Magazzino naturale, token/s visibili A0 1,588, C 14,23, E 14,33. | Chiusa la raccolta delle tre velocità mancanti. A0 non è AUTO. |
+| [Rifiuto QSA](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-8214454898) e [limite a 17 GiB](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-8214836107) | Su Mele, 26 → 17 GiB richiesti ripristina la catena GPU e porta il testo visibile da 1,50 a 6,40 token/s. | Diagnosi conclusa per Mele. Verificare separatamente Magazzino a 17 GiB e il profilo automatico. |
+| [Banco persistente](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-8216056987) e [consegna](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-8216379485) | B→D→B→DC→F→B con un PID, 5 cambi verificati, 12/12 turni conformi sui valori campionati, zero riletture del processo. 1.099,08 s. Due controlli negativi per page-out dell'host. | Chiuso con riserva, commit locale `98fbf95`. Mantenere sperimentale. Sul nuovo main proseguire con processi freschi. |
+| [B su main 250de8c con prerequisiti](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-8215583693) | 1.343 token imposti con argmax e logit campionati coincidenti. 7.671 posti HBM, QSA e KV FP16 in RAM. | Controllo iniziale valido, commit locale `3c56b24`. Distinto dall'originale pulito. |
+| [Screening singolo B/C/D/E](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-8216649525) | Magazzino, 422 ID imposti. B 33,70 s, C 33,29 s, D 32,08 s, E 32,96 s. Logit campionati e argmax coincidenti. D ha riusato i buffer 3.424 volte, con zero promozioni saltate contro 16.903. | Primo passaggio concluso. Commit locali `c7aee4b`, `4597857`, `5923a84`. Attendere B finale prima della selezione. |
+| [DC, F e B finale](https://github.com/RaffaeleSpezia/nexus/issues/14#issuecomment-8216649525) | DC in corso all'ultimo rapporto. F e controllo finale previsti a seguire. | Lasciare terminare la serie corrente. B finale misura la deriva ed è necessario. |
+
+**Ripresa** — Aggiornare le righe con gli esiti successivi prima di decidere cosa lanciare. Restano da verificare i quattro profili originali, i quattro interventi di base isolati, MTP ON/OFF e le conferme naturali. Per ogni nuova prova annotare data, configurazione, replica, stato, misura, riferimento ai file e decisione. Conservare la cronologia.
 
 ## Ordine di esecuzione
 
 | Fase | Lavoro | Quando si può chiudere |
 |---|---|---|
-| 1 · Banco | Terminare la verifica già avviata secondo [RIPRESA-ASTRA](RIPRESA-ASTRA.md). | B→D→B e B→DC→F→B con PID stabile, logit e stato verificati, zero riletture dei pesi, costi e memoria misurati. Se fallisce, documentare il limite e proseguire con processi freschi equivalenti. |
+| 1 · Banco | Chiuso con riserva. Conservare la [procedura](RIPRESA-ASTRA.md) per verifiche future. | B→D→B e B→DC→F→B con PID stabile, logit e stato verificati, zero riletture dei pesi, costi e memoria misurati. Se fallisce, documentare il limite e proseguire con processi freschi equivalenti. |
 | 2 · Originale | Magazzino su v2.5.0 pulito 250de8c. AUTO, CTX32K, CTX262K con margine VRAM, profilo ufficiale ottimizzato. Usare il controllo 17 GiB per CTX262K se coincide. | Tabella con parametri effettivi, stato GPU, risultato 278, tempi e velocità. Confermare il migliore con altre due repliche. Distinguere il migliore assoluto dal riferimento funzionante a 262.144. |
-| 3 · Interventi singoli | Sul riferimento a contesto uguale provare separatamente KV e indici host, geometria, staging selettivo e ordine down. Integrare lo screening delle tre patch già affidato, con riuso dei controlli equivalenti. | Un confronto per intervento. Se una variante richiede un prerequisito, misurare anche il solo prerequisito. Dichiarare i risultati condizionati. Tenere separati base locale e upstream. |
+| 3 · Interventi singoli | Sul riferimento a contesto uguale provare separatamente KV e indici host, geometria, staging selettivo e ordine down. Usare lo screening già concluso delle tre patch. Completare solo i bracci e i controlli mancanti. | Un confronto per intervento. Se una variante richiede un prerequisito, misurare anche il solo prerequisito. Dichiarare i risultati condizionati. Tenere separati base locale e upstream. |
 | 4 · MTP e conferma | Sul braccio F locale confrontare ON/OFF in tre coppie alternate. Confermare le varianti promettenti e il controllo sulla suite completa. | Delta in token/s e percentuale, variabilità, qualità e tempo fino alla risposta. Il confronto MTP non cambia le impostazioni delle fasi precedenti. |
 | 5 · Dossier | Separare configurazione consigliata, eventuale difetto riproducibile e miglioramenti misurati. | Dati, hash, patch e ricette controllati. Revisione con Raffaele prima di qualsiasi invio. |
 
