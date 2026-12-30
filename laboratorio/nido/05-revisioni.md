@@ -1,6 +1,6 @@
 # Registro delle revisioni e decisioni
 
-[Indice](README.md) · **Bozza 0.2. Nessuna consegna ad Astra.**
+[Indice](README.md) · **Bozza 0.3. Nessuna consegna ad Astra.**
 
 ## Registro iniziale
 
@@ -8,6 +8,7 @@
 |---|---|---|---|
 | 30 dicembre 2026 | 0.1 | Prima stesura del progetto, dei criteri e del protocollo | In revisione con Raffaele. Nessuna esecuzione e nessuna approvazione operativa |
 | 30 dicembre 2026 | 0.2 · R1 | [Analisi matematica](06-matematica-deltanet.md) e aggiornamento F01, F05, F06, F07 | Riesame tecnico redatto su richiesta di Raffaele. Scelte applicative aperte, nessun lancio |
+| 30 dicembre 2026 | 0.3 · Metodo | [Banco, verifiche e avanzamento](07-banco-verifiche-e-avanzamento.md) | Specifica per tutti i futuri agenti. Nessun monitor installato, nessun invio, nessuna nuova prova |
 
 Questo registro distingue le revisioni del piano dal futuro registro delle prove. Le verifiche editoriali di link e calcoli non valgono come revisioni concordate. Ogni passaggio futuro dovrà conservare decisioni, alternative respinte, motivazione, dubbi residui e collegamento al commit. Le revisioni possono tornare a un punto precedente.
 
@@ -36,7 +37,11 @@ Questo registro distingue le revisioni del piano dal futuro registro delle prove
 - [ ] Esaminare le soglie del 5%, 20%, 25% e 2× nei rispettivi contesti. Per ciascuna fissare metrica, denominatore, motivazione e azione se non raggiunta.
 - [ ] Concordare corpus, errori critici e costo massimo accettabile del primo testo. Escludere dal mandato iniziale prove che non cambiano la prima decisione.
 
+- [ ] Confermare canale Nexus e autorizzazioni per il mandato, responsabili, criterio di stallo e costo del monitor. Verificare che un aggiornamento non diventi un ordine nel bridge.
+
 ## R4 · Simulazione della consegna sulla carta
+
+- [ ] Riesaminare su carta gli otto scenari del capitolo 07, compresi perdita del lock, copertura 127/128 e invio incerto. Tenere distinto il futuro collaudo con adattatore finto.
 
 Ripercorrere senza esecuzione quattro situazioni. Un test equivalente è già disponibile nei log locali. Il checkpoint non viene scritto per dimensione. Il ripristino è fedele ma la fusione perde un fatto decisivo. L'agente riprende dopo interruzione con ramo aggiornato. In ciascun caso il testo deve consentire di individuare fonte, decisione, motivo di arresto e prossima azione autorizzabile senza deduzioni implicite.
 
