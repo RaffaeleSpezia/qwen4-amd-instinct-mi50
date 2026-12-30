@@ -1,5 +1,7 @@
 # Ripresa del banco MI50 dopo REV03
 
+> **Prima di riprendere** consultare il [registro aggiornato sul ramo di lavoro](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/blob/collaudo/mi50-rev03-fable/laboratorio/banco-collaudo/ROADMAP-ASTRA-REV04.md#registro-rev04) e applicare la [regola permanente prima di ogni test](LEGGIMI.md#prima-di-ogni-test). Questo documento conserva la consegna storica e le procedure. Le attività già chiuse non vanno rilanciate.
+
 **Punto di partenza per Astra.** Leggere prima [revisione tecnica](../../dossier-mi50/rev03.md), [protocollo](../../dossier-mi50/protocollo.md), [consegna iniziale](PROMPT-FABLE.md) e [ricetta di laboratorio](../../revisione-mi50-rev03/RAPPORTO.md). Il precedente incarico MI50-REV03 è già stato svolto da Fable. Evitare di rilanciare la campagna del 29 dicembre.
 
 ## Chiusura di Fable alle 05:53 del 30 dicembre
