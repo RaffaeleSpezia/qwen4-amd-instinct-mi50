@@ -1,0 +1,13 @@
+--- <LAB>/laboratorio-colibri-2026-12-20/archivio-vulkan-hip/worktree-vulkan-stage-misto/c/vk_tier.c	2026-12-20 20:24:13.388203542 +0100
++++ vk_tier.c	2026-12-29 22:50:15.871930603 +0100
+@@ -1086,7 +1086,9 @@
+         }
+         drop_victim(from);
+         pred_evict(victim);
+-        if(!T.inflight && (!T.per_layer || rooms_hold(T.lcls[victim/T.c.experts],T.lcls[layer]))) {
++        /* MI50-REV03: COLI_LAB_NO_REUSE=1 disattiva il riuso (C02) per il braccio di controllo; ogni altro valore lascia il codice originale */
++        static int lab_no_reuse=-1; if(lab_no_reuse<0){const char*z=getenv("COLI_LAB_NO_REUSE"); lab_no_reuse=z&&z[0]=='1'&&!z[1];}
++        if(!lab_no_reuse && !T.inflight && (!T.per_layer || rooms_hold(T.lcls[victim/T.c.experts],T.lcls[layer]))) {
+             coli_vk_xb_expert_take_tensors(w->ex,reuse);
+             lab_reuse_submitted++;
+         } else {

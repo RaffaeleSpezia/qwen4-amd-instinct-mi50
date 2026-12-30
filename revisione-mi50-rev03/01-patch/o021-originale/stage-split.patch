@@ -1,0 +1,30 @@
+--- chain_flash_q8_stage.comp.orig	2026-12-24 10:09:32.623921231 +0100
++++ chain_flash_q8_stage.comp	2026-12-24 10:09:56.001358475 +0100
+@@ -5,6 +5,10 @@
+ layout(binding=1,std430) readonly buffer Source { uint src[]; };
+ layout(binding=2,std430) writeonly buffer Table { uint chosen[]; };
+ layout(binding=3,std430) writeonly buffer Regions { uvec4 regions[]; };
++#ifdef COLI_FLASH_STAGE_SPLIT
++// O020: per coppia, id per il gate/up dei residenti [0,pairs) e dei mancanti [pairs,2*pairs); -1 = coppia dell'altra passata
++layout(binding=4,std430) writeonly buffer Masked { int masked[]; };
++#endif
+ layout(push_constant) uniform Push { int pairs,K,i_off,i_row,t_off,E; uint arena_lo,arena_hi,gate_words,down_words; } p;
+ 
+ int expert(int j){ return ids[p.i_off+(j/p.K)*p.i_row+j%p.K]; }
+@@ -28,6 +32,16 @@
+     const bool stage_down=true;
+ #endif
+     uint start=uint(j)*(2u*p.gate_words+p.down_words);
++#ifdef COLI_FLASH_STAGE_SPLIT
++    if(lane==0u){ bool staged=fetch || (!owner && e>=0 && e<p.E && src[base+18u]!=0u && src[base+21u]==1u &&
++#ifdef COLI_FLASH_STAGE_MIXED
++        src[base+12u]==(p.gate_words==281600u ? 113u : 112u) && src[base+15u]==(p.down_words==435200u ? 108u : 107u) &&
++#else
++        (src[base+12u]==112u || src[base+12u]==113u) && src[base+15u]==108u &&
++#endif
++        src[base+13u]*640u==p.gate_words && src[base+16u]*2560u==p.down_words);
++        masked[j]=staged?-1:e; masked[p.pairs+j]=staged?e:-1; }
++#endif
+     if(lane<3u){
+         uint off=start+lane*p.gate_words, words=lane==2u?p.down_words:p.gate_words;
+         regions[uint(j)*3u+lane]=fetch && (lane<2u || stage_down)?uvec4(src[base+4u*lane],src[base+4u*lane+1u],off,words):uvec4(0u);

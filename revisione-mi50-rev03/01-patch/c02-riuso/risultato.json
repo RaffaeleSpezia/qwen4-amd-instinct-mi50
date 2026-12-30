@@ -1,0 +1,51 @@
+{
+  "mtp-cache-it": {
+    "visible": {
+      "it-magazzino": 7.935766530724387,
+      "val-acqua": 7.361807860889198,
+      "val-python": 6.411893396177055,
+      "val-richiamo": 6.726480039891648,
+      "val-verbale": 6.164602742908957
+    },
+    "median": 6.726480039891648,
+    "pooled": 6.834933224944276,
+    "magazzino": {
+      "promoted": 1326,
+      "queue_skips": 25997,
+      "mtp_forwards": 213,
+      "generated": 417,
+      "mtp_accept_pct": 77.6
+    },
+    "final_cumulative": {
+      "promoted": 2878,
+      "queue_skips": 319030,
+      "disk_loads": 0,
+      "decode_hbm_hit_pct": 61.9
+    }
+  },
+  "mtp-riciclo": {
+    "visible": {
+      "it-magazzino": 9.214587119775896,
+      "val-acqua": 7.920343831752909,
+      "val-python": 7.982049241257338,
+      "val-richiamo": 8.987325834128393,
+      "val-verbale": 7.630582601930882
+    },
+    "median": 7.982049241257338,
+    "pooled": 8.183271208427465,
+    "magazzino": {
+      "promoted": 2732,
+      "queue_skips": 0,
+      "mtp_forwards": 187,
+      "generated": 417,
+      "mtp_accept_pct": 77.7
+    },
+    "final_cumulative": {
+      "promoted": 12113,
+      "queue_skips": 0,
+      "disk_loads": 0,
+      "decode_hbm_hit_pct": 70.9
+    }
+  },
+  "magazzino_identical_visible_bytes": true
+}

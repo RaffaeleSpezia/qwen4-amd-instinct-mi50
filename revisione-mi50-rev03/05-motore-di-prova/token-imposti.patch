@@ -1,0 +1,56 @@
+--- <LAB>/claude-fable/rev03/motore-lab/build/qwen38.c.prima-dei-token-imposti	2026-12-29 23:05:02.988817384 +0100
++++ qwen38.c	2026-12-29 23:05:03.068815760 +0100
+@@ -3359,8 +3359,31 @@
+     int eos_ids[4];int n_eos=serve_eos_ids(eos_ids,4,m->c.eos_id,m->c.vocab);
+     /* Q38_MTP=1: the head drafts and a verify forward checks it; every token
+      * is still sampled from the exact logits below, greedy or not. */
++    /* MI50-REV03: token imposti. COLI_LAB_FORCE_DIR=<dir>: se esiste <dir>/turno-NNN.ids (NNN = richiesta, da 0; un ID per riga)
++     * ogni token emesso e' quello del file, qualunque sia il campione; i logit veri restano registrati in turno-NNN.num
++     * (posizione, ID imposto, argmax del modello, logit dell'imposto e massimo in esadecimale). Con Q38_MTP_FORCE=accept le bozze
++     * della testa MTP sono sostituite dagli stessi ID (oracolo per posizione assoluta): ogni verifica porta 3 bozze, tutte accettate. */
++    static int lab_force_turn; int *lab_force=NULL,lab_force_n=0; static int *lab_oracle; FILE *lab_num=NULL;
++    {   const char *fd=getenv("COLI_LAB_FORCE_DIR");
++        if(fd&&*fd){
++            char fp[512]; snprintf(fp,sizeof fp,"%s/turno-%03d.ids",fd,lab_force_turn);
++            FILE *ff=fopen(fp,"r");
++            if(ff){
++                int cap=4096,v; lab_force=(int*)malloc(cap*sizeof(int));
++                while(lab_force_n<cap&&fscanf(ff,"%d",&v)==1)lab_force[lab_force_n++]=v;
++                fclose(ff);
++                free(lab_oracle); lab_oracle=(int*)malloc((size_t)(np+lab_force_n)*sizeof(int));
++                memcpy(lab_oracle,ids,(size_t)np*sizeof(int)); memcpy(lab_oracle+np,lab_force,(size_t)lab_force_n*sizeof(int));
++                g_q38_mtp_oracle=lab_oracle; g_q38_mtp_oracle_n=np+lab_force_n;
++                snprintf(fp,sizeof fp,"%s/turno-%03d.num",fd,lab_force_turn); lab_num=fopen(fp,"w");
++                fprintf(stderr,"[LAB] token imposti: turno %d, %d token, prompt %d\n",lab_force_turn,lab_force_n,np);
++            } else { g_q38_mtp_oracle=NULL; g_q38_mtp_oracle_n=0; }
++            lab_force_turn++;
++        }
++    }
+     Q38Spec spec=q38_spec_begin(m,ids,np);
+-    spec.greedy=q->temp<=0.f&&q->logprobs<=0;   /* every pick the argmax and nothing else read: a step's pick may come without its logits */
++    spec.greedy=q->temp<=0.f&&q->logprobs<=0;
++    if(lab_force)spec.greedy=0;   /* servono i logit di ogni riga */   /* every pick the argmax and nothing else read: a step's pick may come without its logits */
+     int picked=-1;
+     const char *token_path=getenv("Q38_TOKEN_LOG");
+     FILE *tokens=token_path ? fopen(token_path,"a") : NULL;
+@@ -3377,6 +3400,11 @@
+         if(cancelled||stopped)break;
+         dump_logits(lo, m->c.vocab);
+         int tk = picked>=0 ? picked : serve_sample(lo, m->c.vocab, q->temp, q->top_p);
++        if(lab_force){
++            if(s>=lab_force_n){ free(lo); lo=NULL; limited=0; break; }   /* fine della sequenza imposta: come un EOS */
++            if(lab_num&&lo){ int am=argmax_first(lo,m->c.vocab); fprintf(lab_num,"%d\t%d\t%d\t%a\t%a\n",np+s,lab_force[s],am,(double)lo[lab_force[s]],(double)lo[am]); }
++            tk=lab_force[s];
++        }
+         char lptail[1024]; lptail[0]=0;
+         if(q->logprobs>0) coli_logprob_tail(lptail,sizeof lptail,lo,m->c.vocab,tk,q->logprobs);
+         free(lo); lo=NULL;
+@@ -3435,6 +3463,8 @@
+         lab_placement_path=NULL;
+     }
+     if(tokens && fclose(tokens)){perror("Q38_TOKEN_LOG"); exit(1);}
++    if(lab_num)fclose(lab_num);
++    free(lab_force);
+     q38_spec_end(m, &spec);
+     /* I vettori dell'immagine valgono per QUESTO turno soltanto: lasciarli
+      * agganciati farebbe rispondere la richiesta successiva sulla foto

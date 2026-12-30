@@ -1,0 +1,5 @@
+15:vk_tier.c:3093:25: warning: unused variable ‘sc’ [-Wunused-variable]
+18:vk_tier.c:3088:21: warning: unused variable ‘src’ [-Wunused-variable]
+24:qwen38_sample.h:76:17: warning: ‘win’ may be used uninitialized [-Wmaybe-uninitialized]
+32:omp_tune.h:265:46: warning: ‘%s’ directive output may be truncated writing up to 1023 bytes into a region of size 64 [-Wformat-truncation=]
+46:rc=0

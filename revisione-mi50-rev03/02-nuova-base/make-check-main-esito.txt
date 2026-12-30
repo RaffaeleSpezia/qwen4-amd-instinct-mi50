@@ -1,0 +1,17 @@
+13635:ERROR: test_a_package_from_before_glm53_leaves_its_vulkan_build (test_setup_flow.ConfiguredCuda.test_a_package_from_before_glm53_leaves_its_vulkan_build) (tag='v2.1.0')
+13646:ERROR: test_a_package_from_before_glm53_leaves_its_vulkan_build (test_setup_flow.ConfiguredCuda.test_a_package_from_before_glm53_leaves_its_vulkan_build) (tag='v2.2.0')
+13657:ERROR: test_a_package_from_before_glm53_leaves_its_vulkan_build (test_setup_flow.Releases.test_a_package_from_before_glm53_leaves_its_vulkan_build) (tag='v2.1.0')
+13668:ERROR: test_a_package_from_before_glm53_leaves_its_vulkan_build (test_setup_flow.Releases.test_a_package_from_before_glm53_leaves_its_vulkan_build) (tag='v2.2.0')
+13679:FAIL: test_every_kv_slot_holds_its_own (test_context_compaction.ChatContextTest.test_every_kv_slot_holds_its_own)
+13687:FAIL: test_the_step_follows_the_memory (test_context_compaction.ChatContextTest.test_the_step_follows_the_memory) (gb=64.0)
+13695:FAIL: test_the_step_follows_the_memory (test_context_compaction.ChatContextTest.test_the_step_follows_the_memory) (gb=512.0)
+13703:FAIL: test_cuda_unset_with_gpu_stays_on_cpu (test_cuda_env.CudaStartupTest.test_cuda_unset_with_gpu_stays_on_cpu)
+13712:FAIL: test_cuda_zero_with_gpu_env_fails_guard (test_cuda_env.CudaStartupTest.test_cuda_zero_with_gpu_env_fails_guard)
+13721:FAIL: test_missing_embed_explains_instead_of_naming (test_missing_tensor_diagnostics.MissingTensorDiagnosticsTest.test_missing_embed_explains_instead_of_naming)
+13729:FAIL: test_auto_tier_thread_count_stays_within_a_cpu_quota_and_the_affinity_mask (test_resource_plan.ResourcePlanTest.test_auto_tier_thread_count_stays_within_a_cpu_quota_and_the_affinity_mask)
+13747:FAIL: test_qwen36_kv_priced_as_float16_unless_q36_kv_f32 (test_resource_plan.VulkanPartialChainQwenOlmoeTest.test_qwen36_kv_priced_as_float16_unless_q36_kv_f32)
+13769:Ran 4557 tests in 1148.711s
+13771:FAILED (failures=8, errors=4, skipped=689)
+real	243m18.742s
+user	239m36.283s
+sys	9m20.267s

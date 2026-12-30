@@ -1,0 +1,10 @@
+{
+ "versione": 1,
+ "nome": "Qwen3.8-Flash-Next GGUF UD-Q4_K_XL",
+ "revisione": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+ "pesi_sha256": "../../../dossier-mi50/prove/build.json",
+ "testa_mtp": "mtp-Qwen3.8-Flash-Next-Q8_0.gguf (originale), fino a 3 bozze",
+ "contesto": 262144, "kv": "FP16", "pool_esperti": 24576, "posti_hbm": 7671, "promozioni_max_per_forward": 32, "geometria": "16/2/32",
+ "campionamento": {"temperatura": 1, "top_p": 0.95, "top_k": 20, "seme": 42, "effort": "high", "compattazione": false},
+ "verifica_sha_pesi": {"eseguita": "2026-12-29T23:12+01:00", "esito": "6 file e tokenizer uguali a build.json", "prova": "rev03/verifica-pesi.json"}
+}

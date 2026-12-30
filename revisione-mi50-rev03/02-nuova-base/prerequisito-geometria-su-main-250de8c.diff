@@ -1,0 +1,32 @@
+diff --git a/c/vk_chain.c b/c/vk_chain.c
+index a170a2d8..0e2a8c4b 100644
+--- a/c/vk_chain.c
++++ b/c/vk_chain.c
+@@ -3384,6 +3384,18 @@ int vkc_prewarm(const VkcPrewarm *pw) {
+                    n, (vkc_now_ms() - t0) / 1e3);
+     return n;
+ }
++/* MI50-REV03 (prerequisite of the Q5_1 two-rows-a-wave64 branch): the block formats' rows a workgroup and steps
++ * a lane by hand, COLI_FLASH_MOE_GEOMETRY=<gate/up rows>/<gate/up steps>/<down rows>, e.g. 16/2/32. Unset: as before. */
++static int flash_geometry[3];
++static void load_flash_geometry(void) {
++    const char *val = getenv("COLI_FLASH_MOE_GEOMETRY");
++    int rg, sg, rd; char extra;
++    if (val && sscanf(val, "%d/%d/%d%c", &rg, &sg, &rd, &extra) == 3 &&
++        rg >= 8 && rg <= 128 && !(rg & (rg - 1)) && sg >= 1 && sg <= 32 && !(sg & (sg - 1)) &&
++        rd >= 8 && rd <= 256 && !(rd & (rd - 1))) {
++        flash_geometry[0] = rg; flash_geometry[1] = sg; flash_geometry[2] = rd;
++    }
++}
+ int vkc_moe_ready(void) { return vkc_ready() && moe_build(); }
+ int vkc_moe(VkcBuf *x, VkcBuf *ids, VkcBuf *w, VkcBuf *table, VkcBuf *hid, VkcBuf *y, const VkcMoe *p) {
+     KC.kind = PK_MOE;
+@@ -3440,6 +3452,8 @@ int vkc_moe(VkcBuf *x, VkcBuf *ids, VkcBuf *w, VkcBuf *table, VkcBuf *hid, VkcBu
+          * the same or slower) */
+         if (p->dfmt == 114) sd = 4;
+     }
++    { static int loaded; if (!loaded) { load_flash_geometry(); loaded = 1; }
++      if (p->blocks && p->gfmt == 112 && p->dfmt == 107 && p->D == 2560 && p->I == 640 && p->rpw <= 0 && flash_geometry[0]) { rg = flash_geometry[0]; sg = flash_geometry[1]; rd = flash_geometry[2]; } }
+     /* gate and up, then down, each (pair, rpw outputs) a workgroup; then the rank-order sum.
+      * Binding 6: the block formats' table (a GGUF's experts), a dummy without one. */
+     VkBuffer tabbuf = p->blocks ? (VkBuffer)coli_vk_block_table_dev(g_kd) : VK_NULL_HANDLE;   /* made with the first block tensor */

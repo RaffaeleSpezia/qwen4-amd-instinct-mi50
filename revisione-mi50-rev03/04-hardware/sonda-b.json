@@ -1,0 +1,182 @@
+{
+ "bus2-b-driver-0.log": {
+  "lettura_cpu_mappatura_MiB_s": 75.0,
+  "d2h_4096": {
+   "n": 12,
+   "parete_us": 99.8,
+   "gpu_us": 5.9,
+   "GiB_s_parete": 0.04,
+   "GiB_s_gpu": 0.64
+  },
+  "d2h_3145728": {
+   "n": 12,
+   "parete_us": 573.1,
+   "gpu_us": 412.0,
+   "GiB_s_parete": 5.11,
+   "GiB_s_gpu": 7.11
+  },
+  "d2h_67108864": {
+   "n": 12,
+   "parete_us": 7298.4,
+   "gpu_us": 7113.7,
+   "GiB_s_parete": 8.56,
+   "GiB_s_gpu": 8.79
+  },
+  "h2d_4096": {
+   "n": 12,
+   "parete_us": 102.5,
+   "gpu_us": 6.9,
+   "GiB_s_parete": 0.04,
+   "GiB_s_gpu": 0.55
+  },
+  "h2d_3145728": {
+   "n": 12,
+   "parete_us": 330.2,
+   "gpu_us": 241.8,
+   "GiB_s_parete": 8.87,
+   "GiB_s_gpu": 12.12
+  },
+  "h2d_67108864": {
+   "n": 12,
+   "parete_us": 5279.0,
+   "gpu_us": 5103.0,
+   "GiB_s_parete": 11.84,
+   "GiB_s_gpu": 12.25
+  }
+ },
+ "bus2-b-driver-1.log": {
+  "lettura_cpu_mappatura_MiB_s": 64.8,
+  "d2h_4096": {
+   "n": 12,
+   "parete_us": 102.5,
+   "gpu_us": 5.9,
+   "GiB_s_parete": 0.04,
+   "GiB_s_gpu": 0.64
+  },
+  "d2h_3145728": {
+   "n": 12,
+   "parete_us": 550.7,
+   "gpu_us": 413.8,
+   "GiB_s_parete": 5.32,
+   "GiB_s_gpu": 7.08
+  },
+  "d2h_67108864": {
+   "n": 12,
+   "parete_us": 7439.7,
+   "gpu_us": 7274.8,
+   "GiB_s_parete": 8.4,
+   "GiB_s_gpu": 8.59
+  },
+  "h2d_4096": {
+   "n": 12,
+   "parete_us": 97.7,
+   "gpu_us": 6.7,
+   "GiB_s_parete": 0.04,
+   "GiB_s_gpu": 0.57
+  },
+  "h2d_3145728": {
+   "n": 12,
+   "parete_us": 332.1,
+   "gpu_us": 240.2,
+   "GiB_s_parete": 8.82,
+   "GiB_s_gpu": 12.2
+  },
+  "h2d_67108864": {
+   "n": 12,
+   "parete_us": 5180.1,
+   "gpu_us": 5027.4,
+   "GiB_s_parete": 12.07,
+   "GiB_s_gpu": 12.43
+  }
+ },
+ "bus2-b-importate-0.log": {
+  "lettura_cpu_mappatura_MiB_s": 67.2,
+  "d2h_4096": {
+   "n": 12,
+   "parete_us": 898.1,
+   "gpu_us": 5.9,
+   "GiB_s_parete": 0.0,
+   "GiB_s_gpu": 0.64
+  },
+  "d2h_3145728": {
+   "n": 12,
+   "parete_us": 1347.6,
+   "gpu_us": 412.2,
+   "GiB_s_parete": 2.17,
+   "GiB_s_gpu": 7.11
+  },
+  "d2h_67108864": {
+   "n": 12,
+   "parete_us": 7863.8,
+   "gpu_us": 7178.6,
+   "GiB_s_parete": 7.95,
+   "GiB_s_gpu": 8.71
+  },
+  "h2d_4096": {
+   "n": 12,
+   "parete_us": 919.3,
+   "gpu_us": 7.3,
+   "GiB_s_parete": 0.0,
+   "GiB_s_gpu": 0.52
+  },
+  "h2d_3145728": {
+   "n": 12,
+   "parete_us": 1169.7,
+   "gpu_us": 243.8,
+   "GiB_s_parete": 2.5,
+   "GiB_s_gpu": 12.02
+  },
+  "h2d_67108864": {
+   "n": 12,
+   "parete_us": 5584.4,
+   "gpu_us": 4974.1,
+   "GiB_s_parete": 11.19,
+   "GiB_s_gpu": 12.57
+  }
+ },
+ "bus2-b-importate-1.log": {
+  "lettura_cpu_mappatura_MiB_s": 62.3,
+  "d2h_4096": {
+   "n": 12,
+   "parete_us": 921.2,
+   "gpu_us": 5.8,
+   "GiB_s_parete": 0.0,
+   "GiB_s_gpu": 0.65
+  },
+  "d2h_3145728": {
+   "n": 12,
+   "parete_us": 1409.3,
+   "gpu_us": 418.3,
+   "GiB_s_parete": 2.08,
+   "GiB_s_gpu": 7.0
+  },
+  "d2h_67108864": {
+   "n": 12,
+   "parete_us": 8115.8,
+   "gpu_us": 7123.8,
+   "GiB_s_parete": 7.7,
+   "GiB_s_gpu": 8.77
+  },
+  "h2d_4096": {
+   "n": 12,
+   "parete_us": 920.9,
+   "gpu_us": 7.0,
+   "GiB_s_parete": 0.0,
+   "GiB_s_gpu": 0.54
+  },
+  "h2d_3145728": {
+   "n": 12,
+   "parete_us": 1248.7,
+   "gpu_us": 283.8,
+   "GiB_s_parete": 2.35,
+   "GiB_s_gpu": 10.32
+  },
+  "h2d_67108864": {
+   "n": 12,
+   "parete_us": 6809.7,
+   "gpu_us": 5782.5,
+   "GiB_s_parete": 9.18,
+   "GiB_s_gpu": 10.81
+  }
+ }
+}

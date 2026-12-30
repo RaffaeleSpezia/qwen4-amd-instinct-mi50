@@ -1,0 +1,24 @@
+{
+ "versione": 1,
+ "base": "laboratorio: JustVugg/colibri 3f367b9 + commit locali del 20/12 (worktree-vulkan-stage-misto) + integrazione O024",
+ "prerequisiti": {"COLI_FLASH_MOE_GEOMETRY": "16/2/32", "COLI_FLASH_DECODE_STAGE": "q8-q51", "nota": "geometria e staging instradato sono locali, non upstream: senza di essi wave32 e split non si attivano"},
+ "controllo": "B",
+ "ordine": ["B", "C", "D", "E", "DC", "F"],
+ "bracci": [
+  {"id": "A", "etichetta": "Colibrì upstream pulito (main 250de8c)", "stato": "non misurabile col replay: upstream non ha un percorso a token imposti; va misurato in generazione libera", "flag": {}, "artefatti": {"shader": "upstream"}},
+  {"id": "B", "etichetta": "controllo tecnico: tre modifiche spente", "flag": {"COLI_LAB_NO_REUSE": "1", "COLI_LAB_SPLIT_MISTO": "0"}, "artefatti": {"shader": "base"},
+   "copertura": [{"contatore": "riusi_chiesti", "min": 0, "max": 0}, {"contatore": "split_chiamate", "min": 0, "max": 0}]},
+  {"id": "C", "etichetta": "B + sola Q51-WAVE32", "controllo": "B", "flag": {"COLI_LAB_NO_REUSE": "1", "COLI_LAB_SPLIT_MISTO": "0"}, "artefatti": {"shader": "wave"},
+   "copertura": [{"contatore": "down_wave_passi_stimati", "min": 1}]},
+  {"id": "D", "etichetta": "B + solo riuso dei tre buffer", "controllo": "B", "flag": {"COLI_LAB_NO_REUSE": "0", "COLI_LAB_SPLIT_MISTO": "0"}, "artefatti": {"shader": "base"},
+   "copertura": [{"contatore": "riusi_copiati", "min": 1}]},
+  {"id": "E", "etichetta": "B + solo calcolo anticipato (O021 in O024)", "controllo": "B", "flag": {"COLI_LAB_NO_REUSE": "1", "COLI_LAB_SPLIT_MISTO": "1"}, "artefatti": {"shader": "base"},
+   "copertura": [{"contatore": "split_chiamate", "min": 1}],
+   "limiti_noti": ["microfixture: +4,3 % con tutto in HBM (regressione oltre il 2 %)"]},
+  {"id": "DC", "etichetta": "riuso + WAVE32 (configurazione del dossier)", "controllo": "B", "dipende_da": ["C", "D"], "flag": {"COLI_LAB_NO_REUSE": "0", "COLI_LAB_SPLIT_MISTO": "0"}, "artefatti": {"shader": "wave"},
+   "copertura": [{"contatore": "riusi_copiati", "min": 1}, {"contatore": "down_wave_passi_stimati", "min": 1}]},
+  {"id": "F", "etichetta": "combinazione delle tre", "controllo": "B", "dipende_da": ["C", "D", "E"], "flag": {"COLI_LAB_NO_REUSE": "0", "COLI_LAB_SPLIT_MISTO": "1"}, "artefatti": {"shader": "wave"},
+   "copertura": [{"contatore": "riusi_copiati", "min": 1}, {"contatore": "split_chiamate", "min": 1}, {"contatore": "down_wave_passi_stimati", "min": 1}],
+   "limiti_noti": ["eredita la regressione di E con tutto in HBM"]}
+ ]
+}

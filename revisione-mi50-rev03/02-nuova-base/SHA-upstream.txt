@@ -1,0 +1,3 @@
+JustVugg/colibri main 250de8cee0a18a2fb5c4fb6ce5cf5a0d8532b5ca (28/12/2026, tag v2.5.0)
+JustVugg/colibri dev  db94e336f967309e16c40a5bfccea81757460bfb (antenato di main; i file toccati dai tre diff sono identici fra dev e main)
+base del laboratorio: 3f367b9 + commit locali del 20/12/2026 (1024 commit prima di main)

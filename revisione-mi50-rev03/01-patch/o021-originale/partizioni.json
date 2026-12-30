@@ -1,0 +1,70 @@
+{
+ "1": {
+  "strati_forward": 12720,
+  "partizioni": {
+   "misti": 7409,
+   "solo_residenti": 5302,
+   "solo_mancanti": 9
+  },
+  "quota_strati_con_mancanti": 0.5832,
+  "coppie": 10,
+  "coppie_mancanti_mediana": 1.0,
+  "p10_p90": [
+   0,
+   4
+  ],
+  "esperti_mancanti_distinti_mediana": 1.0,
+  "quota_coppie_residenti": 0.8682
+ },
+ "2": {
+  "strati_forward": 457632,
+  "partizioni": {
+   "misti": 325736,
+   "solo_residenti": 131867,
+   "solo_mancanti": 29
+  },
+  "quota_strati_con_mancanti": 0.7118,
+  "coppie": 20,
+  "coppie_mancanti_mediana": 1.0,
+  "p10_p90": [
+   0,
+   5
+  ],
+  "esperti_mancanti_distinti_mediana": 1.0,
+  "quota_coppie_residenti": 0.8941
+ },
+ "3": {
+  "strati_forward": 195120,
+  "partizioni": {
+   "misti": 165372,
+   "solo_residenti": 29732,
+   "solo_mancanti": 16
+  },
+  "quota_strati_con_mancanti": 0.8476,
+  "coppie": 30,
+  "coppie_mancanti_mediana": 3.0,
+  "p10_p90": [
+   0,
+   9
+  ],
+  "esperti_mancanti_distinti_mediana": 3.0,
+  "quota_coppie_residenti": 0.8665
+ },
+ "4": {
+  "strati_forward": 168864,
+  "partizioni": {
+   "misti": 160582,
+   "solo_residenti": 8279,
+   "solo_mancanti": 3
+  },
+  "quota_strati_con_mancanti": 0.951,
+  "coppie": 40,
+  "coppie_mancanti_mediana": 6.0,
+  "p10_p90": [
+   1,
+   17
+  ],
+  "esperti_mancanti_distinti_mediana": 5.0,
+  "quota_coppie_residenti": 0.8047
+ }
+}

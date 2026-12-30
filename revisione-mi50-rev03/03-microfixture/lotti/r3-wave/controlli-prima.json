@@ -1,0 +1,17 @@
+{
+ "fase": "prima",
+ "render": "/dev/dri/renderD128",
+ "utenti_render": {},
+ "docker": [],
+ "mi50_riservata": true,
+ "richieste": 0,
+ "t": 1798580625.8508627,
+ "vram_MiB": 10.359375,
+ "busy": 0,
+ "edge_C": 14.0,
+ "junction_C": 17.0,
+ "mem_C": 15.0,
+ "sclk": "1: 930Mhz *",
+ "mclk": "0: 350Mhz *",
+ "ram_disp_GiB": 155.0377082824707
+}

@@ -1,0 +1,7 @@
+15:vk_tier.c:724:25: warning: missing initializer for field ‘reuse’ of ‘VQ’ [-Wmissing-field-initializers]
+22:vk_tier.c:1035:5: warning: missing initializer for field ‘reuse’ of ‘VQ’ [-Wmissing-field-initializers]
+29:vk_tier.c:1154:5: warning: missing initializer for field ‘reuse’ of ‘VQ’ [-Wmissing-field-initializers]
+36:vk_tier.c:3110:25: warning: unused variable ‘sc’ [-Wunused-variable]
+39:vk_tier.c:3105:21: warning: unused variable ‘src’ [-Wunused-variable]
+45:qwen38_sample.h:76:17: warning: ‘win’ may be used uninitialized [-Wmaybe-uninitialized]
+53:omp_tune.h:265:46: warning: ‘%s’ directive output may be truncated writing up to 1023 bytes into a region of size 64 [-Wformat-truncation=]

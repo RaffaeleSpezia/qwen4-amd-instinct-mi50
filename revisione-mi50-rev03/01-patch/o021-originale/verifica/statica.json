@@ -1,0 +1,22 @@
+{
+ "salto_righe_escluse": {
+  "esito": "garantito",
+  "istruzioni": [
+   "wave.comp:435 int e = ids[p.i_off + s * p.i_row + k];  (mode 0 della variante: binding 1 = masked, i_off 0 residenti / S*K mancanti, i_row K)",
+   "wave.comp:437 if (e < 0 || tab[eb + 18u] == 0u) return;  uniforme nel workgroup (una coppia j per workgroup, wave.comp:433), prima di stage() e barrier() (wave.comp:453)",
+   "le sole scritture di hid in mode 0 sono successive: wave.comp:477, 506, 540",
+   "chain_flash_q8_stage.comp (variante):43 masked[j]=staged?-1:e; masked[P+j]=staged?e:-1;  scritto da ogni coppia, anche non owner, prima di if(!owner)return (:49)"
+  ]
+ },
+ "visibilita_pianificatore_consumatore_residenti": {
+  "esito": "garantito",
+  "istruzioni": [
+   "vk_chain.c(variante):3494 record(split_plan, binds) con regions, selected, masked in scrittura",
+   "vk_chain.c:3495 vkc_fetch -> :1403 B(reg,0) legge regions -> record -> hazard :1279 need = in_set(KC.wr, ...) vero -> :1282 barrier_now(ALL_STAGES, ALL_RW): VkMemoryBarrier globale srcAccess SHADER_WRITE|TRANSFER_WRITE, dst SHADER_READ|SHADER_WRITE|TRANSFER_*",
+   "la barriera precede il dispatch della copia, quindi anche il gate/up dei residenti registrato dopo (:3625) vede masked e selected",
+   "fra copia e gate/up dei residenti nessuna barriera: la copia scrive solo l arena (letta dai mancanti dopo vkc_barrier :3625) e il gate/up dei residenti scrive solo hid; down legge hid -> barriera automatica (hazard su hid)"
+  ]
+ },
+ "braccio_controllo": "lab_stage_split=0: stesso pianificatore chain_flash_mixed_stage.spv e92213c3, binds n=4, stessa vkc_barrier dopo la copia, un solo gate/up: comandi identici al servizio (diff o020/vk_chain-split.patch limitato a questi rami)",
+ "uso_del_ramo_split": "osservabile dal log (riga [LAB] O020 split staging: shader=1 pipeline=1 masked=1, stampata solo dentro il ramo stage_form con lab_stage_split=1) e dai byte copiati per braccio; nessun contatore per chiamata nella fixture (limite)"
+}

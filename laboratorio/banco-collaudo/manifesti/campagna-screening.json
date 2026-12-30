@@ -1,0 +1,28 @@
+{
+ "nome": "MI50-REV03 · screening Magazzino a token imposti",
+ "risultati": "${BANCO_REV03}/banco/screening-magazzino",
+ "modello": "modello.json",
+ "casi": "casi.json",
+ "bracci": "bracci.json",
+ "criteri": "criteri.json",
+ "adattatore": {
+  "nome": "colibri",
+  "rev03": "${BANCO_REV03}",
+  "lavoro": "${BANCO_REV03}/banco/sessioni",
+  "binario": "motore-lab/build/qwen38-rev03b",
+  "binario_sha256": "da1674fdfcffe0d2f9fdfbd14e24d5158a02ed9a0c3dd5108b03729b9ed35a8c",
+  "immagine": "collaudo-ai:mesa-26.3.2",
+  "helper": "colibri-ram-a-20261220",
+  "helper_resta_acceso": true,
+  "impronta_senza_script": true,
+  "importa": {
+   "magazzino-imposto/B/r1": "${BANCO_REV03}/modello/screening-s1-controllo",
+   "magazzino-imposto/C/r1": "${BANCO_REV03}/modello/screening-s1-wave32",
+   "magazzino-imposto/D/r1": "${BANCO_REV03}/modello/screening-s1-riuso",
+   "magazzino-imposto/E/r1": "${BANCO_REV03}/modello/screening-s1-split",
+   "magazzino-imposto/DC/r1": "${BANCO_REV03}/modello/screening-s1-riusowave",
+   "magazzino-imposto/F/r1": "${BANCO_REV03}/modello/screening-s1-combinazione",
+   "magazzino-imposto/B#chiusura/r1": "${BANCO_REV03}/modello/screening-s1-controllo2"
+  }
+ }
+}

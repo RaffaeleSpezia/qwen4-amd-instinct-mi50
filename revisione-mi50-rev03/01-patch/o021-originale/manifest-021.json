@@ -1,0 +1,32 @@
+{
+ "schema": "str-c07.021/1",
+ "congelato": "2026-12-24T10:17:33.874897+01:00",
+ "base": "O020 (manifest-020.json invariato in o020/)",
+ "unica_differenza_da_O020": "shader montati come directory completa ./shaders (copia di worktree-vulkan-stage-misto/c/shaders + chain_moe.spv=wave 8935e15a, chain_flash_mixed_stage.spv=gate-up e92213c3, + chain_flash_split_stage.spv 69764cd6) in sola lettura su /src/c/shaders esistente; stessi binario, fixture, env, CPU, memoria e diritti",
+ "immagine": "sha256:5e98c65c677a9b1d238e29feb056702cb8bb8f619af046ab14359bb823bc9aec",
+ "input": {
+  "misura": "5bd53343cb5968cfad950a8460c2ecd2a0f179722a00e1381f5329adb4727aee",
+  "shader_split": "69764cd6f9102616aee1524404385d5fe9a55c52e3331c95bc11c16f7703e7a5",
+  "shader_moe": "8935e15aef39d21ca377d172e5c0d4e49aaf966e0e6cd50018fe626f8aab8c62",
+  "shader_stage": "e92213c3df2c9b77390be7c6f805fe795a5963a507a945771711ac0049227008",
+  "campioni": "28aa0621717e27d2ddc02d222232336c8180c8436c2d51de701b71bdf78da608",
+  "shader_moe_dir": "8935e15aef39d21ca377d172e5c0d4e49aaf966e0e6cd50018fe626f8aab8c62",
+  "shader_stage_dir": "e92213c3df2c9b77390be7c6f805fe795a5963a507a945771711ac0049227008"
+ },
+ "esegui": "d473bfc47bb1b4dd82d27d241f2eb3895fd79a17febd6e483ad3c9e7e0188138",
+ "shaders_sha256sums": "151e437aa431b27218e3b0abe246c525211bceea24d735073eff5ff98f33a57f",
+ "moduli_bracci": {
+  "entrambi": [
+   "qmatmul.spv 450457af",
+   "chain_moe.spv 8935e15a",
+   "chain_fetch.spv c0b75aed"
+  ],
+  "controllo": "chain_flash_mixed_stage.spv e92213c3 (servizio)",
+  "variante": "chain_flash_split_stage.spv 69764cd6"
+ },
+ "protocollo": "un lotto: riscaldamento di ogni (collocazione, braccio) con controllo byte copiati, uscite e righe intermedie hid; poi 12 giri x 3 collocazioni x 2 bracci alternati (ordine invertito per giro e collocazione), 8 MoE per invio, parete incluso registrazione, submit e attesa; nessun profilo per operazione (i timestamp bottom-of-pipe dopo ogni operazione potrebbero alterare la sovrapposizione misurata)",
+ "verifiche": "uscite bit-identiche fra bracci e collocazioni (sha atteso 146336d7c92ff654a6be2fcb6e29a48966c5da683b88191238ebf329cb5e924f), hid identiche fra bracci per collocazione, L2 < 2e-5 contro oracolo CPU; byte copiati = 2 x distinti x 921600",
+ "previsione": "collocazione 1: variante piu veloce fino a ~0,28 ms per MoE (gate/up dei residenti, archivio prof-wave ~0,31 ms per 40 coppie) se RADV sovrappone; 0 e 2: differenza entro il rumore (+ costo di un dispatch in piu)",
+ "criterio": "guadagno confermato solo se la differenza appaiata mediana in collocazione 1 e negativa in almeno 10 giri su 12 e non peggiora 0 e 2 oltre 2 %",
+ "partizioni_reali": "partizioni.json: a 4 righe 95 % degli strati misti, mediana 6 coppie mancanti su 40 (5 esperti distinti)"
+}

@@ -1,0 +1,17 @@
+{
+ "fase": "dopo",
+ "render": "/dev/dri/renderD128",
+ "utenti_render": {},
+ "docker": [],
+ "mi50_riservata": true,
+ "richieste": 0,
+ "t": 1798580494.3759778,
+ "vram_MiB": 10.359375,
+ "busy": 0,
+ "edge_C": 16.0,
+ "junction_C": 17.0,
+ "mem_C": 17.0,
+ "sclk": "1: 930Mhz *",
+ "mclk": "0: 350Mhz *",
+ "ram_disp_GiB": 154.97090911865234
+}

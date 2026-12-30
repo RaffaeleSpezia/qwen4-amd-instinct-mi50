@@ -1,0 +1,19 @@
+{
+ "nome": "MI50-REV03 · suite del dossier in generazione libera, tre coppie alternate",
+ "risultati": "${BANCO_REV03}/banco/suite-dossier",
+ "modello": "modello.json",
+ "casi": "casi-suite.json",
+ "bracci": "bracci-suite.json",
+ "criteri": "criteri-suite.json",
+ "adattatore": {
+  "nome": "colibri",
+  "rev03": "${BANCO_REV03}",
+  "lavoro": "${BANCO_REV03}/banco/sessioni",
+  "binario": "motore-lab/build/qwen38-rev03b",
+  "binario_sha256": "da1674fdfcffe0d2f9fdfbd14e24d5158a02ed9a0c3dd5108b03729b9ed35a8c",
+  "immagine": "collaudo-ai:mesa-26.3.2",
+  "helper": "colibri-ram-a-20261220",
+  "helper_resta_acceso": true,
+  "impronta_senza_script": true
+ }
+}

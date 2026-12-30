@@ -1,0 +1,50 @@
+--- chain_flash_q8_stage.comp.orig	2026-12-24 10:21:21.635386376 +0100
++++ chain_flash_q8_stage.comp	2026-12-24 10:22:10.434390297 +0100
+@@ -5,9 +5,31 @@
+ layout(binding=1,std430) readonly buffer Source { uint src[]; };
+ layout(binding=2,std430) writeonly buffer Table { uint chosen[]; };
+ layout(binding=3,std430) writeonly buffer Regions { uvec4 regions[]; };
++#ifdef COLI_FLASH_STAGE_SPLIT
++// O022: id mascherati per coppia (residenti [0,pairs), mancanti [pairs,2*pairs); -1 = coppia dell'altra passata) e argomenti
++// dei due dispatch indiretti di gate/up: {gx,gy,1} a 0 (residenti) e 4 (mancanti), x = 0 se la passata non ha coppie
++layout(binding=4,std430) writeonly buffer Masked { int masked[]; };
++layout(binding=5,std430) writeonly buffer Args { uint args[]; };
++layout(push_constant) uniform Push { int pairs,K,i_off,i_row,t_off,E; uint arena_lo,arena_hi,gate_words,down_words,gx,gy; } p;
++#else
+ layout(push_constant) uniform Push { int pairs,K,i_off,i_row,t_off,E; uint arena_lo,arena_hi,gate_words,down_words; } p;
++#endif
+ 
+ int expert(int j){ return ids[p.i_off+(j/p.K)*p.i_row+j%p.K]; }
++#ifdef COLI_FLASH_STAGE_SPLIT
++// la condizione di copia di fetch senza la clausola owner: vera anche per le ripetizioni di un esperto copiato
++bool staged_pair(int e){
++    if(e<0 || e>=p.E) return false;
++    uint b=32u*(uint(p.t_off)+uint(e));
++    return src[b+18u]!=0u && src[b+21u]==1u &&
++#ifdef COLI_FLASH_STAGE_MIXED
++        src[b+12u]==(p.gate_words==281600u ? 113u : 112u) && src[b+15u]==(p.down_words==435200u ? 108u : 107u) &&
++#else
++        (src[b+12u]==112u || src[b+12u]==113u) && src[b+15u]==108u &&
++#endif
++        src[b+13u]*640u==p.gate_words && src[b+16u]*2560u==p.down_words;
++}
++#endif
+ void main(){
+     int j=int(gl_WorkGroupID.x), e=expert(j);
+     uint lane=gl_LocalInvocationID.x;
+@@ -28,6 +50,15 @@
+     const bool stage_down=true;
+ #endif
+     uint start=uint(j)*(2u*p.gate_words+p.down_words);
++#ifdef COLI_FLASH_STAGE_SPLIT
++    if(lane==0u){ bool st=staged_pair(e); masked[j]=st?-1:e; masked[p.pairs+j]=st?e:-1; }
++    if(j==0 && lane==0u){   // un solo scrittore: nessuna corsa, nessun azzeramento esterno
++        bool any_res=false, any_stg=false;
++        for(int h=0;h<p.pairs;h++){ int eh=expert(h); if(staged_pair(eh)) any_stg=true; else if(eh>=0) any_res=true; }
++        args[0]=any_res?p.gx:0u; args[1]=p.gy; args[2]=1u; args[3]=0u;
++        args[4]=any_stg?p.gx:0u; args[5]=p.gy; args[6]=1u; args[7]=0u;
++    }
++#endif
+     if(lane<3u){
+         uint off=start+lane*p.gate_words, words=lane==2u?p.down_words:p.gate_words;
+         regions[uint(j)*3u+lane]=fetch && (lane<2u || stage_down)?uvec4(src[base+4u*lane],src[base+4u*lane+1u],off,words):uvec4(0u);

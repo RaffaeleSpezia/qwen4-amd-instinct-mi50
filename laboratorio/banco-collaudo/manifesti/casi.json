@@ -1,0 +1,47 @@
+{
+ "versione": 1,
+ "ordine": [
+  "magazzino-imposto"
+ ],
+ "casi": [
+  {
+   "id": "magazzino-imposto",
+   "descrizione": "it-mele imposto (77 ID, riscaldamento) poi it-magazzino imposto tre volte (422 ID, ragionamento incluso). Il turno 1 è la misura primaria (con promozioni), i turni 2-3 il regime.",
+   "turni": [
+    "it-mele",
+    "it-magazzino",
+    "it-magazzino",
+    "it-magazzino"
+   ],
+   "imposti": true,
+   "turno_primario": 1,
+   "ids_sha256_json_dumps": "48bd13f56377d285d96221730fcae70ee44519ddf2494c111f766f1cccdf59d7",
+   "atteso": "278 (solo nella generazione libera)"
+  },
+  {
+   "id": "magazzino-naturale",
+   "descrizione": "it-mele poi it-magazzino in generazione libera (seme 42): qualità (278 e passaggi) e copertura dei percorsi che il replay non esercita.",
+   "turni": [
+    "it-mele",
+    "it-magazzino"
+   ],
+   "imposti": false,
+   "turno_primario": 1
+  },
+  {
+   "id": "suite-dossier",
+   "descrizione": "Le sei richieste del dossier in generazione libera: mele separato, cinque a caldo.",
+   "turni": [
+    "it-mele",
+    "it-magazzino",
+    "val-acqua",
+    "val-python",
+    "val-richiamo",
+    "val-verbale"
+   ],
+   "imposti": false,
+   "turno_primario": 1,
+   "metrica_primaria": "totale_parete_s"
+  }
+ ]
+}

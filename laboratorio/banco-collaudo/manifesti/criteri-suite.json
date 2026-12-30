@@ -1,0 +1,11 @@
+{
+ "versione": 1,
+ "versione_metriche": 1,
+ "metrica_primaria": "parete_s",
+ "ripetizioni": 3,
+ "controllo_di_chiusura": false,
+ "soglia_minima_pct": 1.0,
+ "delta_logit_max": 0.0,
+ "regola": "promettente se il risparmio medio supera sia la soglia minima sia il rumore del controllo (escursione fra tutte le esecuzioni del controllo); negativo se sotto l'opposto; altrimenti inconcludente. Differenze numeriche o percorso non esercitato hanno la precedenza.",
+ "passo_successivo": "solo controllo e bracci promettenti o inconcludenti passano alla suite completa (tre coppie alternate, generazione libera)"
+}

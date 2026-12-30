@@ -1,0 +1,20 @@
+3456a3457,3467
+> /* O024: il motore attiva lo split solo con COLI_LAB_SPLIT_MISTO=1, solo durante un forward di verifica MTP (lab_split_verify, posto
+>  * dall'host in q38_spec_step), solo a S==4 e solo per gate/up Q4_K (112) con down Q5_1 (107) nel ramo di staging ordinario.
+>  * Contatori lato host: chiamate split, chiamate idonee per forma ma fuori dal verify, chiamate di staging totali. */
+> int lab_split_verify;
+> unsigned long long lab_split_calls, lab_split_skipped_nonverify, lab_split_stage_calls;
+> static int lab_split_env(void){ static int v=-1; if(v<0){const char*e=getenv("COLI_LAB_SPLIT_MISTO"); v=e&&e[0]=='1'&&!e[1];} return v; }
+> void lab_split_report(void){
+>     const char*f=getenv("COLI_LAB_SPLIT_LOG");
+>     fprintf(stderr,"[LAB] O024 split misto: flag=%d chiamate_split=%llu idonee_fuori_verify=%llu chiamate_staging=%llu\n",lab_split_env(),lab_split_calls,lab_split_skipped_nonverify,lab_split_stage_calls);
+>     if(f&&*f){FILE*o=fopen(f,"a");if(o){fprintf(o,"%d\t%llu\t%llu\t%llu\n",lab_split_env(),lab_split_calls,lab_split_skipped_nonverify,lab_split_stage_calls);fclose(o);}}
+> }
+3527c3538,3542
+<         split=lab_stage_split && flash_split_init();
+---
+>         lab_split_stage_calls++;
+>         {   int shape=lab_split_env() && p->S==4 && p->gfmt==112 && p->dfmt==107;
+>             if(shape && !lab_split_verify) lab_split_skipped_nonverify++;
+>             split=(lab_stage_split || (shape && lab_split_verify)) && flash_split_init();
+>             if(split) lab_split_calls++; }

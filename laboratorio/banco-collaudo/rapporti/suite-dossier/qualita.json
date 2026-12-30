@@ -1,0 +1,266 @@
+{
+ "suite-dossier-B-r1": {
+  "it-magazzino": {
+   "problemi": []
+  },
+  "it-mele": {
+   "problemi": []
+  },
+  "val-acqua": {
+   "problemi": []
+  },
+  "val-python": {
+   "problemi": [],
+   "python_sei_casi": false,
+   "python_errore": "dule>\n  File \"<stdin>\", line 12, in primo_unico\nNameError: name 'charattere' is not defined. Did you mean: 'carattere'?\n"
+  },
+  "val-richiamo": {
+   "problemi": []
+  },
+  "val-verbale": {
+   "problemi": []
+  }
+ },
+ "suite-dossier-B-r2": {
+  "it-magazzino": {
+   "problemi": []
+  },
+  "it-mele": {
+   "problemi": []
+  },
+  "val-acqua": {
+   "problemi": []
+  },
+  "val-python": {
+   "problemi": [],
+   "python_sei_casi": true,
+   "python_errore": ""
+  },
+  "val-richiamo": {
+   "problemi": []
+  },
+  "val-verbale": {
+   "problemi": []
+  }
+ },
+ "suite-dossier-B-r3": {
+  "it-magazzino": {
+   "problemi": []
+  },
+  "it-mele": {
+   "problemi": []
+  },
+  "val-acqua": {
+   "problemi": []
+  },
+  "val-python": {
+   "problemi": [],
+   "python_sei_casi": true,
+   "python_errore": ""
+  },
+  "val-richiamo": {
+   "problemi": []
+  },
+  "val-verbale": {
+   "problemi": []
+  }
+ },
+ "suite-dossier-D-r1": {
+  "it-magazzino": {
+   "problemi": []
+  },
+  "it-mele": {
+   "problemi": []
+  },
+  "val-acqua": {
+   "problemi": []
+  },
+  "val-python": {
+   "problemi": [],
+   "python_sei_casi": true,
+   "python_errore": ""
+  },
+  "val-richiamo": {
+   "problemi": []
+  },
+  "val-verbale": {
+   "problemi": []
+  }
+ },
+ "suite-dossier-D-r2": {
+  "it-magazzino": {
+   "problemi": []
+  },
+  "it-mele": {
+   "problemi": []
+  },
+  "val-acqua": {
+   "problemi": []
+  },
+  "val-python": {
+   "problemi": [],
+   "python_sei_casi": true,
+   "python_errore": ""
+  },
+  "val-richiamo": {
+   "problemi": []
+  },
+  "val-verbale": {
+   "problemi": []
+  }
+ },
+ "suite-dossier-D-r3": {
+  "it-magazzino": {
+   "problemi": []
+  },
+  "it-mele": {
+   "problemi": []
+  },
+  "val-acqua": {
+   "problemi": []
+  },
+  "val-python": {
+   "problemi": [],
+   "python_sei_casi": true,
+   "python_errore": ""
+  },
+  "val-richiamo": {
+   "problemi": []
+  },
+  "val-verbale": {
+   "problemi": []
+  }
+ },
+ "suite-dossier-DC-r1": {
+  "it-magazzino": {
+   "problemi": []
+  },
+  "it-mele": {
+   "problemi": []
+  },
+  "val-acqua": {
+   "problemi": []
+  },
+  "val-python": {
+   "problemi": [],
+   "python_sei_casi": true,
+   "python_errore": ""
+  },
+  "val-richiamo": {
+   "problemi": []
+  },
+  "val-verbale": {
+   "problemi": []
+  }
+ },
+ "suite-dossier-DC-r2": {
+  "it-magazzino": {
+   "problemi": []
+  },
+  "it-mele": {
+   "problemi": []
+  },
+  "val-acqua": {
+   "problemi": []
+  },
+  "val-python": {
+   "problemi": [],
+   "python_sei_casi": true,
+   "python_errore": ""
+  },
+  "val-richiamo": {
+   "problemi": []
+  },
+  "val-verbale": {
+   "problemi": []
+  }
+ },
+ "suite-dossier-DC-r3": {
+  "it-magazzino": {
+   "problemi": []
+  },
+  "it-mele": {
+   "problemi": []
+  },
+  "val-acqua": {
+   "problemi": []
+  },
+  "val-python": {
+   "problemi": [],
+   "python_sei_casi": true,
+   "python_errore": ""
+  },
+  "val-richiamo": {
+   "problemi": []
+  },
+  "val-verbale": {
+   "problemi": []
+  }
+ },
+ "suite-dossier-F-r1": {
+  "it-magazzino": {
+   "problemi": []
+  },
+  "it-mele": {
+   "problemi": []
+  },
+  "val-acqua": {
+   "problemi": []
+  },
+  "val-python": {
+   "problemi": [],
+   "python_sei_casi": true,
+   "python_errore": ""
+  },
+  "val-richiamo": {
+   "problemi": []
+  },
+  "val-verbale": {
+   "problemi": []
+  }
+ },
+ "suite-dossier-F-r2": {
+  "it-magazzino": {
+   "problemi": []
+  },
+  "it-mele": {
+   "problemi": []
+  },
+  "val-acqua": {
+   "problemi": []
+  },
+  "val-python": {
+   "problemi": [],
+   "python_sei_casi": true,
+   "python_errore": ""
+  },
+  "val-richiamo": {
+   "problemi": []
+  },
+  "val-verbale": {
+   "problemi": []
+  }
+ },
+ "suite-dossier-F-r3": {
+  "it-magazzino": {
+   "problemi": []
+  },
+  "it-mele": {
+   "problemi": []
+  },
+  "val-acqua": {
+   "problemi": []
+  },
+  "val-python": {
+   "problemi": [],
+   "python_sei_casi": true,
+   "python_errore": ""
+  },
+  "val-richiamo": {
+   "problemi": []
+  },
+  "val-verbale": {
+   "problemi": []
+  }
+ }
+}

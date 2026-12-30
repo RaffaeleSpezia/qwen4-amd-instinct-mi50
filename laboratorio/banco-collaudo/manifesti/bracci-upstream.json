@@ -1,0 +1,20 @@
+{
+ "versione": 1,
+ "base": "JustVugg/colibri main 250de8cee0a18a2fb5c4fb6ce5cf5a0d8532b5ca, compilato VK=1 senza modifiche",
+ "controllo": "A",
+ "ordine": [
+  "A"
+ ],
+ "bracci": [
+  {
+   "id": "A",
+   "etichetta": "Colibrì upstream pulito (main 250de8c), parametri comuni supportati",
+   "flag": {},
+   "artefatti": {
+    "shader": "upstream",
+    "binario": "up-main/c/qwen38",
+    "binario_sha256": "2217fc56d34e052a336cb7fd2711ad382d9f3aa8d4355774638f876caf070ac9"
+   }
+  }
+ ]
+}

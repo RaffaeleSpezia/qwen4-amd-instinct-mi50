@@ -1,0 +1,17 @@
+{
+ "fase": "prima-del-lock",
+ "render": "/dev/dri/renderD128",
+ "utenti_render": {},
+ "docker": [],
+ "mi50_riservata": false,
+ "richieste": 0,
+ "t": 1798103894.0541873,
+ "vram_MiB": 10.359375,
+ "busy": 0,
+ "edge_C": 12.0,
+ "junction_C": 14.0,
+ "mem_C": 14.0,
+ "sclk": "1: 930Mhz *",
+ "mclk": "0: 350Mhz *",
+ "ram_disp_GiB": 82.86480331420898
+}

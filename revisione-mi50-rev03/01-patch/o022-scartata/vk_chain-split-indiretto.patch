@@ -1,0 +1,152 @@
+--- src/vk_chain.c.orig	2026-12-24 10:21:21.635386376 +0100
++++ src/vk_chain.c	2026-12-24 10:22:37.878832441 +0100
+@@ -3450,7 +3450,23 @@
+     VkShaderModule module;
+     VkcBuf *arena,*regions,*selected;
+     uint64_t address,dispatches;
++    VkPipeline split_plan; VkShaderModule split_module; VkcBuf *masked,*args; int split_tried; uint64_t split_dispatches;
+ } flash_stage;
++/* O022 (laboratorio, spento di default): gate/up dei residenti accanto alla copia, quello dei mancanti dopo; due dispatch indiretti
++ * i cui gruppi scrive il pianificatore (0 = passata senza coppie, nessun workgroup). */
++int lab_stage_split;
++static int flash_split_init(void){
++    if(flash_stage.split_tried)return flash_stage.split_plan!=VK_NULL_HANDLE && flash_stage.masked && flash_stage.args;
++    flash_stage.split_tried=1;
++    flash_stage.split_module=load_module(KC.core.spv_path,"chain_flash_split_stage.spv");
++    if(flash_stage.split_module)flash_stage.split_plan=make_pipe(flash_stage.split_module,NULL);
++    flash_stage.masked=vkc_buf(2*40*4,VKC_DEV); flash_stage.args=vkc_buf(8*4,VKC_DEV);
++    fprintf(stderr,"[LAB] O022 split staging: shader=%d pipeline=%d masked=%d args=%d\n",!!flash_stage.split_module,!!flash_stage.split_plan,!!flash_stage.masked,!!flash_stage.args);
++    return flash_stage.split_plan!=VK_NULL_HANDLE && flash_stage.masked && flash_stage.args;
++}
++/* il dispatch indiretto di record_indirect SENZA la sua barriera iniziale: la barriera shader-write -> indirect-command-read
++ * e gia stata registrata subito dopo il pianificatore (flash_stage_route); quella di record_indirect attenderebbe anche la copia. */
++static int record_indirect_ready(VkPipeline pipe, const VkcBind *bd, int n, const void *pc, size_t pcb, VkcBuf *args, size_t off);
+ static int flash_stage_init(void) {
+     if(flash_stage.tried)return flash_stage.ready;
+     flash_stage.tried=1;
+@@ -3470,7 +3486,7 @@
+     fprintf(stderr,"[VK] Flash routed staging: %s, %.1f MiB maximum expert scratch\n",flash_stage.ready?"ready":"unavailable",(double)bytes/(1<<20));
+     return flash_stage.ready;
+ }
+-static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p) {
++static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p,int split,uint32_t gx,uint32_t gy) {
+     const int extended=(flash_stage.wanted==2 || flash_stage.wanted==4);
+     const uint32_t gate_words=p->gfmt==113 ? 281600 : 230400;
+     const uint32_t down_words=p->dfmt==108 ? 435200 : 307200;
+@@ -3478,9 +3494,23 @@
+         p->S*p->K,p->K,p->i_off,p->i_row,p->t_off,p->E,(uint32_t)flash_stage.address,
+         (uint32_t)(flash_stage.address>>32),gate_words,down_words};
+     const size_t pc_bytes=extended?sizeof pc:sizeof pc - 2*sizeof(uint32_t);
++    if(split){
++        struct { int pairs,K,io,ir,to,E; uint32_t lo,hi,gate_words,down_words,gx,gy; } ps={pc.pairs,pc.K,pc.io,pc.ir,pc.to,pc.E,pc.lo,pc.hi,pc.gate_words,pc.down_words,gx,gy};
++        VkcBind bs[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1),B(flash_stage.masked,1),B(flash_stage.args,1)};
++        if(!vkc_barrier() || !record(flash_stage.split_plan,bs,6,&ps,sizeof ps,pc.pairs,1,1))return 0;
++        /* pianificatore -> copia, gate/up (masked, selected) e lettura indiretta degli argomenti: una barriera globale */
++        VkcFrame *f=open_frame(); if(!f||KC.lost)return 0;
++        VkMemoryBarrier mb={.sType=VK_STRUCTURE_TYPE_MEMORY_BARRIER,.srcAccessMask=VK_ACCESS_SHADER_WRITE_BIT|VK_ACCESS_TRANSFER_WRITE_BIT,
++            .dstAccessMask=ALL_RW|VK_ACCESS_INDIRECT_COMMAND_READ_BIT};
++        vkCmdPipelineBarrier(f->cmd,ALL_STAGES,ALL_STAGES|VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT,0,1,&mb,0,NULL,0,NULL);
++        KC.st.barriers++; track_reset();
++        if(!vkc_fetch(flash_stage.regions,0,pc.pairs*3,down_words,flash_stage.arena))return 0;
++        flash_stage.split_dispatches++;
++    } else {
+     VkcBind binds[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1)};
+     if(!vkc_barrier() || !record(flash_stage.plan,binds,4,&pc,pc_bytes,pc.pairs,1,1) ||
+        !vkc_fetch(flash_stage.regions,0,pc.pairs*3,down_words,flash_stage.arena) || !vkc_barrier())return 0;
++    }
+     if (!flash_stage.dispatches)
+         fprintf(stderr,"[VK] Flash routed staging: first dispatch, rows=%d E=%d K=%d\n",p->S,p->E,p->K);
+     flash_stage.dispatches++;
+@@ -3488,6 +3518,13 @@
+ }
+ #ifdef COLI_LAB_VERIFY_FETCH
+ /* Used only by the standalone fixture after completing its frame. */
++int lab_split_args(unsigned out[8]) {
++    if(!flash_stage.args)return 0;
++    VkcBuf *rb=vkc_buf(32,VKC_DOWN);
++    int ok=rb && vkc_begin() && vkc_copy(rb,0,flash_stage.args,0,8) && vkc_submit(1);
++    if(ok)memcpy(out,vkc_ptr(rb),32);
++    vkc_free(rb);return ok;
++}
+ int lab_flash_fetch_words(int pairs,unsigned *parts,unsigned long long *words) {
+     if(pairs<1 || pairs>40 || !flash_stage.ready || !flash_stage.dispatches)return 0;
+     size_t bytes=(size_t)pairs*3*16;
+@@ -3502,7 +3539,7 @@
+ }
+ #endif
+ int vkc_moe(VkcBuf *x, VkcBuf *ids, VkcBuf *w, VkcBuf *table, VkcBuf *hid, VkcBuf *y, const VkcMoe *p) {
+-    VkcMoe spec;
++    VkcMoe spec; int split=0; uint32_t sgx=0,sgy=0;
+     if(!flash_stage.wanted) flash_stage.wanted=flash_stage_mode();
+     const int enable_q51=(flash_stage.wanted==1 || flash_stage.wanted==4);
+     const int enable_q8=(flash_stage.wanted==2 || flash_stage.wanted==4);
+@@ -3510,7 +3547,14 @@
+                          (enable_q8 && (p->gfmt==112 || p->gfmt==113) && p->dfmt==108);
+     if(stage_form && g_kd==0 && p->blocks &&
+        p->D==2560 && p->I==640 && p->K==10 && p->S>=1 && p->S<=4 && p->E>=10 && p->E<=512 && flash_stage_init()) {
+-        if(!flash_stage_route(ids,table,p))return 0;
++        split=lab_stage_split && flash_split_init();
++        if(split){   /* i gruppi del gate/up come piu sotto (stessa geometria: 16/2/32 per Q4_K/Q5_1, altrimenti dalla forma) */
++            int rgs=p->rpw>0&&p->rpw<=256?p->rpw:64;
++            if(p->blocks&&p->rpw<=0&&p->gfmt>=100){int t=p->gfmt-100,kq=t==8||t==10||t==11||t==12||t==13||t==14;int wide=kq||(long long)p->K*((p->I+63)/64)>=128;rgs=wide?64:32;}
++            if(p->blocks&&p->gfmt==112&&p->dfmt==107&&p->D==2560&&p->I==640&&!p->rpw){extern int flash_geometry[3]; if(!flash_geometry[0]){static int l;if(!l){load_flash_geometry();l=1;}} if(flash_geometry[0])rgs=flash_geometry[0];}
++            grid((uint64_t)p->S*p->K*((p->I+rgs-1)/rgs),&sgx,&sgy);
++        }
++        if(!flash_stage_route(ids,table,p,split,sgx,sgy))return 0;
+         spec=*p;spec.t_off=0;p=&spec;table=flash_stage.selected;
+     }
+     static int loaded; if(!loaded){load_flash_geometry();loaded=1;}
+@@ -3603,6 +3647,16 @@
+     KC.kind = p->dfmt == 107 ? PK_GU_Q5 : PK_GU_OTHER;
+     pc.rpw = rg; pc.spl = sg;
+     grid((uint64_t)p->S * p->K * ((p->I + rg - 1) / rg), &gx, &gy);
++    if (split && (gx != sgx || gy != sgy)) { fprintf(stderr, "[LAB] O022: gruppi indiretti %u,%u diversi da %u,%u\n", sgx, sgy, gx, gy); return 0; }
++    if (split) {   /* O022: stessi workgroup per coppia j; ogni passata salta (id -1) le coppie dell'altra; 0 gruppi se vuota */
++        VkcBind bm[7] = {B(x, 0), B(flash_stage.masked, 0), B(w, 0), B(table, 0), B(hid, 1), B(NULL, 0), bt};
++        int io = pc.i_off, ir = pc.i_row;
++        pc.i_off = 0; pc.i_row = p->K;
++        if (!record_indirect_ready(mg, bm, 7, &pc, sizeof pc, flash_stage.args, 0) || !vkc_barrier()) return 0;   /* residenti, accanto alla copia */
++        pc.i_off = p->S * p->K;
++        if (!record_indirect_ready(mg, bm, 7, &pc, sizeof pc, flash_stage.args, 16)) return 0;   /* mancanti, dopo copia e barriera */
++        pc.i_off = io; pc.i_row = ir;
++    } else
+     if (!record(mg, bd, 7, &pc, sizeof pc, gx, gy, 1)) return 0;
+     KC.kind = p->dfmt == 107 ? PK_DN_Q5 : PK_DN_OTHER;
+     pc.mode = 1; pc.rpw = rd; pc.spl = sd;
+@@ -3734,6 +3788,36 @@
+     hazard(f, rd, nr, wr, nw);
+     if (KC.bound != pipe) { vkCmdBindPipeline(f->cmd, VK_PIPELINE_BIND_POINT_COMPUTE, pipe); KC.bound = pipe; }
+     bind_dispatch_buffers(f, set, w);
++    if (pcb) vkCmdPushConstants(f->cmd, KC.pl, VK_SHADER_STAGE_COMPUTE_BIT, 0, (uint32_t)pcb, pc);
++    vkCmdDispatchIndirect(f->cmd, args->buf, off);
++    args->last_frame = KC.serial;
++    KC.st.ops++;
++    prof_mark(f, KC.kind);
++    return 1;
++}
++static int record_indirect_ready(VkPipeline pipe, const VkcBind *bd, int n, const void *pc, size_t pcb, VkcBuf *args, size_t off) {
++    VkcFrame *f = open_frame();
++    if (!f || KC.lost) return 0;
++    /* O022: nessuna barriera qui (vedi flash_stage_route) */
++    /* record's own work with an empty grid, then the indirect dispatch in its place */
++    VkDescriptorSet set = KC.push_set ? VK_NULL_HANDLE : alloc_set(f);
++    if (!KC.push_set && !set) { fprintf(stderr, "[VK] chain: out of descriptor sets\n"); kc_refused("a descriptor set (the frame's pools are full)", 0); return 0; }
++    VkBuffer rd[VKC_BIND], wr[VKC_BIND]; int nr = 0, nw = 0;
++    VkDescriptorBufferInfo bi[VKC_BIND];
++    VkWriteDescriptorSet w[VKC_BIND];
++    for (int i = 0; i < VKC_BIND; i++) {
++        if (i < n && bd[i].buf) {
++            bi[i] = (VkDescriptorBufferInfo){bd[i].buf, bd[i].off, bd[i].range ? bd[i].range : VK_WHOLE_SIZE};
++            if (bd[i].written) wr[nw++] = bd[i].buf; else rd[nr++] = bd[i].buf;
++        } else bi[i] = (VkDescriptorBufferInfo){KC.dummy->buf, 0, VK_WHOLE_SIZE};
++        w[i] = (VkWriteDescriptorSet){.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, .dstSet = set,
++            .dstBinding = (uint32_t)i, .descriptorCount = 1, .descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
++            .pBufferInfo = &bi[i]};
++    }
++    /* args: scritti dal pianificatore prima della barriera globale; non tracciati (track_reset) */
++    hazard(f, rd, nr, wr, nw);
++    if (KC.bound != pipe) { vkCmdBindPipeline(f->cmd, VK_PIPELINE_BIND_POINT_COMPUTE, pipe); KC.bound = pipe; }
++    bind_dispatch_buffers(f, set, w);
+     if (pcb) vkCmdPushConstants(f->cmd, KC.pl, VK_SHADER_STAGE_COMPUTE_BIT, 0, (uint32_t)pcb, pc);
+     vkCmdDispatchIndirect(f->cmd, args->buf, off);
+     args->last_frame = KC.serial;
