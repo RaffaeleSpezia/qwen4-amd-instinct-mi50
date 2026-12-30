@@ -1,0 +1,146 @@
+--- src/vk_chain.c.orig	2026-12-24 10:28:48.258428619 +0100
++++ src/vk_chain.c	2026-12-24 10:29:04.799102113 +0100
+@@ -3450,7 +3450,30 @@
+     VkShaderModule module;
+     VkcBuf *arena,*regions,*selected;
+     uint64_t address,dispatches;
++    VkPipeline split_plan; VkShaderModule split_module; VkcBuf *masked; int split_tried; uint64_t split_dispatches;
+ } flash_stage;
++/* O020 (laboratorio): 1 = gate/up delle coppie residenti registrato subito dopo la copia, senza barriera, e quello delle mancanti dopo */
++int lab_stage_split;
++/* O024: il motore attiva lo split solo con COLI_LAB_SPLIT_MISTO=1, solo durante un forward di verifica MTP (lab_split_verify, posto
++ * dall'host in q38_spec_step), solo a S==4 e solo per gate/up Q4_K (112) con down Q5_1 (107) nel ramo di staging ordinario.
++ * Contatori lato host: chiamate split, chiamate idonee per forma ma fuori dal verify, chiamate di staging totali. */
++int lab_split_verify;
++unsigned long long lab_split_calls, lab_split_skipped_nonverify, lab_split_stage_calls;
++static int lab_split_env(void){ static int v=-1; if(v<0){const char*e=getenv("COLI_LAB_SPLIT_MISTO"); v=e&&e[0]=='1'&&!e[1];} return v; }
++void lab_split_report(void){
++    const char*f=getenv("COLI_LAB_SPLIT_LOG");
++    fprintf(stderr,"[LAB] O024 split misto: flag=%d chiamate_split=%llu idonee_fuori_verify=%llu chiamate_staging=%llu\n",lab_split_env(),lab_split_calls,lab_split_skipped_nonverify,lab_split_stage_calls);
++    if(f&&*f){FILE*o=fopen(f,"a");if(o){fprintf(o,"%d\t%llu\t%llu\t%llu\n",lab_split_env(),lab_split_calls,lab_split_skipped_nonverify,lab_split_stage_calls);fclose(o);}}
++}
++static int flash_split_init(void){
++    if(flash_stage.split_tried)return flash_stage.split_plan!=VK_NULL_HANDLE && flash_stage.masked;
++    flash_stage.split_tried=1;
++    flash_stage.split_module=load_module(KC.core.spv_path,"chain_flash_split_stage.spv");
++    if(flash_stage.split_module)flash_stage.split_plan=make_pipe(flash_stage.split_module,NULL);
++    flash_stage.masked=vkc_buf(2*40*4,VKC_DEV);
++    fprintf(stderr,"[LAB] O020 split staging: shader=%d pipeline=%d masked=%d\n",!!flash_stage.split_module,!!flash_stage.split_plan,!!flash_stage.masked);
++    return flash_stage.split_plan!=VK_NULL_HANDLE && flash_stage.masked;
++}
+ static int flash_stage_init(void) {
+     if(flash_stage.tried)return flash_stage.ready;
+     flash_stage.tried=1;
+@@ -3470,7 +3493,7 @@
+     fprintf(stderr,"[VK] Flash routed staging: %s, %.1f MiB maximum expert scratch\n",flash_stage.ready?"ready":"unavailable",(double)bytes/(1<<20));
+     return flash_stage.ready;
+ }
+-static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p) {
++static int flash_stage_route(VkcBuf *ids,VkcBuf *original,const VkcMoe *p,int split) {
+     const int extended=(flash_stage.wanted==2 || flash_stage.wanted==4);
+     const uint32_t gate_words=p->gfmt==113 ? 281600 : 230400;
+     const uint32_t down_words=p->dfmt==108 ? 435200 : 307200;
+@@ -3478,9 +3501,11 @@
+         p->S*p->K,p->K,p->i_off,p->i_row,p->t_off,p->E,(uint32_t)flash_stage.address,
+         (uint32_t)(flash_stage.address>>32),gate_words,down_words};
+     const size_t pc_bytes=extended?sizeof pc:sizeof pc - 2*sizeof(uint32_t);
+-    VkcBind binds[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1)};
+-    if(!vkc_barrier() || !record(flash_stage.plan,binds,4,&pc,pc_bytes,pc.pairs,1,1) ||
+-       !vkc_fetch(flash_stage.regions,0,pc.pairs*3,down_words,flash_stage.arena) || !vkc_barrier())return 0;
++    VkcBind binds[]={B(ids,0),B(original,0),B(flash_stage.selected,1),B(flash_stage.regions,1),B(split?flash_stage.masked:NULL,1)};
++    if(!vkc_barrier() || !record(split?flash_stage.split_plan:flash_stage.plan,binds,split?5:4,&pc,pc_bytes,pc.pairs,1,1) ||
++       !vkc_fetch(flash_stage.regions,0,pc.pairs*3,down_words,flash_stage.arena))return 0;
++    if(split)flash_stage.split_dispatches++;
++    else if(!vkc_barrier())return 0;   /* split: la barriera dopo il gate/up dei residenti (vkc_moe) */
+     if (!flash_stage.dispatches)
+         fprintf(stderr,"[VK] Flash routed staging: first dispatch, rows=%d E=%d K=%d\n",p->S,p->E,p->K);
+     flash_stage.dispatches++;
+@@ -3502,7 +3527,7 @@
+ }
+ #endif
+ int vkc_moe(VkcBuf *x, VkcBuf *ids, VkcBuf *w, VkcBuf *table, VkcBuf *hid, VkcBuf *y, const VkcMoe *p) {
+-    VkcMoe spec;
++    VkcMoe spec; int split=0;
+     if(!flash_stage.wanted) flash_stage.wanted=flash_stage_mode();
+     const int enable_q51=(flash_stage.wanted==1 || flash_stage.wanted==4);
+     const int enable_q8=(flash_stage.wanted==2 || flash_stage.wanted==4);
+@@ -3510,7 +3535,12 @@
+                          (enable_q8 && (p->gfmt==112 || p->gfmt==113) && p->dfmt==108);
+     if(stage_form && g_kd==0 && p->blocks &&
+        p->D==2560 && p->I==640 && p->K==10 && p->S>=1 && p->S<=4 && p->E>=10 && p->E<=512 && flash_stage_init()) {
+-        if(!flash_stage_route(ids,table,p))return 0;
++        lab_split_stage_calls++;
++        {   int shape=lab_split_env() && p->S==4 && p->gfmt==112 && p->dfmt==107;
++            if(shape && !lab_split_verify) lab_split_skipped_nonverify++;
++            split=(lab_stage_split || (shape && lab_split_verify)) && flash_split_init();
++            if(split) lab_split_calls++; }
++        if(!flash_stage_route(ids,table,p,split))return 0;
+         spec=*p;spec.t_off=0;p=&spec;table=flash_stage.selected;
+     }
+     static int loaded; if(!loaded){load_flash_geometry();loaded=1;}
+@@ -3603,6 +3633,15 @@
+     KC.kind = p->dfmt == 107 ? PK_GU_Q5 : PK_GU_OTHER;
+     pc.rpw = rg; pc.spl = sg;
+     grid((uint64_t)p->S * p->K * ((p->I + rg - 1) / rg), &gx, &gy);
++    if (split) {   /* O020: stessi workgroup, stesse coppie j; ogni passata salta (id -1) le coppie dell'altra */
++        VkcBind bm[7] = {B(x, 0), B(flash_stage.masked, 0), B(w, 0), B(table, 0), B(hid, 1), B(NULL, 0), bt};
++        int io = pc.i_off, ir = pc.i_row;
++        pc.i_off = 0; pc.i_row = p->K;
++        if (!record(mg, bm, 7, &pc, sizeof pc, gx, gy, 1) || !vkc_barrier()) return 0;   /* residenti, accanto alla copia */
++        pc.i_off = p->S * p->K;
++        if (!record(mg, bm, 7, &pc, sizeof pc, gx, gy, 1)) return 0;   /* mancanti, dopo copia e barriera */
++        pc.i_off = io; pc.i_row = ir;
++    } else
+     if (!record(mg, bd, 7, &pc, sizeof pc, gx, gy, 1)) return 0;
+     KC.kind = p->dfmt == 107 ? PK_DN_Q5 : PK_DN_OTHER;
+     pc.mode = 1; pc.rpw = rd; pc.spl = sd;
+--- src/qwen38_core.h.orig	2026-12-24 10:28:48.268428422 +0100
++++ src/qwen38_core.h	2026-12-24 10:29:04.804102014 +0100
+@@ -367,6 +367,9 @@
+ /* Set for the length of an MTP verify forward (q38_spec_step): its rows must
+  * get the bits a decode step gives them, see q38_weight_matmul and q38_moe. */
+ static int g_q38_rowwise;
++#ifdef COLI_VULKAN
++extern int lab_split_verify;   /* O024: vk_chain.c, solo per la durata del forward di verifica */
++#endif
+ 
+ static double now_s(void) { return compat_now_s(); }
+ 
+@@ -7045,6 +7048,9 @@
+     sp->ids[0]=tok;memcpy(sp->ids+1,d,(size_t)k*sizeof(int));
+     float *streams=NULL;
+     m->snap_rows=k;g_q38_rowwise=1;
++#ifdef COLI_VULKAN
++    lab_split_verify=1;
++#endif
+     int picks[Q38_SPEC_ROWS];
+     if(sp->greedy){m->greedy_out=picks;m->greedy_done=0;}
+     float *logit=q38_forward(m,sp->ids,S,pos,S,m->mtp?&streams:NULL);
+@@ -7052,6 +7058,9 @@
+     if(sp->greedy&&logit&&!m->greedy_done)for(int r=0;r<S;r++)picks[r]=argmax_first(logit+(int64_t)r*V,V);
+     spec_gate_forward(&sp->gate,S,now_s()-t_verify);
+     m->snap_rows=0;g_q38_rowwise=0;
++#ifdef COLI_VULKAN
++    lab_split_verify=0;
++#endif
+     sp->forwards++;
+     if(src==SPEC_SRC_MTP){
+         sp->drafts+=(uint64_t)k;sp->verifies++;
+--- src/qwen38.c.orig	2026-12-24 10:28:48.263428521 +0100
++++ src/qwen38.c	2026-12-24 10:29:04.810101896 +0100
+@@ -3810,6 +3810,7 @@
+         if(ended){
+ #ifdef COLI_VULKAN
+             q38_vk_report();
++            { extern void lab_split_report(void); lab_split_report(); }   /* O024 */
+             vkt_report("turn", m->hits, m->miss);
+ #endif
+             serve_emap(m);
+@@ -3869,6 +3870,7 @@
+ #ifdef COLI_VULKAN
+             q38_vk_report();   /* stderr: the wire protocol on stdout is untouched */
+             q38c_report(m);
++            { extern void lab_split_report(void); lab_split_report(); }   /* O024 */
+             vkt_report("turn", m->hits, m->miss);
+ #endif
+             if(status<0){q38_prefix_cache_release(m);q38_psd_join();coli_ps_report(&g_q38_ps);return;}
