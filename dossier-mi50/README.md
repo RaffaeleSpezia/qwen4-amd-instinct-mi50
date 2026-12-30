@@ -4,7 +4,7 @@
 
 Quanto lavoro si può togliere dal percorso che determina il tempo di risposta quando una parte degli esperti rimane nella RAM di sistema? Abbiamo isolato tre interventi su un server dual Xeon con DDR3. Il riuso delle allocazioni è il candidato prioritario sul banco locale. Il guadagno sul ramo corrente di Colibrì va misurato separatamente.
 
-**[Risultati del 30 dicembre e analisi del riferimento upstream](rev03.md)** · Su cinque richieste il riuso da solo riduce dell’11,87% il tempo per token. Con le tre modifiche la riduzione arriva al 14,35%. Tre coppie per confronto sulla base di laboratorio.
+**[Risultati del 30 dicembre e analisi del riferimento upstream](rev03.md)** · Su cinque richieste il riuso da solo riduce dell’11,87% il tempo per token. Con le tre modifiche la riduzione arriva al 14,35%. Tre coppie per confronto sulla base di laboratorio. Su Magazzino la velocità del solo testo visibile sale da 14,05 a 16,67 token/s e la durata totale mediana scende da 38,11 a 35,78 s.
 
 | Intervento | Risultato più informativo | Stato delle prove |
 |---|---|---|
@@ -21,6 +21,6 @@ Quanto lavoro si può togliere dal percorso che determina il tempo di risposta q
 3. [Modifiche, risultati e regressioni](modifiche.md).
 4. [Provenienza, controlli e procedura di replica](replica.md).
 
-Per un primo controllo basta Python 3. Dalla cartella del dossier eseguire `python3 prove/verifica.py` senza opzioni di ottimizzazione. Il programma legge i dati locali e ricalcola il confronto Q51. Non richiede pesi né GPU.
+Per un primo controllo basta Python 3. Dalla cartella del dossier eseguire `python3 prove/verifica.py` senza opzioni di ottimizzazione. Il programma legge i dati locali e ricalcola il confronto Q51. Eseguire anche `python3 prove/verifica-rev03.py` per le 12 sessioni e i 60 testi visibili, mantenendo la struttura del repository. Non richiede pesi né GPU.
 
 **Domanda per la revisione.** Ha senso prevedere una specializzazione Vulkan limitata a Q5_1 con sottogruppi da 64 e alle dimensioni provate, mantenendo il percorso corrente negli altri casi? Per il riuso dei buffer vorremmo verificare insieme le condizioni di fine lettura e di trasferimento della proprietà. Il terzo intervento rimane una proposta di esperimento.
