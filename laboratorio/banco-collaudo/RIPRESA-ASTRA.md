@@ -2,6 +2,12 @@
 
 **Punto di partenza per Astra.** Leggere prima [revisione tecnica](../../dossier-mi50/rev03.md), [protocollo](../../dossier-mi50/protocollo.md), [consegna iniziale](PROMPT-FABLE.md) e [ricetta di laboratorio](../../revisione-mi50-rev03/RAPPORTO.md). Il precedente incarico MI50-REV03 è già stato svolto da Fable. Evitare di rilanciare la campagna del 29 dicembre.
 
+## Chiusura di Fable alle 05:53 del 30 dicembre
+
+MI50 dichiarata libera, nessun processo residuo di Fable al momento della consegna. Estrazione completata su 60/60 risposte. [CSV già integrato](../../dossier-mi50/prove/velocita-visibile.csv). Sul server, sotto `claude-fable/rev03/banco/`, si trovano `velocita/` e `sessioni/suite-dossier-{B,D,DC,F}-r{1,2,3}/`. Ripartire dal ramo di lavoro remoto aggiornato. Il clone locale di Fable si ferma a 288351d.
+
+Per A verificare subito lo sfasamento dei blocchi del log. 56 passi + 62 bozze accettate corrispondono ai 118 token del riscaldamento. Recuperare le statistiche dopo l’ultimo turn_closed, confrontarle con i 530 token e controllare la corrispondenza dei contatori cumulativi. Se mancano righe, indicare dato assente. Fable segnala circa 670 ms per passo singolo contro 100 ms. Verificare su quale turno è stata misurata questa differenza.
+
 ## Stato da preservare
 
 - Ramo di lavoro `collaudo/mi50-rev03-fable`, import ripulito `924c5bd96610388072c59808db1d1b28736d7338`. Il ramo di revisione iniziale e main restano separati. Conservare gli originali locali con i log di sessione fuori da GitHub. Non pubblicare percorsi macchina, log integrali, credenziali o pesi.
