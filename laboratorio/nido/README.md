@@ -1,8 +1,14 @@
 # NIDO · Libreria attiva di contesti per Colibrì
 
-**Bozza 0.1 · 30 dicembre 2026 · Solo revisione con Raffaele. Nessuna attività assegnata.**
+**Bozza 0.2 · 30 dicembre 2026 · Solo revisione con Raffaele. Nessuna attività assegnata.**
 
 Questa cartella raccoglie la progettazione di un possibile incarico futuro per Astra. La sua presenza su GitHub, la chiusura di una campagna o una GPU libera non autorizzano l'avvio. Prima vengono completate tutte le ottimizzazioni e verifiche di Colibrì, poi si riesamina il piano sulla configurazione risultante. L'eventuale consegna richiede una decisione esplicita di Raffaele sulla revisione e sul perimetro da eseguire. Fino ad allora restano ferme anche le prove CPU, le preparazioni notturne e la creazione di servizi.
+
+## Prima revisione matematica
+
+[Analisi R1 · Trasformazioni DeltaNet](06-matematica-deltanet.md) · [Modifiche alle prove F01–F10](03-fusione.md) · [Decisioni aperte](05-revisioni.md).
+
+Il costo aggiuntivo denso è di 108 MiB per T a segmento nella geometria di riferimento. Prima di comprimere T direttamente si valuteranno il decadimento per testa e la rappresentazione della correzione rispetto all'identità scalata. I risparmi dipendono da ingressi, rango e lunghezza. Nessuna prestazione è stata misurata. R1 è redatta per il riesame con Raffaele. I capitoli 01, 02 e 04 conservano la stesura 0.1.
 
 ## Obiettivo osservabile
 
