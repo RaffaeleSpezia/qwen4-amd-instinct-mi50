@@ -5,7 +5,7 @@ Non sa nulla di Colibrì né delle singole modifiche: legge un manifesto di camp
 un braccio su un caso, conserva un checkpoint per esecuzione, riusa i checkpoint ancora validi, scarta quelli
 incompatibili, verifica che il percorso della modifica sia stato davvero esercitato e produce selezione e rapporti.
 
-  banco.py esegui   <campagna.json> [--solo ID,ID] [--ripetizioni N]
+  banco.py esegui   <campagna.json> [--solo ID,ID] [--ripetizioni N --motivo TIPO --nota TESTO] [--chiusura]
   banco.py rapporto <campagna.json>
   banco.py stato    <campagna.json>
 
@@ -95,22 +95,47 @@ class Campagna:
                  fine=ora(), durata_banco_s=round(time.monotonic() - t0, 3))
         scrivi(d / 'esito.json', e); self.diario(f'{e["stato"]} {cid}/{bid}/r{rip} in {e["durata_banco_s"]} s'); return e
 
-    def piano(self, solo=None, ripetizioni=None):
-        """Ordine: per ogni ripetizione il controllo, poi le varianti, poi di nuovo il controllo (B → varianti → B)."""
-        n = ripetizioni or self.criteri.get('ripetizioni', 1); passi = []
+    def piano(self, solo=None, ripetizioni=None, chiusura=False):
+        """Un solo giro. N identifica il giro richiesto, senza riavviare quelli precedenti."""
+        n = 1 if ripetizioni is None else ripetizioni
+        if n < 1:
+            raise ValueError("Il numero del giro deve essere positivo")
+        passi = []
         ids = [i for i in self.m['bracci'].get('ordine', list(self.bracci)) if not solo or i in solo]
         ctrl = self.m['bracci']['controllo']
+        giro = ids if n % 2 else [i for i in ids if i == ctrl] + [i for i in reversed(ids) if i != ctrl]
         for cid in self.m['casi'].get('ordine', list(self.casi)):
-            for rip in range(1, n + 1):
-                giro = ids if rip % 2 else [i for i in ids if i == ctrl] + [i for i in reversed(ids) if i != ctrl]   # alterna l'ordine
-                passi += [(i, cid, rip) for i in giro]
-                if self.criteri.get('controllo_di_chiusura', True) and ctrl in ids: passi.append((ctrl + '#chiusura', cid, rip))
+            passi += [(i, cid, n) for i in giro]
+            if chiusura and ctrl in ids:
+                passi.append((ctrl + '#chiusura', cid, n))
         return passi
 
-    def esegui(self, solo=None, ripetizioni=None):
+    def esegui(self, solo=None, ripetizioni=None, motivo=None, nota='', chiusura=False):
+        passi = self.piano(solo, ripetizioni, chiusura)
+        n = 1 if ripetizioni is None else ripetizioni
+        if n > 1 or chiusura:
+            ammessi = ('anomalia', 'rumore') if n > 2 or (n == 2 and chiusura) else ('promettente', 'dubbio', 'anomalia', 'rumore')
+            if motivo not in ammessi or not nota.strip():
+                raise ValueError("Specificare --nota e --motivo tra " + ', '.join(ammessi))
+            if n > 1 and not solo:
+                raise ValueError("Indicare con --solo i bracci da confermare")
+        da_fare = []
+        for bid, cid, rip in passi:
+            if self.checkpoint(bid, cid, rip):
+                self.diario(f'riuso {cid}/{bid}/r{rip}')
+                continue
+            if rip == 2 and motivo not in ('anomalia', 'rumore') and self.checkpoint(bid + '#chiusura', cid, 1):
+                raise ValueError(f'Controllo di chiusura già presente per {cid}/{bid}. Motivare anomalia o rumore.')
+            if rip > 1 and not self.checkpoint(bid.split('#')[0], cid, rip - 1):
+                raise ValueError(f'Manca il giro precedente per {cid}/{bid}')
+            da_fare.append((bid, cid, rip))
+        if not da_fare or (self.dir / 'FERMA').exists():
+            return self.rapporto()
+        if n > 1 or chiusura:
+            self.diario(f'giro {n}, chiusura={chiusura}, {da_fare}: {motivo} — {nota.strip()}')
         self.diario(f'campagna {self.m["nome"]}: avvio'); t0 = time.monotonic(); self.ad.prepara(self)
         try:
-            for bid, cid, rip in self.piano(solo, ripetizioni):
+            for bid, cid, rip in da_fare:
                 if (self.dir / 'FERMA').exists(): self.diario('file FERMA: mi fermo al confine del braccio'); break
                 self.esegui_uno(bid, cid, rip)
         finally:
@@ -173,10 +198,18 @@ class Campagna:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('azione', choices=('esegui', 'rapporto', 'stato')); ap.add_argument('campagna')
-    ap.add_argument('--solo'); ap.add_argument('--ripetizioni', type=int); a = ap.parse_args(); c = Campagna(a.campagna)
-    if a.azione == 'esegui': c.esegui(a.solo.split(',') if a.solo else None, a.ripetizioni)
+    ap.add_argument('--solo'); ap.add_argument('--ripetizioni', type=int)
+    ap.add_argument('--motivo', choices=('promettente', 'dubbio', 'anomalia', 'rumore'))
+    ap.add_argument('--nota', default='')
+    ap.add_argument('--chiusura', action='store_true')
+    a = ap.parse_args(); c = Campagna(a.campagna)
+    if a.azione == 'esegui':
+        try:
+            c.esegui(a.solo.split(',') if a.solo else None, a.ripetizioni, a.motivo, a.nota, a.chiusura)
+        except ValueError as exc:
+            ap.error(str(exc))
     elif a.azione == 'rapporto': c.rapporto(); print((c.dir / 'rapporto' / 'rapporto.md').read_text())
     else:
-        for bid, cid, rip in c.piano(a.solo.split(',') if a.solo else None, a.ripetizioni):
+        for bid, cid, rip in c.piano(a.solo.split(',') if a.solo else None, a.ripetizioni, a.chiusura):
             f = c.cartella(bid, cid, rip) / 'esito.json'; print(cid, bid, f'r{rip}', leggi(f)['stato'] if f.exists() else 'da fare')
 if __name__ == '__main__': main()
