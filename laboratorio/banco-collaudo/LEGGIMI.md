@@ -5,12 +5,14 @@ Nato per l'incarico MI50-REV03 ([PROMPT-FABLE.md](PROMPT-FABLE.md)). Non promuov
 
 ## Prima di ogni test
 
+**Una prova per configurazione e caso.** Prima riusare i risultati validi e attendere quelli in corso. Per un confronto A/B eseguire soltanto i lati mancanti. Una sola conferma mirata se il risultato è promettente o dubbio. Ulteriori repliche solo per anomalie o differenze vicine al rumore misurato. Annotare prima del lancio quali dati mancano, perché la prova può cambiare la decisione e quando fermarsi. Anche i controlli finali contano. Nessuna serie automatica di repliche. Se resta incertezza, dichiararla. Mantenere i controlli di correttezza e distinguere replay e generazione libera.
+
 Regola permanente per chiunque usi il banco, anche con procedure manuali o dopo un cambio di contesto.
 
 1. Prima di prenotare la GPU consultare il registro della campagna corrente ([REV04](ROADMAP-ASTRA-REV04.md#registro-rev04)), i checkpoint, i rapporti e i log locali. Verificare anche i lavori in corso. Una consegna precedente può essere superata.
 2. Confrontare commit e patch, hash di binario, shader, pesi e tokenizer, hardware, memoria, configurazione effettiva, input e ordine, riscaldamento, campionamento, MTP, modalità naturale o imposta, metrica e indice della replica. Controllare che la variante sia stata attivata e che l'esito sia valido.
 3. Se esiste già una misura equivalente, riusarla e citarla. Se il lavoro è attivo, non duplicarlo. Recuperare dai log i dati ricostruibili. Un file non ancora pubblicato non equivale a una prova mancante.
-4. Registrare prima del lancio il motivo specifico della nuova misura e le sole parti mancanti. Una replica programmata e il controllo di chiusura sono prove distinte. Dopo aver ottenuto il lock verificare di nuovo che nessun altro abbia concluso la stessa prova. Segnare lo stato in corso.
+4. Registrare prima del lancio il motivo specifico della nuova misura e le sole parti mancanti. Una pianificazione precedente da sola non giustifica una replica. Dopo aver ottenuto il lock verificare di nuovo che nessun altro abbia concluso la stessa prova. Segnare lo stato in corso.
 5. A fine prova o interruzione aggiornare registro e checkpoint con esito, identificativo, dati grezzi, limiti e decisione. Conservare le misure precedenti e motivare eventuali invalidazioni.
 
 ## Cosa c'è
@@ -22,7 +24,7 @@ Regola permanente per chiunque usi il banco, anche con procedure manuali o dopo 
 | `adattatori/colibri_mi50/` | Lanciatore con lock e guardie (`esegui.py`), sessione in container (`suite.py`), richieste (`serie.py`), lettura dei log (`analizza_log.py`). |
 | `adattatori/finto.py` | Adattatore finto per i test, senza GPU. |
 | `manifesti/` | Modello, casi, bracci, criteri, campagne. Versionati. |
-| `test/test_banco.py` | Sei test del coordinatore. |
+| `test/test_banco.py` | Otto test del coordinatore. |
 | `rapporti/` | Rapporti delle campagne eseguite (JSON, CSV, Markdown) ed esiti con gli hash dei log. |
 
 I dati di lavoro (log del motore, risposte, tracce) restano fuori dal repository, sotto `$BANCO_REV03/banco/`.
@@ -31,13 +33,13 @@ I dati di lavoro (log del motore, risposte, tracce) restano fuori dal repository
 
 ```bash
 cd laboratorio/banco-collaudo
-python3 -I test/test_banco.py                                  # 6 test, OK
+python3 -I test/test_banco.py                                  # 8 test, OK
 export BANCO_LAB=<radice del laboratorio sul server>      # percorsi locali: non nel repository
 export BANCO_REV03=$BANCO_LAB/claude-fable/rev03
 python3 -I banco.py stato    manifesti/campagna-screening.json   # cosa è fatto, cosa manca
-python3 -I banco.py esegui   manifesti/campagna-screening.json   # 30/12 01:00: importa le 7 sessioni dello screening, 1 s
+python3 -I banco.py esegui   manifesti/campagna-screening.json   # importa i risultati disponibili del primo giro
 python3 -I banco.py rapporto manifesti/campagna-screening.json
-python3 -I banco.py esegui   manifesti/campagna-suite.json       # 30/12 01:00: suite in generazione libera, 4 bracci × 3
+python3 -I banco.py esegui   manifesti/campagna-suite.json       # un giro della suite
 ```
 
 Per fermare una campagna al confine del braccio: creare il file `FERMA` nella cartella dei risultati. Per riprendere: toglierlo e rilanciare lo stesso comando.
@@ -60,7 +62,7 @@ Si aggiunge una voce in `manifesti/bracci.json`, senza toccare il coordinatore:
 ## Regole del coordinatore
 
 - **Checkpoint**: ogni esecuzione scrive `esito.json` con un'impronta (modello, caso, flag, artefatti, binario, shader). Esito valido con la stessa impronta: riusato. Impronta diversa: spostato in `_invalidati/`. Esito `errore` o `interrotto`: rieseguito.
-- **Piano**: per ogni ripetizione controllo, varianti, controllo di chiusura (B → varianti → B). L'ordine delle varianti si inverte a ripetizioni alterne.
+- **Piano** — Un solo giro per avvio. I vecchi campi `ripetizioni` e `controllo_di_chiusura` dei criteri non lanciano più serie automatiche. `--ripetizioni N` seleziona il singolo giro N. Per N > 1 indicare i bracci con `--solo`, il motivo e una nota concreta. Esempio di conferma da aggiungere al comando dopo aver letto il primo esito: `--solo B,D --ripetizioni 2 --motivo promettente --nota "Verificare il vantaggio di D rispetto a B sul Magazzino"`. Al secondo giro sono ammessi anche `dubbio`, `anomalia` e `rumore`. Dal terzo solo gli ultimi due. Il controllo finale richiede `--chiusura`, motivo e nota. Usarlo solo se serve a misurare la deriva. I rapporti mantengono lo storico.
 - **Errore in un braccio**: registrato, si chiama il ripristino dell'adattatore e si prosegue.
 - **Selezione**: risparmio = 100 × (controllo − variante) / controllo sulla metrica primaria, a coppie della stessa ripetizione. Rumore = escursione fra tutte le esecuzioni del controllo. Promettente sopra il rumore e la soglia minima, negativo sotto l'opposto, altrimenti inconcludente. Differenze numeriche e percorso non esercitato hanno la precedenza.
 
