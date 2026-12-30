@@ -1,21 +1,26 @@
 # Registro delle revisioni e decisioni
 
-[Indice](README.md) · **Bozza 0.1. Nessuna consegna ad Astra.**
+[Indice](README.md) · **Bozza 0.2. Nessuna consegna ad Astra.**
 
 ## Registro iniziale
 
 | Data | Versione | Evento | Stato |
 |---|---|---|---|
 | 30 dicembre 2026 | 0.1 | Prima stesura del progetto, dei criteri e del protocollo | In revisione con Raffaele. Nessuna esecuzione e nessuna approvazione operativa |
+| 30 dicembre 2026 | 0.2 · R1 | [Analisi matematica](06-matematica-deltanet.md) e aggiornamento F01, F05, F06, F07 | Riesame tecnico redatto su richiesta di Raffaele. Scelte applicative aperte, nessun lancio |
 
 Questo registro distingue le revisioni del piano dal futuro registro delle prove. Le verifiche editoriali di link e calcoli non valgono come revisioni concordate. Ogni passaggio futuro dovrà conservare decisioni, alternative respinte, motivazione, dubbi residui e collegamento al commit. Le revisioni possono tornare a un punto precedente.
 
-## R1 · Riesame matematico
+## R1 · Riesame matematico redatto, in discussione
 
-- [ ] Rifare il caso scalare F01 e un caso rettangolare a mano. Verificare ordine, dimensioni, normalizzazione e segni contro la versione finale dei kernel CPU e Vulkan.
-- [ ] Distinguere inizializzazione zero, sistema comune e stato dopo segmento. Stabilire quali dati servono per la coda dopo le finestre di correzione.
-- [ ] Esaminare in HYPIC e Nebula il trattamento della convoluzione, delle posizioni e dei segmenti brevi. Attribuire chiaramente risultati pubblicati e ipotesi nostre.
-- [ ] Decidere quali approssimazioni ammettere per famiglia di attività e quali escludere. Valutare se il costo delle varianti di bordo annulla il beneficio.
+- [x] Verifica a mano scalare, rettangolare e con prodotto non simmetrico. Segni e normalizzazione confrontati con CPU e due shader Vulkan di Colibrì 250de8c. La build finale resta a R2.
+- [x] Distinzione fra U da zero, riferimento con prefisso condiviso e U della sola coda dopo w. Esplicitato il rischio di usare lo stato sbagliato.
+- [x] Confronto con il metodo pubblicato HYPIC e le regole documentate da Nebula per posizione, convoluzione e segmenti brevi. Il porting non è stato eseguito.
+- [x] Stimati costi delle finestre, costruzione di T, applicazione, fattori ordinati, base delle chiavi e omissione per decadimento. Nessun risparmio reale assegnato alla MI50.
+- [ ] Con Raffaele, definire quali attività richiedano sempre prefissi esatti e quali possano ammettere approssimazioni. R1 propone di tenere procedure critiche e identificativi sul percorso esatto.
+- [ ] Decidere se approfondire prima il limite di decadimento su segmenti lunghi o le basi condivise su code corte. Proposta iniziale di priorità al decadimento per i manuali, seguita dalle code corte come controllo.
+
+**Modifiche rispetto alla [bozza 0.1](https://github.com/RaffaeleSpezia/qwen4-amd-instinct-mi50/tree/2ad77985ac5ffb5819e77ee4965f39bf82eaf0f2/laboratorio/nido).** La SVD diretta passa in seconda linea perché T può avere molte direzioni intatte. Una sola variante di bordo alla volta evita di moltiplicare lo spazio. L'omissione in scrittura è ammessa come ipotesi soltanto con limite d'ingresso, controllo al riuso e recupero verificato. Restano da fissare soglie e costi sull'hardware reale. Non è stato assegnato alcun incarico.
 
 ## R2 · Riesame di Colibrì e compatibilità
 
