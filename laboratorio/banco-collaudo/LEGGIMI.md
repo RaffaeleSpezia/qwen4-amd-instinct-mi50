@@ -3,6 +3,16 @@
 Strumento per misurare una modifica di Colibrì contro il proprio controllo, sulla MI50 del Supermicro.
 Nato per l'incarico MI50-REV03 ([PROMPT-FABLE.md](PROMPT-FABLE.md)). Non promuove nulla in produzione: produce un rapporto con una decisione proposta per braccio.
 
+## Prima di ogni test
+
+Regola permanente per chiunque usi il banco, anche con procedure manuali o dopo un cambio di contesto.
+
+1. Prima di prenotare la GPU consultare il registro della campagna corrente ([REV04](ROADMAP-ASTRA-REV04.md#registro-rev04)), i checkpoint, i rapporti e i log locali. Verificare anche i lavori in corso. Una consegna precedente può essere superata.
+2. Confrontare commit e patch, hash di binario, shader, pesi e tokenizer, hardware, memoria, configurazione effettiva, input e ordine, riscaldamento, campionamento, MTP, modalità naturale o imposta, metrica e indice della replica. Controllare che la variante sia stata attivata e che l'esito sia valido.
+3. Se esiste già una misura equivalente, riusarla e citarla. Se il lavoro è attivo, non duplicarlo. Recuperare dai log i dati ricostruibili. Un file non ancora pubblicato non equivale a una prova mancante.
+4. Registrare prima del lancio il motivo specifico della nuova misura e le sole parti mancanti. Una replica programmata e il controllo di chiusura sono prove distinte. Dopo aver ottenuto il lock verificare di nuovo che nessun altro abbia concluso la stessa prova. Segnare lo stato in corso.
+5. A fine prova o interruzione aggiornare registro e checkpoint con esito, identificativo, dati grezzi, limiti e decisione. Conservare le misure precedenti e motivare eventuali invalidazioni.
+
 ## Cosa c'è
 
 | File | A cosa serve |
@@ -54,7 +64,7 @@ Si aggiunge una voce in `manifesti/bracci.json`, senza toccare il coordinatore:
 - **Errore in un braccio**: registrato, si chiama il ripristino dell'adattatore e si prosegue.
 - **Selezione**: risparmio = 100 × (controllo − variante) / controllo sulla metrica primaria, a coppie della stessa ripetizione. Rumore = escursione fra tutte le esecuzioni del controllo. Promettente sopra il rumore e la soglia minima, negativo sotto l'opposto, altrimenti inconcludente. Differenze numeriche e percorso non esercitato hanno la precedenza.
 
-## Cosa funziona davvero (30/12/2026)
+## Stato storico del banco REV03 (30/12/2026)
 
 - Coordinatore, checkpoint, ripresa, invalidazione, copertura, selezione, rapporti: provati dai test e da due campagne reali.
 - Motore unico parametrico con flag indipendenti e scelta dello shader.
@@ -62,7 +72,9 @@ Si aggiunge una voce in `manifesti/bracci.json`, senza toccare il coordinatore:
 - Letture fisiche misurate per sessione (dispositivo e processo); tempi di caricamento e inferenza separati.
 - Lock della MI50, controllo dei servizi, guardie su memoria e swap.
 
-## Cosa resta aperto
+## Limiti storici di REV03
+
+Per lo stato aggiornato della persistenza e di A0 consultare il [registro REV04](ROADMAP-ASTRA-REV04.md#registro-rev04) prima di pianificare prove.
 
 - **Cambio di braccio nello stesso processo: non c'è.** Ogni braccio riavvia il motore (circa 5,5 minuti e circa 80 GiB riletti dal disco). Il motore non ha un ripristino di mappa, calore, code e contatori, e lo shader del down si sceglie alla creazione delle pipeline. Servono: un comando di ripristino nel tier, due pipeline del down selezionabili, flag letti per richiesta.
 - **Zero riletture dei pesi: non raggiunto.** Il pool del motore (72,5 GiB), l'helper dei pesi (37 GiB) e la cache del resto del sistema non stanno insieme in RAM senza pressione. Durante i turni le letture sono zero.
